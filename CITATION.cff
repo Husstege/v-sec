@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use V-SEC, please cite it as below."
 title: "V-SEC (Verified Security): Research Prototype 1.0"
 type: software
-version: "1.0-research"
+version: "1.0"
 date-released: "2026-12-12"
 authors:
   - family-names: "Husstege"
@@ -10,7 +10,7 @@ authors:
 license: Apache-2.0
 url: "https://v-sec.nl"
 repository-code: "https://github.com/Husstege/v-sec"
-abstract: "V-SEC releases a key only for the outcome of an authorization decision: each field of existing data is sealed in its own pack, its context is split over two independent roles, and each role releases its share only after verifying a human approval made with a physical FIDO2 key for exactly one bounded task (agent, field, recipient, expiry). A copy of the storage without the keys yields nothing. This release contains the protocols, code, raw measurements and the evidence register of the research prototype, including its limits and failed attempts."
+abstract: "V-SEC investigates how an application can release one encrypted field to a specified recipient for a single approved task. In E51, a simulated agent requested the payment status of invoice 427. Using two physical FIDO2 keys, the test released two key shares to the approved recipient, who opened one of 96 packs. Eight other requests received no shares. In E46, none of the 96 packs opened in six checks on file copies with the tested candidates. Metadata such as file sizes and timestamps remained visible. These tests used synthetic data on one Windows computer under one account. Independent replication remains open. This archive includes code, protocols, an evidence register, selected raw results and the E53 Windows kit for new trials. Software is licensed under Apache-2.0. Original documentation and results are licensed under CC BY 4.0. Third-party terms apply as described in LICENSING.md."
 keywords:
   - encryption
   - key release
