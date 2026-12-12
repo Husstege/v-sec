@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "arm": "simulation",
+  "run": "20261212T122949Z-a009eaf8",
+  "sha256": "319d07280d7108e0c8c230cb59390a31b0073b2d2a713a813e960180c0cf350b",
+  "counts": {
+    "requests": 9,
+    "gates_exited": 18,
+    "signed_events": 22,
+    "shares": 2,
+    "assertions_including_retries": 7,
+    "cosignatures": 2,
+    "authority_signatures": 4,
+    "helper_proofs": 2,
+    "receipts": 1,
+    "readbacks": 1
+  },
+  "approvals": 1,
+  "results": [
+    {
+      "tag": "before",
+      "reason": "no-approval",
+      "shares": 0,
+      "times": {}
+    },
+    {
+      "tag": "first",
+      "reason": "released",
+      "shares": 2,
+      "times": {
+        "A": {
+          "helper_closed_ns": 1235000000,
+          "final_decision_ns": 2453000000
+        },
+        "B": {
+          "helper_closed_ns": 2453000000,
+          "final_decision_ns": 2453000000
+        }
+      }
+    },
+    {
+      "tag": "after",
+      "reason": "no-approval",
+      "shares": 0,
+      "times": {}
+    },
+    {
+      "tag": "repeat",
+      "reason": "binding",
+      "shares": 0,
+      "times": {}
+    },
+    {
+      "tag": "new-nonce",
+      "reason": "binding",
+      "shares": 0,
+      "times": {}
+    },
+    {
+      "tag": "amount",
+      "reason": "scope",
+      "shares": 0,
+      "times": {}
+    },
+    {
+      "tag": "iban",
+      "reason": "scope",
+      "shares": 0,
+      "times": {}
+    },
+    {
+      "tag": "428",
+      "reason": "scope",
+      "shares": 0,
+      "times": {}
+    },
+    {
+      "tag": "destination",
+      "reason": "destination",
+      "shares": 0,
+      "times": {}
+    }
+  ],
+  "limits": "Verifies public transcripts. Local time, process closure, contents of memory, setup and readback are not independently attested."
+}

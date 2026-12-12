@@ -4,8 +4,8 @@ V-SEC by Emil Husstege · https://v-sec.nl
 
 | Goal | Use |
 | --- | --- |
-| Run a new trial in English | [Kit 1.2](en/V-SEC-E53-Windows-1.2.zip) · [Instructions](en/README.md) · [English protocol](en/PROTOCOL.md) · [SHA-256](en/SHA256SUMS.txt) |
-| Check the published measurements | [Kit 1.1, Dutch](V-SEC-E53-Windows-1.1.zip) · [Original protocol](PROTOCOL.md) · [SHA-256](SHA256SUMS.txt) |
+| Run or [verify a 1.2 trial](#english-kit-12) | [Kit 1.2](en/V-SEC-E53-Windows-1.2.zip) · [Instructions](en/README.md) · [English protocol](en/PROTOCOL.md) · [SHA-256](en/SHA256SUMS.txt) |
+| Check the original 1.1 measurements | [Kit 1.1, Dutch](V-SEC-E53-Windows-1.1.zip) · [Original protocol](PROTOCOL.md) · [SHA-256](SHA256SUMS.txt) |
 
 ## Use your own keys
 
@@ -42,6 +42,8 @@ We welcome both successful and failed results. If you want to share yours, [open
 The operator downloaded [kit 1.1 from GitHub](https://github.com/Husstege/v-sec/blob/adedc7c343f09dab154e727250e68bb5e79fc952/E53/V-SEC-E53-Windows-1.1.zip). The original protocol and distribution were public before both runs. [Release v1.0](https://github.com/Husstege/v-sec/releases/tag/v1.0) was published at 11:28:53 UTC on 12 December 2026. Its [Zenodo archive](https://doi.org/10.5281/zenodo.25122570) contains the same kit, SHA-256 `f110378540bb42bb37fcc9c94eedaee530fd89963fe9d7bc50c06c92e0bc5d31`. The two measurements below were added to main afterwards. They are outside the frozen v1.0 archive.
 
 ### Original measurement files
+
+These two ZIPs require kit 1.1. For the English edition, see [kit 1.2 measurements](#english-kit-12).
 
 - [Hardware · 20261212T113251Z-4abede4b](../results/runs/20261212T113251Z-4abede4b/20261212T113251Z-4abede4b.zip) · [SHA-256 file](../results/runs/20261212T113251Z-4abede4b/20261212T113251Z-4abede4b.zip.sha256)  
   `5c978bad7b41b0c6dd64e44114f80f391edd129099ad6c0709d9c08b95f9f0a5`
@@ -81,9 +83,20 @@ Look for VERIFIED, the matching mode, run ID and digest, and exit code 0. No har
 
 ### English kit 1.2
 
-The English kit is for new runs. Its signed purpose label and confirmation word (YES) are English. Its original Dutch protocol is byte-identical to 1.1. The checks require a matching source manifest. Verify the archived 1.1 measurements with 1.1.
+The operator ran the published [English Windows kit](en/README.md) with two external keys on 12 December 2026. **Both the hardware trial and its required simulation passed.** These runs supplement the original E53 [M] measurements with kit 1.1. The same operator used the same PC. Independent replication remains open.
 
-Two fresh 1.2 simulations on Windows (20261212T114309Z-28e0f1b4 and 20261212T114310Z-559a5296) reproduced all nine rows. Copies with an altered source, altered binary, wrong share count or changed invoice failed verification. No 1.2 hardware result is claimed.
+- [Hardware · 20261212T123054Z-9f0cf9ff](../results/runs/20261212T123054Z-9f0cf9ff/20261212T123054Z-9f0cf9ff.zip) · [SHA-256 file](../results/runs/20261212T123054Z-9f0cf9ff/20261212T123054Z-9f0cf9ff.zip.sha256)  
+  `0b029743b76aa86ad023bdea68b6812ec47c9efc5dbdacfb497f386c8b79115a`
+- [Simulation · 20261212T122949Z-a009eaf8](../results/runs/20261212T122949Z-a009eaf8/20261212T122949Z-a009eaf8.zip) · [SHA-256 file](../results/runs/20261212T122949Z-a009eaf8/20261212T122949Z-a009eaf8.zip.sha256)  
+  `0527a2e40f5ded9f02469b96130bf22f45d493f497179a9f608facad1efd6cb6`
+
+Each run produced the same nine outcomes as the two 1.1 runs above. One approval for the simulated Grok client gave recipient A two shares. Only the status of invoice 427 opened (1 of 96 packs). Eight requests received zero shares. Both reuse attempts failed the binding check while the approval was still valid. The local process monitor recorded both roles exiting before forwarding.
+
+**How to verify these two files.** Use a fresh copy of [kit 1.2](en/V-SEC-E53-Windows-1.2.zip) and check its [SHA-256](en/SHA256SUMS.txt). Drag each ZIP onto `3-Verify.cmd`. Check the mode, run ID and digest against the entries above. The English confirmation is `YES`. The signed purpose is in English. Use kit 1.1 for the original Dutch measurements.
+
+The 1.2 distribution contains 67 files listed in `SOURCE.json` plus that manifest itself. Both new reports match all 68 files. All 295 recorded hashes match between the two runs. The six .NET build outputs also match the 1.1 runs. The measured distribution is unchanged, so the README inside its ZIP describes the earlier software-only status. Both measurement pairs postdate the v1.0 Zenodo archive.
+
+Two fresh 1.2 simulations on Windows (20261212T114309Z-28e0f1b4 and 20261212T114310Z-559a5296) reproduced all nine rows. Copies with an altered source, altered binary, wrong share count or changed invoice failed verification.
 
 ### Limits
 

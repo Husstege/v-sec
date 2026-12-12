@@ -3624,6 +3624,70 @@
    "path": "approvals",
    "value": 1,
    "file": "controle.json"
+  },
+  {
+   "row": "E53",
+   "text": "nine outcomes",
+   "run": "20261212T123054Z-9f0cf9ff",
+   "path": "counts/requests",
+   "value": 9,
+   "file": "controle.json"
+  },
+  {
+   "row": "E53",
+   "text": "two shares",
+   "run": "20261212T123054Z-9f0cf9ff",
+   "path": "counts/shares",
+   "value": 2,
+   "file": "controle.json"
+  },
+  {
+   "row": "E53",
+   "text": "one readback",
+   "run": "20261212T123054Z-9f0cf9ff",
+   "path": "counts/readbacks",
+   "value": 1,
+   "file": "controle.json"
+  },
+  {
+   "row": "E53",
+   "text": "One approval",
+   "run": "20261212T123054Z-9f0cf9ff",
+   "path": "approvals",
+   "value": 1,
+   "file": "controle.json"
+  },
+  {
+   "row": "E53",
+   "text": "nine outcomes",
+   "run": "20261212T122949Z-a009eaf8",
+   "path": "counts/requests",
+   "value": 9,
+   "file": "controle.json"
+  },
+  {
+   "row": "E53",
+   "text": "two shares",
+   "run": "20261212T122949Z-a009eaf8",
+   "path": "counts/shares",
+   "value": 2,
+   "file": "controle.json"
+  },
+  {
+   "row": "E53",
+   "text": "one readback",
+   "run": "20261212T122949Z-a009eaf8",
+   "path": "counts/readbacks",
+   "value": 1,
+   "file": "controle.json"
+  },
+  {
+   "row": "E53",
+   "text": "One approval",
+   "run": "20261212T122949Z-a009eaf8",
+   "path": "approvals",
+   "value": 1,
+   "file": "controle.json"
   }
  ]
 }

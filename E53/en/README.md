@@ -2,7 +2,7 @@
 
 V-SEC by Emil Husstege · https://v-sec.nl
 
-**English kit 1.2** for new trials. The published hardware and software evidence was collected with **kit 1.1**. Use that exact version to verify its archives. The two versions have separate source manifests. The new English kit has a software check only. See PROTOCOL.md for the criteria and PROTOCOL.nl.md for the original Dutch protocol.
+**English kit 1.2** for new trials. The [English hardware trial and simulation](../README.md#english-kit-12) both passed with kit 1.2. Verify those ZIPs with `3-Verify.cmd`. The [original E53 measurements](../README.md#original-measurement-files) remain the measured basis and require kit 1.1. Both trials used the same PC and operator. Independent replication remains open. The README inside the unchanged 1.2 ZIP predates this hardware run. See PROTOCOL.md for the criteria and PROTOCOL.nl.md for the original Dutch protocol.
 
 The sample has 32 synthetic invoices and 96 encrypted field packs. The local test client is named Grok. No live model, USB storage drive, real data or private checkout is needed. The test creates temporary local processes. Use a standard Windows account.
 
