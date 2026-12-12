@@ -1,0 +1,6 @@
+atf2-2
+f7db1ccd9b45b118f72d8ab0cf2f71c478913eb8
+go version go1.26.11 linux/amd64
+openjdk version "21.0.13.1" 2026-11-17 LTS
+Keycloak 26.4.0
+postgres (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)

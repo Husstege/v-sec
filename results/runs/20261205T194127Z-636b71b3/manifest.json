@@ -1,0 +1,104 @@
+{
+  "run_id": "20261205T194127Z-636b71b3",
+  "runner_command": [
+    "python",
+    "-B",
+    "-m",
+    "experiments.fault_injection.run",
+    "--out",
+    "results/runs",
+    "--evaluator",
+    "flow"
+  ],
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2"
+  },
+  "checkout": {
+    "git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+    "git_status_porcelain": "",
+    "strategy": "Verified sparse checkout of the exact signed Git commit; required code and reference blobs checked against the Git tree."
+  },
+  "runner_provenance": {
+    "git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+    "git_dirty": false,
+    "source_sha256": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run.py": "bf61da0adbc0fc2668f3f86191ba1a48fd7e6d1f45775211f0a3ab427453b374"
+    }
+  },
+  "compare_tool_sha256": "e916c46a572c69ca2ea4ba3e6e34e3644bf6dbbdebc6313d066a5b646cb22bf6",
+  "references": [
+    {
+      "evidence": "E30 (E17)",
+      "reference": "20261205T182918Z-11f46139",
+      "command": [
+        "python",
+        "-B",
+        "tools/rerun_check.py",
+        "results/runs/20261205T182918Z-11f46139",
+        "results/runs/20261205T194127Z-636b71b3"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "registered": "20261205T182918Z-11f46139",
+        "rerun": "20261205T194127Z-636b71b3",
+        "rerun_environment": {
+          "platform": "Windows-11-10.0.26300-SP0",
+          "python": "3.12.16",
+          "cryptography": "50.0.2"
+        },
+        "rerun_git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+        "rerun_git_dirty": false,
+        "sections": {
+          "summary": {
+            "equal": true,
+            "differences": []
+          }
+        },
+        "equal": true
+      },
+      "stdout_text": "{\r\n  \"registered\": \"20261205T182918Z-11f46139\",\r\n  \"rerun\": \"20261205T194127Z-636b71b3\",\r\n  \"rerun_environment\": {\r\n    \"platform\": \"Windows-11-10.0.26300-SP0\",\r\n    \"python\": \"3.12.16\",\r\n    \"cryptography\": \"50.0.2\"\r\n  },\r\n  \"rerun_git_commit\": \"af2387b0ac013db13eaa628dee8ec12bf4a240a5\",\r\n  \"rerun_git_dirty\": false,\r\n  \"sections\": {\r\n    \"summary\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    }\r\n  },\r\n  \"equal\": true\r\n}\r\n",
+      "reference_stdout_sha256": "ab4764c6d627ab4e798c61c681e04d3ecbbd570adcc85d19536d8aa286349a79"
+    },
+    {
+      "evidence": "E30 JSON vs FLOW",
+      "reference": "20261205T194114Z-2c133dd6",
+      "command": [
+        "python",
+        "-B",
+        "tools/rerun_check.py",
+        "results/runs/20261205T194114Z-2c133dd6",
+        "results/runs/20261205T194127Z-636b71b3"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "registered": "20261205T194114Z-2c133dd6",
+        "rerun": "20261205T194127Z-636b71b3",
+        "rerun_environment": {
+          "platform": "Windows-11-10.0.26300-SP0",
+          "python": "3.12.16",
+          "cryptography": "50.0.2"
+        },
+        "rerun_git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+        "rerun_git_dirty": false,
+        "sections": {
+          "summary": {
+            "equal": true,
+            "differences": []
+          }
+        },
+        "equal": true
+      },
+      "stdout_text": "{\r\n  \"registered\": \"20261205T194114Z-2c133dd6\",\r\n  \"rerun\": \"20261205T194127Z-636b71b3\",\r\n  \"rerun_environment\": {\r\n    \"platform\": \"Windows-11-10.0.26300-SP0\",\r\n    \"python\": \"3.12.16\",\r\n    \"cryptography\": \"50.0.2\"\r\n  },\r\n  \"rerun_git_commit\": \"af2387b0ac013db13eaa628dee8ec12bf4a240a5\",\r\n  \"rerun_git_dirty\": false,\r\n  \"sections\": {\r\n    \"summary\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    }\r\n  },\r\n  \"equal\": true\r\n}\r\n",
+      "reference_stdout_sha256": "426b03e4c1dc16b7d5f588951cb11ded3bed8db9b496b58057679ee7ef4e827b"
+    }
+  ],
+  "artifacts": {
+    "stdout.json": {
+      "bytes": 18097,
+      "sha256": "12321341c94f2e77262a8869de7ecce03f9f12e406ef7ef77774c9fd86b4757f"
+    }
+  }
+}

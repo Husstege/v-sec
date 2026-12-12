@@ -1,0 +1,320 @@
+--- a/VsecIndexPackWriter.cs	2026-12-06 17:54:55.275744461 +0000
++++ b/VsecIndexPackWriter.cs	2026-12-10 20:04:51.695634100 +0000
+@@ -11,6 +11,7 @@
+ {
+     private const int IndexPayloadBytes = 256 * 1024;
+     private const string PaddingMarker = "# VSEC_DATALENSE_INDEX_PADDING\n";
++    private const int ManifestBlockBytes = 2048;
+     private static readonly object Gate = new();
+     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
+ 
+@@ -18,12 +19,12 @@
+     {
+         if (string.IsNullOrWhiteSpace(packDir))
+             throw new InvalidOperationException("Target VSEC index pack path is empty.");
+-        if (File.Exists(Path.Combine(packDir, "vsecmedia-manifest.json")))
++        if (PackExists(packDir))
+             return;
+ 
+         lock (Gate)
+         {
+-            if (File.Exists(Path.Combine(packDir, "vsecmedia-manifest.json")))
++            if (PackExists(packDir))
+                 return;
+ 
+             string parent = Path.GetDirectoryName(Path.GetFullPath(packDir))
+@@ -33,7 +34,7 @@
+             string tempDir = Path.Combine(parent, "." + Path.GetFileName(packDir) + ".materializing-" + Guid.NewGuid().ToString("N"));
+             try
+             {
+-                WriteSingleChunkCsvPackToTemp(tempDir, sourceFileName, csvText, hardwareContextHex);
++                WriteSingleChunkCsvPackToTemp(tempDir, PackIdOf(packDir), sourceFileName, csvText, hardwareContextHex);
+                 if (Directory.Exists(packDir))
+                 {
+                     Directory.Delete(tempDir, recursive: true);
+@@ -50,13 +51,14 @@
+         }
+     }
+ 
+-    private static void WriteSingleChunkCsvPackToTemp(string packDir, string sourceFileName, string csvText, string hardwareContextHex)
++    private static void WriteSingleChunkCsvPackToTemp(string packDir, string packId, string sourceFileName, string csvText, string hardwareContextHex)
+     {
+         Directory.CreateDirectory(Path.Combine(packDir, "chunks"));
+ 
+         byte[] payload = BuildPaddedIndexPayload(csvText);
+         byte[] hardwareContext = VsecChunkCrypto.ParseHardwareContextV2(hardwareContextHex);
+         byte[]? container = null;
++        byte[]? manifestBytes = null;
+         try
+         {
+             string plainSha = Sha256Hex(payload);
+@@ -78,6 +80,8 @@
+                 CreatedUtc = DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture),
+                 HardwareContextSha256 = Sha256Hex(hardwareContext),
+                 RestoreMode = "single-materialized-index",
++                // The final pack folder, not the temporary one: the reader refuses the pack from any other folder.
++                PackId = packId,
+                 ObjectBlob = null,
+                 Chunks =
+                 [
+@@ -93,10 +97,14 @@
+                 ]
+             };
+ 
+-            File.WriteAllText(
+-                Path.Combine(packDir, "vsecmedia-manifest.json"),
+-                JsonSerializer.Serialize(manifest, JsonOptions),
+-                Encoding.UTF8);
++            // The manifest names the source and holds SHA-256 digests of the clear payload. In a readable file those
++            // digests give away low-entropy fields to anyone with a copy of the store (EVIDENCE.md E38), so it is
++            // written sealed under the pack's hardware context, as UTF-8 without a byte-order mark. The reader already
++            // reads vsecmedia-manifest.blob.
++            manifestBytes = PadManifest(JsonSerializer.SerializeToUtf8Bytes(manifest, JsonOptions));
++            File.WriteAllBytes(
++                Path.Combine(packDir, "vsecmedia-manifest.blob"),
++                VsecChunkCrypto.EncryptSinglePayload(manifestBytes, hardwareContext));
+         }
+         finally
+         {
+@@ -104,9 +112,36 @@
+             CryptographicOperations.ZeroMemory(hardwareContext);
+             if (container is not null)
+                 CryptographicOperations.ZeroMemory(container);
++            if (manifestBytes is not null)
++                CryptographicOperations.ZeroMemory(manifestBytes);
+         }
+     }
+ 
++    /// <summary>
++    /// Pads the manifest JSON with spaces, which JSON allows after the object, to a multiple of 2,048 bytes, so that
++    /// the sealed manifest does not tell field types apart by length (EVIDENCE.md E39).
++    /// </summary>
++    private static byte[] PadManifest(byte[] json)
++    {
++        int length = Math.Max(ManifestBlockBytes, (json.Length + ManifestBlockBytes - 1) / ManifestBlockBytes * ManifestBlockBytes);
++        if (length == json.Length)
++            return json;
++        byte[] padded = new byte[length];
++        Buffer.BlockCopy(json, 0, padded, 0, json.Length);
++        padded.AsSpan(json.Length).Fill((byte)' ');
++        CryptographicOperations.ZeroMemory(json);
++        return padded;
++    }
++
++    /// <summary>The id a pack is bound to: the name of its final folder (docs/REVIEW_REPAIRS_PROTOCOL.md, A6).</summary>
++    internal static string PackIdOf(string packDir) =>
++        Path.GetFileName(Path.GetFullPath(packDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
++
++    /// <summary>A pack exists with a sealed manifest, or with a readable one written by an earlier version.</summary>
++    internal static bool PackExists(string packDir) =>
++        File.Exists(Path.Combine(packDir, "vsecmedia-manifest.blob")) ||
++        File.Exists(Path.Combine(packDir, "vsecmedia-manifest.json"));
++
+     private static byte[] BuildPaddedIndexPayload(string csvText)
+     {
+         byte[] data = Encoding.UTF8.GetBytes(csvText);
+@@ -186,6 +221,9 @@
+         [JsonPropertyName("restore_mode")]
+         public string RestoreMode { get; set; } = "";
+ 
++        [JsonPropertyName("pack_id")]
++        public string PackId { get; set; } = "";
++
+         [JsonPropertyName("object_blob")]
+         public string? ObjectBlob { get; set; }
+ 
+--- a/VsecIndexPackReader.cs	2026-12-06 17:54:55.275744461 +0000
++++ b/VsecIndexPackReader.cs	2026-12-10 20:04:51.695883820 +0000
+@@ -536,12 +536,22 @@
+         string manifestPath = Path.Combine(packDir, "vsecmedia-manifest.json");
+         string manifestBlobPath = Path.Combine(packDir, "vsecmedia-manifest.blob");
+ 
++        // A6 (docs/REVIEW_REPAIRS_PROTOCOL.md): a sealed manifest wins; a readable one next to it means tampering;
++        // with VSEC_DATALENSE_REQUIRE_SEALED=1 a readable manifest is refused altogether.
++        bool requireSealed = Environment.GetEnvironmentVariable("VSEC_DATALENSE_REQUIRE_SEALED") == "1";
++        bool sealedManifest = File.Exists(manifestBlobPath);
+         byte[] manifestBytes;
+-        if (File.Exists(manifestPath))
++        if (sealedManifest && File.Exists(manifestPath))
+         {
++            throw new InvalidOperationException("Readable index manifest next to a sealed one: " + manifestPath);
++        }
++        else if (!sealedManifest && File.Exists(manifestPath))
++        {
++            if (requireSealed)
++                throw new InvalidOperationException("Readable index manifest refused; a sealed manifest is required: " + manifestPath);
+             manifestBytes = File.ReadAllBytes(manifestPath);
+         }
+-        else if (File.Exists(manifestBlobPath))
++        else if (sealedManifest)
+         {
+             string hardwareContextHex = ResolveHardwareContextHex();
+             byte[] hardwareContext = VsecChunkCrypto.ParseHardwareContextV2(hardwareContextHex);
+@@ -573,6 +583,11 @@
+             throw new InvalidOperationException("Index manifest parse failed.");
+         if (manifest.Chunks.Count != manifest.ChunkCount)
+             throw new InvalidOperationException("Index manifest chunk count mismatch.");
++        string folder = Path.GetFileName(Path.GetFullPath(packDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
++        if (!string.IsNullOrEmpty(manifest.PackId) && !string.Equals(manifest.PackId, folder, StringComparison.Ordinal))
++            throw new InvalidOperationException("Index manifest belongs to pack " + manifest.PackId + ", read from " + folder + ".");
++        if (string.IsNullOrEmpty(manifest.PackId) && requireSealed)
++            throw new InvalidOperationException("Index manifest without pack id refused; a bound pack is required.");
+         return manifest;
+     }
+ 
+@@ -653,6 +668,9 @@
+         [JsonPropertyName("chunk_count")]
+         public int ChunkCount { get; set; }
+ 
++        [JsonPropertyName("pack_id")]
++        public string PackId { get; set; } = "";
++
+         [JsonPropertyName("object_blob")]
+         public string? ObjectBlob { get; set; }
+ 
+--- a/VsecMutableTextStore.cs	2026-12-06 17:54:55.275744461 +0000
++++ b/VsecMutableTextStore.cs	2026-12-10 20:04:51.696034855 +0000
+@@ -10,6 +10,7 @@
+ {
+     private const int MinimumPayloadBytes = 262_144;
+     private const string PaddingMarker = "\n# VSEC_DATALENSE_MUTABLE_PADDING\n";
++    private const int ManifestBlockBytes = 2048;
+     private static readonly object Gate = new();
+     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
+ 
+@@ -17,7 +18,7 @@
+     {
+         lock (Gate)
+         {
+-            return File.Exists(ManifestPath(name)) || File.Exists(LegacyPath(name));
++            return File.Exists(SealedManifestPath(name)) || File.Exists(ManifestPath(name)) || File.Exists(LegacyPath(name));
+         }
+     }
+ 
+@@ -63,12 +64,18 @@
+ 
+     private static string ReadAllTextNoLock(string name)
+     {
+-        string manifestPath = ManifestPath(name);
++        string manifestPath = File.Exists(SealedManifestPath(name)) ? SealedManifestPath(name) : ManifestPath(name);
+         if (File.Exists(manifestPath))
+         {
+-            MutableManifest? manifest = JsonSerializer.Deserialize<MutableManifest>(File.ReadAllText(manifestPath, Encoding.UTF8));
++            if (!manifestPath.EndsWith(".blob", StringComparison.Ordinal)
++                && Environment.GetEnvironmentVariable("VSEC_DATALENSE_REQUIRE_SEALED") == "1")
++                throw new InvalidOperationException("Readable mutable manifest refused; a sealed manifest is required: " + manifestPath);
++            MutableManifest? manifest = ReadManifestNoLock(manifestPath);
+             if (manifest is null || manifest.Chunks.Count != 1)
+                 throw new InvalidOperationException("Mutable VSEC manifest is invalid: " + manifestPath);
++            // A6: the manifest must belong to the store that is read, so that store folders cannot be swapped.
++            if (!string.Equals(manifest.SourceFileName, name + ".mutable", StringComparison.Ordinal))
++                throw new InvalidOperationException("Mutable VSEC manifest belongs to " + manifest.SourceFileName + ", read as " + name + ".");
+ 
+             MutableChunkInfo chunk = manifest.Chunks[0];
+             string chunkPath = Path.Combine(PackDir(name), chunk.RelativePath.Replace('/', Path.DirectorySeparatorChar));
+@@ -95,6 +102,27 @@
+         return File.Exists(legacyPath) ? File.ReadAllText(legacyPath, Encoding.UTF8) : string.Empty;
+     }
+ 
++    /// <summary>Reads a sealed manifest, or a readable one written by an earlier version.</summary>
++    private static MutableManifest? ReadManifestNoLock(string manifestPath)
++    {
++        if (!manifestPath.EndsWith(".blob", StringComparison.Ordinal))
++            return JsonSerializer.Deserialize<MutableManifest>(File.ReadAllText(manifestPath, Encoding.UTF8));
++
++        byte[] hardwareContext = VsecChunkCrypto.ParseHardwareContextV2(DataLenseLabPacks.LabHardwareContextHex);
++        byte[]? json = null;
++        try
++        {
++            json = VsecChunkCrypto.DecryptSinglePayload(File.ReadAllBytes(manifestPath), hardwareContext);
++            return JsonSerializer.Deserialize<MutableManifest>(json);
++        }
++        finally
++        {
++            CryptographicOperations.ZeroMemory(hardwareContext);
++            if (json is not null)
++                CryptographicOperations.ZeroMemory(json);
++        }
++    }
++
+     private static void WriteAllTextNoLock(string name, string text)
+     {
+         Directory.CreateDirectory(ChunksDir(name));
+@@ -102,6 +130,7 @@
+         byte[] payload = BuildPaddedPayload(text);
+         byte[] hardwareContext = VsecChunkCrypto.ParseHardwareContextV2(DataLenseLabPacks.LabHardwareContextHex);
+         byte[]? container = null;
++        byte[]? manifestBytes = null;
+         try
+         {
+             string plainSha = Sha256Hex(payload);
+@@ -138,10 +167,17 @@
+                 ]
+             };
+ 
+-            string manifestJson = JsonSerializer.Serialize(manifest, JsonOptions);
+-            File.WriteAllText(ManifestPath(name) + ".tmp", manifestJson, Encoding.UTF8);
+-            File.Copy(ManifestPath(name) + ".tmp", ManifestPath(name), overwrite: true);
+-            File.Delete(ManifestPath(name) + ".tmp");
++            // The manifest names the store and holds its exact length and SHA-256 digests of the clear text. In a
++            // readable file that shows how much was logged and when it changed, and confirms guessed content
++            // (EVIDENCE.md E38, E39), so it is written sealed under the store's hardware context, as UTF-8 without a
++            // byte-order mark. A readable manifest of an earlier version is removed once the sealed one is in place.
++            manifestBytes = PadManifest(JsonSerializer.SerializeToUtf8Bytes(manifest, JsonOptions));
++            string sealedPath = SealedManifestPath(name);
++            File.WriteAllBytes(sealedPath + ".tmp", VsecChunkCrypto.EncryptSinglePayload(manifestBytes, hardwareContext));
++            File.Copy(sealedPath + ".tmp", sealedPath, overwrite: true);
++            File.Delete(sealedPath + ".tmp");
++            if (File.Exists(ManifestPath(name)))
++                File.Delete(ManifestPath(name));
+             RemoveOldChunks(name, chunkName);
+         }
+         finally
+@@ -150,9 +186,27 @@
+             CryptographicOperations.ZeroMemory(hardwareContext);
+             if (container is not null)
+                 CryptographicOperations.ZeroMemory(container);
++            if (manifestBytes is not null)
++                CryptographicOperations.ZeroMemory(manifestBytes);
+         }
+     }
+ 
++    /// <summary>
++    /// Pads the manifest JSON with spaces, which JSON allows after the object, to a multiple of 2,048 bytes, so that
++    /// the sealed manifest does not tell stores or their sizes apart by length (EVIDENCE.md E40).
++    /// </summary>
++    private static byte[] PadManifest(byte[] json)
++    {
++        int length = Math.Max(ManifestBlockBytes, (json.Length + ManifestBlockBytes - 1) / ManifestBlockBytes * ManifestBlockBytes);
++        if (length == json.Length)
++            return json;
++        byte[] padded = new byte[length];
++        Buffer.BlockCopy(json, 0, padded, 0, json.Length);
++        padded.AsSpan(json.Length).Fill((byte)' ');
++        CryptographicOperations.ZeroMemory(json);
++        return padded;
++    }
++
+     private static byte[] BuildPaddedPayload(string text)
+     {
+         byte[] data = Encoding.UTF8.GetBytes(text);
+@@ -194,6 +248,8 @@
+ 
+     private static string ManifestPath(string name) => Path.Combine(PackDir(name), "vsecmedia-manifest.json");
+ 
++    private static string SealedManifestPath(string name) => Path.Combine(PackDir(name), "vsecmedia-manifest.blob");
++
+     private static string LegacyPath(string name) => Path.Combine(DataLenseLabPacks.LabRoot, name + ".jsonl");
+ 
+     private static string Sha256Hex(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
+--- a/VsecInvoiceDetailMaterializer.cs	2026-12-06 17:54:55.275744461 +0000
++++ b/VsecInvoiceDetailMaterializer.cs	2026-12-10 20:04:51.666578523 +0000
+@@ -51,7 +51,7 @@
+         string detailKey = MicroLlemIndexBuilder.InvoiceDetailKey(normalizedCustomer, normalizedInvoice);
+         string exactPackDir = DataLenseLabPacks.InvoiceDetail256Kb(normalizedCustomer, detailKey);
+ 
+-        if (File.Exists(Path.Combine(exactPackDir, "vsecmedia-manifest.json")))
++        if (VsecIndexPackWriter.PackExists(exactPackDir))
+         {
+             sw.Stop();
+             result = new VsecInvoiceDetailMaterializeResult(

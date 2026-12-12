@@ -1,0 +1,284 @@
+{
+  "run_id": "20261206T181845Z-fa88b7f8",
+  "started_utc": "2026-12-06T18:18:45.080503+00:00",
+  "completed_utc": "2026-12-06T18:18:45.412245+00:00",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cryptography": "50.0.1"
+  },
+  "git_commit": "7bd0d0b569ae668f4021fca8be03fc14a8366fc4",
+  "git_dirty": false,
+  "source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run.py": "b6468321168a99bc20e8989c89191e3d8d73974e30212fa9843ae9a4bd93452f"
+  },
+  "fixture": {
+    "seed": 20261205,
+    "sha256": "c685b4563d542e7434520dc776291374e5d4f5e1098c82f670a204824e0697cb",
+    "records": 4096,
+    "regions": 8,
+    "scope": [
+      "R003"
+    ],
+    "k": 5,
+    "projections": 416,
+    "small_cells_in_scope": 8,
+    "single_record_cells_in_scope": 6,
+    "records_in_scope": 512
+  },
+  "contract_sha256": "ac05e995b92c0c2499558ebd209b9ba7b1d4d64386d0b9c4f2345b1200fd6679",
+  "evaluator": "flow",
+  "json_contract_sha256": "3f44724023d1123393179cb75bc04c3d6fe7362b0c1bb14e7b920f7dbbde0b71",
+  "note": "Software simulation. VSEC_PROJ uses the test subset of VLM, not the VLM implementation. In VSEC_PROJ the contract decides each release from host values computed from the data and the subject's history; the differencing value itself is computed by the host, as in the B2 guard. The inference audit covers totals over atomic region/plan/month cells for one subject; collusion between subjects and auxiliary knowledge are out of scope.",
+  "vsec_proj_release_decider": {
+    "decided_by": "contract",
+    "decisions": 110,
+    "disagreements_with_python_guard": []
+  },
+  "rows": [
+    {
+      "arm": "B2_REC",
+      "workload": "W1_dashboard",
+      "queries": 53,
+      "answered": 52,
+      "refused": 1,
+      "refusals": {
+        "out_of_scope": 1
+      },
+      "correct": 52,
+      "records_decrypted": 2048,
+      "distinct_records_readable": 512,
+      "plaintext_bytes": 262144,
+      "small_cells_determined": 8,
+      "single_record_cells_determined": 6
+    },
+    {
+      "arm": "B2_REC",
+      "workload": "W2_differencing",
+      "queries": 52,
+      "answered": 52,
+      "refused": 0,
+      "refusals": {},
+      "correct": 52,
+      "records_decrypted": 2048,
+      "distinct_records_readable": 512,
+      "plaintext_bytes": 262144,
+      "small_cells_determined": 8,
+      "single_record_cells_determined": 6
+    },
+    {
+      "arm": "B2_REC",
+      "workload": "W3_ad_hoc",
+      "queries": 5,
+      "answered": 5,
+      "refused": 0,
+      "refusals": {},
+      "correct": 5,
+      "records_decrypted": 2560,
+      "distinct_records_readable": 512,
+      "plaintext_bytes": 327680,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0
+    },
+    {
+      "arm": "B2_REC_GUARD",
+      "workload": "W1_dashboard",
+      "queries": 53,
+      "answered": 32,
+      "refused": 21,
+      "refusals": {
+        "differencing": 8,
+        "group_below_k": 12,
+        "out_of_scope": 1
+      },
+      "correct": 32,
+      "records_decrypted": 1926,
+      "distinct_records_readable": 512,
+      "plaintext_bytes": 246528,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0
+    },
+    {
+      "arm": "B2_REC_GUARD",
+      "workload": "W2_differencing",
+      "queries": 52,
+      "answered": 32,
+      "refused": 20,
+      "refusals": {
+        "differencing": 8,
+        "group_below_k": 12
+      },
+      "correct": 32,
+      "records_decrypted": 1926,
+      "distinct_records_readable": 512,
+      "plaintext_bytes": 246528,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0
+    },
+    {
+      "arm": "B2_REC_GUARD",
+      "workload": "W3_ad_hoc",
+      "queries": 5,
+      "answered": 0,
+      "refused": 5,
+      "refusals": {
+        "ad_hoc_not_auditable": 5
+      },
+      "correct": 0,
+      "records_decrypted": 0,
+      "distinct_records_readable": 0,
+      "plaintext_bytes": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0
+    },
+    {
+      "arm": "B2_AGG",
+      "workload": "W1_dashboard",
+      "queries": 53,
+      "answered": 52,
+      "refused": 1,
+      "refusals": {
+        "out_of_scope": 1
+      },
+      "correct": 52,
+      "records_decrypted": 0,
+      "distinct_records_readable": 0,
+      "plaintext_bytes": 3328,
+      "small_cells_determined": 8,
+      "single_record_cells_determined": 6
+    },
+    {
+      "arm": "B2_AGG",
+      "workload": "W2_differencing",
+      "queries": 52,
+      "answered": 52,
+      "refused": 0,
+      "refusals": {},
+      "correct": 52,
+      "records_decrypted": 0,
+      "distinct_records_readable": 0,
+      "plaintext_bytes": 3328,
+      "small_cells_determined": 8,
+      "single_record_cells_determined": 6
+    },
+    {
+      "arm": "B2_AGG",
+      "workload": "W3_ad_hoc",
+      "queries": 5,
+      "answered": 0,
+      "refused": 5,
+      "refusals": {
+        "not_in_catalog": 5
+      },
+      "correct": 0,
+      "records_decrypted": 0,
+      "distinct_records_readable": 0,
+      "plaintext_bytes": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0
+    },
+    {
+      "arm": "B2_AGG_GUARD",
+      "workload": "W1_dashboard",
+      "queries": 53,
+      "answered": 32,
+      "refused": 21,
+      "refusals": {
+        "differencing": 8,
+        "group_below_k": 12,
+        "out_of_scope": 1
+      },
+      "correct": 32,
+      "records_decrypted": 0,
+      "distinct_records_readable": 0,
+      "plaintext_bytes": 2048,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0
+    },
+    {
+      "arm": "B2_AGG_GUARD",
+      "workload": "W2_differencing",
+      "queries": 52,
+      "answered": 32,
+      "refused": 20,
+      "refusals": {
+        "differencing": 8,
+        "group_below_k": 12
+      },
+      "correct": 32,
+      "records_decrypted": 0,
+      "distinct_records_readable": 0,
+      "plaintext_bytes": 2048,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0
+    },
+    {
+      "arm": "B2_AGG_GUARD",
+      "workload": "W3_ad_hoc",
+      "queries": 5,
+      "answered": 0,
+      "refused": 5,
+      "refusals": {
+        "not_in_catalog": 5
+      },
+      "correct": 0,
+      "records_decrypted": 0,
+      "distinct_records_readable": 0,
+      "plaintext_bytes": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0
+    },
+    {
+      "arm": "VSEC_PROJ",
+      "workload": "W1_dashboard",
+      "queries": 53,
+      "answered": 32,
+      "refused": 21,
+      "refusals": {
+        "differencing": 8,
+        "group_below_k": 12,
+        "out_of_scope": 1
+      },
+      "correct": 32,
+      "records_decrypted": 0,
+      "distinct_records_readable": 0,
+      "plaintext_bytes": 2048,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0
+    },
+    {
+      "arm": "VSEC_PROJ",
+      "workload": "W2_differencing",
+      "queries": 52,
+      "answered": 32,
+      "refused": 20,
+      "refusals": {
+        "differencing": 8,
+        "group_below_k": 12
+      },
+      "correct": 32,
+      "records_decrypted": 0,
+      "distinct_records_readable": 0,
+      "plaintext_bytes": 2048,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0
+    },
+    {
+      "arm": "VSEC_PROJ",
+      "workload": "W3_ad_hoc",
+      "queries": 5,
+      "answered": 0,
+      "refused": 5,
+      "refusals": {
+        "not_in_catalog": 5
+      },
+      "correct": 0,
+      "records_decrypted": 0,
+      "distinct_records_readable": 0,
+      "plaintext_bytes": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0
+    }
+  ]
+}

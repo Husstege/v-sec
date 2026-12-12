@@ -1,0 +1,117 @@
+--- a/VsecIndexPackWriter.cs	2026-12-09 15:10:10.046270101 +0000
++++ b/VsecIndexPackWriter.cs	2026-12-10 20:04:51.695634100 +0000
+@@ -34,7 +34,7 @@
+             string tempDir = Path.Combine(parent, "." + Path.GetFileName(packDir) + ".materializing-" + Guid.NewGuid().ToString("N"));
+             try
+             {
+-                WriteSingleChunkCsvPackToTemp(tempDir, sourceFileName, csvText, hardwareContextHex);
++                WriteSingleChunkCsvPackToTemp(tempDir, PackIdOf(packDir), sourceFileName, csvText, hardwareContextHex);
+                 if (Directory.Exists(packDir))
+                 {
+                     Directory.Delete(tempDir, recursive: true);
+@@ -51,7 +51,7 @@
+         }
+     }
+ 
+-    private static void WriteSingleChunkCsvPackToTemp(string packDir, string sourceFileName, string csvText, string hardwareContextHex)
++    private static void WriteSingleChunkCsvPackToTemp(string packDir, string packId, string sourceFileName, string csvText, string hardwareContextHex)
+     {
+         Directory.CreateDirectory(Path.Combine(packDir, "chunks"));
+ 
+@@ -80,6 +80,8 @@
+                 CreatedUtc = DateTimeOffset.UtcNow.ToString("O", CultureInfo.InvariantCulture),
+                 HardwareContextSha256 = Sha256Hex(hardwareContext),
+                 RestoreMode = "single-materialized-index",
++                // The final pack folder, not the temporary one: the reader refuses the pack from any other folder.
++                PackId = packId,
+                 ObjectBlob = null,
+                 Chunks =
+                 [
+@@ -131,6 +133,10 @@
+         return padded;
+     }
+ 
++    /// <summary>The id a pack is bound to: the name of its final folder (docs/REVIEW_REPAIRS_PROTOCOL.md, A6).</summary>
++    internal static string PackIdOf(string packDir) =>
++        Path.GetFileName(Path.GetFullPath(packDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
++
+     /// <summary>A pack exists with a sealed manifest, or with a readable one written by an earlier version.</summary>
+     internal static bool PackExists(string packDir) =>
+         File.Exists(Path.Combine(packDir, "vsecmedia-manifest.blob")) ||
+@@ -215,6 +221,9 @@
+         [JsonPropertyName("restore_mode")]
+         public string RestoreMode { get; set; } = "";
+ 
++        [JsonPropertyName("pack_id")]
++        public string PackId { get; set; } = "";
++
+         [JsonPropertyName("object_blob")]
+         public string? ObjectBlob { get; set; }
+ 
+--- a/VsecIndexPackReader.cs	2026-12-06 17:54:55.275744461 +0000
++++ b/VsecIndexPackReader.cs	2026-12-10 20:04:51.695883820 +0000
+@@ -536,12 +536,22 @@
+         string manifestPath = Path.Combine(packDir, "vsecmedia-manifest.json");
+         string manifestBlobPath = Path.Combine(packDir, "vsecmedia-manifest.blob");
+ 
++        // A6 (docs/REVIEW_REPAIRS_PROTOCOL.md): a sealed manifest wins; a readable one next to it means tampering;
++        // with VSEC_DATALENSE_REQUIRE_SEALED=1 a readable manifest is refused altogether.
++        bool requireSealed = Environment.GetEnvironmentVariable("VSEC_DATALENSE_REQUIRE_SEALED") == "1";
++        bool sealedManifest = File.Exists(manifestBlobPath);
+         byte[] manifestBytes;
+-        if (File.Exists(manifestPath))
++        if (sealedManifest && File.Exists(manifestPath))
+         {
++            throw new InvalidOperationException("Readable index manifest next to a sealed one: " + manifestPath);
++        }
++        else if (!sealedManifest && File.Exists(manifestPath))
++        {
++            if (requireSealed)
++                throw new InvalidOperationException("Readable index manifest refused; a sealed manifest is required: " + manifestPath);
+             manifestBytes = File.ReadAllBytes(manifestPath);
+         }
+-        else if (File.Exists(manifestBlobPath))
++        else if (sealedManifest)
+         {
+             string hardwareContextHex = ResolveHardwareContextHex();
+             byte[] hardwareContext = VsecChunkCrypto.ParseHardwareContextV2(hardwareContextHex);
+@@ -573,6 +583,11 @@
+             throw new InvalidOperationException("Index manifest parse failed.");
+         if (manifest.Chunks.Count != manifest.ChunkCount)
+             throw new InvalidOperationException("Index manifest chunk count mismatch.");
++        string folder = Path.GetFileName(Path.GetFullPath(packDir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
++        if (!string.IsNullOrEmpty(manifest.PackId) && !string.Equals(manifest.PackId, folder, StringComparison.Ordinal))
++            throw new InvalidOperationException("Index manifest belongs to pack " + manifest.PackId + ", read from " + folder + ".");
++        if (string.IsNullOrEmpty(manifest.PackId) && requireSealed)
++            throw new InvalidOperationException("Index manifest without pack id refused; a bound pack is required.");
+         return manifest;
+     }
+ 
+@@ -653,6 +668,9 @@
+         [JsonPropertyName("chunk_count")]
+         public int ChunkCount { get; set; }
+ 
++        [JsonPropertyName("pack_id")]
++        public string PackId { get; set; } = "";
++
+         [JsonPropertyName("object_blob")]
+         public string? ObjectBlob { get; set; }
+ 
+--- a/VsecMutableTextStore.cs	2026-12-09 15:54:27.314534675 +0000
++++ b/VsecMutableTextStore.cs	2026-12-10 20:04:51.696034855 +0000
+@@ -67,9 +67,15 @@
+         string manifestPath = File.Exists(SealedManifestPath(name)) ? SealedManifestPath(name) : ManifestPath(name);
+         if (File.Exists(manifestPath))
+         {
++            if (!manifestPath.EndsWith(".blob", StringComparison.Ordinal)
++                && Environment.GetEnvironmentVariable("VSEC_DATALENSE_REQUIRE_SEALED") == "1")
++                throw new InvalidOperationException("Readable mutable manifest refused; a sealed manifest is required: " + manifestPath);
+             MutableManifest? manifest = ReadManifestNoLock(manifestPath);
+             if (manifest is null || manifest.Chunks.Count != 1)
+                 throw new InvalidOperationException("Mutable VSEC manifest is invalid: " + manifestPath);
++            // A6: the manifest must belong to the store that is read, so that store folders cannot be swapped.
++            if (!string.Equals(manifest.SourceFileName, name + ".mutable", StringComparison.Ordinal))
++                throw new InvalidOperationException("Mutable VSEC manifest belongs to " + manifest.SourceFileName + ", read as " + name + ".");
+ 
+             MutableChunkInfo chunk = manifest.Chunks[0];
+             string chunkPath = Path.Combine(PackDir(name), chunk.RelativePath.Replace('/', Path.DirectorySeparatorChar));

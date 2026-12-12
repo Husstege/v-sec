@@ -1,0 +1,14 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261210T211154Z-f045167d",
+  "registered": "E43",
+  "command": "python -B -m experiments.datalense_context.hardware --carrier <empty test stick> --out <folder>   (Windows 11, Python 3.12.14, fido2 2.2.1, cryptography 50.0.2, .NET 8, through Start-DataLense-context.cmd)",
+  "raw_file": "stdout.json",
+  "raw_sha256": "7b2bc976ff2d42b38644e7cbc2bed9df9804c21860df3d2fc23972981f668c7f",
+  "git_commit": "64d8eac154e48476a9fc872fd3818198e2c44f80",
+  "git_dirty": false,
+  "environment": null,
+  "started_utc": null,
+  "manifest_provenance": "Run on the user's Windows PC from a clean checkout of 64d8eac (line endings CRLF); received as a zip (SHA-256 a494f6e1...358a) kept unchanged in received/; stdout.json here is a copy of received/adapter-output/stdout.json.",
+  "note": "The first attempt 20261210T210616Z-bbecc46f stopped at the registration of key A because python-fido2 2.2.1 treats an empty prf input as absent; kept in results/failed/."
+}

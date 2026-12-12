@@ -1,0 +1,93 @@
+{
+  "approval": {
+    "type": "vsec-approval/v1",
+    "approval_id": "4e456c6c6af04a92af1a3ad9eb7bf244",
+    "invoice": 427,
+    "agent_label": "Grok",
+    "agent_key": "6ffacbb887852b2b2ed40a7faa98c5af33e27aa74e7157c019f5193015ddcdfd",
+    "destination_sha256": "812bb42c4d91b5a9e730ef14ade1567f7394f39f2c00c4ad6202e5210e9e0b71",
+    "fields": [
+      "status"
+    ],
+    "not_after": 1800000600,
+    "purpose": "Maandrapport betaalstatus"
+  },
+  "method": "Software E34. Operator changes only the synthetic recipient registry entry between signed loopback requests. No recipient parameter exists on the client API.",
+  "rows": [
+    {
+      "destination": "A",
+      "sha256": "812bb42c4d91b5a9e730ef14ade1567f7394f39f2c00c4ad6202e5210e9e0b71",
+      "roles": [
+        {
+          "role": "A",
+          "nonce": "5c6090e029014c2c9724bb350a1e02d9",
+          "ok": true,
+          "reason": "ok"
+        },
+        {
+          "role": "B",
+          "nonce": "5c6090e029014c2c9724bb350a1e02d9",
+          "ok": true,
+          "reason": "ok"
+        }
+      ],
+      "client": "Grok",
+      "field": "status",
+      "result": "released",
+      "shares": 2,
+      "ciphertext_bytes": 35,
+      "readable": true,
+      "value_ok": true
+    },
+    {
+      "destination": "B",
+      "sha256": "2ca22f513d81f810ff42b45ae2e0d340e5872b3454efa21065634f5f83db8ab0",
+      "roles": [
+        {
+          "role": "A",
+          "nonce": "7d6528b9feff435ba19b2b1669b495f7",
+          "ok": false,
+          "reason": "recipient differs from the approved one"
+        },
+        {
+          "role": "B",
+          "nonce": "7d6528b9feff435ba19b2b1669b495f7",
+          "ok": false,
+          "reason": "recipient differs from the approved one"
+        }
+      ],
+      "client": "Grok",
+      "field": "status",
+      "result": "denied",
+      "shares": 0,
+      "ciphertext_bytes": 0,
+      "readable": false,
+      "value_ok": null
+    },
+    {
+      "destination": "A",
+      "sha256": "812bb42c4d91b5a9e730ef14ade1567f7394f39f2c00c4ad6202e5210e9e0b71",
+      "roles": [
+        {
+          "role": "A",
+          "nonce": "daebcac8a2c4418ba3c49b64af5c3d6b",
+          "ok": true,
+          "reason": "ok"
+        },
+        {
+          "role": "B",
+          "nonce": "daebcac8a2c4418ba3c49b64af5c3d6b",
+          "ok": true,
+          "reason": "ok"
+        }
+      ],
+      "client": "Grok",
+      "field": "status",
+      "result": "released",
+      "shares": 2,
+      "ciphertext_bytes": 35,
+      "readable": true,
+      "value_ok": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+Failed to add 'C:\Users\Emil\Documents\Codex\2026-12-05\referenced-chatgpt-conversation-this-is-an\work\rerun-e31-e32-artifacts\20261206T102429Z-windows-e31-e32-fb41d71e\results\runs\20261206T102429Z-windows-e31-e32-fb41d71e\native-pq-o62ndky8\dotnet-home\.dotnet\tools' to the PATH environment variable. Add this directory to your PATH to use tools installed with 'dotnet tool install'.
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+C:\Program Files\dotnet\sdk\8.0.428\Microsoft.Common.CurrentVersion.targets(5321,5): error MSB3030: Could not copy the file "C:\Users\Emil\Documents\Codex\2026-12-05\referenced-chatgpt-conversation-this-is-an\work\rerun-e31-e32-artifacts\20261206T102429Z-windows-e31-e32-fb41d71e\results\runs\20261206T102429Z-windows-e31-e32-fb41d71e\native-pq-o62ndky8\build\obj\Release\net8.0\apphost.exe" because it was not found. [C:\Users\Emil\Documents\Codex\2026-12-05\referenced-chatgpt-conversation-this-is-an\work\rerun-e31-e32-artifacts\20261206T102429Z-windows-e31-e32-fb41d71e\results\runs\20261206T102429Z-windows-e31-e32-fb41d71e\native-pq-o62ndky8\build\JumperScale.csproj]
+
+Build FAILED.
+
+C:\Program Files\dotnet\sdk\8.0.428\Microsoft.Common.CurrentVersion.targets(5321,5): error MSB3030: Could not copy the file "C:\Users\Emil\Documents\Codex\2026-12-05\referenced-chatgpt-conversation-this-is-an\work\rerun-e31-e32-artifacts\20261206T102429Z-windows-e31-e32-fb41d71e\results\runs\20261206T102429Z-windows-e31-e32-fb41d71e\native-pq-o62ndky8\build\obj\Release\net8.0\apphost.exe" because it was not found. [C:\Users\Emil\Documents\Codex\2026-12-05\referenced-chatgpt-conversation-this-is-an\work\rerun-e31-e32-artifacts\20261206T102429Z-windows-e31-e32-fb41d71e\results\runs\20261206T102429Z-windows-e31-e32-fb41d71e\native-pq-o62ndky8\build\JumperScale.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:03.40

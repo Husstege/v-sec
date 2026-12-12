@@ -1,0 +1,83 @@
+{
+  "run_id": "20261206T180953Z-849b9acf",
+  "started_utc": "2026-12-06T18:09:53.640498+00:00",
+  "completed_utc": "2026-12-06T18:09:53.712807+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2"
+  },
+  "git_commit": "80979963efb790dbf69600aefa14047a90d11f3b",
+  "git_dirty": false,
+  "source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log_batching.py": "14d22934c4151aa01c3dfd18c5e5326112516f1847c6a740281098036a3741e2",
+    "log_leakage.py": "46a15cfd4bddc8e989cc1d9602e8c59a5b7ca84edfa2d63b7c10cfc9318dca41",
+    "run.py": "9adcb1a6a41c59f11975d1a28bf70aa1eb5e5e6813bda53e3d54f53a273d63c7",
+    "targeted.py": "424cbc698a633b0d8a54b8cda281fd838c24fc0cac49f917f53061794b5cece3",
+    "tokens.py": "e78e241db5d3e28ee130ecd06db8a91ff8216a64e583b2bb19ec40e629db644f"
+  },
+  "contract_sha256": "3c60f6be3c7ae98e7b203bb13852e271dc04588653f44861bdda138d40255f55",
+  "token_contract_sha256": "5ed081970029ef34da031bf4842e75c7f3e44cb7f159140d3eb8b8c65ac81649",
+  "seed": 20261205,
+  "note": "Tokens are deterministic HMAC values under a key held only by the role hosts, so equality and membership still work and repeated values remain linkable. The token key and the compilation of the readable configuration into token tables are trusted to the role hosts; a third party can replay the token contract but cannot check the compilation without the key.",
+  "equivalence": {
+    "requests": 1296,
+    "allowed_by_readable": 180,
+    "mismatches": 0,
+    "examples": []
+  },
+  "witness": {
+    "plain": {
+      "recovered_exact": 24,
+      "entries": 24,
+      "fields_seen": [
+        "region",
+        "requester",
+        "unit",
+        "version"
+      ],
+      "pair_patterns": {
+        "same_requester": {
+          "true_pairs": 85,
+          "recognised": 85
+        },
+        "same_slot": {
+          "true_pairs": 34,
+          "recognised": 34
+        },
+        "same_region_different_unit": {
+          "true_pairs": 242,
+          "recognised": 242
+        }
+      }
+    },
+    "tokens": {
+      "recovered_exact": 0,
+      "entries": 24,
+      "fields_seen": [
+        "requester",
+        "slot",
+        "version"
+      ],
+      "pair_patterns": {
+        "same_requester": {
+          "true_pairs": 85,
+          "recognised": 85
+        },
+        "same_slot": {
+          "true_pairs": 34,
+          "recognised": 34
+        },
+        "same_region_different_unit": {
+          "true_pairs": 242,
+          "recognised": 0
+        }
+      },
+      "table_sizes_seen": {
+        "scope_slots": 32,
+        "canary_slots": 4
+      }
+    }
+  }
+}

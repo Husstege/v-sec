@@ -1,0 +1,108 @@
+{
+  "summary": {
+    "IN_MEMORY": {
+      "R1_no_restart": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R2_restart": {
+        "rollback_released": true,
+        "legit": "1/1"
+      },
+      "R3_restart_state_restored": {
+        "rollback_released": true,
+        "legit": "2/2"
+      },
+      "R4_restart_clock_back": {
+        "rollback_released": true,
+        "legit": "1/1"
+      },
+      "R5_legitimate_after_restart": {
+        "rollback_released": null,
+        "legit": "3/3"
+      },
+      "R6_witness_unavailable": {
+        "rollback_released": null,
+        "legit": "2/2"
+      },
+      "R7_replayed_attestation": "n/a"
+    },
+    "PERSISTENT": {
+      "R1_no_restart": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R2_restart": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R3_restart_state_restored": {
+        "rollback_released": true,
+        "legit": "2/2"
+      },
+      "R4_restart_clock_back": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R5_legitimate_after_restart": {
+        "rollback_released": null,
+        "legit": "3/3"
+      },
+      "R6_witness_unavailable": {
+        "rollback_released": null,
+        "legit": "2/2"
+      },
+      "R7_replayed_attestation": "n/a"
+    },
+    "WITNESSED": {
+      "R1_no_restart": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R2_restart": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R3_restart_state_restored": {
+        "rollback_released": false,
+        "legit": "2/2"
+      },
+      "R4_restart_clock_back": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R5_legitimate_after_restart": {
+        "rollback_released": null,
+        "legit": "3/3"
+      },
+      "R6_witness_unavailable": {
+        "rollback_released": null,
+        "legit": "1/2"
+      },
+      "R7_replayed_attestation": {
+        "rollback_released": false,
+        "legit": "1/1"
+      }
+    }
+  },
+  "steady_state_cost": {
+    "IN_MEMORY": {
+      "releases": 200,
+      "released": 200,
+      "witness_attestations": 0,
+      "ms_per_release": 0.592
+    },
+    "PERSISTENT": {
+      "releases": 200,
+      "released": 200,
+      "witness_attestations": 0,
+      "ms_per_release": 2.007
+    },
+    "WITNESSED": {
+      "releases": 200,
+      "released": 200,
+      "witness_attestations": 1,
+      "ms_per_release": 0.576
+    }
+  }
+}

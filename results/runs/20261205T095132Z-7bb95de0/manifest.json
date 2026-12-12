@@ -1,0 +1,16 @@
+{
+  "run_id": "20261205T095132Z-7bb95de0",
+  "test": "block-jumper",
+  "raw_file": "stdout.json",
+  "raw_sha256": "620fa997eb39776bed020af669ccae0a24db49dd60418a02177b6fb5baaaf0c8",
+  "executed_by": "Emil Husstege, local Windows machine; uploaded unchanged",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2",
+    "dotnet_sdk": "8.0.428"
+  },
+  "runner": "test_compact_jumper.py c0f0ed22... in evidence/repro/vsec-blokjumper-prototype.zip",
+  "registered": "EVIDENCE.md E11",
+  "note": "Raw output stored as uploaded."
+}

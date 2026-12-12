@@ -1,0 +1,34 @@
+{
+ "checked_here": "python-fido2 2.2.1 via experiments.vault_invoice.run.verify_task at 6744b16; Ed25519 audit and response signatures; run manifest; source hashes; canary scan (UTF-8, UTF-16LE, hex, base64)",
+ "received_package_sha256": "974f14d4e9d2a822e3f2de3fc504c3188110b0548792a3714ec5485a585694b1",
+ "source_invoices_hash_equal_import": true,
+ "expected_equals_operator_files": true,
+ "unique_values": 96,
+ "released_value_equals_status_427_of_source": true,
+ "packs": 96,
+ "packs_equal_import_index": true,
+ "target_is_status_427": true,
+ "received_pack_equals_vault_pack": true,
+ "canary_hits_in_vault_packs": 0,
+ "withheld_value_hits_in_agent_files": 0,
+ "audit_lines_signed": 7,
+ "responses_signed": 5,
+ "responses": [
+  "released",
+  "denied",
+  "denied",
+  "denied",
+  "denied"
+ ],
+ "assertion_verifies_over_the_shown_record": true,
+ "assertion_accepted_for_changed": {
+  "field": false,
+  "invoice": false,
+  "recipient": false
+ },
+ "manifest_entries_checked": 241,
+ "manifest_mismatch": [],
+ "protocol_commit": "9eeb142 (16:05:07 +0100)",
+ "code_commit": "6744b16 (16:09:08 +0100)",
+ "full_package": "received/Vault-factuur-hardware-A-20261211T151047Z-5decdc20-voor-Claude.zip, unchanged; it contains the private repeat set (the five consumer-ui sources used and Vsec.Runtime.Core.dll) and the built assemblies, which are not checked in separately"
+}

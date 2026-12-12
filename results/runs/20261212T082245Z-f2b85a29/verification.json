@@ -1,0 +1,32 @@
+{
+ "checked_here": "archive check, no physical step repeated: zip SHA-256; manifest hashes of report.json and controle.json; Codex' controle.py rerun here (python-fido2 2.2.1, isolated), output identical to controle.json; the 124 recorded source hashes (105 basis files equal to d976a96, LF or CRLF; all adapter files and PROTOCOL.md equal to the zip); the approval assertion verified here independently over the shown record",
+ "received_package_sha256": "c4cdb83d9552eab2c75379e64da314d3972e7e62094edda62493cbff3827b897",
+ "report_sha256": "488f0f954e3f8c7c710f6d398ef4867438884746754d2ae81f4ed1865ba9cd8d",
+ "controle_rerun_identical": true,
+ "basis_files_equal_to_d976a96": 105,
+ "approvals_in_run": 1,
+ "assertion_verifies_over_the_shown_record": true,
+ "assertion_accepted_for_changed": {
+  "field": false,
+  "invoice": false,
+  "recipient": false
+ },
+ "assertion_user_verified": true,
+ "requests": 9,
+ "released": 1,
+ "refused": 8,
+ "shares_in_refusals": 0,
+ "first_refusal_reasons": {
+  "before": "no-approval",
+  "after": "no-approval",
+  "repeat": "binding",
+  "new-nonce": "binding",
+  "amount": "scope",
+  "iban": "scope",
+  "428": "scope",
+  "destination": "destination"
+ },
+ "key_process_B_closed_same_monotonic_tick_as_final_decision": true,
+ "protocol_and_adapter_in_git_before_the_run": false,
+ "not_in_package": "basis.zip, the two built .NET tools, test secrets and prf outputs"
+}

@@ -1,0 +1,243 @@
+{
+  "run_id": "20261210T201546Z-4726c0be",
+  "started_utc": "2026-12-10T20:15:46.049982+00:00",
+  "completed_utc": "2026-12-10T20:18:24.578812+00:00",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "dotnet_sdk": "8.0.134",
+    "cryptography": "50.0.1",
+    "fido2": "2.2.1"
+  },
+  "git_commit": "68113455994442d7618146b94c77e3d4f6b315d2",
+  "git_dirty": false,
+  "original_commit": "d06e761b3d3249363646c71f60f5cb4836e631db",
+  "protocol": "docs/REVIEW_REPAIRS_PROTOCOL.md",
+  "deviations": [
+    "Two tests in tests/test_approval_binding.py were changed after the protocol, to the behaviour the A5 repair intends: in the B2 case where the broker's store is changed after intake, the roles keep their own approval, so the approved status is released and the smuggled-in amount refused. The registered E34 expectation for that case (0 shares for the whole case) is therefore not met in the regression; that is reported, not hidden.",
+    "With VSEC_DATALENSE_REQUIRE_SEALED=1 the repaired reader also refuses a manifest without a pack id, which is stricter than the protocol states."
+  ],
+  "source_sha256": {
+    "experiments/review_checks/probes.py": "49f31dd44fa950956b5db57a2a0952e2c2a7b342792e3e31f47b2cd054dbc20b",
+    "experiments/review_checks/run.py": "8c325c40462b8018fd49379c2664c9c2a675ac2a8614b3e2b4ec032244b7f372",
+    "experiments/vlm_gate/cosign.py": "07003dc9266a4e9b4824722abd189c2a2abff4c52e1528ba14473e0031d54d47",
+    "experiments/approval_binding/run.py": "604935f0d57031205e224da7ec95d551dfbee4ae3796e7cc32985f061397fe27",
+    "experiments/approval_binding/hardware.py": "3370a27ea987f23a9b31fa484bb9258ceec9e016b008511fa8d6e4c67f691acc",
+    "vsec-core-fixes/datalense-pack-binding/README.md": "2138e8bb0ca81800bf102a6946fe8e89bbd85e09bdf40ce70537f90f0d0139d6",
+    "vsec-core-fixes/datalense-pack-binding/VsecIndexPackReader.cs": "379a058266ea1a02c3dbf05e0e44d376846c34cede99ed4fde2cea10b62d6ad9",
+    "vsec-core-fixes/datalense-pack-binding/VsecIndexPackWriter.cs": "e8e0e7ba014c3240cb2caec173c94bee8de969aa4a946d5dee391a180053ed4e",
+    "vsec-core-fixes/datalense-pack-binding/VsecInvoiceDetailMaterializer.cs": "2cc8a8c7f55b4263d89b1a3e1435d1023ea1ecf555957bc0027914e8104b0325",
+    "vsec-core-fixes/datalense-pack-binding/VsecMutableTextStore.cs": "7b23d0899d9f72455733e858298e534e23cf502d49ced75a1e183fa489ba76e8",
+    "vsec-core-fixes/datalense-pack-binding/datalense-cumulative.patch": "d0c84c68ee6063433d4bf8c41d63a8991797227297ae43e17204af9fd40f8318",
+    "vsec-core-fixes/datalense-pack-binding/pack-binding.patch": "b5f38c525f1b263d4a506dac8eaabb9176d09c37fefdaa1e2f6fdc66e0851b10"
+  },
+  "original": {
+    "version": "ORIGINAL",
+    "A1_shares_opened_by_unapproved_key": 2,
+    "A1b_shares_to_the_right_key_after_a_refused_attempt": 0,
+    "A1b_refusal_in_audit": false,
+    "A1_approval_roles_shares_released_to_unapproved_key": 2,
+    "A2_units_released_with_one_unit_of_budget_left": 5,
+    "A2b_prepares_accepted_with_one_nonce": 2,
+    "A3_old_unfreeze_replayed_accepted": true,
+    "A3_still_frozen_after_replay": false,
+    "A3_old_freeze_replayed_after_unfreeze_accepted": true,
+    "A3_old_contract_update_replayed_accepted": true,
+    "A5_shares_after_revocation_undone_in_broker": 2,
+    "A5_shares_after_broker_clock_turned_back": 2,
+    "A5b_amount_shares_with_another_record_in_the_broker": 2,
+    "A8_task_with_control_characters_accepted": true,
+    "A8_display_contains_raw_control_characters": true,
+    "A8_render_of_a_record_built_outside_issue_has_raw_control_characters": true,
+    "A6_swapped_pack_read_as_other_invoice": true,
+    "A6_swapped_pack_refused": false,
+    "A6_readable_manifest_beside_sealed_gave_other_invoice": true,
+    "A6c_downgrade_without_require_sealed_gave_other_invoice": true,
+    "A6c_downgrade_with_require_sealed_gave_other_invoice": true,
+    "A6b_swapped_store_read_as_other_store": true,
+    "A6b_swapped_store_refused": false
+  },
+  "repaired": {
+    "version": "REPAIRED",
+    "A1_shares_opened_by_unapproved_key": 0,
+    "A1b_shares_to_the_right_key_after_a_refused_attempt": 2,
+    "A1b_refusal_in_audit": true,
+    "A1_approval_roles_shares_released_to_unapproved_key": 0,
+    "A2_units_released_with_one_unit_of_budget_left": 1,
+    "A2b_prepares_accepted_with_one_nonce": 1,
+    "A3_old_unfreeze_replayed_accepted": false,
+    "A3_still_frozen_after_replay": true,
+    "A3_old_freeze_replayed_after_unfreeze_accepted": false,
+    "A3_old_contract_update_replayed_accepted": false,
+    "A3b_unfreeze_after_one_sided_freeze_accepted_by_both": true,
+    "A3c_joint_unfreeze_after_high_freeze_accepted": true,
+    "A3d_old_freeze_arriving_late_accepted": false,
+    "A5_shares_after_revocation_undone_in_broker": 0,
+    "A5_shares_after_broker_clock_turned_back": 0,
+    "A5b_amount_shares_with_another_record_in_the_broker": 0,
+    "A5c_shares_after_revocation_before_first_use": 0,
+    "A8_task_with_control_characters_accepted": false,
+    "A8_render_of_a_record_built_outside_issue_has_raw_control_characters": false,
+    "A6_swapped_pack_read_as_other_invoice": false,
+    "A6_swapped_pack_refused": true,
+    "A6_readable_manifest_beside_sealed_gave_other_invoice": false,
+    "A6c_downgrade_without_require_sealed_gave_other_invoice": true,
+    "A6c_downgrade_with_require_sealed_gave_other_invoice": false,
+    "A6_bound_store_reader_correct": 96,
+    "A6_bound_store_readable_manifests": 0,
+    "A6_bound_store_manifest_sizes": {
+      "2303": {
+        "status": 32,
+        "iban": 32,
+        "amount": 32
+      }
+    },
+    "A6_bound_store_values_recovered": 0,
+    "A6b_swapped_store_read_as_other_store": false,
+    "A6b_swapped_store_refused": true
+  },
+  "regression": {
+    "E15": {
+      "returncode": 0,
+      "expectations_met": null,
+      "expectations_total": null,
+      "registered_met": null,
+      "failed": [],
+      "equal_to_registered": true,
+      "differences": []
+    },
+    "E34_ES256": {
+      "returncode": 1,
+      "expectations_met": 11,
+      "expectations_total": 12,
+      "registered_met": 12,
+      "failed": [
+        "B2 changed field: intake refused or roles refuse, 0 shares, 0 bytes"
+      ],
+      "equal_to_registered": false,
+      "differences": [
+        "expectations_from_the_protocol/B2 changed field: intake refused or roles refuse, 0 shares, 0 bytes: registered true rerun false",
+        "expectations_met: registered 12 rerun 11",
+        "rows/3/lookups/1/ciphertext_bytes: registered 0 rerun 35",
+        "rows/3/lookups/1/readable: registered false rerun true",
+        "rows/3/lookups/1/result: registered \"denied\" rerun \"released\"",
+        "rows/3/lookups/1/shares: registered 0 rerun 2",
+        "rows/3/lookups/1/value_ok: registered null rerun true",
+        "rows/20/role_decisions/0/reason: registered \"fido2: Wrong challenge in response.\" rerun \"no approval for this agent\"",
+        "rows/20/role_decisions/1/reason: registered \"fido2: Wrong challenge in response.\" rerun \"no approval for this agent\"",
+        "rows/21/role_decisions/0/reason: registered \"fido2: Wrong challenge in response.\" rerun \"no approval for this agent\"",
+        "summary/refused_with_zero_shares_and_bytes: registered 20 rerun 19",
+        "summary/released: registered 6 rerun 7"
+      ]
+    },
+    "E34_ML-DSA-65": {
+      "returncode": 1,
+      "expectations_met": 15,
+      "expectations_total": 16,
+      "registered_met": 16,
+      "failed": [
+        "B2 changed field: intake refused or roles refuse, 0 shares, 0 bytes"
+      ],
+      "equal_to_registered": false,
+      "differences": [
+        "expectations_from_the_protocol/B2 changed field: intake refused or roles refuse, 0 shares, 0 bytes: registered true rerun false",
+        "expectations_met: registered 16 rerun 15",
+        "rows/3/lookups/1/ciphertext_bytes: registered 0 rerun 35",
+        "rows/3/lookups/1/readable: registered false rerun true",
+        "rows/3/lookups/1/result: registered \"denied\" rerun \"released\"",
+        "rows/3/lookups/1/shares: registered 0 rerun 2",
+        "rows/3/lookups/1/value_ok: registered null rerun true",
+        "rows/20/role_decisions/0/reason: registered \"fido2: Wrong challenge in response.\" rerun \"no approval for this agent\"",
+        "rows/20/role_decisions/1/reason: registered \"fido2: Wrong challenge in response.\" rerun \"no approval for this agent\"",
+        "rows/21/role_decisions/0/reason: registered \"fido2: Wrong challenge in response.\" rerun \"no approval for this agent\"",
+        "rows/23/signature_bytes: registered 70 rerun 72",
+        "summary/refused_with_zero_shares_and_bytes: registered 21 rerun 20",
+        "summary/released: registered 6 rerun 7"
+      ]
+    },
+    "E39": {
+      "returncode": 0,
+      "expectations_met": 12,
+      "expectations_total": 12,
+      "registered_met": 12,
+      "failed": [],
+      "equal_to_registered": false,
+      "differences": [
+        "arms/ORIGINAL/attack_seconds: registered 37.45 rerun 28.42",
+        "arms/SEALED/attack_seconds: registered 1.0 rerun 0.57"
+      ]
+    },
+    "E40": {
+      "returncode": 0,
+      "expectations_met": 7,
+      "expectations_total": 7,
+      "registered_met": 7,
+      "failed": [],
+      "equal_to_registered": false,
+      "differences": [
+        "arms/PADDED/attack_seconds: registered 0.64 rerun 0.56",
+        "arms/SEALED/attack_seconds: registered 1.23 rerun 0.54"
+      ]
+    },
+    "E41": {
+      "returncode": 0,
+      "expectations_met": 9,
+      "expectations_total": 9,
+      "registered_met": 9,
+      "failed": [],
+      "equal_to_registered": false,
+      "differences": [
+        "arms/ORIGINAL/changed_stores_whose_sizes_differ: registered 1 rerun 0",
+        "arms/ORIGINAL/lines/first/customer_access_budget: registered 35 rerun 37",
+        "arms/ORIGINAL/lines/first/customer_mutable_layer: registered 12 rerun 18",
+        "arms/ORIGINAL/lines/first/microllem_audit: registered 24 rerun 5",
+        "arms/ORIGINAL/lines/second/customer_access_budget: registered 19 rerun 6",
+        "arms/ORIGINAL/lines/second/customer_mutable_layer: registered 0 rerun 10",
+        "arms/ORIGINAL/lines/second/microllem_audit: registered 14 rerun 0",
+        "arms/ORIGINAL/manifest_bytes/copy2/microllem_audit: registered 840 rerun 839",
+        "arms/PADDED/lines/first/customer_access_budget: registered 35 rerun 37",
+        "arms/PADDED/lines/first/customer_mutable_layer: registered 12 rerun 18",
+        "arms/PADDED/lines/first/microllem_audit: registered 24 rerun 5",
+        "arms/PADDED/lines/second/customer_access_budget: registered 19 rerun 6",
+        "arms/PADDED/lines/second/customer_mutable_layer: registered 0 rerun 10",
+        "arms/PADDED/lines/second/microllem_audit: registered 14 rerun 0",
+        "arms/SEALED/changed_stores_whose_sizes_differ: registered 1 rerun 0",
+        "arms/SEALED/lines/first/customer_access_budget: registered 35 rerun 37",
+        "arms/SEALED/lines/first/customer_mutable_layer: registered 12 rerun 18",
+        "arms/SEALED/lines/first/microllem_audit: registered 24 rerun 5",
+        "arms/SEALED/lines/second/customer_access_budget: registered 19 rerun 6",
+        "arms/SEALED/lines/second/customer_mutable_layer: registered 0 rerun 10",
+        "arms/SEALED/lines/second/microllem_audit: registered 14 rerun 0",
+        "arms/SEALED/manifest_bytes/copy2/microllem_audit: registered 1092 rerun 1091"
+      ]
+    },
+    "test_suite": {
+      "returncode": 0,
+      "summary": "242 passed, 5 skipped, 111 subtests passed in 59.88s"
+    }
+  },
+  "expectations_from_the_protocol": {
+    "ORIGINAL A1: 2 shares opened by the unapproved key, also 2 through the approval roles": true,
+    "ORIGINAL A1b: nothing for the right key after a refused attempt": true,
+    "ORIGINAL A2: 5 released, A2b: both prepares accepted": true,
+    "ORIGINAL A3: replays accepted": true,
+    "ORIGINAL A5: shares after the operator undoes revocation or turns the clock back, other record applies": true,
+    "ORIGINAL A6: other invoice's value from a swapped pack, from a readable manifest beside, and after a downgrade": true,
+    "ORIGINAL A6b: other store's content from a swapped folder": true,
+    "ORIGINAL A8: task with control characters accepted and shown raw": true,
+    "REPAIRED A1: 0 shares to the unapproved key, also through the approval roles": true,
+    "REPAIRED A1b: 2 shares to the right key, refusal in the audit": true,
+    "REPAIRED A2: 1 released, A2b: second prepare refused": true,
+    "REPAIRED A3: replays refused": true,
+    "REPAIRED A3b and A3c accepted, A3d refused": true,
+    "REPAIRED A5, A5b, A5c: 0 shares": true,
+    "REPAIRED A6: swapped pack and readable manifest beside refused": true,
+    "REPAIRED A6b: swapped store refused": true,
+    "REPAIRED A6c: downgrade accepted without require-sealed (limit), refused with it": true,
+    "REPAIRED A8: task with control characters refused at issue": true,
+    "Regression: every expectation of E15, E34 (both algorithms), E39, E40 and E41 met again": false,
+    "Regression: the test suite passes": true
+  },
+  "expectations_met": 19,
+  "expectations_total": 20
+}

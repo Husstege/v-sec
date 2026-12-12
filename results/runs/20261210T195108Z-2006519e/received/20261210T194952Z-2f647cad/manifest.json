@@ -1,0 +1,17 @@
+{
+  "artifacts": {
+    "broker-audit.jsonl": "c542746a27d9b62b6d5283fd81c01b340698e9bc3e56bb4666b7f20d343b5567",
+    "stdout.json": "f523e6477832d6648597a3be8333ce729b8085224aa28630ed7f9e32f2f2031d"
+  },
+  "sources": {
+    "experiments/approval_binding/hardware.py": "063d171cd312fea27e6c91546c4fec8f151d82160559e7b77cab8c1958ff38ce",
+    "experiments/approval_binding/run.py": "e32c449d8cb5fad445096f9ceb5b26a55daab67a7d7e731f7da7c308ce9fb8ce",
+    "experiments/k9_vault/vsec_direct/wire.py": "11e4e7811261c772858c0fab3cd36b50bc55b5666331af637683c6bfe8080c5e",
+    "experiments/k9_vault/vsec_direct/broker.py": "c6022ebda231c51993e8a7406ca61089a361da886bda9dc7a3e481d17a6f1d8e",
+    "docs/APPROVAL_BINDING_HARDWARE_PROTOCOL.md": "b8de001203e66ee97778e996b64080cd0d22d2503fa7f27ad58f260be43ea15d",
+    "experiments/approval_binding/authenticator.py": "666ad0024662735c6719e41bdb3551ff8c16de8665b92d34bdfd7d7acfebbc6b",
+    "experiments/k9_vault/run.py": "a33614da3e10e860febbfea0213cece7f2ab6a57269be8a82dee154dbc606795",
+    "experiments/vlm_gate/cosign.py": "9dcffef834cbec5b566f0fa0f8bcb329f64fc4296272abff6e1a1b44fa18593c",
+    "experiments/vlm_gate/run.py": "28e5f53bbb656bf9bf840e413c434e2731a4de6e4d062fd1a11063400b71bd49"
+  }
+}

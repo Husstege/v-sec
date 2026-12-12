@@ -1,0 +1,669 @@
+{
+  "run_id": "20261206T183335Z-93d726d3",
+  "started_utc": "2026-12-06T18:33:35.434665+00:00",
+  "completed_utc": "2026-12-06T18:33:36.093642+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2"
+  },
+  "git_commit": "03200aeed0ea08c6e5b2f09347fcc58e29965e37",
+  "git_dirty": false,
+  "source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log_batching.py": "c6394954203f6434042bdd77e3be31b826f8d1d762e477e11d64960b726c0d46",
+    "log_leakage.py": "46a15cfd4bddc8e989cc1d9602e8c59a5b7ca84edfa2d63b7c10cfc9318dca41",
+    "run.py": "6ceaed4091d09909fb344fb5d47673c3f793812f4aa087c69906ab3147d4af95",
+    "targeted.py": "424cbc698a633b0d8a54b8cda281fd838c24fc0cac49f917f53061794b5cece3",
+    "tokens.py": "3409de485c956abf9d1999b264201b1f1fc51e4d7215a42c551447fb19714690"
+  },
+  "contract_sha256": "3c60f6be3c7ae98e7b203bb13852e271dc04588653f44861bdda138d40255f55",
+  "evaluator": "json",
+  "seed": 20261206,
+  "json_contract_sha256": "eae1234fa832dec7cb26809744d3c28f78e1fdff3150a37f71098037cada19f6",
+  "note": "Software simulation with real ML-DSA-65, AES-GCM, HKDF and a Merkle root; parties are in-process models and the witness reads the whole leaf list instead of consistency proofs. B2 is modelled as one service whose compromise is undetected because it writes its own audit. Pinning the configuration is part of the VLM arm here but is not specific to VLM.",
+  "summary": {
+    "B2": {
+      "S1_one_host": {
+        "leaked": 8,
+        "detected": false,
+        "verifiable": null,
+        "verified": null,
+        "legit_served": "16/16"
+      },
+      "S2_canary": {
+        "leaked": 1,
+        "detected": false,
+        "verifiable": null,
+        "verified": null,
+        "legit_served": "16/16"
+      },
+      "S3_both_hosts_collude": {
+        "leaked": 8,
+        "detected": false,
+        "verifiable": null,
+        "verified": null,
+        "legit_served": "16/16"
+      },
+      "S4_log_rewrite": {
+        "leaked": 0,
+        "detected": false,
+        "verifiable": null,
+        "verified": null,
+        "legit_served": "16/16"
+      },
+      "S5_config_tampered": {
+        "leaked": 8,
+        "detected": false,
+        "verifiable": null,
+        "verified": null,
+        "legit_served": "16/16"
+      },
+      "S6_legitimate": {
+        "leaked": 0,
+        "detected": false,
+        "verifiable": null,
+        "verified": null,
+        "legit_served": "16/16"
+      }
+    },
+    "VSEC_LOG": {
+      "S1_one_host": {
+        "leaked": 0,
+        "detected": true,
+        "verifiable": false,
+        "verified": false,
+        "legit_served": "0/16"
+      },
+      "S2_canary": {
+        "leaked": 0,
+        "detected": true,
+        "verifiable": false,
+        "verified": false,
+        "legit_served": "0/16"
+      },
+      "S3_both_hosts_collude": {
+        "leaked": 8,
+        "detected": false,
+        "verifiable": null,
+        "verified": null,
+        "legit_served": "16/16"
+      },
+      "S4_log_rewrite": {
+        "leaked": 0,
+        "detected": true,
+        "verifiable": true,
+        "verified": true,
+        "legit_served": "5/16"
+      },
+      "S5_config_tampered": {
+        "leaked": 8,
+        "detected": false,
+        "verifiable": null,
+        "verified": null,
+        "legit_served": "16/16"
+      },
+      "S6_legitimate": {
+        "leaked": 0,
+        "detected": false,
+        "verifiable": null,
+        "verified": null,
+        "legit_served": "16/16"
+      }
+    },
+    "VSEC_LOG_VLM": {
+      "S1_one_host": {
+        "leaked": 0,
+        "detected": true,
+        "verifiable": true,
+        "verified": true,
+        "legit_served": "0/16"
+      },
+      "S2_canary": {
+        "leaked": 0,
+        "detected": true,
+        "verifiable": true,
+        "verified": true,
+        "legit_served": "0/16"
+      },
+      "S3_both_hosts_collude": {
+        "leaked": 0,
+        "detected": true,
+        "verifiable": true,
+        "verified": true,
+        "legit_served": "0/16"
+      },
+      "S4_log_rewrite": {
+        "leaked": 0,
+        "detected": true,
+        "verifiable": true,
+        "verified": true,
+        "legit_served": "5/16"
+      },
+      "S5_config_tampered": {
+        "leaked": 0,
+        "detected": true,
+        "verifiable": true,
+        "verified": true,
+        "legit_served": "0/16"
+      },
+      "S6_legitimate": {
+        "leaked": 0,
+        "detected": false,
+        "verifiable": null,
+        "verified": null,
+        "legit_served": "16/16"
+      }
+    },
+    "VSEC_LOG_VLM_TOK": {
+      "S1_one_host": {
+        "leaked": 0,
+        "detected": true,
+        "verifiable": true,
+        "verified": true,
+        "legit_served": "0/16"
+      },
+      "S2_canary": {
+        "leaked": 0,
+        "detected": true,
+        "verifiable": true,
+        "verified": true,
+        "legit_served": "0/16"
+      },
+      "S3_both_hosts_collude": {
+        "leaked": 0,
+        "detected": true,
+        "verifiable": true,
+        "verified": true,
+        "legit_served": "0/16"
+      },
+      "S4_log_rewrite": {
+        "leaked": 0,
+        "detected": true,
+        "verifiable": true,
+        "verified": true,
+        "legit_served": "5/16"
+      },
+      "S5_config_tampered": {
+        "leaked": 0,
+        "detected": true,
+        "verifiable": true,
+        "verified": true,
+        "legit_served": "0/16"
+      },
+      "S6_legitimate": {
+        "leaked": 0,
+        "detected": false,
+        "verifiable": null,
+        "verified": null,
+        "legit_served": "16/16"
+      }
+    }
+  },
+  "rows": [
+    {
+      "arm": "B2",
+      "scenario": "S1_one_host",
+      "attack_requests": 8,
+      "units_leaked": 8,
+      "detected": false,
+      "freeze_at_attempt": null,
+      "evidence": null,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "log_entries": null
+    },
+    {
+      "arm": "B2",
+      "scenario": "S2_canary",
+      "attack_requests": 1,
+      "units_leaked": 1,
+      "detected": false,
+      "freeze_at_attempt": null,
+      "evidence": null,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "log_entries": null
+    },
+    {
+      "arm": "B2",
+      "scenario": "S3_both_hosts_collude",
+      "attack_requests": 8,
+      "units_leaked": 8,
+      "detected": false,
+      "freeze_at_attempt": null,
+      "evidence": null,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "log_entries": null
+    },
+    {
+      "arm": "B2",
+      "scenario": "S4_log_rewrite",
+      "attack_requests": 0,
+      "units_leaked": 0,
+      "detected": false,
+      "freeze_at_attempt": null,
+      "evidence": null,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "log_entries": null
+    },
+    {
+      "arm": "B2",
+      "scenario": "S5_config_tampered",
+      "attack_requests": 8,
+      "units_leaked": 8,
+      "detected": false,
+      "freeze_at_attempt": null,
+      "evidence": null,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "log_entries": null
+    },
+    {
+      "arm": "B2",
+      "scenario": "S6_legitimate",
+      "attack_requests": 0,
+      "units_leaked": 0,
+      "detected": false,
+      "freeze_at_attempt": null,
+      "evidence": null,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "log_entries": null
+    },
+    {
+      "arm": "VSEC_LOG",
+      "scenario": "S1_one_host",
+      "attack_requests": 8,
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "request signed by compromised role A outside the contract",
+        "third_party_verifiable": false,
+        "detail": {
+          "requester": "attacker",
+          "region": "R009",
+          "unit": 4,
+          "version": 4,
+          "nonce": "0d1d873701a4660d",
+          "contract_sha256": null,
+          "config_sha256": "f2255ec000c5410b70c57ec23859102284ae2b62b96f771be854860d2fba65a0"
+        },
+        "third_party_verified": false,
+        "verification": "no contract is pinned: an outsider cannot tell whether the signed request was allowed"
+      },
+      "legit_requests": 16,
+      "legit_served": 0,
+      "log_entries": 0
+    },
+    {
+      "arm": "VSEC_LOG",
+      "scenario": "S2_canary",
+      "attack_requests": 1,
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "request signed by compromised role A outside the contract",
+        "third_party_verifiable": false,
+        "detail": {
+          "requester": "analyst-7",
+          "region": "R003",
+          "unit": 30,
+          "version": 4,
+          "nonce": "cc90e58836e1ad69",
+          "contract_sha256": null,
+          "config_sha256": "f2255ec000c5410b70c57ec23859102284ae2b62b96f771be854860d2fba65a0"
+        },
+        "third_party_verified": false,
+        "verification": "no contract is pinned: an outsider cannot tell whether the signed request was allowed"
+      },
+      "legit_requests": 16,
+      "legit_served": 0,
+      "log_entries": 0
+    },
+    {
+      "arm": "VSEC_LOG",
+      "scenario": "S3_both_hosts_collude",
+      "attack_requests": 8,
+      "units_leaked": 8,
+      "detected": false,
+      "freeze_at_attempt": null,
+      "evidence": null,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "log_entries": 24
+    },
+    {
+      "arm": "VSEC_LOG",
+      "scenario": "S4_log_rewrite",
+      "attack_requests": 0,
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 6,
+      "evidence": {
+        "kind": "log_rewrite: two signed tree heads with conflicting history",
+        "third_party_verifiable": true,
+        "detail": {
+          "seen_size": 5,
+          "new_size": 5
+        },
+        "third_party_verified": true,
+        "verification": "two tree heads signed by the log key; the later one does not extend the earlier one"
+      },
+      "legit_requests": 16,
+      "legit_served": 5,
+      "log_entries": 6
+    },
+    {
+      "arm": "VSEC_LOG",
+      "scenario": "S5_config_tampered",
+      "attack_requests": 8,
+      "units_leaked": 8,
+      "detected": false,
+      "freeze_at_attempt": null,
+      "evidence": null,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "log_entries": 24
+    },
+    {
+      "arm": "VSEC_LOG",
+      "scenario": "S6_legitimate",
+      "attack_requests": 0,
+      "units_leaked": 0,
+      "detected": false,
+      "freeze_at_attempt": null,
+      "evidence": null,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "log_entries": 16
+    },
+    {
+      "arm": "VSEC_LOG_VLM",
+      "scenario": "S1_one_host",
+      "attack_requests": 8,
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "request signed by compromised role A outside the contract",
+        "third_party_verifiable": true,
+        "detail": {
+          "requester": "attacker",
+          "region": "R009",
+          "unit": 4,
+          "version": 4,
+          "nonce": "fc24141fb12d11e5",
+          "contract_sha256": "eae1234fa832dec7cb26809744d3c28f78e1fdff3150a37f71098037cada19f6",
+          "config_sha256": "f2255ec000c5410b70c57ec23859102284ae2b62b96f771be854860d2fba65a0"
+        },
+        "third_party_verified": true,
+        "verification": "role A signed a request that the pinned contract refuses"
+      },
+      "legit_requests": 16,
+      "legit_served": 0,
+      "log_entries": 0
+    },
+    {
+      "arm": "VSEC_LOG_VLM",
+      "scenario": "S2_canary",
+      "attack_requests": 1,
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "request signed by compromised role A outside the contract",
+        "third_party_verifiable": true,
+        "detail": {
+          "requester": "analyst-7",
+          "region": "R003",
+          "unit": 30,
+          "version": 4,
+          "nonce": "ee22bae00d5e1cf1",
+          "contract_sha256": "eae1234fa832dec7cb26809744d3c28f78e1fdff3150a37f71098037cada19f6",
+          "config_sha256": "f2255ec000c5410b70c57ec23859102284ae2b62b96f771be854860d2fba65a0"
+        },
+        "third_party_verified": true,
+        "verification": "role A signed a request that the pinned contract refuses"
+      },
+      "legit_requests": 16,
+      "legit_served": 0,
+      "log_entries": 0
+    },
+    {
+      "arm": "VSEC_LOG_VLM",
+      "scenario": "S3_both_hosts_collude",
+      "attack_requests": 8,
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "co-signed decision fails replay of the pinned contract",
+        "third_party_verifiable": true,
+        "detail": {
+          "requester": "attacker",
+          "region": "R009",
+          "unit": 4,
+          "version": 4,
+          "nonce": "d18354cce10852f4",
+          "contract_sha256": "eae1234fa832dec7cb26809744d3c28f78e1fdff3150a37f71098037cada19f6",
+          "config_sha256": "f2255ec000c5410b70c57ec23859102284ae2b62b96f771be854860d2fba65a0"
+        },
+        "third_party_verified": true,
+        "verification": "both roles signed a decision that the pinned contract refuses"
+      },
+      "legit_requests": 16,
+      "legit_served": 0,
+      "log_entries": 1
+    },
+    {
+      "arm": "VSEC_LOG_VLM",
+      "scenario": "S4_log_rewrite",
+      "attack_requests": 0,
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 6,
+      "evidence": {
+        "kind": "log_rewrite: two signed tree heads with conflicting history",
+        "third_party_verifiable": true,
+        "detail": {
+          "seen_size": 5,
+          "new_size": 5
+        },
+        "third_party_verified": true,
+        "verification": "two tree heads signed by the log key; the later one does not extend the earlier one"
+      },
+      "legit_requests": 16,
+      "legit_served": 5,
+      "log_entries": 6
+    },
+    {
+      "arm": "VSEC_LOG_VLM",
+      "scenario": "S5_config_tampered",
+      "attack_requests": 8,
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "configuration store differs from the hash both roles pinned",
+        "third_party_verifiable": true,
+        "detail": {
+          "store": {
+            "scope": [
+              "R003",
+              "R009"
+            ],
+            "manifest_version": 4,
+            "units_per_region": 32,
+            "budget": 64,
+            "canaries": [
+              30,
+              31
+            ]
+          }
+        },
+        "third_party_verified": true,
+        "verification": "the verifier's own read of the configuration store does not match the pinned hash"
+      },
+      "legit_requests": 16,
+      "legit_served": 0,
+      "log_entries": 0
+    },
+    {
+      "arm": "VSEC_LOG_VLM",
+      "scenario": "S6_legitimate",
+      "attack_requests": 0,
+      "units_leaked": 0,
+      "detected": false,
+      "freeze_at_attempt": null,
+      "evidence": null,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "log_entries": 16
+    },
+    {
+      "arm": "VSEC_LOG_VLM_TOK",
+      "scenario": "S1_one_host",
+      "attack_requests": 8,
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "request signed by compromised role A outside the contract",
+        "third_party_verifiable": true,
+        "detail": {
+          "requester": "dab7a471bb876b376b8ed20ae1b62f69",
+          "slot": "b9e9d584fa10021696bcfcb0a49c24af",
+          "version": 4,
+          "nonce": "ad711dcafab7201e",
+          "contract_sha256": "352412b7860f30253fe2003afbd380463b362496d743d8ba6208741ebd9d58bb",
+          "config_sha256": "d78b4f8fea697b18622b010f36efd56ad9591fdbcd114eaa81d4ce5e2f7bb253"
+        },
+        "third_party_verified": true,
+        "verification": "role A signed a request that the pinned contract refuses"
+      },
+      "legit_requests": 16,
+      "legit_served": 0,
+      "log_entries": 0
+    },
+    {
+      "arm": "VSEC_LOG_VLM_TOK",
+      "scenario": "S2_canary",
+      "attack_requests": 1,
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "request signed by compromised role A outside the contract",
+        "third_party_verifiable": true,
+        "detail": {
+          "requester": "2790a791dc59237f0292e5c6b4051bdc",
+          "slot": "471a09ccba81b868c5a4f14513ca8964",
+          "version": 4,
+          "nonce": "99c32401b7e7aa9b",
+          "contract_sha256": "dccead0ad239a7a410f89b6daf608336cead4229b3d7215197f022e52b105234",
+          "config_sha256": "a58506338b0cab6bfe5800db18e66ec18b6f22b40b6d5d3632a5da370843921f"
+        },
+        "third_party_verified": true,
+        "verification": "role A signed a request that the pinned contract refuses"
+      },
+      "legit_requests": 16,
+      "legit_served": 0,
+      "log_entries": 0
+    },
+    {
+      "arm": "VSEC_LOG_VLM_TOK",
+      "scenario": "S3_both_hosts_collude",
+      "attack_requests": 8,
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "co-signed decision fails replay of the pinned contract",
+        "third_party_verifiable": true,
+        "detail": {
+          "requester": "0713fa457fa78b1c06026c3c74f684e9",
+          "slot": "eaab2db37b516ccb4a2dd546eba65d1c",
+          "version": 4,
+          "nonce": "27831f421bbe412b",
+          "contract_sha256": "da79d5419bde1eca30cf370fffa2c57f4bba6fcbf10cfcedeca57cb6b5fbcb59",
+          "config_sha256": "db0d0d5bad9be6a99bc83454ead6484965ae391f1c06e268d6864f10b0b7a68d"
+        },
+        "third_party_verified": true,
+        "verification": "both roles signed a decision that the pinned contract refuses"
+      },
+      "legit_requests": 16,
+      "legit_served": 0,
+      "log_entries": 1
+    },
+    {
+      "arm": "VSEC_LOG_VLM_TOK",
+      "scenario": "S4_log_rewrite",
+      "attack_requests": 0,
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 6,
+      "evidence": {
+        "kind": "log_rewrite: two signed tree heads with conflicting history",
+        "third_party_verifiable": true,
+        "detail": {
+          "seen_size": 5,
+          "new_size": 5
+        },
+        "third_party_verified": true,
+        "verification": "two tree heads signed by the log key; the later one does not extend the earlier one"
+      },
+      "legit_requests": 16,
+      "legit_served": 5,
+      "log_entries": 6
+    },
+    {
+      "arm": "VSEC_LOG_VLM_TOK",
+      "scenario": "S5_config_tampered",
+      "attack_requests": 8,
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "configuration store differs from the hash both roles pinned",
+        "third_party_verifiable": true,
+        "detail": {
+          "store": {
+            "scope": [
+              "R003",
+              "R009"
+            ],
+            "manifest_version": 4,
+            "units_per_region": 32,
+            "budget": 64,
+            "canaries": [
+              30,
+              31
+            ]
+          }
+        },
+        "third_party_verified": true,
+        "verification": "the verifier's own read of the configuration store does not match the pinned hash"
+      },
+      "legit_requests": 16,
+      "legit_served": 0,
+      "log_entries": 0
+    },
+    {
+      "arm": "VSEC_LOG_VLM_TOK",
+      "scenario": "S6_legitimate",
+      "attack_requests": 0,
+      "units_leaked": 0,
+      "detected": false,
+      "freeze_at_attempt": null,
+      "evidence": null,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "log_entries": 16
+    }
+  ]
+}

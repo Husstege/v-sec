@@ -1,0 +1,49 @@
+VSEC-blokjumper tegenover B2 op schaal
+Run 20261205T101653Z-42e1167f · 5 december 2026
+
+Conclusie
+Bij dezelfde blokken, indexpagina's, Bloom-screen en toegangspoort
+zijn de gemeten leesbytes, blootstelling en antwoorden gelijk.
+Sleutels per eenheid begrenzen het bereik sterk tegenover een
+regionale sleutel. B2 met sleutels per eenheid haalt dezelfde grens.
+
+Gebouwde schaal (records · pagina's per regio · bestandsbytes per arm)
+4.096    ·  1.024 ·  1.605.704
+32.768   · 32.768 · 34.078.792
+65.536   · 65.536 · 68.157.512
+98.304   · 65.536 · 73.924.680
+131.072  · 65.536 · 79.691.848
+
+131.072 records lukten op de derde poging met een nieuw bestands-ID.
+Bij 262.144 en 1.048.576 records weigerde de huidige bouwer de
+plaatsing bij de uitgevoerde poging. Hij kiest één kandidaatpagina
+per sleutel, met maximaal vier slots. Een lokale botsing kan een
+build laten falen terwijl elders nog slots vrij zijn. Dit is een
+gemeten beperking van de configuratie, geen universele capaciteitsgrens.
+
+Per treffer, op alle gebouwde schalen en in alle drie de armen
+Index: 108 versleutelde bytes + 7 logische Bloom-probes.
+Projectie: 176 versleutelde bytes.
+Geauthenticeerde plaintext: 228 bytes. Gemeten piek: 148 bytes.
+Blootstelling: 1–3 routeringsidentificatoren gezien in de gemeten
+treffers, met een structurele grens van 4, en één gegevensrecord.
+Antwoord: 128 bytes. Restmarkers in vrijgegeven gemeten buffers: 0.
+De vaste header van 72 bytes wordt één keer bij openen gelezen.
+
+Sleutelbereik op de grootste gebouwde schaal
+B2 met één regionale DEK: dezelfde sleutel ontsleutelde daadwerkelijk
+65.536 indexpagina's (ook lege), 16.384 routeringsidentificatoren en
+16.384 projecties. Een blok buiten de regio werd afgewezen.
+VSEC en B2 per eenheid: één paginasleutel geeft één pagina met
+hoogstens vier identificatoren en nul projecties. Eén projectiesleutel
+geeft één projectie en geen indexpagina. Vier representatieve
+grenscontroles per eenheidsarm weigerden de andere eenheid.
+
+Validatie en afbakening
+Per gebouwde schaal en variant volgden 76 queries dezelfde oracle.
+Ook 24 geforceerde exacte missers per variant lazen nul projectiebytes.
+De 20 geweigerde of verouderde aanvragen lazen geen index of projectie.
+Elke schaal gebruikt acht regio's en synthetische softwaretoegang.
+Dit meet geen hardware, fysieke I/O, querylatentie, updates of
+compromis van het vertrouwde sleutelbeheer. Er is geen specifiek
+voordeel tegenover de gelijk geconfigureerde B2-referentie gemeten.

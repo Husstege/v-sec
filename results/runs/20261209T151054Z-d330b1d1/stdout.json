@@ -1,0 +1,177 @@
+{
+  "run_id": "20261209T151054Z-d330b1d1",
+  "started_utc": "2026-12-09T15:10:54.527157+00:00",
+  "completed_utc": "2026-12-09T15:11:09.725903+00:00",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "dotnet_sdk": "8.0.134"
+  },
+  "git_commit": "e9252ee2f97f2e35d14f35f9fd6e5af598351bf1",
+  "git_dirty": false,
+  "protocol": "docs/DATALENSE_FIXED_MANIFEST_LENGTH_PROTOCOL.md",
+  "deviations": [
+    "As in E39, the plain_sha256 route tries a candidate only at a CSV length a readable manifest shows; no manifest is readable in either arm here, so the route has nothing to try."
+  ],
+  "source_sha256": {
+    "vsec-core-snapshot/VSEC-DATALENCE/VsecIndexPackReader.cs": "e55c6248e2ea06ba443ed47aa226b65c8c1e9dd02641d35ab7165322eef7f910",
+    "vsec-core-fixes/datalense-sealed-manifest/VsecIndexPackWriter.cs": "85f7f804a0bf20483aa9dc3404029d2f146bfd632f7ab5eb26944d4d19ec7df3",
+    "vsec-core-fixes/datalense-fixed-manifest-length/VsecIndexPackWriter.cs": "44f595a0530260f70737f968e846244a49712ded65fe3fd6b70901ab908048d6",
+    "experiments/datalense_copy/probe/Program.cs": "2fcbc9c72ee2f8a6971fbcfcaf322c2e582ab467d90f18575a2e85d1b54715cf",
+    "experiments/datalense_copy/sealed_manifest.py": "9d898b4cd98e24591d9010c7a574450ec185c3abf89927fe5d8c4c05f334ac7b",
+    "experiments/datalense_copy/manifest_length.py": "c570a99c9446845fe0f6063e02d006f61a1d149c48896299de502e5619791388"
+  },
+  "arms": {
+    "SEALED": {
+      "arm": "SEALED",
+      "writer_sha256": "85f7f804a0bf20483aa9dc3404029d2f146bfd632f7ab5eb26944d4d19ec7df3",
+      "packs": 96,
+      "files": 192,
+      "readable_manifests": 0,
+      "objects_identified_by_name": 0,
+      "literal_values_found": 0,
+      "distinct_values": 68,
+      "recovered": {
+        "via_original": {
+          "status": {
+            "recovered": 0,
+            "correct": 0
+          },
+          "amount": {
+            "recovered": 0,
+            "correct": 0
+          },
+          "iban": {
+            "recovered": 0,
+            "correct": 0
+          }
+        },
+        "via_plain": {
+          "status": {
+            "recovered": 0,
+            "correct": 0
+          },
+          "amount": {
+            "recovered": 0,
+            "correct": 0
+          },
+          "iban": {
+            "recovered": 0,
+            "correct": 0
+          }
+        }
+      },
+      "attack_seconds": 1.23,
+      "equal_pairs_truth": 112,
+      "pairs_linked": 0,
+      "pairs_linked_correct": 0,
+      "manifest_bytes_by_field": {
+        "1130": {
+          "iban": 32
+        },
+        "1132": {
+          "status": 32,
+          "amount": 32
+        }
+      },
+      "manifests_with_bom": 0,
+      "sealed_manifests": 96,
+      "reader_lookups": 96,
+      "reader_correct": 96,
+      "reader_errors": {},
+      "reader_error_example": null,
+      "sizes": {
+        "distinct_vectors": 2,
+        "vectors": {
+          "1130,262399": [
+            "iban"
+          ],
+          "1132,262399": [
+            "amount",
+            "status"
+          ]
+        },
+        "packs_whose_field_follows_from_sizes": 32
+      }
+    },
+    "PADDED": {
+      "arm": "PADDED",
+      "writer_sha256": "44f595a0530260f70737f968e846244a49712ded65fe3fd6b70901ab908048d6",
+      "packs": 96,
+      "files": 192,
+      "readable_manifests": 0,
+      "objects_identified_by_name": 0,
+      "literal_values_found": 0,
+      "distinct_values": 68,
+      "recovered": {
+        "via_original": {
+          "status": {
+            "recovered": 0,
+            "correct": 0
+          },
+          "amount": {
+            "recovered": 0,
+            "correct": 0
+          },
+          "iban": {
+            "recovered": 0,
+            "correct": 0
+          }
+        },
+        "via_plain": {
+          "status": {
+            "recovered": 0,
+            "correct": 0
+          },
+          "amount": {
+            "recovered": 0,
+            "correct": 0
+          },
+          "iban": {
+            "recovered": 0,
+            "correct": 0
+          }
+        }
+      },
+      "attack_seconds": 0.64,
+      "equal_pairs_truth": 112,
+      "pairs_linked": 0,
+      "pairs_linked_correct": 0,
+      "manifest_bytes_by_field": {
+        "2303": {
+          "amount": 32,
+          "status": 32,
+          "iban": 32
+        }
+      },
+      "manifests_with_bom": 0,
+      "sealed_manifests": 96,
+      "reader_lookups": 96,
+      "reader_correct": 96,
+      "reader_errors": {},
+      "reader_error_example": null,
+      "sizes": {
+        "distinct_vectors": 1,
+        "vectors": {
+          "2303,262399": [
+            "amount",
+            "iban",
+            "status"
+          ]
+        },
+        "packs_whose_field_follows_from_sizes": 0
+      }
+    }
+  },
+  "expectations_from_the_protocol": {
+    "SEALED two manifest sizes, one of them only for iban": true,
+    "SEALED the field follows from the sizes for 32 packs": true,
+    "SEALED otherwise as in E39": true,
+    "PADDED one manifest size for all 96 packs": true,
+    "PADDED one size vector": true,
+    "PADDED the field follows from the sizes for 0 packs": true,
+    "PADDED otherwise as SEALED, unchanged reader 96 of 96": true
+  },
+  "expectations_met": 7,
+  "expectations_total": 7
+}

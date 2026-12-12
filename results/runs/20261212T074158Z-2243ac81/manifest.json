@@ -1,0 +1,13 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261212T074158Z-2243ac81",
+  "registered": "EVIDENCE.md E50",
+  "command": "Start-Rolsleutels.cmd --out <folder outside the checkout>  (python -B -m experiments.product_key.role_keys; Windows 11, WebAuthn through python-fido2 2.2.1, keys A and B)",
+  "raw_file": "stdout.json",
+  "raw_sha256": "856073568f8be0bc49046731fd66f7e941d2fb981f00864033671567d5a732a7",
+  "git_commit": "d976a9660a28a3882519207e187001c425700750",
+  "git_dirty": false,
+  "environment": null,
+  "started_utc": null,
+  "manifest_provenance": "Run by the user with Codex on the user's Windows PC from a clean checkout of d976a96 (second attempt; the first, 20261212T073100Z-054d9304, is in results/failed). Received as a zip (SHA-256 a9060118...160c), archived unchanged in received/; it holds the original run files (stdout.json, audits, responses, packs) and Codex' check (controle.py, controle.json). Left out by Codex: client private keys, the role key file, index.bin, server config, the approver credential. stdout.json here is a copy of run/stdout.json; verification.json is the check made here."
+}

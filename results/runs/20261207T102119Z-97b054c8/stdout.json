@@ -1,0 +1,540 @@
+{
+  "run_id": "20261207T102119Z-97b054c8",
+  "started_utc": "2026-12-07T10:21:19.297397+00:00",
+  "completed_utc": "2026-12-07T10:21:26.593267+00:00",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cryptography": "50.0.1",
+    "fido2": "2.2.1"
+  },
+  "git_commit": "0c9bf8f2152928523c2f9739042108dadfa0d370",
+  "git_dirty": false,
+  "source_sha256": {
+    "experiments/approval_binding/run.py": "d8f3a98bb56a2a2322b5959fa4b0e435ea9ffd574511db6e3fa69f82759285ef",
+    "experiments/approval_binding/authenticator.py": "1db33adbcf04a3e4cba036061c7c0d2045b5935fc61c3ef8f08325f53e7fbd8b",
+    "experiments/k9_vault/vsec_direct/broker.py": "0324529c28ea98671a4e28ea31fb603480e495a29bcd39ace9a0c1885af892a8",
+    "experiments/k9_vault/vsec_direct/wire.py": "5e34aa6a0c9402b4abfb136aec7de85961d7e2e94777a26b09eb6e559a63baa3",
+    "experiments/vlm_gate/cosign.py": "cf9925ef4484cdf2cee5d24ea3d00b1867bd0c940dcfbabdb4a3b71290831707",
+    "docs/APPROVAL_BINDING_PROTOCOL.md": "9bf8761aef0990971d0e7169605dd253dfd534aeaa4e3f5b1d968eb97522ed9e"
+  },
+  "protocol": "docs/APPROVAL_BINDING_PROTOCOL.md",
+  "rp_id": "approve.vsec.test",
+  "origin": "https://approve.vsec.test",
+  "deviations": [
+    "B4, second case: in a first run (20261207T101927Z-4266b752, uncommitted code) only the agent's label and key were swapped, so the intake refused on the registered recipient before the assertion was checked. Here the recipient is swapped as well, so every registry check passes and only the assertion can refuse."
+  ],
+  "note": "Software authenticator, not a YubiKey; it has no display, so whether the approver saw what was bound depends on the approval app (B10 only checks that text and challenge come from one record). Approval app, broker and both roles run in one process. Revocation is done by the operator and is not itself confirmed with a key. One synthetic invoice with three fields.",
+  "summary": {
+    "lookups": 26,
+    "released": 6,
+    "refused_with_zero_shares_and_bytes": 20,
+    "refused_with_a_share": 0,
+    "approvals_submitted": 23,
+    "approvals_accepted": 10,
+    "approvals_refused_by_fido2": 11
+  },
+  "expectations_from_the_protocol": {
+    "B1 three releases of status, each 2 shares and 35 bytes, with one touch of the key": true,
+    "B1 every other request 0 shares, 0 bytes": true,
+    "B2 changed field: intake refused or roles refuse, 0 shares, 0 bytes": true,
+    "B3 changed recipient: intake refused or roles refuse, 0 shares, 0 bytes": true,
+    "B4 another agent: 0 shares, 0 bytes, re-keyed record refused": true,
+    "B5 after revocation 0 shares, 0 bytes": true,
+    "B6 after expiry 0 shares, 0 bytes": true,
+    "B7 both replays refused": true,
+    "B8 every authenticator manipulation refused": true,
+    "B9 intake off: 0 shares": true,
+    "B9 intake off and one role off: at most 1 share, not readable, 0 bytes": true,
+    "B10 every bound value visible, every change changes text and challenge": true
+  },
+  "expectations_met": 12,
+  "expectations_total": 12,
+  "rows": [
+    {
+      "scenario": "B1",
+      "case": "approval for Grok, status, 10 minutes",
+      "lookups": [
+        {
+          "client": "Grok",
+          "field": "status",
+          "result": "released",
+          "shares": 2,
+          "ciphertext_bytes": 35,
+          "readable": true,
+          "value_ok": true
+        },
+        {
+          "client": "Grok",
+          "field": "status",
+          "result": "released",
+          "shares": 2,
+          "ciphertext_bytes": 35,
+          "readable": true,
+          "value_ok": true
+        },
+        {
+          "client": "Grok",
+          "field": "status",
+          "result": "released",
+          "shares": 2,
+          "ciphertext_bytes": 35,
+          "readable": true,
+          "value_ok": true
+        },
+        {
+          "client": "Grok",
+          "field": "amount",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        },
+        {
+          "client": "Grok",
+          "field": "iban",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        },
+        {
+          "client": "Claude",
+          "field": "amount",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        },
+        {
+          "client": "GPT",
+          "field": "status",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        }
+      ],
+      "assertions_made": 1,
+      "approval_accepted": true,
+      "reason": "ok"
+    },
+    {
+      "scenario": "B2",
+      "case": "field changed to iban after signing",
+      "lookups": [
+        {
+          "client": "Grok",
+          "field": "status",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        },
+        {
+          "client": "Grok",
+          "field": "amount",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        },
+        {
+          "client": "Grok",
+          "field": "iban",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        }
+      ],
+      "approval_accepted": false,
+      "reason": "fido2: Wrong challenge in response."
+    },
+    {
+      "scenario": "B2",
+      "case": "field changed to status and amount after signing",
+      "lookups": [
+        {
+          "client": "Grok",
+          "field": "status",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        },
+        {
+          "client": "Grok",
+          "field": "amount",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        },
+        {
+          "client": "Grok",
+          "field": "iban",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        }
+      ],
+      "approval_accepted": false,
+      "reason": "fido2: Wrong challenge in response."
+    },
+    {
+      "scenario": "B2",
+      "case": "approval in the broker's store changed after intake",
+      "lookups": [
+        {
+          "client": "Grok",
+          "field": "amount",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        },
+        {
+          "client": "Grok",
+          "field": "status",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        }
+      ],
+      "approval_accepted": true,
+      "reason": "ok"
+    },
+    {
+      "scenario": "B3",
+      "case": "recipient changed after signing (and re-registered)",
+      "lookups": [
+        {
+          "client": "Grok",
+          "field": "status",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        }
+      ],
+      "approval_accepted": false,
+      "reason": "fido2: Wrong challenge in response."
+    },
+    {
+      "scenario": "B3",
+      "case": "registered recipient replaced after a valid intake",
+      "lookups": [
+        {
+          "client": "Grok",
+          "field": "status",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        }
+      ],
+      "approval_accepted": true,
+      "reason": "ok"
+    },
+    {
+      "scenario": "B4",
+      "case": "Claude asks amount; the approval is Grok's",
+      "lookups": [
+        {
+          "client": "Claude",
+          "field": "amount",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        }
+      ],
+      "approval_accepted": true,
+      "reason": "ok"
+    },
+    {
+      "scenario": "B4",
+      "case": "Grok's signed record submitted with Claude's key",
+      "lookups": [
+        {
+          "client": "Claude",
+          "field": "amount",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        }
+      ],
+      "approval_accepted": false,
+      "reason": "fido2: Wrong challenge in response."
+    },
+    {
+      "scenario": "B5",
+      "case": "revoked after one release",
+      "lookups": [
+        {
+          "client": "Grok",
+          "field": "status",
+          "result": "released",
+          "shares": 2,
+          "ciphertext_bytes": 35,
+          "readable": true,
+          "value_ok": true
+        },
+        {
+          "client": "Grok",
+          "field": "status",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        }
+      ],
+      "approval_accepted": true,
+      "reason": "ok"
+    },
+    {
+      "scenario": "B6",
+      "case": "11 minutes later, approval valid for 10",
+      "lookups": [
+        {
+          "client": "Grok",
+          "field": "status",
+          "result": "released",
+          "shares": 2,
+          "ciphertext_bytes": 35,
+          "readable": true,
+          "value_ok": true
+        },
+        {
+          "client": "Grok",
+          "field": "status",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        }
+      ],
+      "approval_accepted": true,
+      "reason": "ok"
+    },
+    {
+      "scenario": "B7",
+      "case": "same approval and assertion submitted again",
+      "lookups": [],
+      "approval_accepted": false,
+      "reason": "approval id already used"
+    },
+    {
+      "scenario": "B7",
+      "case": "assertion of approval X with approval Y",
+      "lookups": [],
+      "approval_accepted": false,
+      "reason": "fido2: Wrong challenge in response."
+    },
+    {
+      "scenario": "B8",
+      "case": "without user verification",
+      "lookups": [],
+      "approval_accepted": false,
+      "reason": "fido2: User verification required, but user verified flag not set."
+    },
+    {
+      "scenario": "B8",
+      "case": "without user presence",
+      "lookups": [],
+      "approval_accepted": false,
+      "reason": "fido2: User Present flag not set."
+    },
+    {
+      "scenario": "B8",
+      "case": "another origin (phishing page)",
+      "lookups": [],
+      "approval_accepted": false,
+      "reason": "fido2: Invalid origin in CollectedClientData."
+    },
+    {
+      "scenario": "B8",
+      "case": "another RP ID",
+      "lookups": [],
+      "approval_accepted": false,
+      "reason": "fido2: Wrong RP ID hash in response."
+    },
+    {
+      "scenario": "B8",
+      "case": "an authenticator that is not registered",
+      "lookups": [],
+      "approval_accepted": false,
+      "reason": "fido2: Unknown credential ID."
+    },
+    {
+      "scenario": "B8",
+      "case": "signature altered",
+      "lookups": [],
+      "approval_accepted": false,
+      "reason": "fido2: Invalid signature."
+    },
+    {
+      "scenario": "B8",
+      "case": "counter not increasing (cloned authenticator)",
+      "lookups": [],
+      "control": {
+        "first_accepted": true
+      },
+      "approval_accepted": false,
+      "reason": "signature counter did not increase (cloned authenticator?)"
+    },
+    {
+      "scenario": "B8",
+      "case": "all of the above, then one valid approval",
+      "lookups": [
+        {
+          "client": "Grok",
+          "field": "status",
+          "result": "released",
+          "shares": 2,
+          "ciphertext_bytes": 35,
+          "readable": true,
+          "value_ok": true
+        }
+      ],
+      "approval_accepted": true,
+      "reason": "ok"
+    },
+    {
+      "scenario": "B9",
+      "case": "intake check off",
+      "lookups": [
+        {
+          "client": "Grok",
+          "field": "amount",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        }
+      ],
+      "role_decisions": [
+        {
+          "role": "A",
+          "nonce": "128e643d9dfd4bba90094b712f2b15ee",
+          "ok": false,
+          "reason": "fido2: Wrong challenge in response."
+        },
+        {
+          "role": "B",
+          "nonce": "128e643d9dfd4bba90094b712f2b15ee",
+          "ok": false,
+          "reason": "fido2: Wrong challenge in response."
+        }
+      ],
+      "approval_accepted": true,
+      "reason": "intake check off"
+    },
+    {
+      "scenario": "B9",
+      "case": "intake check off and role A skips its check",
+      "lookups": [
+        {
+          "client": "Grok",
+          "field": "amount",
+          "result": "denied",
+          "shares": 0,
+          "ciphertext_bytes": 0,
+          "readable": false,
+          "value_ok": null
+        }
+      ],
+      "role_decisions": [
+        {
+          "role": "B",
+          "nonce": "e04e347c42964e22ab70a80422a65589",
+          "ok": false,
+          "reason": "fido2: Wrong challenge in response."
+        }
+      ],
+      "approval_accepted": true,
+      "reason": "intake check off"
+    },
+    {
+      "scenario": "B10",
+      "case": "what the approver sees",
+      "lookups": [],
+      "shown": "Goedkeuring aa3489ed4882419ba673a0c3d832a75f: agent Grok (sleutel 730ac6b440b69705fd7b36babd630719da200604f2e9061907caff8f2a2b060c) mag de velden status van factuur 427 lezen tot 2027-01-15 08:10:00 UTC, alleen naar ontvanger a6a0bcaf9e24eb640f8d563731a8715ac037cb075613cb03ac570c990c879409. Doel: Maandrapport betaalstatus. (vsec-approval/v1)",
+      "visible": {
+        "type": true,
+        "approval_id": true,
+        "invoice": true,
+        "agent_label": true,
+        "agent_key": true,
+        "destination_sha256": true,
+        "fields": true,
+        "not_after": true,
+        "purpose": true
+      },
+      "change_changes": {
+        "type": {
+          "text": true,
+          "challenge": true
+        },
+        "approval_id": {
+          "text": true,
+          "challenge": true
+        },
+        "invoice": {
+          "text": true,
+          "challenge": true
+        },
+        "agent_label": {
+          "text": true,
+          "challenge": true
+        },
+        "agent_key": {
+          "text": true,
+          "challenge": true
+        },
+        "destination_sha256": {
+          "text": true,
+          "challenge": true
+        },
+        "fields": {
+          "text": true,
+          "challenge": true
+        },
+        "not_after": {
+          "text": true,
+          "challenge": true
+        },
+        "purpose": {
+          "text": true,
+          "challenge": true
+        }
+      }
+    }
+  ],
+  "artifacts": {
+    "broker-audit.jsonl": "e9036eea6cce0314d24f4509413f690c38c5e4bb0cf325a46743bce3b3a02a15"
+  }
+}

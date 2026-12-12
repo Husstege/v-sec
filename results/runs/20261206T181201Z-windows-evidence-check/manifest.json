@@ -1,0 +1,456 @@
+{
+  "run_id": "20261206T181201Z-windows-evidence-check",
+  "run_id_provenance": "Assigned at archival from the package's assembled_utc; the three baseline runs keep their own run ids.",
+  "evidence": "Second implementation of the evidence check (point 8 of the audit follow-up); reruns of E16 and E21; extensions to E16 and E21",
+  "received": "Uploaded by Emil Husstege on 6 December 2026 as produced by Codex on Windows; archived unchanged.",
+  "package": {
+    "file": "package.zip",
+    "size_bytes": 202256,
+    "sha256": "71be23255f35ceea2029c810ee21b7679c5f0a283022d70e428c3d2251ac5e0d",
+    "files": 29,
+    "package_manifest_sha256": "0b755402ec70934c1cc1f73de5c392dd6150f979d9a6b6f9af4fbf6379354055",
+    "tested_commit": "80979963efb790dbf69600aefa14047a90d11f3b",
+    "git_status_porcelain": "",
+    "environment": [
+      "Windows-11-10.0.26300-SP0",
+      "3.12.16",
+      "50.0.2"
+    ],
+    "assembled_utc": "2026-12-06T18:12:01.918791+00:00"
+  },
+  "verifier": {
+    "path": "tools/evidence_verify.py",
+    "sha256": "2c82a96cf974d690ea230b14fd198730e1b1d7af6e22ff7fe719488e0978957d",
+    "identical_to": "verify.py in the package and the separately uploaded vsec-bewijscontrole.py",
+    "imports": [
+      "argparse",
+      "hashlib",
+      "json",
+      "re",
+      "pathlib",
+      "cryptography"
+    ],
+    "later_version": "tools/evidence_verify.py was replaced by version 2 from suite 20261206T183328Z-windows-audit-followup (output fields renamed, checks unchanged). Version 1, with the hash above, remains in package.zip as verify.py."
+  },
+  "checked_here": {
+    "environment": {
+      "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+      "python": "3.13.18"
+    },
+    "package_hashes": {
+      "checked": 29,
+      "mismatches": 0
+    },
+    "shipped_proof_cases": {
+      "total": 10,
+      "passed_in_package": 10,
+      "same_output_and_exit_code_on_linux": 10
+    },
+    "additional_forgeries_tried_here": [
+      {
+        "case": "baseline",
+        "exit": 0,
+        "authorization": "verified",
+        "delivery": "recipient_attested",
+        "reason": ""
+      },
+      {
+        "case": "role_A_other_distinct_key",
+        "exit": 1,
+        "authorization": "invalid",
+        "delivery": "unproven",
+        "reason": "bad signature"
+      },
+      {
+        "case": "log_other_key",
+        "exit": 1,
+        "authorization": "invalid",
+        "delivery": "unproven",
+        "reason": "bad signature"
+      },
+      {
+        "case": "sigs_swapped",
+        "exit": 1,
+        "authorization": "invalid",
+        "delivery": "unproven",
+        "reason": "bad signature"
+      },
+      {
+        "case": "extra_leaf_same_size",
+        "exit": 1,
+        "authorization": "invalid",
+        "delivery": "unproven",
+        "reason": "invalid tree size"
+      },
+      {
+        "case": "duplicated_last_leaf",
+        "exit": 1,
+        "authorization": "invalid",
+        "delivery": "unproven",
+        "reason": "log root mismatch"
+      },
+      {
+        "case": "entry_not_in_leaves",
+        "exit": 1,
+        "authorization": "invalid",
+        "delivery": "unproven",
+        "reason": "absent log entry"
+      },
+      {
+        "case": "other_contract_hash",
+        "exit": 1,
+        "authorization": "invalid",
+        "delivery": "unproven",
+        "reason": "unexpected contract or configuration"
+      },
+      {
+        "case": "other_config_hash",
+        "exit": 1,
+        "authorization": "invalid",
+        "delivery": "unproven",
+        "reason": "unexpected contract or configuration"
+      },
+      {
+        "case": "unit_as_float",
+        "exit": 1,
+        "authorization": "invalid",
+        "delivery": "unproven",
+        "reason": "invalid integer"
+      },
+      {
+        "case": "extra_field_in_decision",
+        "exit": 1,
+        "authorization": "invalid",
+        "delivery": "unproven",
+        "reason": "unexpected fields"
+      },
+      {
+        "case": "duplicate_json_key",
+        "exit": 1,
+        "authorization": "unverified",
+        "delivery": "unproven",
+        "reason": "duplicate JSON key"
+      },
+      {
+        "case": "receipt_other_recipient",
+        "exit": 1,
+        "authorization": "verified",
+        "delivery": "invalid_receipt",
+        "reason": "wrong receipt binding"
+      },
+      {
+        "case": "recipient_key_is_role_key",
+        "exit": 1,
+        "authorization": "verified",
+        "delivery": "invalid_receipt",
+        "reason": "recipient key reused"
+      },
+      {
+        "case": "receipt_without_payload_check",
+        "exit": 0,
+        "authorization": "verified",
+        "delivery": "recipient_attested",
+        "reason": ""
+      },
+      {
+        "case": "salt_changed",
+        "exit": 1,
+        "authorization": "invalid",
+        "delivery": "unproven",
+        "reason": "opening mismatch"
+      },
+      {
+        "case": "extra_top_level",
+        "exit": 1,
+        "authorization": "invalid",
+        "delivery": "unproven",
+        "reason": "unknown evidence format"
+      }
+    ],
+    "proof_cases_regenerated_on_linux_with_new_keys": {
+      "total": 10,
+      "passed": 10
+    },
+    "extensions": {
+      "windows_package": {
+        "E16": {
+          "contract_sha256": "ac05e995b92c0c2499558ebd209b9ba7b1d4d64386d0b9c4f2345b1200fd6679",
+          "requests": 110,
+          "answered": 64,
+          "refused": 46,
+          "equal_to_B2_AGG_GUARD": 110,
+          "correct_values": 110,
+          "boundary_cases": 16,
+          "boundary_as_expected": 16,
+          "boundary_allowed": 2
+        },
+        "E21": [
+          {
+            "trial": 1,
+            "view": "combined_scope",
+            "tp": 224,
+            "fp": 256,
+            "tn": 0,
+            "fn": 0,
+            "entries": 32,
+            "correct_region_labels": null
+          },
+          {
+            "trial": 1,
+            "view": "known_single_region_same_key",
+            "tp": 224,
+            "fp": 0,
+            "tn": 256,
+            "fn": 0,
+            "entries": 32,
+            "correct_region_labels": 32
+          },
+          {
+            "trial": 1,
+            "view": "known_single_region_fresh_key",
+            "tp": 224,
+            "fp": 256,
+            "tn": 0,
+            "fn": 0,
+            "entries": 32,
+            "correct_region_labels": 16
+          },
+          {
+            "trial": 2,
+            "view": "combined_scope",
+            "tp": 224,
+            "fp": 256,
+            "tn": 0,
+            "fn": 0,
+            "entries": 32,
+            "correct_region_labels": null
+          },
+          {
+            "trial": 2,
+            "view": "known_single_region_same_key",
+            "tp": 224,
+            "fp": 0,
+            "tn": 256,
+            "fn": 0,
+            "entries": 32,
+            "correct_region_labels": 32
+          },
+          {
+            "trial": 2,
+            "view": "known_single_region_fresh_key",
+            "tp": 224,
+            "fp": 256,
+            "tn": 0,
+            "fn": 0,
+            "entries": 32,
+            "correct_region_labels": 16
+          },
+          {
+            "trial": 3,
+            "view": "combined_scope",
+            "tp": 224,
+            "fp": 256,
+            "tn": 0,
+            "fn": 0,
+            "entries": 32,
+            "correct_region_labels": null
+          },
+          {
+            "trial": 3,
+            "view": "known_single_region_same_key",
+            "tp": 224,
+            "fp": 0,
+            "tn": 256,
+            "fn": 0,
+            "entries": 32,
+            "correct_region_labels": 32
+          },
+          {
+            "trial": 3,
+            "view": "known_single_region_fresh_key",
+            "tp": 224,
+            "fp": 256,
+            "tn": 0,
+            "fn": 0,
+            "entries": 32,
+            "correct_region_labels": 16
+          }
+        ]
+      },
+      "linux_rerun": {
+        "E16": {
+          "contract_sha256": "ac05e995b92c0c2499558ebd209b9ba7b1d4d64386d0b9c4f2345b1200fd6679",
+          "requests": 110,
+          "answered": 64,
+          "refused": 46,
+          "equal_to_B2_AGG_GUARD": 110,
+          "correct_values": 110,
+          "boundary_cases": 16,
+          "boundary_as_expected": 16,
+          "boundary_allowed": 2
+        },
+        "E21": [
+          {
+            "trial": 1,
+            "view": "combined_scope",
+            "tp": 224,
+            "fp": 256,
+            "tn": 0,
+            "fn": 0,
+            "entries": 32,
+            "correct_region_labels": null
+          },
+          {
+            "trial": 1,
+            "view": "known_single_region_same_key",
+            "tp": 224,
+            "fp": 0,
+            "tn": 256,
+            "fn": 0,
+            "entries": 32,
+            "correct_region_labels": 32
+          },
+          {
+            "trial": 1,
+            "view": "known_single_region_fresh_key",
+            "tp": 224,
+            "fp": 256,
+            "tn": 0,
+            "fn": 0,
+            "entries": 32,
+            "correct_region_labels": 16
+          },
+          {
+            "trial": 2,
+            "view": "combined_scope",
+            "tp": 224,
+            "fp": 256,
+            "tn": 0,
+            "fn": 0,
+            "entries": 32,
+            "correct_region_labels": null
+          },
+          {
+            "trial": 2,
+            "view": "known_single_region_same_key",
+            "tp": 224,
+            "fp": 0,
+            "tn": 256,
+            "fn": 0,
+            "entries": 32,
+            "correct_region_labels": 32
+          },
+          {
+            "trial": 2,
+            "view": "known_single_region_fresh_key",
+            "tp": 224,
+            "fp": 256,
+            "tn": 0,
+            "fn": 0,
+            "entries": 32,
+            "correct_region_labels": 16
+          },
+          {
+            "trial": 3,
+            "view": "combined_scope",
+            "tp": 224,
+            "fp": 256,
+            "tn": 0,
+            "fn": 0,
+            "entries": 32,
+            "correct_region_labels": null
+          },
+          {
+            "trial": 3,
+            "view": "known_single_region_same_key",
+            "tp": 224,
+            "fp": 0,
+            "tn": 256,
+            "fn": 0,
+            "entries": 32,
+            "correct_region_labels": 32
+          },
+          {
+            "trial": 3,
+            "view": "known_single_region_fresh_key",
+            "tp": 224,
+            "fp": 256,
+            "tn": 0,
+            "fn": 0,
+            "entries": 32,
+            "correct_region_labels": 16
+          }
+        ]
+      }
+    },
+    "baseline_runs_under_the_full_comparison": {
+      "20261206T180951Z-84a8e201": {
+        "evidence": "E16",
+        "registered": "20261205T112351Z-2f25c1ff",
+        "equal": true,
+        "values_compared": 197,
+        "difference_count": 0,
+        "only_in_rerun": [
+          "evaluator",
+          "json_contract_sha256"
+        ],
+        "ignored": {},
+        "stdout_sha256": "fd629d07205874ec55d41b5a2ea91742da62b57d6b9c8e3d65faca7e117ea51b"
+      },
+      "20261206T180953Z-849b9acf": {
+        "evidence": "E21 (equivalence and witness)",
+        "registered": "20261205T130946Z-087b3ff3",
+        "equal": true,
+        "values_compared": 31,
+        "difference_count": 0,
+        "only_in_rerun": [],
+        "ignored": {},
+        "stdout_sha256": "e5a815cd1b4f808432c455db96d6b41c24fd879b4f6e1665060012df5271727b"
+      },
+      "20261206T180955Z-fd490fe8": {
+        "evidence": "E21 (token arm)",
+        "registered": "20261205T130945Z-b874fae6",
+        "equal": true,
+        "values_compared": 403,
+        "difference_count": 0,
+        "only_in_rerun": [
+          "evaluator",
+          "json_contract_sha256"
+        ],
+        "ignored": {
+          "rows/*/evidence/detail/nonce (random nonce)": {
+            "count": 8,
+            "example": "rows/VSEC_LOG_VLM_TOK|S1_one_host/evidence/detail/nonce"
+          },
+          "rows/VSEC_LOG_VLM_TOK|*/evidence/detail/config_sha256 (derived from the random token key)": {
+            "count": 3,
+            "example": "rows/VSEC_LOG_VLM_TOK|S1_one_host/evidence/detail/config_sha256"
+          },
+          "rows/VSEC_LOG_VLM_TOK|*/evidence/detail/requester (derived from the random token key)": {
+            "count": 3,
+            "example": "rows/VSEC_LOG_VLM_TOK|S1_one_host/evidence/detail/requester"
+          },
+          "rows/VSEC_LOG_VLM_TOK|*/evidence/detail/slot (derived from the random token key)": {
+            "count": 3,
+            "example": "rows/VSEC_LOG_VLM_TOK|S1_one_host/evidence/detail/slot"
+          }
+        },
+        "stdout_sha256": "5cc5ab8fa2f46a4f9b48255c76000cd19e503df7e27f7cf5ddf5b4ebf6d77a41"
+      }
+    },
+    "limit_shown_by_cross_check": {
+      "case": "VSEC_LOG_VLM, S3: both role hosts collude and co-sign a request for an out-of-scope unit; nothing is released",
+      "standalone_verifier": {
+        "authorization": "verified",
+        "delivery": "unproven"
+      },
+      "standalone_exit": 0,
+      "in_repository_verifier_with_policy_replay": "both roles signed a decision that the pinned contract refuses",
+      "meaning": "The standalone verifier establishes co-signing and log inclusion, not that the decision was allowed. Its README says so; the field name 'authorization: verified' can be read as more."
+    }
+  },
+  "not_checked": [
+    "That the package was produced on a separate Windows machine by another party; the files say so and the hashes are consistent.",
+    "The Windows environment itself."
+  ]
+}

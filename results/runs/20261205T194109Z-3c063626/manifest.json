@@ -1,0 +1,80 @@
+{
+  "run_id": "20261205T194109Z-3c063626",
+  "runner_command": [
+    "python",
+    "-B",
+    "-m",
+    "experiments.vlm_gate.native_json",
+    "run",
+    "--out",
+    "results/runs"
+  ],
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2"
+  },
+  "checkout": {
+    "git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+    "git_status_porcelain": "",
+    "strategy": "Verified sparse checkout of the exact signed Git commit; required code and reference blobs checked against the Git tree."
+  },
+  "runner_provenance": {
+    "git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+    "git_dirty": false,
+    "source_sha256": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cosign.py": "cf9925ef4484cdf2cee5d24ea3d00b1867bd0c940dcfbabdb4a3b71290831707",
+      "differential.py": "1ea235fe7c703b44c3262c7096e70cda785355d4494ac9ac2bd694b9ed2eb2b2",
+      "native_json.py": "a340de9ec7fa0e13d15f6ad4ce7c0b8c05ff7c5661ff03a8492bb7c243841fb2",
+      "release_json.py": "f35f6c37127367159893b5ebc1980b98a5068fa8c66271480df32da223c52f63",
+      "run.py": "3e048d979ecb4c8d8003446c4f1130fe8bd0b46b431143b6776515efb6b16639",
+      "vlm_json.py": "21e4e4d200be8f7cdff93a8dda937dc706fbd1fdfc2900a55a5859da27c1bacc",
+      "vlm_subset.py": "dc1f84d4eb34132e2ad58fc9a25e3c1c48317282eb79202ef9bb2c71c50b9755"
+    }
+  },
+  "compare_tool_sha256": "e916c46a572c69ca2ea4ba3e6e34e3644bf6dbbdebc6313d066a5b646cb22bf6",
+  "references": [
+    {
+      "evidence": "E29",
+      "reference": "20261205T170710Z-47815e3d",
+      "command": [
+        "python",
+        "-B",
+        "tools/rerun_check.py",
+        "results/runs/20261205T170710Z-47815e3d",
+        "results/runs/20261205T194109Z-3c063626"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "registered": "20261205T170710Z-47815e3d",
+        "rerun": "20261205T194109Z-3c063626",
+        "rerun_environment": {
+          "platform": "Windows-11-10.0.26300-SP0",
+          "python": "3.12.16"
+        },
+        "rerun_git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+        "rerun_git_dirty": false,
+        "sections": {
+          "verify": {
+            "equal": true,
+            "differences": []
+          },
+          "equivalence": {
+            "equal": true,
+            "differences": []
+          }
+        },
+        "equal": true
+      },
+      "stdout_text": "{\r\n  \"registered\": \"20261205T170710Z-47815e3d\",\r\n  \"rerun\": \"20261205T194109Z-3c063626\",\r\n  \"rerun_environment\": {\r\n    \"platform\": \"Windows-11-10.0.26300-SP0\",\r\n    \"python\": \"3.12.16\"\r\n  },\r\n  \"rerun_git_commit\": \"af2387b0ac013db13eaa628dee8ec12bf4a240a5\",\r\n  \"rerun_git_dirty\": false,\r\n  \"sections\": {\r\n    \"verify\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    },\r\n    \"equivalence\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    }\r\n  },\r\n  \"equal\": true\r\n}\r\n",
+      "reference_stdout_sha256": "5a640b6ef2294907a3ef409faf41f78d938fd84b420929aaeb60e2a1cf5ee72f"
+    }
+  ],
+  "artifacts": {
+    "stdout.json": {
+      "bytes": 7112,
+      "sha256": "098c61ff9f26b9c3548415997413c50c2e8d0c75ec3cc799b86d37333ad5d156"
+    }
+  }
+}

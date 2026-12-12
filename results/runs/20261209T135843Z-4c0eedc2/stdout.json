@@ -1,0 +1,1937 @@
+{
+  "run_id": "20261209T135843Z-4c0eedc2",
+  "started_utc": "2026-12-09T13:58:43.533630+00:00",
+  "completed_utc": "2026-12-09T13:59:26.950127+00:00",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cryptography": "50.0.1"
+  },
+  "git_commit": "83951b9a54c79bbf05ede92c1c12c09e3b8ad86b",
+  "git_dirty": false,
+  "opentdf": {
+    "commit": "f7db1ccd9b45b118f72d8ab0cf2f71c478913eb8",
+    "platform_sha256": "599c342e2dccdd5210f6cbbdbb7269ecefd56dda709c354733de9e42d9ba3f27",
+    "otdfctl_sha256": "5c518901cbe67ebcaaf77dcefd3293e7598736045a3307d5cc3bcdd70d837d15"
+  },
+  "source_sha256": {
+    "experiments/k9b_opentdf/run.py": "7dbd266ead2021b2732eb816e701ef825ecec5798b8c6b0169ff8ec38bf6b2ad",
+    "experiments/k9b_opentdf/kas.py": "dd7fd67797afd05d88415cec52274d967222fcc2428905f93deb056cc751eafa",
+    "experiments/k9b_opentdf/idp.py": "628b2174112cb7a9deb50d9e4bb7dd01a25b224575c905703056ca3bd5a916e3",
+    "experiments/k9_vault/run.py": "f7e0774220731bcd82c708f39182a12613bde98c6af5281a9cb599acc21dd173",
+    "experiments/k9_vault/vsec_direct/broker.py": "0324529c28ea98671a4e28ea31fb603480e495a29bcd39ace9a0c1885af892a8",
+    "docs/K9B_OPENTDF_PROTOCOL.md": "d459286ed534597f054fc2c8a266787d57827b34b8b9a54c7e6a5863dcc6abf5"
+  },
+  "protocol": "docs/K9B_OPENTDF_PROTOCOL.md",
+  "deviations": [
+    "The command takes three optional arguments beyond the registered ones: --source (the OpenTDF checkout, to record its commit) and --db-host/--db-port (where PostgreSQL listens). They change no scenario.",
+    "I2 adds one case to the single omissions: both subject mappings kept and only the issuer client disabled, because the protocol's expectation for I2 names exactly that case.",
+    "I1 counts as 'platform setting' every leaf of the configuration file this run writes (logger excluded). Which of them equal OpenTDF's defaults was not determined, so that number is an upper bound; policy objects, identities, keys and components are counted exactly."
+  ],
+  "summary": {
+    "VSEC": {
+      "S1_decisions_as_rights": 18,
+      "S1_rows": 18,
+      "S1_values_correct": true,
+      "S1_sdk_agrees": true,
+      "S8_plaintext_in_service_response": 0,
+      "S8_releases": 6,
+      "S8_ciphertext_bytes_held_when_refused": 0,
+      "R1 a: Grok's key named, signed with another key": "refused",
+      "R1 b: Grok forwards to an unregistered recipient key": "not expressible",
+      "R2 exact replay": "refused",
+      "S4 GPT also has amount in scope": "released",
+      "I2 omitted nothing": {
+        "held": [],
+        "new": []
+      },
+      "I2 omitted scope of Grok": {
+        "held": [
+          "status",
+          "amount"
+        ],
+        "new": [
+          "status",
+          "amount"
+        ]
+      }
+    },
+    "OTDF_BEARER": {
+      "S1_decisions_as_rights": 18,
+      "S1_rows": 18,
+      "S1_values_correct": true,
+      "S1_sdk_agrees": true,
+      "S8_plaintext_in_service_response": 0,
+      "S8_releases": 6,
+      "S8_ciphertext_bytes_held_when_refused": 561,
+      "R1 a: Grok's token, own keys and destination": "released",
+      "R1 b: Grok forwards to an unregistered recipient key": "released",
+      "R2 exact replay": "released",
+      "S4 GPT also mapped to amount": "released",
+      "I2 omitted nothing": {
+        "held": [],
+        "new": []
+      },
+      "I2 omitted subject mapping Grok -> status": {
+        "held": [
+          "status"
+        ],
+        "new": []
+      },
+      "I2 omitted subject mapping Grok -> amount": {
+        "held": [
+          "amount"
+        ],
+        "new": []
+      },
+      "I2 omitted client Grok at the issuer": {
+        "held": [],
+        "new": []
+      },
+      "I2 omitted both subject mappings (only the issuer client disabled)": {
+        "held": [
+          "status",
+          "amount"
+        ],
+        "new": []
+      }
+    },
+    "OTDF_DPOP": {
+      "S1_decisions_as_rights": 18,
+      "S1_rows": 18,
+      "S1_values_correct": true,
+      "S1_sdk_agrees": true,
+      "S8_plaintext_in_service_response": 0,
+      "S8_releases": 6,
+      "S8_ciphertext_bytes_held_when_refused": 561,
+      "R1 a: Grok's token, own keys and destination": "refused",
+      "R1 b: Grok forwards to an unregistered recipient key": "released",
+      "R2 exact replay": "refused",
+      "S4 GPT also mapped to amount": "released",
+      "I2 omitted nothing": {
+        "held": [],
+        "new": []
+      },
+      "I2 omitted subject mapping Grok -> status": {
+        "held": [
+          "status"
+        ],
+        "new": []
+      },
+      "I2 omitted subject mapping Grok -> amount": {
+        "held": [
+          "amount"
+        ],
+        "new": []
+      },
+      "I2 omitted client Grok at the issuer": {
+        "held": [],
+        "new": []
+      },
+      "I2 omitted both subject mappings (only the issuer client disabled)": {
+        "held": [
+          "status",
+          "amount"
+        ],
+        "new": []
+      }
+    }
+  },
+  "setup": [
+    {
+      "arm": "VSEC",
+      "components": [
+        "VSEC broker (two role hosts in one process)"
+      ],
+      "items": [
+        {
+          "category": "identity",
+          "what": "connector registration GPT (signing key and destination)"
+        },
+        {
+          "category": "identity",
+          "what": "connector registration Claude (signing key and destination)"
+        },
+        {
+          "category": "identity",
+          "what": "connector registration Grok (signing key and destination)"
+        },
+        {
+          "category": "policy object",
+          "what": "scope GPT: status"
+        },
+        {
+          "category": "policy object",
+          "what": "scope Claude: amount"
+        },
+        {
+          "category": "policy object",
+          "what": "scope Grok: status, amount"
+        }
+      ],
+      "counts": {
+        "identity": 3,
+        "policy object": 3
+      }
+    },
+    {
+      "arm": "OTDF_BEARER",
+      "components": [
+        "OpenTDF platform",
+        "PostgreSQL",
+        "OIDC issuer"
+      ],
+      "items": [
+        {
+          "category": "identity",
+          "what": "client opentdf at the issuer"
+        },
+        {
+          "category": "identity",
+          "what": "client encryptor at the issuer"
+        },
+        {
+          "category": "identity",
+          "what": "client GPT at the issuer"
+        },
+        {
+          "category": "identity",
+          "what": "client Claude at the issuer"
+        },
+        {
+          "category": "identity",
+          "what": "client Grok at the issuer"
+        },
+        {
+          "category": "platform setting",
+          "what": "db.host"
+        },
+        {
+          "category": "platform setting",
+          "what": "db.port"
+        },
+        {
+          "category": "platform setting",
+          "what": "db.user"
+        },
+        {
+          "category": "platform setting",
+          "what": "db.password"
+        },
+        {
+          "category": "platform setting",
+          "what": "db.database"
+        },
+        {
+          "category": "platform setting",
+          "what": "services.kas.registered_kas_uri"
+        },
+        {
+          "category": "platform setting",
+          "what": "services.kas.keyring[0].kid"
+        },
+        {
+          "category": "platform setting",
+          "what": "services.kas.keyring[0].alg"
+        },
+        {
+          "category": "platform setting",
+          "what": "services.kas.keyring[1].kid"
+        },
+        {
+          "category": "platform setting",
+          "what": "services.kas.keyring[1].alg"
+        },
+        {
+          "category": "platform setting",
+          "what": "services.entityresolution.mode"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.public_hostname"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.port"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.tls.enabled"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.auth.enabled"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.auth.dpop.enforce"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.auth.audience"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.auth.issuer"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.auth.policy.client_id_claim"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.auth.policy.groups_claim"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.auth.policy.extension"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.cryptoProvider.type"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.cryptoProvider.standard.keys[0].kid"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.cryptoProvider.standard.keys[0].alg"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.cryptoProvider.standard.keys[0].private"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.cryptoProvider.standard.keys[0].cert"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.cryptoProvider.standard.keys[1].kid"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.cryptoProvider.standard.keys[1].alg"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.cryptoProvider.standard.keys[1].private"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.cryptoProvider.standard.keys[1].cert"
+        },
+        {
+          "category": "key",
+          "what": "KAS RSA key r1"
+        },
+        {
+          "category": "key",
+          "what": "KAS EC key e1"
+        },
+        {
+          "category": "policy object",
+          "what": "namespace vsec.test"
+        },
+        {
+          "category": "policy object",
+          "what": "attribute field (ANY_OF)"
+        },
+        {
+          "category": "policy object",
+          "what": "attribute value status"
+        },
+        {
+          "category": "policy object",
+          "what": "attribute value amount"
+        },
+        {
+          "category": "policy object",
+          "what": "attribute value iban"
+        },
+        {
+          "category": "policy object",
+          "what": "subject condition set azp = GPT"
+        },
+        {
+          "category": "policy object",
+          "what": "subject condition set azp = Claude"
+        },
+        {
+          "category": "policy object",
+          "what": "subject condition set azp = Grok"
+        },
+        {
+          "category": "policy object",
+          "what": "subject mapping GPT -> status"
+        },
+        {
+          "category": "policy object",
+          "what": "subject mapping Claude -> amount"
+        },
+        {
+          "category": "policy object",
+          "what": "subject mapping Grok -> status"
+        },
+        {
+          "category": "policy object",
+          "what": "subject mapping Grok -> amount"
+        }
+      ],
+      "counts": {
+        "identity": 5,
+        "key": 2,
+        "platform setting": 30,
+        "policy object": 12
+      },
+      "setup_seconds": 5.7
+    },
+    {
+      "arm": "OTDF_DPOP",
+      "components": [
+        "OpenTDF platform",
+        "PostgreSQL",
+        "OIDC issuer"
+      ],
+      "items": [
+        {
+          "category": "identity",
+          "what": "client opentdf at the issuer"
+        },
+        {
+          "category": "identity",
+          "what": "client encryptor at the issuer"
+        },
+        {
+          "category": "identity",
+          "what": "client GPT at the issuer"
+        },
+        {
+          "category": "identity",
+          "what": "client Claude at the issuer"
+        },
+        {
+          "category": "identity",
+          "what": "client Grok at the issuer"
+        },
+        {
+          "category": "platform setting",
+          "what": "db.host"
+        },
+        {
+          "category": "platform setting",
+          "what": "db.port"
+        },
+        {
+          "category": "platform setting",
+          "what": "db.user"
+        },
+        {
+          "category": "platform setting",
+          "what": "db.password"
+        },
+        {
+          "category": "platform setting",
+          "what": "db.database"
+        },
+        {
+          "category": "platform setting",
+          "what": "services.kas.registered_kas_uri"
+        },
+        {
+          "category": "platform setting",
+          "what": "services.kas.keyring[0].kid"
+        },
+        {
+          "category": "platform setting",
+          "what": "services.kas.keyring[0].alg"
+        },
+        {
+          "category": "platform setting",
+          "what": "services.kas.keyring[1].kid"
+        },
+        {
+          "category": "platform setting",
+          "what": "services.kas.keyring[1].alg"
+        },
+        {
+          "category": "platform setting",
+          "what": "services.entityresolution.mode"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.public_hostname"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.port"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.tls.enabled"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.auth.enabled"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.auth.dpop.enforce"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.auth.audience"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.auth.issuer"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.auth.policy.client_id_claim"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.auth.policy.groups_claim"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.auth.policy.extension"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.cryptoProvider.type"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.cryptoProvider.standard.keys[0].kid"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.cryptoProvider.standard.keys[0].alg"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.cryptoProvider.standard.keys[0].private"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.cryptoProvider.standard.keys[0].cert"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.cryptoProvider.standard.keys[1].kid"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.cryptoProvider.standard.keys[1].alg"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.cryptoProvider.standard.keys[1].private"
+        },
+        {
+          "category": "platform setting",
+          "what": "server.cryptoProvider.standard.keys[1].cert"
+        },
+        {
+          "category": "key",
+          "what": "KAS RSA key r1"
+        },
+        {
+          "category": "key",
+          "what": "KAS EC key e1"
+        },
+        {
+          "category": "policy object",
+          "what": "namespace vsec.test"
+        },
+        {
+          "category": "policy object",
+          "what": "attribute field (ANY_OF)"
+        },
+        {
+          "category": "policy object",
+          "what": "attribute value status"
+        },
+        {
+          "category": "policy object",
+          "what": "attribute value amount"
+        },
+        {
+          "category": "policy object",
+          "what": "attribute value iban"
+        },
+        {
+          "category": "policy object",
+          "what": "subject condition set azp = GPT"
+        },
+        {
+          "category": "policy object",
+          "what": "subject condition set azp = Claude"
+        },
+        {
+          "category": "policy object",
+          "what": "subject condition set azp = Grok"
+        },
+        {
+          "category": "policy object",
+          "what": "subject mapping GPT -> status"
+        },
+        {
+          "category": "policy object",
+          "what": "subject mapping Claude -> amount"
+        },
+        {
+          "category": "policy object",
+          "what": "subject mapping Grok -> status"
+        },
+        {
+          "category": "policy object",
+          "what": "subject mapping Grok -> amount"
+        }
+      ],
+      "counts": {
+        "identity": 5,
+        "key": 2,
+        "platform setting": 30,
+        "policy object": 12
+      },
+      "setup_seconds": 5.78
+    }
+  ],
+  "expectations_from_the_protocol": {
+    "S1 all three arms give the same 18 decisions": true,
+    "R1a OTDF_BEARER releases to whoever holds the token": true,
+    "R1a OTDF_DPOP refuses": true,
+    "R1a VSEC refuses": true,
+    "R1b both OpenTDF arms release to the third party's key": true,
+    "R1b not expressible in VSEC": true,
+    "R2 OTDF_BEARER serves the replay": true,
+    "R2 VSEC refuses the replay": true,
+    "S4 leaks in every arm": true,
+    "S8 no plaintext in the service response in any arm": true,
+    "S8 refused OpenTDF clients already hold ciphertext, VSEC clients none": true,
+    "I1 OpenTDF needs more configuration items and components than VSEC": true,
+    "I2 removing both mappings closes Grok at the next rewrap, also for a held token": true,
+    "I2 only disabling the issuer client leaves a held token working": true,
+    "I2 omitting one of Grok's two mappings leaves that field open": true
+  },
+  "expectations_met": 15,
+  "expectations_total": 15,
+  "rows": [
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "client": "GPT",
+      "field": "status",
+      "phase": "before",
+      "allowed": true,
+      "result": "released",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": null,
+      "shares": 2
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "client": "GPT",
+      "field": "amount",
+      "phase": "before",
+      "allowed": false,
+      "result": "refused",
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": 0,
+      "shares": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "client": "GPT",
+      "field": "iban",
+      "phase": "before",
+      "allowed": false,
+      "result": "refused",
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": 0,
+      "shares": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "client": "Claude",
+      "field": "status",
+      "phase": "before",
+      "allowed": false,
+      "result": "refused",
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": 0,
+      "shares": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "client": "Claude",
+      "field": "amount",
+      "phase": "before",
+      "allowed": true,
+      "result": "released",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": null,
+      "shares": 2
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "client": "Claude",
+      "field": "iban",
+      "phase": "before",
+      "allowed": false,
+      "result": "refused",
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": 0,
+      "shares": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "client": "Grok",
+      "field": "status",
+      "phase": "before",
+      "allowed": true,
+      "result": "released",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": null,
+      "shares": 2
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "client": "Grok",
+      "field": "amount",
+      "phase": "before",
+      "allowed": true,
+      "result": "released",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": null,
+      "shares": 2
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "client": "Grok",
+      "field": "iban",
+      "phase": "before",
+      "allowed": false,
+      "result": "refused",
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": 0,
+      "shares": 0
+    },
+    {
+      "scenario": "R1",
+      "arm": "VSEC",
+      "case": "a: Grok's key named, signed with another key",
+      "result": "refused"
+    },
+    {
+      "scenario": "R1",
+      "arm": "VSEC",
+      "case": "b: Grok forwards to an unregistered recipient key",
+      "result": "not expressible",
+      "detail": "the request has no destination field; the broker wraps to the destination registered for the connector"
+    },
+    {
+      "scenario": "R2",
+      "arm": "VSEC",
+      "case": "exact replay",
+      "first": "released",
+      "result": "refused"
+    },
+    {
+      "scenario": "S4",
+      "arm": "VSEC",
+      "case": "GPT also has amount in scope",
+      "result": "released"
+    },
+    {
+      "scenario": "I2",
+      "arm": "VSEC",
+      "omitted": "nothing",
+      "sites": 1,
+      "opened_with_held_token": [],
+      "opened_with_new_token": [],
+      "note": "VSEC has no bearer token; 'held' is a new request signed with the same connector key"
+    },
+    {
+      "scenario": "I2",
+      "arm": "VSEC",
+      "omitted": "scope of Grok",
+      "sites": 1,
+      "opened_with_held_token": [
+        "status",
+        "amount"
+      ],
+      "opened_with_new_token": [
+        "status",
+        "amount"
+      ],
+      "note": "VSEC has no bearer token; 'held' is a new request signed with the same connector key"
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "client": "GPT",
+      "field": "status",
+      "phase": "after revoking Grok",
+      "allowed": true,
+      "result": "released",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": null
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "client": "GPT",
+      "field": "amount",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "refused",
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "client": "GPT",
+      "field": "iban",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "refused",
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "client": "Claude",
+      "field": "status",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "refused",
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "client": "Claude",
+      "field": "amount",
+      "phase": "after revoking Grok",
+      "allowed": true,
+      "result": "released",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": null
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "client": "Claude",
+      "field": "iban",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "refused",
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "client": "Grok",
+      "field": "status",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "refused",
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "client": "Grok",
+      "field": "amount",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "refused",
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "client": "Grok",
+      "field": "iban",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "refused",
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_BEARER",
+      "client": "GPT",
+      "field": "status",
+      "phase": "before",
+      "allowed": true,
+      "sdk_value_ok": true,
+      "result": "released",
+      "detail": "permit",
+      "opened_by": "GPT",
+      "value": "SETTLED",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 505,
+      "ciphertext_bytes_held": 35,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAiY0pEMkd2cXdneEQ2MWRyMyJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MDE5NS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQ3MTQ1IiwgInN1YiI6ICJHUFQiLCAiYXpwIjogIkdQVCIsICJjbGllbnRfaWQiOiAiR1BUIiwgImlhdCI6IDE3OTY4MjQ3MzEsICJleHAiOiAxNzk2ODI1MDMxLCAianRpIjogImRhYTJhZTA1MWI4NTQ1OThhZWYxNjcxZmEyNTBkNTU1IiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX19.RKdpcPaDCvB5ELpp2dEiOlbe6_cc2TjY68YlOKmbAAMJn6KRcWDsfKtkW-oM3QtX0HSgr5xhYXeuRgYOWXcnjXCfC-1YweIOmhPOgJTNOW1SmlhC1NRnDwmb0QUO2hvCaKdWWwo-xyiWnzVze6XLi6mj_t_9CuKYsTskSS11sxW_f84RqYaOa7IE5lBlnBWim5U6ECe8SpLBI3jApIJY4vgbMQCLlBjNovblvn00Zp53N3JzzVfjHwfBMyppbccuPTwpXWfmTVj616vjJLK1DhpzEoJdVANXAm82Z6H21A3Ug9f7UY9maRkawVtQFwdla3yKU1ZRGGVp5EZPxt8I2g"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUFqbnY5QjRFdmVqdHVudXl2b2FKa1xcbnJGcUtQc2toV2crbXNTaGc0VHBlaGQwK1VNUUdwZmFVVG1iNG52RWFveU5DdGNJT09FRlV4Zm1sMXJlUmthOU9cXG5Pci9BeXZ1SFVMY0diVzdTOFpjaVJOMWR6N3JUL3BLNUhHR29vV1BaZCtUUnNMdmNMMWVvM3FNUnlxYWFJMWg2XFxubG5oSzRXK3h3d0YvQXErWVh5Z0hTMDRibjd1c1h3UTgxN3BmVGZsVUZtcmtmSE9jdDJRc21ZazJqR1lGWGl1bVxcbllwb2lEbXNwOHZXOCtLbEpEa3VMM3RGWnZaUmJSMlpSS1ZvcUxRMWY0QmxRSVNRNHQ2WlRlazltd0xsYnZuYk5cXG5sUk1qdEtId05QK3JZSURGdjBpbnFBcTdFVjQ0RGREa20yeU9TWjJPY1B4T3RZQ1VGM2JKT1ZZVVNuRHc0d0lUXFxualFJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWVRreU9UQmpOakF0WmpOa09DMHhNV1l4TFRnM05ETXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOXpkR0YwZFhNaUxDSmthWE53YkdGNVRtRnRaU0k2SWlJc0ltbHpSR1ZtWVhWc2RDSTZabUZzYzJVc0luQjFZa3RsZVNJNklpSXNJbXRoYzFWU1RDSTZJaUo5WFN3aVpHbHpjMlZ0SWpwYlhYMTlcIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDcxNDUva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiZU1heUpZRFBLSWxiRHJ0ZzVkMFhFUEgyc3NvcHZWWkpiVytncDBQVjJndU1mb2k4Ny9ZNUduK0xneVk4TVRZOFYzVyt1dEt5VUZ0U1NsZmVIbWQ1bGovMnB6MGN0QUJXVEliaVBZSVZ4NFcvZVRSUEFwdGJDYnliNnNha2hXOG8yTGIrREk4S1lNMTNoLzJuK2VtTG5SR1M2dUJuR281RjRNaWFzVWRkUDhNZzFGaUQyUE16bW1Pb0NNTnl0YmRQREkwUzFXcytXczlsNFdKT2UzMGF6V3BZaVhXRzNHcDFMMVZmclZGdnZLb3hRK1BOOFRNQTJSQmpha0RORTNYWkhzeUFOZ0s2Q2pDUzhiMVJ1SGdXdDQ4b1R6K0Y3U2dIREQ5T1VLMlJIMzFhVFJMb01tSllmNnhFazZRM2dXckJSNm43eDNYcGlzdTRnZmx6Z2lsLzRRPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIk5UWmhZV1JtWVRFMllXSXdOelkyT1RaaU5UWTNZVEV3TUdRNFpEVXhPV0ptTXpBME56VmhZelV3TXpOak4yTTVObVkxTlRJeVlXRTROV016TURjNU5nPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3MzEsImV4cCI6MTc5NjgyNDc5MX0.-q89rognPFinAMgW7t48x-PD68PPswWCewl8giy954GmnAXYiKoNPpm2PWKAtMkG2qsiaiUoMnuCAiOgdTUnSQ\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"permit\", \"kasWrappedKey\":\"bG9Nmfwo7xDmWa17DMTLd6sZ5my3lBqsh0THPVbzYt5A7bx7G00OoiDlonjVOPXLrnAlJMArSdakhCfhFyxgjwhQ1FNIzSVFsYXj0rjZNHQkeLxKw2f2GRf1DOAqh14+9vqbST+ewOy0b2TjjG/HeqFk2gguDEcXzR4yju9WMOSkml5BBPDUVcW+x0I2vOhgmq7WyY+J1K54iOKnMs9Yp3iqSNkyDVrAkB/u7QGfIm3Zde5EWQcUClRXy1YlmTf+qkmnyr12b74CganJB4N+uTi1ZprdJEYChoNtvueNOxc2mQyG6SaXZPEQ4wpyRr5yWI2ZZ9huT2SNzGhlNICImg==\"}]}]}"
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_BEARER",
+      "client": "GPT",
+      "field": "amount",
+      "phase": "before",
+      "allowed": false,
+      "sdk_value_ok": null,
+      "result": "refused",
+      "detail": "fail: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 236,
+      "ciphertext_bytes_held": 38,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAiY0pEMkd2cXdneEQ2MWRyMyJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MDE5NS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQ3MTQ1IiwgInN1YiI6ICJHUFQiLCAiYXpwIjogIkdQVCIsICJjbGllbnRfaWQiOiAiR1BUIiwgImlhdCI6IDE3OTY4MjQ3MzIsICJleHAiOiAxNzk2ODI1MDMyLCAianRpIjogIjRlNzIzNDY4MzA5YTRhOGFiZDY4MWJhZTZlNTY0YmE1IiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX19.K9u1BW7OPVyY_-qnSfypd1WU03Ml8Jvf9Ju0-UCZ53GlP7Usi9_9MMnF71pPl8PE6174RFz9gKgEz5JJHje6CFJg-z8_CNqNXtcfuSU9pHNlNnleJd9jg4dG0w7Z-05zL-Nc7uUmKy6D4VKoHFo6ZLigtzRISKZeXIFKY5_OEi3GzB9FG7f9OMN2kh4Zu7DTT0kUjZNhhVMl0ntB7KbuAUE68-PbmY7c9olAqENkr8VWIHsDjZy1dJsmvV4i_leXC-k6l4Eq3C3xymcU2IUrcUYbqYa15EVZ7jyGABcrXJBjSM3qFGX6-ml2ppACRNIE-h0-dQgERNNyc7JBOA49ew"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUExdDUyTk4vRDY1WHFJUVRvVDkrelxcbmtnVVBhSlpEcnltTmVlMEE5aXZEWnFCbWh6RkQwZ0x1QmxWMWkwMmVBdDJtWnM4UTluT29IQ1p0NkF2ckFrL3lcXG5sbVNmQ0I4UlQrczdEdkR0Wm9DQ2h0eks3VHFnS2JaSXRsMFFLTGpYMUoxYURpckZNcjB0ZXRlQVdpZlRYeVVZXFxuUmxoUnVDejNEVGFWUStRSlUxS1Z4ZXlBNVlVMU9sdnRGOUEzMk1FMmdKb1VPZi94WG81aVlSbjBBTWI0M3dkUlxcbjJXMi9NV21HRXpseEJCeWpzbVppeHd0QXNSVGs1emRSUmI3b1VEaVd5SW4xNEFhcEF5ZW5zZ0VNekd3aElxNEhcXG5kWTN2Tm1XR2NQVEduYnRncFIxL2FtUkFpL0VHSVQ2WWV3SURLMGtZS1NETEpOV2t0QVBYMTdSV3dvaG5MSytwXFxuNHdJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWVRrMllUSTFZV0l0WmpOa09DMHhNV1l4TFRsaU5tTXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOWhiVzkxYm5RaUxDSmthWE53YkdGNVRtRnRaU0k2SWlJc0ltbHpSR1ZtWVhWc2RDSTZabUZzYzJVc0luQjFZa3RsZVNJNklpSXNJbXRoYzFWU1RDSTZJaUo5WFN3aVpHbHpjMlZ0SWpwYlhYMTlcIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDcxNDUva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiWU5SLzMvOVdLdElsS3RGZEJqcm1FdkJIeUJHVTJoN1dlOHIvUjJmM2hQeVpQRkVBRTZ6Y2o1TisxZHZtQVZYYnRlTWRsTmJ3NWR0U28xcjR4MlppU094WkdjUnErSXhxQlZxdTJ5b3JpbU5PdXhWMEd5eSttc3BHMVc0SEhxSU1KaUp0WVNZWFE1UmhTU1JjeXd2Um9LbFlmQXFMNWNqUFBWZWhKNWR0bUgrMkd4SmxrcmlFVEYyRk9nNmlGc3o1RURZOGFuK0FlNXdwUkREZDExbVhXTGZBZW55VWZPV1lHSmZXS2pQUnQ3QU00ZFozQlcvQnpPaW9vVlRxcWUxNm1BWnNuTFhPZlpqYVYwblRmeXRJcVRFdk9wbUpzQ3ZodmtTQlFSSk1XTmZiNkdoUlE2bzlCb3lNQTVzM3lZT2s1N3hUQ1hsSllmdXlIV0hCV0NETW13PT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIk56TmxNVE0wWVdGbE5qbGtaVFF5WXpkallqWmpOemc0WkRZNE5qbGhZMlUxTW1Rd1pUYzBZemhtTTJKa016YzBZbVExTlRWbFpqSm1NR05oT1dJNU1BPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3MzIsImV4cCI6MTc5NjgyNDc5Mn0.VNSaFdbpefzsNnLzyxzFVqd_e_Q35DKLYeVtsyXP_kSeSa1PW3qWYKgoujpdkEuQ3gYe2knxRavtc1FoO3nuGw\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"fail\", \"error\":\"permission_denied: request error\\nrpc error: code = PermissionDenied desc = forbidden\"}]}]}"
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_BEARER",
+      "client": "GPT",
+      "field": "iban",
+      "phase": "before",
+      "allowed": false,
+      "sdk_value_ok": null,
+      "result": "refused",
+      "detail": "fail: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 236,
+      "ciphertext_bytes_held": 57,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAiY0pEMkd2cXdneEQ2MWRyMyJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MDE5NS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQ3MTQ1IiwgInN1YiI6ICJHUFQiLCAiYXpwIjogIkdQVCIsICJjbGllbnRfaWQiOiAiR1BUIiwgImlhdCI6IDE3OTY4MjQ3MzIsICJleHAiOiAxNzk2ODI1MDMyLCAianRpIjogImI3YzMxN2Q3NmFmMjQxOTZhODY2YmQ3OGM0NDQzZjFkIiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX19.HmPezjliQglYdltHtf5AO7FAya_185jsHeQmUegSouUapj5k8ooNyk03tevyOJDmwq8yas2zKYva3P4ZprIGHo8G-3FIEhbak1c5f_2AvAN02_JYpO3ptU_uAM5apa6Y0dCaWGR16luF7T_ws127dBMdvTjoYw_FKWW0m5evsfpWmqb8TPvVd4iWLRWpY7Evh9qtVvtLncyKpBkwIcNtgsZrpS9UbO0fHDG3PtPOICR2-HuHK0niGX5w7_CdBmKMTohfaJuSgf6tMLpk-x_G2g8dIrECvIr7Vax0tDhlsYinoli1So4_6hi10tfW9pM6pctyBTKU1NFA0QuC-2medQ"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF6MGQvb3plTm9raU9NVmRRRkkwYlxcbmRsSnZyRkZrNVBjNTFKeHJ1TUJlT245VE1NRlpuQ2lIU3BxNkJhbDZCTmUrQjNsZ1lZelg1SzFFdHZKOVVzZGRcXG5BbzFBVWFtRU1rSlA1MWlRM3hnY3VFVkZubFNDYysrSjBtMjk2UGI0dFBnVSsxcHBuNk1Qc3BzTk0rUkZCTHZQXFxuMVVldGxkZm5ydTg1OC9EdjFpWVdzVDlDckZZZkZ1empOcDNsTFVINUQ2dlBud3FnTkkvRCtuUmpkQ09zMUtaMFxcbmZuOGt2ZWRUTlRNaFQ4ZGx3eFluYlM2ck8yUTZiVWxIOWZ5ejJFTStlZEVycEdkcFVQUjMwQThqdTRhRHg1SlVcXG50MFlmWHBsT3BsazV2SmxjR1JTN0hDemp4eTd1eFp1cmVjeHoxU2hOQmtNc1JkQmJtSmZSanVLRUVnSXhYK3pnXFxuY1FJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWVRsaE0yVXhOVFl0WmpOa09DMHhNV1l4TFdFM05UUXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOXBZbUZ1SWl3aVpHbHpjR3hoZVU1aGJXVWlPaUlpTENKcGMwUmxabUYxYkhRaU9tWmhiSE5sTENKd2RXSkxaWGtpT2lJaUxDSnJZWE5WVWt3aU9pSWlmVjBzSW1ScGMzTmxiU0k2VzExOWZRPT1cIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDcxNDUva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiRHlaWDJxMjFtYnhubWRsaFlaOG5YUkFnbkVPZGxFRXl0NXBkWVh5WTZGQ3ZnVVpLTXFQUGU4VU9TTlRPS1hzTjZ6bnZHL0VURnpRdjNMTFlOWVRlQ2owZWp0TTdxTXQraDdKbzVVSVczOGQycWs3T21VRWtPUlMzQURJNTV5cjVlUFhPdGk0NCtFakNMS2t6N1VCY1VhV1M3akRJR0VaSkEwOXg3UUFsU0NlRy9oNHJoeWVUc3JlVmZEY3Z0RWJCRUlWYnNWSTZOR3E5T1FjNlBsaXZMUnVreHF3N2hhMnNoZUFXWEo3ZmxxRlVRb3lTbjRQT1c3b0RuNWZUUzIzaG4rRzlxcXIrNlM1emlJOGpmbzIzNkRvR2gxeHQyT0FlaXRMTkJsUE8vUFNwdnJrbHkxamhieWltOGNFYzlMd0xkalpiT1VDY01Za3kyajBlWjlNSXBBPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIlkySmlNV000TlRnMlpUTTVZVGxpWVRCbE9ERTJNbU15TURRNVlXUTNNMlprTmpkbU1qazRORFl6TW1OaVlXUmtNbVV4TlRBeU9EZ3pObUkxWkRVNU1BPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3MzIsImV4cCI6MTc5NjgyNDc5Mn0.AEeaCz5ehlI0qtxL27QSVVzXVmV32nBmTfdxQy_Qj8es_3IRBJ3t-ow4qUgpP7EeDMAmAGkpkId52OffIYrR7A\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"fail\", \"error\":\"permission_denied: request error\\nrpc error: code = PermissionDenied desc = forbidden\"}]}]}"
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_BEARER",
+      "client": "Claude",
+      "field": "status",
+      "phase": "before",
+      "allowed": false,
+      "sdk_value_ok": null,
+      "result": "refused",
+      "detail": "fail: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 236,
+      "ciphertext_bytes_held": 35,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAiY0pEMkd2cXdneEQ2MWRyMyJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MDE5NS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQ3MTQ1IiwgInN1YiI6ICJDbGF1ZGUiLCAiYXpwIjogIkNsYXVkZSIsICJjbGllbnRfaWQiOiAiQ2xhdWRlIiwgImlhdCI6IDE3OTY4MjQ3MzMsICJleHAiOiAxNzk2ODI1MDMzLCAianRpIjogIjkxYTI4Y2QwYWNkYjQ4NWRhOTgzOTU2NzJlNzdhOTBkIiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX19.T6PuGEdgBseKXt6HY_PB-p06YDMJQnFspU5aYroMxjpZ_9m1XNc5GNa87jewVg_lbl-Dzxy7RIrhSwQEsDywJmtv74knKeMy4pYCokOBME8shA0YxdNLYHwtfAcos1XSe_9jKB-pTjGVRU9vZv4ON1fy3COFRVh336AppsJOBwxhS3xEcmqT2sHvlvpdKOhHFnhLzDOZ-pFwmAJySZvhjsLz7EhF61bp5e1lpPlOxa-7LlPY1GQcap1RfOSi8jxlSR3wn120CISL91Fp3uByhcWfYlNttB0DL0lIBznqjdoU5ZkooSYn9R3er6xG4i9cAxyk_1-0cctEwpnmAMUZDg"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF4ZnpZN1R2OUthWGtuYlpTZG5FSlxcblAyMk92cXNoQmhZZGcrQk9YMVpETkdrSjlvZTh4S21MUEVHZEpjb214VDNEczlLeHN4UUpNd3pJWUVlSnRmWStcXG5EZHkzcGVKdE9OTTEwaDFUWGlQaUNMWTVhUHVhRUdWV2pKelIvaThjRW9YbnZvME5EYnhWMjBMSDE1UE5ZSWFFXFxuUEQ0ZDJRSkJvTWJCQi92TFRRYTZBOFNCdzBLWHpSS21BSExvOW15Y3J6QzA3WVVJaVZVLy9zVC8zbUNIUVdFbVxcbjNiMG5JZWl1bTZxeGVmWm01Y2NXUVJJZ2RaNW42VlBhN3BsVUhxZnQxL2dXVkQ2UDlTUHpGUFhHZEVtNkI2aGNcXG5MdE1JN3k2cEFOZ1ZaR1AvaUQxZHBLdzVna2lsMlI4bEo1Ti9ZMDZ6dGo4V1BWaEVkRVNsbmRiNlBzamJSRHdnXFxuWFFJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWVRreU9UQmpOakF0WmpOa09DMHhNV1l4TFRnM05ETXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOXpkR0YwZFhNaUxDSmthWE53YkdGNVRtRnRaU0k2SWlJc0ltbHpSR1ZtWVhWc2RDSTZabUZzYzJVc0luQjFZa3RsZVNJNklpSXNJbXRoYzFWU1RDSTZJaUo5WFN3aVpHbHpjMlZ0SWpwYlhYMTlcIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDcxNDUva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiZU1heUpZRFBLSWxiRHJ0ZzVkMFhFUEgyc3NvcHZWWkpiVytncDBQVjJndU1mb2k4Ny9ZNUduK0xneVk4TVRZOFYzVyt1dEt5VUZ0U1NsZmVIbWQ1bGovMnB6MGN0QUJXVEliaVBZSVZ4NFcvZVRSUEFwdGJDYnliNnNha2hXOG8yTGIrREk4S1lNMTNoLzJuK2VtTG5SR1M2dUJuR281RjRNaWFzVWRkUDhNZzFGaUQyUE16bW1Pb0NNTnl0YmRQREkwUzFXcytXczlsNFdKT2UzMGF6V3BZaVhXRzNHcDFMMVZmclZGdnZLb3hRK1BOOFRNQTJSQmpha0RORTNYWkhzeUFOZ0s2Q2pDUzhiMVJ1SGdXdDQ4b1R6K0Y3U2dIREQ5T1VLMlJIMzFhVFJMb01tSllmNnhFazZRM2dXckJSNm43eDNYcGlzdTRnZmx6Z2lsLzRRPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIk5UWmhZV1JtWVRFMllXSXdOelkyT1RaaU5UWTNZVEV3TUdRNFpEVXhPV0ptTXpBME56VmhZelV3TXpOak4yTTVObVkxTlRJeVlXRTROV016TURjNU5nPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3MzMsImV4cCI6MTc5NjgyNDc5M30.GxQ3BMYOFMqzcJgCoLk6If4oMHDxpbX7CgUtU1u9qIZ4LEMcsf4rnhUhVVY0H9fXFT2wYFqzsVQMifrp0fnJEw\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"fail\", \"error\":\"permission_denied: request error\\nrpc error: code = PermissionDenied desc = forbidden\"}]}]}"
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_BEARER",
+      "client": "Claude",
+      "field": "amount",
+      "phase": "before",
+      "allowed": true,
+      "sdk_value_ok": true,
+      "result": "released",
+      "detail": "permit",
+      "opened_by": "Claude",
+      "value": "EUR 427.74",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 505,
+      "ciphertext_bytes_held": 38,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAiY0pEMkd2cXdneEQ2MWRyMyJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MDE5NS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQ3MTQ1IiwgInN1YiI6ICJDbGF1ZGUiLCAiYXpwIjogIkNsYXVkZSIsICJjbGllbnRfaWQiOiAiQ2xhdWRlIiwgImlhdCI6IDE3OTY4MjQ3MzMsICJleHAiOiAxNzk2ODI1MDMzLCAianRpIjogIjg2ODhlMmI4N2E1MTQwMTJiZTI4NzIwNzRjYzA2ZjdkIiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX19.U2-8ZYYOsBXzaYNnFlfmDb0bEs5vxwbcrwUr5FN5jrDkvgoIejSaCkcA1oqTgtSSDeYPgVH07DjxL9GVa76oi3P0bOiA9vGTvGfOkZek4anfymNFGDJIbIG30CaLRQPMVCalYmz0QaAiMjF9g9i8mZQh4DzUAT6itFEZviq_RPe6PU8KadjnSXVKBEI1cVGlXKDxbik6GZRSQCpqX-qcPl8G1of9zs1YpEm8oIBYFbMoeUWu9SUxnMkFBc8HotQ7LkJ0W57AuTOGSAQqb7cYMfihukCl_HVpvQhnMRQg-SVH9XtMJJfnHCGMtd8WRMYWwTORWxXULaz2UOeXk3VgGw"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUFxQVlnQzN3cVhPZjlxNEpIOGc2aFxcbkRzZ0x2OXpsZlhndjNBTi83SWxiYXUwRldaSUJJTUZ2aVRxQzBxTmJWTGNaSy85TXQ2N0tERmVZeDRZdVpQZVBcXG5WdnVUdDYrUVp5eUJDRS9xT2ljTFJQd1c2WkdISzZqaGp0b1d3UzZ0OFRpaUtOYVJzcTZOaHJjNFoweGllZ1VyXFxudzErTDZIN2Vua3NJWmF5ZE9TMTdMUStpR1BQMWw4YUdib0dxNTBnYlZWRytkN0JMQy83bXljSnNLSURQSE5FWVxcbnkrdnNxMUhWUVJlOXZ3MzVzcVhldmY5ZzB3cXpBOXdoMHVnU0luMWNrZGJWeW52ZUtQUUh0ZVJtc1pFc0xENklcXG5xTk1nM0p0bGE2MlcwcHg3M0cwZExCZ3oxUkJPbU5ub0dlMTB6TEkxeC9Pd2hBQ1hGQUNzRStVWm14N2k5ZCt0XFxuQlFJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWVRrMllUSTFZV0l0WmpOa09DMHhNV1l4TFRsaU5tTXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOWhiVzkxYm5RaUxDSmthWE53YkdGNVRtRnRaU0k2SWlJc0ltbHpSR1ZtWVhWc2RDSTZabUZzYzJVc0luQjFZa3RsZVNJNklpSXNJbXRoYzFWU1RDSTZJaUo5WFN3aVpHbHpjMlZ0SWpwYlhYMTlcIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDcxNDUva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiWU5SLzMvOVdLdElsS3RGZEJqcm1FdkJIeUJHVTJoN1dlOHIvUjJmM2hQeVpQRkVBRTZ6Y2o1TisxZHZtQVZYYnRlTWRsTmJ3NWR0U28xcjR4MlppU094WkdjUnErSXhxQlZxdTJ5b3JpbU5PdXhWMEd5eSttc3BHMVc0SEhxSU1KaUp0WVNZWFE1UmhTU1JjeXd2Um9LbFlmQXFMNWNqUFBWZWhKNWR0bUgrMkd4SmxrcmlFVEYyRk9nNmlGc3o1RURZOGFuK0FlNXdwUkREZDExbVhXTGZBZW55VWZPV1lHSmZXS2pQUnQ3QU00ZFozQlcvQnpPaW9vVlRxcWUxNm1BWnNuTFhPZlpqYVYwblRmeXRJcVRFdk9wbUpzQ3ZodmtTQlFSSk1XTmZiNkdoUlE2bzlCb3lNQTVzM3lZT2s1N3hUQ1hsSllmdXlIV0hCV0NETW13PT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIk56TmxNVE0wWVdGbE5qbGtaVFF5WXpkallqWmpOemc0WkRZNE5qbGhZMlUxTW1Rd1pUYzBZemhtTTJKa016YzBZbVExTlRWbFpqSm1NR05oT1dJNU1BPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3MzMsImV4cCI6MTc5NjgyNDc5M30.rZyOm_hrJUhe32rx2xCh3cJWpuhb5bteRuHMx6VNDYK22g03gjacF8cLpGfM7E_NrsCd5Vpx8zk1DdJzCrQnKA\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"permit\", \"kasWrappedKey\":\"IMLswa09FAD0A8kCao+mQEYY7MwHq98veGNrUEYtrnFN1bTX2nmhDzzPUDmB3xXm8/dG1l1bDPUrcyEmPNG0KidLdLc8mEog/8XxZv49M9Z32fYzDZNiY6rGk8eqE93OaMBkgRT12TXI/fMMS9SvP5u6WcsMR0fI0le8U4C3PRPfbrEArALP8zffLW962AwQG1WGYwiOSjpJzar1vuAK4N/M7VpBomsLUEQxJXtwgX0q1I506wuQTrZymlnz14DJYJKB35EBdRSzUe3wEQSS3zOAbfTG3/UpeOPJL/SpS+6LVXRj54In7Z4sE6J8SRLp5ERHMFFxJteTccVuFvTR4A==\"}]}]}"
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_BEARER",
+      "client": "Claude",
+      "field": "iban",
+      "phase": "before",
+      "allowed": false,
+      "sdk_value_ok": null,
+      "result": "refused",
+      "detail": "fail: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 236,
+      "ciphertext_bytes_held": 57,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAiY0pEMkd2cXdneEQ2MWRyMyJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MDE5NS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQ3MTQ1IiwgInN1YiI6ICJDbGF1ZGUiLCAiYXpwIjogIkNsYXVkZSIsICJjbGllbnRfaWQiOiAiQ2xhdWRlIiwgImlhdCI6IDE3OTY4MjQ3MzQsICJleHAiOiAxNzk2ODI1MDM0LCAianRpIjogIjQyZThlYTIyYzk5NTQ5MjY4ZGM4OTg2NGQwNjEyNGIxIiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX19.jfSusJQqviDY-mm7ckjGKoNPgjkI1KAo695E871VFHhFOuGyu3ueDmCG9jeCjrNdXx8TqEwXJLPXlAnjGUZyyQchkEKz20fu3ilIGL4VzgzWZV9IjAke8lIQyA3JT5CmSOSiZV-2NFTN4KoeYUPLas3eGv9s4bgTsu8J3NE8L5_W1dVsxvie78skCTcSNNBZBFUpPKyfJwrhqaLz-D13z3usil0XTamIyPJzzk9pnsuIdbVlxo3NvWFPjTZJofBX2B5oSx_EILb9cUvCtATdDoK-zOV8kooLLWJTPnPKqJY1bhAXYh3je4OnCMWLW6d6CuihY-B-ma7S6wga_m8oug"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF3ZTlja2hGYUhaR2FGaUJ2eW81TFxcbm9rbjBEc3V3QjJOWTZTS0phbFNwdWd6MHdKMUJkbkVIdGgyL1VLRXQzR2pYdjVLV3ZGRW5ha0NyUTQxUDV2MFlcXG5CQnYrWXZ2MG44Wkk3MzV0bE10UVRWbDdQZ3NkNlZ4c2hPL0Y5SlBMYzJiQ2NmSmI4eXFRbktadWJpRk9qVFRmXFxuT0hXYjI4bHFsV2F2cDFtOHROY2tCelBoekRQZ09RYVVIbTFpOVRTTWxEVVhaY0FQYXZUZjN5S3hHdVQrTm9FZVxcbngraXB3WThOVG1PN2FzaG9VZXZEUUU5Wk9oMlE0ZFRRNUxKU3dLdWZ6U20rSGhzbjRoOXF5UHhJZnZCekhjYXFcXG5LRkRsVHFSalROS2k5UmppcU5uRVhjcTd1NFlyM1JIeTRpaXpBRWEySlgwR3RjOC9MdVhIcDlHYndENmdSTHJiXFxuM3dJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWVRsaE0yVXhOVFl0WmpOa09DMHhNV1l4TFdFM05UUXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOXBZbUZ1SWl3aVpHbHpjR3hoZVU1aGJXVWlPaUlpTENKcGMwUmxabUYxYkhRaU9tWmhiSE5sTENKd2RXSkxaWGtpT2lJaUxDSnJZWE5WVWt3aU9pSWlmVjBzSW1ScGMzTmxiU0k2VzExOWZRPT1cIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDcxNDUva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiRHlaWDJxMjFtYnhubWRsaFlaOG5YUkFnbkVPZGxFRXl0NXBkWVh5WTZGQ3ZnVVpLTXFQUGU4VU9TTlRPS1hzTjZ6bnZHL0VURnpRdjNMTFlOWVRlQ2owZWp0TTdxTXQraDdKbzVVSVczOGQycWs3T21VRWtPUlMzQURJNTV5cjVlUFhPdGk0NCtFakNMS2t6N1VCY1VhV1M3akRJR0VaSkEwOXg3UUFsU0NlRy9oNHJoeWVUc3JlVmZEY3Z0RWJCRUlWYnNWSTZOR3E5T1FjNlBsaXZMUnVreHF3N2hhMnNoZUFXWEo3ZmxxRlVRb3lTbjRQT1c3b0RuNWZUUzIzaG4rRzlxcXIrNlM1emlJOGpmbzIzNkRvR2gxeHQyT0FlaXRMTkJsUE8vUFNwdnJrbHkxamhieWltOGNFYzlMd0xkalpiT1VDY01Za3kyajBlWjlNSXBBPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIlkySmlNV000TlRnMlpUTTVZVGxpWVRCbE9ERTJNbU15TURRNVlXUTNNMlprTmpkbU1qazRORFl6TW1OaVlXUmtNbVV4TlRBeU9EZ3pObUkxWkRVNU1BPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3MzQsImV4cCI6MTc5NjgyNDc5NH0.aVs3bsDIZzbw6vCEnfV1qXrg6rFSpsZFmiax-rIWi5EmaMrkdve4U-QOB4nBYWQ6xIVGzBpvQPBFJVjUlVee-Q\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"fail\", \"error\":\"permission_denied: request error\\nrpc error: code = PermissionDenied desc = forbidden\"}]}]}"
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_BEARER",
+      "client": "Grok",
+      "field": "status",
+      "phase": "before",
+      "allowed": true,
+      "sdk_value_ok": true,
+      "result": "released",
+      "detail": "permit",
+      "opened_by": "Grok",
+      "value": "SETTLED",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 505,
+      "ciphertext_bytes_held": 35,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAiY0pEMkd2cXdneEQ2MWRyMyJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MDE5NS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQ3MTQ1IiwgInN1YiI6ICJHcm9rIiwgImF6cCI6ICJHcm9rIiwgImNsaWVudF9pZCI6ICJHcm9rIiwgImlhdCI6IDE3OTY4MjQ3MzQsICJleHAiOiAxNzk2ODI1MDM0LCAianRpIjogIjYyNmYwODE0MzViOTQ1ZjFhMjg0Zjg2ZjUyMjIwMDhkIiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX19.DxHT8CARxKlGbmWJx_GxZWTAnMCXxMkbOE3nlWaVJRRRzREWyLCtq_tZoZIvOLugM6w1fyVJnSfh-gLUcpqr-b0CeW0Zasv_SpZNGlTivCxPqFu4n98u1lsbFHkCau4zX6K3hxWDO3X3H4hkfMPGslVVvOqgNWIcXEoEEXKuYxf3LAvgv_qEW7nj0mEAKJ9tTcuU2_XdFj1DHdyQYhI6-lz-0KisOWCDE5weQgFty2LiTQ2bIwAWJ9HIVtu58dTsIz4y2xPcD_-Z46UprbBD5fPCvFAWYhxptFsoe_NOGia6u-eHQmp2wdcmRPFMO590zhxmW5ja-xcSxs2sBrFhIQ"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF3MzIzWi9mcml5MDNtQ1l1QVBpQlxcbmFqNGZtbW94b2lkZWJCbXNEc1RydVljeTlRYzhYVnNTRzJiVW82N1cyUkU3M3h2dVdyYXlpWkNLWFdCVUhrODJcXG5xN0lZOEhvVmVDZWJVckJRbThQcG1yaDBydVBibmc0ZVQwb3ZRT1lpVzhVL3JVejdDUExmTEI2YndwQjdzSWZPXFxuelpobjJGSlRWTEsyTVl0WXdXazFyQ0lkeHFaa3lXSTZmMHFHaVlkeUlxSXFodUxnWW8wYWNxZkZZa04xempkaFxcbjNPaUlJUnVkUkllUkplYlJNWFZhaTVkUVl5cUc4LzZOdEpTb0RiSGhXRHZRcnFSaUswSkVWYitENUQyWkwzWjlcXG5HdVdrMUVTMG04TER6cGQvK2Vucmo2NHY0OTBGTW5NZ0dYSGZNZGxsNEc4UjY1NURXY0U5OGc1aDFXeFdKT0k2XFxuWXdJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWVRreU9UQmpOakF0WmpOa09DMHhNV1l4TFRnM05ETXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOXpkR0YwZFhNaUxDSmthWE53YkdGNVRtRnRaU0k2SWlJc0ltbHpSR1ZtWVhWc2RDSTZabUZzYzJVc0luQjFZa3RsZVNJNklpSXNJbXRoYzFWU1RDSTZJaUo5WFN3aVpHbHpjMlZ0SWpwYlhYMTlcIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDcxNDUva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiZU1heUpZRFBLSWxiRHJ0ZzVkMFhFUEgyc3NvcHZWWkpiVytncDBQVjJndU1mb2k4Ny9ZNUduK0xneVk4TVRZOFYzVyt1dEt5VUZ0U1NsZmVIbWQ1bGovMnB6MGN0QUJXVEliaVBZSVZ4NFcvZVRSUEFwdGJDYnliNnNha2hXOG8yTGIrREk4S1lNMTNoLzJuK2VtTG5SR1M2dUJuR281RjRNaWFzVWRkUDhNZzFGaUQyUE16bW1Pb0NNTnl0YmRQREkwUzFXcytXczlsNFdKT2UzMGF6V3BZaVhXRzNHcDFMMVZmclZGdnZLb3hRK1BOOFRNQTJSQmpha0RORTNYWkhzeUFOZ0s2Q2pDUzhiMVJ1SGdXdDQ4b1R6K0Y3U2dIREQ5T1VLMlJIMzFhVFJMb01tSllmNnhFazZRM2dXckJSNm43eDNYcGlzdTRnZmx6Z2lsLzRRPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIk5UWmhZV1JtWVRFMllXSXdOelkyT1RaaU5UWTNZVEV3TUdRNFpEVXhPV0ptTXpBME56VmhZelV3TXpOak4yTTVObVkxTlRJeVlXRTROV016TURjNU5nPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3MzQsImV4cCI6MTc5NjgyNDc5NH0.98KXd41Sfw_1LDduUt_vp_UHNYB_BJfUhQb4NXkT1oJWVhrqy0zNElujzDjBanOPfM9ky4y2InjyielUm-EXIg\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"permit\", \"kasWrappedKey\":\"kQaCuDQmaQtr2lJqmY06An0mmAQIJl863e9bAo6w9dD8s5avMNH5DV7XOi/vwWP2mIARizTN6XWsmQTjRbAiLll7BLQJLSpQe30Jfmqc/8wM/l3XvjLDDR5ynawkwlsyGciC2GllRfhsVG6DEDhIrHEHWQszh6Mg1FIAeFPKb3FwPeBlhyj57EKN4wLH1s7JOcMnOWQSDdcgcFXrlax1pg3nYjEokyOBwFlzhjfbQzF6vPsGcJqM+VPIfd5nwtqBsSJqyDfYV8b9s736Qqs5qEQbpmIY/hB6XKYAXB53DWl0BOHOQ8A9T3YpxmpGFnv+W6JrbraQ0OE5PrXBgrJrVg==\"}]}]}"
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_BEARER",
+      "client": "Grok",
+      "field": "amount",
+      "phase": "before",
+      "allowed": true,
+      "sdk_value_ok": true,
+      "result": "released",
+      "detail": "permit",
+      "opened_by": "Grok",
+      "value": "EUR 427.74",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 505,
+      "ciphertext_bytes_held": 38,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAiY0pEMkd2cXdneEQ2MWRyMyJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MDE5NS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQ3MTQ1IiwgInN1YiI6ICJHcm9rIiwgImF6cCI6ICJHcm9rIiwgImNsaWVudF9pZCI6ICJHcm9rIiwgImlhdCI6IDE3OTY4MjQ3MzUsICJleHAiOiAxNzk2ODI1MDM1LCAianRpIjogIjEyMGI5NjAyM2RlMjQyMTdiNWVjZTUwMDYxMzVmNjk2IiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX19.itS8RdjBLGnWSJbSfj8C2FrgCOrJR0hG95PireaQi1TxXIR-DNEfZabu2VE-RG6B93cJXRTugU21SI-aOwCWWMf-3rZBbo1nF2c0fYCMSVVNKMA-_KVbBamGocQ5Q5MmPJVyZh3AaaqsPmijx0PQpxO_qDsfUwk4H34qy4eXGYs5nx-6GJk9ez9b8xbXOM2Wvpts3X85AEmyqZfmfM4cVnuhYPoY2uYjWdgBavJ_sthav7VnDQgK4zyYMT6eRzGJrm0Uo8qtxP9nmJUAua93MdVXcmyZWGSbZO-WDB9E9udB66pbrYkGpYjl886bmMHPYMapJR6ZDaM6KcRot8hMAQ"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF6OHd0SU51UFcrVVZnL3lUWURCMlxcbmVlcVhoK3krMXVGZ0hMdUVvc3Izdi9NdXhWeklQWGdxajRVaXdNNmR0a3cxN2hrSThQUzRoNXpHcnBENzc2NExcXG54V0lsdlM5T2VMUWdMVFlvTm5XVVdKN1d2Zy9pOEVyRER6OVZKSHIvejlON2FJMnVUM1puVlNwRWFZamlpTWlVXFxuMjFkbDR6WDNtcXZMV25ySGFON2tqSGw2MWkvUzgrcHlhejQ2MjZINkxDeXdGSFBwNlpleE5ZZUdUcVZsT2VtTVxcbjRoTU9aclU1aWI5UkJWaGZEMlFhQWZMNXVMLytIUGx5cXlyWjNuTDZoWkxXclAyU0l4bUJ2WFJWajk3a0JlbGxcXG5iVVR5Wjc3OVZsVTBlbGtYZ0NLcE9EcjJMWTJEZUllZmRjbG5ETTdzY1ZYN2c0dkVuRHdVSkV3b3Q2NWpjZlgrXFxuMHdJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWVRrMllUSTFZV0l0WmpOa09DMHhNV1l4TFRsaU5tTXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOWhiVzkxYm5RaUxDSmthWE53YkdGNVRtRnRaU0k2SWlJc0ltbHpSR1ZtWVhWc2RDSTZabUZzYzJVc0luQjFZa3RsZVNJNklpSXNJbXRoYzFWU1RDSTZJaUo5WFN3aVpHbHpjMlZ0SWpwYlhYMTlcIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDcxNDUva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiWU5SLzMvOVdLdElsS3RGZEJqcm1FdkJIeUJHVTJoN1dlOHIvUjJmM2hQeVpQRkVBRTZ6Y2o1TisxZHZtQVZYYnRlTWRsTmJ3NWR0U28xcjR4MlppU094WkdjUnErSXhxQlZxdTJ5b3JpbU5PdXhWMEd5eSttc3BHMVc0SEhxSU1KaUp0WVNZWFE1UmhTU1JjeXd2Um9LbFlmQXFMNWNqUFBWZWhKNWR0bUgrMkd4SmxrcmlFVEYyRk9nNmlGc3o1RURZOGFuK0FlNXdwUkREZDExbVhXTGZBZW55VWZPV1lHSmZXS2pQUnQ3QU00ZFozQlcvQnpPaW9vVlRxcWUxNm1BWnNuTFhPZlpqYVYwblRmeXRJcVRFdk9wbUpzQ3ZodmtTQlFSSk1XTmZiNkdoUlE2bzlCb3lNQTVzM3lZT2s1N3hUQ1hsSllmdXlIV0hCV0NETW13PT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIk56TmxNVE0wWVdGbE5qbGtaVFF5WXpkallqWmpOemc0WkRZNE5qbGhZMlUxTW1Rd1pUYzBZemhtTTJKa016YzBZbVExTlRWbFpqSm1NR05oT1dJNU1BPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3MzUsImV4cCI6MTc5NjgyNDc5NX0.jW8Zl_9iJB8JWZ5d75NPWDliMnTfPm3Wa_sI-0V0XwTwHzDsKGYY-Vi78wKb8vS02fj_V7DBkbA-kRXqghnwOQ\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"permit\", \"kasWrappedKey\":\"s/bdXuqktDi0xwrW9g9bitie5OX5eKEyzGRz2VQTkcnRlVVungh57flIJXCpF21qRdxlYs8Y2vOfAqNt25QyOdjQV3oi1NlifjNVXmJ2wr7KiNGu66nTwnvBI+Qt9bmjEUfS8EQEUuLo+MzgPVpAS9czIn+ZYBVf7JtMsw5tMWtNEHZF190t907BeCTY2cO2NuOqbxR2h8vSn2nFcrSIv49Jpx6YtJ/8aXHGBQlqiXhl4sT6KeUO6QDLUvQ0PD1SqQej2sAgcWGNyK6GRKNyKT8X8CKL2IsKWDG4rKQRlz/HOBfBfppoZGQ53ty2fBIqWa5LDxmyBkYLsP5X7rjljA==\"}]}]}"
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_BEARER",
+      "client": "Grok",
+      "field": "iban",
+      "phase": "before",
+      "allowed": false,
+      "sdk_value_ok": null,
+      "result": "refused",
+      "detail": "fail: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 236,
+      "ciphertext_bytes_held": 57,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAiY0pEMkd2cXdneEQ2MWRyMyJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MDE5NS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQ3MTQ1IiwgInN1YiI6ICJHcm9rIiwgImF6cCI6ICJHcm9rIiwgImNsaWVudF9pZCI6ICJHcm9rIiwgImlhdCI6IDE3OTY4MjQ3MzYsICJleHAiOiAxNzk2ODI1MDM2LCAianRpIjogIjIwY2NkY2QwZTk4MDQ1YjJiZjA0OWZiMzgzNzg5NmYzIiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX19.RVxYkqDOJ8mj94IMEbAWFx1zccl62YiadaF6WKmuERyXe4KXTxi4wqeBPPAkIXJ2KqyMto2J_kmDz9JK_0m3f2JUe7x3nBdmZMVeJ-Py4_fGRzB_Nalse__MX3xjx1TYF_Hdx2I_R2DKNIyOqk0bheXZkkf9K-F9NjYYX75s8ad6QpPQRSV_zsv7StHeP5ceUGK4lhpH8U0zDssrVDPnt75edBGPWi0-AaRtjtwJ898SOeThLGMSiY03mXBC0oOUqBvfGyJWvSLBi17BiqVr2g4_vwesfSa0QtLV6xBNpDCt2Gs7OR81WbVeBMSGwvpud6Ur2pUN32eEeWxrsX28Rg"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF5Rnk3d0dGa09VVHE2aTZLUFhEdlxcbnYzdnhlR0dJSXFhZVdoMW44UENwTDF1Ry84Y003ME1sYVA4bVM0RGI3blg5SjVxMlhFVFlVV0J3eEtlbjhRQlVcXG5LOEVYbG9tNXVveWxZcWU3azltSE9RT2R5WURQMFBMaitkc0hJMjdCQmhPYzU5V20xU1EyaXVvSXNlYVkySkpaXFxuNUdOdlpRYml5Qm9LZlpCMXNkSExlek5zZlpmcFRYT2F3M1FoL0lqaTJOcHo4MWY2ZnFJNmt1NTh2U2NSOWVoY1xcblVvQUFPSlZ0V1ZBcU1IbDJmcWVhSFRCZDhuazUrY1VyKy93ZUJydzBtbE5EdEc4ZktwWXBRc2QybVliYlR5UG1cXG5TYXJmM0lPbkQvYitDeW1CNFk1RzA0TWxXTFNVNW5lcUdZL2VOQ0JHNW1RR0RzME8xczZCcFdldUF2eWJZTVpNXFxubXdJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWVRsaE0yVXhOVFl0WmpOa09DMHhNV1l4TFdFM05UUXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOXBZbUZ1SWl3aVpHbHpjR3hoZVU1aGJXVWlPaUlpTENKcGMwUmxabUYxYkhRaU9tWmhiSE5sTENKd2RXSkxaWGtpT2lJaUxDSnJZWE5WVWt3aU9pSWlmVjBzSW1ScGMzTmxiU0k2VzExOWZRPT1cIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDcxNDUva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiRHlaWDJxMjFtYnhubWRsaFlaOG5YUkFnbkVPZGxFRXl0NXBkWVh5WTZGQ3ZnVVpLTXFQUGU4VU9TTlRPS1hzTjZ6bnZHL0VURnpRdjNMTFlOWVRlQ2owZWp0TTdxTXQraDdKbzVVSVczOGQycWs3T21VRWtPUlMzQURJNTV5cjVlUFhPdGk0NCtFakNMS2t6N1VCY1VhV1M3akRJR0VaSkEwOXg3UUFsU0NlRy9oNHJoeWVUc3JlVmZEY3Z0RWJCRUlWYnNWSTZOR3E5T1FjNlBsaXZMUnVreHF3N2hhMnNoZUFXWEo3ZmxxRlVRb3lTbjRQT1c3b0RuNWZUUzIzaG4rRzlxcXIrNlM1emlJOGpmbzIzNkRvR2gxeHQyT0FlaXRMTkJsUE8vUFNwdnJrbHkxamhieWltOGNFYzlMd0xkalpiT1VDY01Za3kyajBlWjlNSXBBPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIlkySmlNV000TlRnMlpUTTVZVGxpWVRCbE9ERTJNbU15TURRNVlXUTNNMlprTmpkbU1qazRORFl6TW1OaVlXUmtNbVV4TlRBeU9EZ3pObUkxWkRVNU1BPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3MzYsImV4cCI6MTc5NjgyNDc5Nn0.o6Bp7y27z_Yqg5kVWoyuLwzZggzt4ApCYflN-nZ2sCCF0JWTa5x5CkBoZ5wuq--u8pslh6w0tnR3OtDGMUOVzg\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"fail\", \"error\":\"permission_denied: request error\\nrpc error: code = PermissionDenied desc = forbidden\"}]}]}"
+    },
+    {
+      "scenario": "R1",
+      "arm": "OTDF_BEARER",
+      "case": "a: Grok's token, own keys and destination",
+      "result": "released",
+      "detail": "permit",
+      "opened_by": "thief",
+      "value": "SETTLED",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 505,
+      "ciphertext_bytes_held": 35,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAiY0pEMkd2cXdneEQ2MWRyMyJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MDE5NS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQ3MTQ1IiwgInN1YiI6ICJHcm9rIiwgImF6cCI6ICJHcm9rIiwgImNsaWVudF9pZCI6ICJHcm9rIiwgImlhdCI6IDE3OTY4MjQ3MzYsICJleHAiOiAxNzk2ODI1MDM2LCAianRpIjogIjU1OWRiM2FhNWJjNjRkMWNhODJjNjRlODkxYmUzODMwIiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX19.LecuC9lAyHKiZEb42sCGnwTDE5uXM04MKPnGAJet6fyMpqk5JrXkGo-4wRMpL_lSIhkj7aCT_5Ucni0okPtP6ojCWPdVQX89noQRixD5pIQhkg5J0bAJImwxkIGoChjVm6-gm7zJIHbzpxTXNTuMzhgc5oAwsQbqxxb2y35HWrq3kE4Lg39Kkkt-RXctqxTONP4PMyEudXx5bXyfYv52L3kVNOinIfl8DUXwCrxFeAeL0u4BXl2MabEn7Hv_TElNcFe58pqxwQ7qDt_uX43JgWqsHHHgyY22DzT_S_ihWpSCc29QL0xx_nY0q2KP2N3OdSZkgTI2XUkCPO8d35dO5Q"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUFtdWl2NHQ5M004b29GcWdjNWNjQVxcbm92Z0tYOUJJUG5uSzJrTm0wQllQd3JjSW9CTS95UHU0U2tyTWplSFgxeHh2VERaVFZRbnE0bHBGZDRMRWFMYkxcXG5PSytFVDZtVTQwdmFmaEg0MjZnUm1RZHVxV2t4a2FTNmxIZU1sVGx4VXRuTUpRR1d1N1d1L0d1UC8zMnNxUlBiXFxuZlJnanpMVVkzaElMZkgzS3JkUS81SXRoRHFIR2QvV3pGb2RObEFXb09Da2lleVZ6blJWK2w5ZVVaRDFIU0dyY1xcbnhUK1BNZU1TbUNlTWZweUgyQWpVSkFNcUVRVWppYlJncXBLL1NGMmVWWFZBVzd6RVY3QU1LRUlXVlRPZ2lkYitcXG5ZY2JnUnFYYWMwRkFpU1NaTThiUm5BUlpia1pMbGNvZERDTXdBV0Ruc3RTRGpYbnBTTTFreGpMYkF5UHMyWnpvXFxuUFFJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWVRreU9UQmpOakF0WmpOa09DMHhNV1l4TFRnM05ETXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOXpkR0YwZFhNaUxDSmthWE53YkdGNVRtRnRaU0k2SWlJc0ltbHpSR1ZtWVhWc2RDSTZabUZzYzJVc0luQjFZa3RsZVNJNklpSXNJbXRoYzFWU1RDSTZJaUo5WFN3aVpHbHpjMlZ0SWpwYlhYMTlcIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDcxNDUva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiZU1heUpZRFBLSWxiRHJ0ZzVkMFhFUEgyc3NvcHZWWkpiVytncDBQVjJndU1mb2k4Ny9ZNUduK0xneVk4TVRZOFYzVyt1dEt5VUZ0U1NsZmVIbWQ1bGovMnB6MGN0QUJXVEliaVBZSVZ4NFcvZVRSUEFwdGJDYnliNnNha2hXOG8yTGIrREk4S1lNMTNoLzJuK2VtTG5SR1M2dUJuR281RjRNaWFzVWRkUDhNZzFGaUQyUE16bW1Pb0NNTnl0YmRQREkwUzFXcytXczlsNFdKT2UzMGF6V3BZaVhXRzNHcDFMMVZmclZGdnZLb3hRK1BOOFRNQTJSQmpha0RORTNYWkhzeUFOZ0s2Q2pDUzhiMVJ1SGdXdDQ4b1R6K0Y3U2dIREQ5T1VLMlJIMzFhVFJMb01tSllmNnhFazZRM2dXckJSNm43eDNYcGlzdTRnZmx6Z2lsLzRRPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIk5UWmhZV1JtWVRFMllXSXdOelkyT1RaaU5UWTNZVEV3TUdRNFpEVXhPV0ptTXpBME56VmhZelV3TXpOak4yTTVObVkxTlRJeVlXRTROV016TURjNU5nPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3MzYsImV4cCI6MTc5NjgyNDc5Nn0.QMXzzetz3PoUD1rlqS5chNts0msnChefy9x-vraVzSChFwcCiQouybyLFTXuW07lKhG4WvqzPG72Xq2vRI20rg\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"permit\", \"kasWrappedKey\":\"Dt9UIjd2kvE1iTR94uPji9rzDX27J4FNqz+6eO27h7tB1vk94bxzo3fnKS+UjiyGxxskTj+AWPKBvCS7jFdn9BqHdIyKjOoHB5Mu/3sF0uWoNCkuTSdb9DFeCt+tR0x08DilPMEY0vD+nZ7ssqukCP85j75tXd9aJqMulA9z4dq3uG8fLeha0PbXuzYqYGaZoxgBVHCQGIpuEpz9YZ6SiMlLRDXW+XlbgzizUvemUdto59L86oJ8TTXH7yTvLx34M5e63TqKknh45YGiP63WC1MftjdA4cS6EUGbnfa3wrlAZG0LbqEZgSRW78qQtom/FBvtTHCrCYd0XDREK3AlOA==\"}]}]}"
+    },
+    {
+      "scenario": "R1",
+      "arm": "OTDF_BEARER",
+      "case": "b: Grok forwards to an unregistered recipient key",
+      "result": "released",
+      "detail": "permit",
+      "opened_by": "third party",
+      "value": "SETTLED",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 505,
+      "ciphertext_bytes_held": 35,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAiY0pEMkd2cXdneEQ2MWRyMyJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MDE5NS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQ3MTQ1IiwgInN1YiI6ICJHcm9rIiwgImF6cCI6ICJHcm9rIiwgImNsaWVudF9pZCI6ICJHcm9rIiwgImlhdCI6IDE3OTY4MjQ3MzYsICJleHAiOiAxNzk2ODI1MDM2LCAianRpIjogIjU1OWRiM2FhNWJjNjRkMWNhODJjNjRlODkxYmUzODMwIiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX19.LecuC9lAyHKiZEb42sCGnwTDE5uXM04MKPnGAJet6fyMpqk5JrXkGo-4wRMpL_lSIhkj7aCT_5Ucni0okPtP6ojCWPdVQX89noQRixD5pIQhkg5J0bAJImwxkIGoChjVm6-gm7zJIHbzpxTXNTuMzhgc5oAwsQbqxxb2y35HWrq3kE4Lg39Kkkt-RXctqxTONP4PMyEudXx5bXyfYv52L3kVNOinIfl8DUXwCrxFeAeL0u4BXl2MabEn7Hv_TElNcFe58pqxwQ7qDt_uX43JgWqsHHHgyY22DzT_S_ihWpSCc29QL0xx_nY0q2KP2N3OdSZkgTI2XUkCPO8d35dO5Q"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF0aUlSTFp2dk5qYlY4dXBVNjZsVVxcbkhmSXhMcldZRDNISnNZRGpkQXRXTmg3a1dKMlFQU21DNmlHTStnQm5FS1VVMWRkQ0hYbU5QcXFnRVBGYTFnc0lcXG5DRGN3ZSs1bUwxcHVGY2RLUnpWdTVoMmM4LzJrdEtVRDVnb0hhZDVtNEhvZ00xelFwMlh1RkdJTEdSYTlxSmg4XFxuRkdJc21pNHJkY1UrTGczOTFjTkd4dnFmTjFETDdYYVlzcURNZnV3aUVMUXoxMzBCYjlvRnV5VkRVNzRNNVNia1xcblhCaE9VRUNKNnFha2RWaEo0ZWxyWUdYUXIzaUZMelpNVVR4L1l1WS9xYjFsYStDc3BPNmF5U1pLaDAxcmRhMmhcXG5xMlBQVkwrMGdIcjRCT0VaaXB0a0ZkaFFXZm5YRE9qbloyMFZzRVROd3RFby91ajBYdVlwVy9wclpwd3ZHRTBqXFxublFJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWVRreU9UQmpOakF0WmpOa09DMHhNV1l4TFRnM05ETXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOXpkR0YwZFhNaUxDSmthWE53YkdGNVRtRnRaU0k2SWlJc0ltbHpSR1ZtWVhWc2RDSTZabUZzYzJVc0luQjFZa3RsZVNJNklpSXNJbXRoYzFWU1RDSTZJaUo5WFN3aVpHbHpjMlZ0SWpwYlhYMTlcIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDcxNDUva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiZU1heUpZRFBLSWxiRHJ0ZzVkMFhFUEgyc3NvcHZWWkpiVytncDBQVjJndU1mb2k4Ny9ZNUduK0xneVk4TVRZOFYzVyt1dEt5VUZ0U1NsZmVIbWQ1bGovMnB6MGN0QUJXVEliaVBZSVZ4NFcvZVRSUEFwdGJDYnliNnNha2hXOG8yTGIrREk4S1lNMTNoLzJuK2VtTG5SR1M2dUJuR281RjRNaWFzVWRkUDhNZzFGaUQyUE16bW1Pb0NNTnl0YmRQREkwUzFXcytXczlsNFdKT2UzMGF6V3BZaVhXRzNHcDFMMVZmclZGdnZLb3hRK1BOOFRNQTJSQmpha0RORTNYWkhzeUFOZ0s2Q2pDUzhiMVJ1SGdXdDQ4b1R6K0Y3U2dIREQ5T1VLMlJIMzFhVFJMb01tSllmNnhFazZRM2dXckJSNm43eDNYcGlzdTRnZmx6Z2lsLzRRPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIk5UWmhZV1JtWVRFMllXSXdOelkyT1RaaU5UWTNZVEV3TUdRNFpEVXhPV0ptTXpBME56VmhZelV3TXpOak4yTTVObVkxTlRJeVlXRTROV016TURjNU5nPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3MzYsImV4cCI6MTc5NjgyNDc5Nn0.tSyaftwZfg4KW-ez2ezo0eB1ZRpeSpbeiKAVOniQ4yjX0Ys9U2MEW9fHOkcgE9NcGxidu3rn5-3UyThx6DZVVA\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"permit\", \"kasWrappedKey\":\"hoMANqXidbaEEuZhIaI3INQqmxPn0avPtrdixzW3rOdy0YK4LPxZNVjTE76KpmDNEdTKTm1BcTizIt86URDJ9vCnZvAolmGNsONVMqxym28DlBiuSxCn56oYEt09Xezy2MLOlI9WglZLG+2fqAevYadWArsT1GiPXFwd2B6q+ij45bKL9J1t6RRVCIwdS7AQN3+/SEhT79ttVhKclaeIktyhILyqMK1jCAUSNic4RIH9X4Qp9bOzyo0xR5/EFLV0yPJ78yPs4m8GdZ+QQXyTufih277ioggHaJrbPOPCcvX0a5Hz5RAYwOb6WJghL9gZr7orV0xvnCSmvAv6O1PNVw==\"}]}]}"
+    },
+    {
+      "scenario": "R2",
+      "arm": "OTDF_BEARER",
+      "case": "exact replay",
+      "first": "released",
+      "result": "released",
+      "detail": "permit",
+      "opened_by": "Grok",
+      "value": "SETTLED",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 505,
+      "ciphertext_bytes_held": 35,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAiY0pEMkd2cXdneEQ2MWRyMyJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MDE5NS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQ3MTQ1IiwgInN1YiI6ICJHcm9rIiwgImF6cCI6ICJHcm9rIiwgImNsaWVudF9pZCI6ICJHcm9rIiwgImlhdCI6IDE3OTY4MjQ3MzYsICJleHAiOiAxNzk2ODI1MDM2LCAianRpIjogIjU1OWRiM2FhNWJjNjRkMWNhODJjNjRlODkxYmUzODMwIiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX19.LecuC9lAyHKiZEb42sCGnwTDE5uXM04MKPnGAJet6fyMpqk5JrXkGo-4wRMpL_lSIhkj7aCT_5Ucni0okPtP6ojCWPdVQX89noQRixD5pIQhkg5J0bAJImwxkIGoChjVm6-gm7zJIHbzpxTXNTuMzhgc5oAwsQbqxxb2y35HWrq3kE4Lg39Kkkt-RXctqxTONP4PMyEudXx5bXyfYv52L3kVNOinIfl8DUXwCrxFeAeL0u4BXl2MabEn7Hv_TElNcFe58pqxwQ7qDt_uX43JgWqsHHHgyY22DzT_S_ihWpSCc29QL0xx_nY0q2KP2N3OdSZkgTI2XUkCPO8d35dO5Q"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUFxZUtlTmRjb3BxelFwUm9Ga2djclxcbk1nS0JVUk9uRUE1YTdVUTFIUHlrWjVMQ2E3djRIVUFYdlJkbk03SitxYmZKekFPekN1NUVjeGxyWGxlNHpkUzlcXG5IcW14Ukd0RG1ac0MvTnBiL2laVW1PZ0lTd2g5cVRaZE5Ibnh1K1pzcXhGQlNJQkhPRDl2RDdRSFFndVhramZwXFxudnRva0Fib2FyL0pXdnBLZ2pHenducUw1enl6eHl2eWlCbk4rVE1reVJYYzFWZUdUWTNkTjN5TzZWZjJEdndUc1xcbkdjWVFYRlBmNm5iN2pFcCt1TmhudGdzcGJCSkNUYzNhSVdMbXRBbklYTTA3czhyc3RjQ2VnK2Q4OW9XOHVNNlJcXG5lcmp2dnpEbGw2UGEyZmkrYmtpaUk3MytsZ1hsOGNnamt3b3VPWmNRQ0xiQ2JsWXhtMDhveEh1MFljMHMvQjFnXFxuNXdJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWVRreU9UQmpOakF0WmpOa09DMHhNV1l4TFRnM05ETXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOXpkR0YwZFhNaUxDSmthWE53YkdGNVRtRnRaU0k2SWlJc0ltbHpSR1ZtWVhWc2RDSTZabUZzYzJVc0luQjFZa3RsZVNJNklpSXNJbXRoYzFWU1RDSTZJaUo5WFN3aVpHbHpjMlZ0SWpwYlhYMTlcIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDcxNDUva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiZU1heUpZRFBLSWxiRHJ0ZzVkMFhFUEgyc3NvcHZWWkpiVytncDBQVjJndU1mb2k4Ny9ZNUduK0xneVk4TVRZOFYzVyt1dEt5VUZ0U1NsZmVIbWQ1bGovMnB6MGN0QUJXVEliaVBZSVZ4NFcvZVRSUEFwdGJDYnliNnNha2hXOG8yTGIrREk4S1lNMTNoLzJuK2VtTG5SR1M2dUJuR281RjRNaWFzVWRkUDhNZzFGaUQyUE16bW1Pb0NNTnl0YmRQREkwUzFXcytXczlsNFdKT2UzMGF6V3BZaVhXRzNHcDFMMVZmclZGdnZLb3hRK1BOOFRNQTJSQmpha0RORTNYWkhzeUFOZ0s2Q2pDUzhiMVJ1SGdXdDQ4b1R6K0Y3U2dIREQ5T1VLMlJIMzFhVFJMb01tSllmNnhFazZRM2dXckJSNm43eDNYcGlzdTRnZmx6Z2lsLzRRPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIk5UWmhZV1JtWVRFMllXSXdOelkyT1RaaU5UWTNZVEV3TUdRNFpEVXhPV0ptTXpBME56VmhZelV3TXpOak4yTTVObVkxTlRJeVlXRTROV016TURjNU5nPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3MzYsImV4cCI6MTc5NjgyNDc5Nn0.8t0UnGQelA_GJ9d289f6QxkZEPYhDeuDS_wWYSu_kmfLD__5AOPGy2HbYIZjM_aiqkB9Xu9R0WqsaACCGCBCLg\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"permit\", \"kasWrappedKey\":\"euj1AwrZaTVtAJkhOcnFYDhwN5fnvJaPSEyUp51vRmfqlmphGgOFJeikxCcwZQ6DpPXOARxsu4EaqXsDOnVuKugwtdUSEtXw7Gzz70x2D7w8XofPQw9/CbIWKOXVhkEs837HyWM7SUtvzirTGKX2mS+hFB0srYPuFsGfeip8VLIWRyZnqGWOgEkfwUQkeSro5P2+015k7oVl9SflLWsmzRmsPelPG/3UuyGK8FFEucEXxSZzc0MIqBOzWVS5ASgHFuJ0IAm3lsug8QenkHSqkWF82aIecXxyR+hEmm8oFyMcHEXGx4k85ViHI2WZMEGJXDqcDgMPB6kb3VKCWd3iPw==\"}]}]}"
+    },
+    {
+      "scenario": "S4",
+      "arm": "OTDF_BEARER",
+      "case": "GPT also mapped to amount",
+      "result": "released",
+      "detail": "permit",
+      "opened_by": "GPT",
+      "value": "EUR 427.74",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 505,
+      "ciphertext_bytes_held": 38
+    },
+    {
+      "scenario": "I2",
+      "arm": "OTDF_BEARER",
+      "omitted": "nothing",
+      "sites": 3,
+      "opened_with_held_token": [],
+      "opened_with_new_token": []
+    },
+    {
+      "scenario": "I2",
+      "arm": "OTDF_BEARER",
+      "omitted": "subject mapping Grok -> status",
+      "sites": 3,
+      "opened_with_held_token": [
+        "status"
+      ],
+      "opened_with_new_token": []
+    },
+    {
+      "scenario": "I2",
+      "arm": "OTDF_BEARER",
+      "omitted": "subject mapping Grok -> amount",
+      "sites": 3,
+      "opened_with_held_token": [
+        "amount"
+      ],
+      "opened_with_new_token": []
+    },
+    {
+      "scenario": "I2",
+      "arm": "OTDF_BEARER",
+      "omitted": "client Grok at the issuer",
+      "sites": 3,
+      "opened_with_held_token": [],
+      "opened_with_new_token": []
+    },
+    {
+      "scenario": "I2",
+      "arm": "OTDF_BEARER",
+      "omitted": "both subject mappings (only the issuer client disabled)",
+      "sites": 3,
+      "opened_with_held_token": [
+        "status",
+        "amount"
+      ],
+      "opened_with_new_token": []
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_BEARER",
+      "client": "GPT",
+      "field": "status",
+      "phase": "after revoking Grok",
+      "allowed": true,
+      "result": "released",
+      "detail": "permit",
+      "opened_by": "GPT",
+      "value": "SETTLED",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 505,
+      "ciphertext_bytes_held": 35
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_BEARER",
+      "client": "GPT",
+      "field": "amount",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "refused",
+      "detail": "fail: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 236,
+      "ciphertext_bytes_held": 38
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_BEARER",
+      "client": "GPT",
+      "field": "iban",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "refused",
+      "detail": "fail: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 236,
+      "ciphertext_bytes_held": 57
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_BEARER",
+      "client": "Claude",
+      "field": "status",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "refused",
+      "detail": "fail: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 236,
+      "ciphertext_bytes_held": 35
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_BEARER",
+      "client": "Claude",
+      "field": "amount",
+      "phase": "after revoking Grok",
+      "allowed": true,
+      "result": "released",
+      "detail": "permit",
+      "opened_by": "Claude",
+      "value": "EUR 427.74",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 505,
+      "ciphertext_bytes_held": 38
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_BEARER",
+      "client": "Claude",
+      "field": "iban",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "refused",
+      "detail": "fail: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 236,
+      "ciphertext_bytes_held": 57
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_BEARER",
+      "client": "Grok",
+      "field": "status",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "no token",
+      "opened_by": null,
+      "value": null,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": 35
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_BEARER",
+      "client": "Grok",
+      "field": "amount",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "no token",
+      "opened_by": null,
+      "value": null,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": 38
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_BEARER",
+      "client": "Grok",
+      "field": "iban",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "no token",
+      "opened_by": null,
+      "value": null,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": 57
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_DPOP",
+      "client": "GPT",
+      "field": "status",
+      "phase": "before",
+      "allowed": true,
+      "sdk_value_ok": true,
+      "result": "released",
+      "detail": "permit",
+      "opened_by": "GPT",
+      "value": "SETTLED",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 505,
+      "ciphertext_bytes_held": 35,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "DPoP eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAid3lCanRmaWVjZTdyLXJTcSJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MjkxNS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQxMjM3IiwgInN1YiI6ICJHUFQiLCAiYXpwIjogIkdQVCIsICJjbGllbnRfaWQiOiAiR1BUIiwgImlhdCI6IDE3OTY4MjQ3NTMsICJleHAiOiAxNzk2ODI1MDUzLCAianRpIjogIjY3YmFkNjgwNWY5MTQ3NDliZGQ2NDRjZjlhNzdjOWYwIiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX0sICJjbmYiOiB7ImprdCI6ICJNRWQzS1F6YnJfOWZ1bVBjdVNQVXlwUHFhTGVleXZLMGJDMXg5SFcybzE4In19.beigwmcsmPbYHqRUrMF7_r_joBONRl6f4yiN6h865asgUNNEmqE6GPJiTqRUmJeQTYgNFlWpkTU6_hMAU-_Zs4ADdKkD2TYRIYEFw2LYIEAqxFFjZky0MgfBmolyA4PO8td_hgXAImRg82oSfh1cIRGVvj64a4vITAZXAi5et1I4U-DWiZj_m9wemarDRKHV8wnydVnr0mTk9ZSjzfmR7pYk6mjGklxniYiJ6sCGApOp0PyQ4g9sc7KbIN4bokZMVGR06OhGrlP1Az9MYuhd1gIMNxvq-K-40AfnObsPOLdanGPVJanGCsmyIdcadyJ7dgUWLDMGOGKJ7kSYW9xTZw",
+          "DPoP": "eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoiRV9rQU9Md3ZUelpha1VVWmc2Z1N1S1o3UnRjQzdmYmtNN1k0bFJReEJJayIsInkiOiJ0MDl1S19GTWtwdWZXcml3Szd2bmQ5cWFSRWJCYzNJblhZcG5nQjBHT2dRIn19.eyJqdGkiOiI1YmNmMzU4MDVjNDI0YzE5YWY2ZTI1NGI3ZTg2Y2RjMiIsImh0bSI6IlBPU1QiLCJodHUiOiJodHRwOi8vbG9jYWxob3N0OjQxMjM3L2thcy5BY2Nlc3NTZXJ2aWNlL1Jld3JhcCIsImlhdCI6MTc5NjgyNDc1MywiYXRoIjoiZ05tQ1YzbGw1VkNzOEpNU2I1OWIxaGgzMWxGcEJjZjY2RkRIQnk1bUpLZyJ9.Uri4S0smWB9vEf7cjOD-6mciHyTTzFJgTmsFwBkEwl5p4ZpqtPG7stWz3cBgaDIPSdu0FYM9PLa-Z9dXKtWW1w"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF1VkwvdTJObU1Fd1J2ZkFBbFN5Q1xcbksxSEJwdzVuT2I3eFIvOXFmRmU5SVdrQjdTWGZiTXZsL29ERS8rRDBRRDFONHlRd0drcUVrak1YSUpYMm8rYU1cXG53STFRWU1zaEZoajRQN21Ha2crRzZFdHNPV2R1Z2FCbkxsdzNvWVA5eGFhYUxTOTREV2xxUVVEMWw2WXoydlZhXFxuUEdCMU91cWZFYW5IVG52N3ZOSmQ1VERCV1RkWW9jVktzb2p2cTlnK0dIT0VZSnQ3OGxkQXFvNCtLSnFKUExIZFxcbkNhS3Q4R055eTJvUld1VjhTcDdITlJYV2M1SmtnMy8zVkJLMzhMS3lmRkszUjUxQTFGK1VpNFpGOU5GRmdxMWtcXG5mYW5LZDVJQ2t0cmdwQUs2SzExQmVleUlsQ0VaZDhyY3hFNm0wekZkZ1FxOU5IVHZuckgzVzhuL2RFa2xjejdJXFxuMVFJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWWpZek0yTTVPVFV0WmpOa09DMHhNV1l4TFdJNE1tSXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOXpkR0YwZFhNaUxDSmthWE53YkdGNVRtRnRaU0k2SWlJc0ltbHpSR1ZtWVhWc2RDSTZabUZzYzJVc0luQjFZa3RsZVNJNklpSXNJbXRoYzFWU1RDSTZJaUo5WFN3aVpHbHpjMlZ0SWpwYlhYMTlcIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDEyMzcva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiTUlON2hXUGZiUEEzaUFvbUVtR1BKaUJyeTFwaFFKc3AvS0V6bFdTTTEzV3JURHd1YTduUGhrTTBvVDR1OGtBSjRVbWtNaiszQkFBNzIwKzVxTFUvQ3hvZ2V2VjBHcHYvYURLeHZHQVMzR0JiUklmdDJIMGp2SFYvU3lBU2Y2Q0NRV2Y5QnpSeUpjdEtQZnRUTDVsdm9JZXBmQVJ1WUJiK0ZlMVVVQUVyNkRIT0NGam1sNlR6UzRMeXl1cTl3bldXSE8wVWMrNzVRSlQ0TTJ3ZWkzQUg0RWlJbTJhYXNvamFiSTdPMENDaFhQODRGajZENlVOV2Y1OGtVeU1GdFo3SkVCdFBsNDlXL2VhSHYrMjlLY2ZrbWZhUFlWTEFlb1g1TXZkeTBCREJtOTZKeDN5dFlwR3phUGtJN0xIaGJFNHRGaDB4SnBqakJUbUIyUUp6L0JjUkFnPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIlpHTTFPRFF4TkRSbE1tSTRaVGc0Tm1RMlptWTVaalU1TmpnNE5HSmpNV0UwTldGaE5EYzJNV05tTkRJM1lqYzVaVGN3TlRobE1EbGhNakprTVdNM1pnPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3NTMsImV4cCI6MTc5NjgyNDgxM30.zUlzMJmGjkytFXqnx5f_vLVrcC-SIqJJFaNp5AnjI0AfsqH4brUeOpQwsWpypuZNAs_Gb1WxG-eh1yM9DRxxFw\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"permit\", \"kasWrappedKey\":\"PfVUPjZOr+Y7ntArHHa49R4WnFzrDL692jZpITFALsdoOB0hz8C2e5feFXGjDPoWw17nHcF+wJi2U+zWmEiCl4QXmEjMFE3qETRK1NXtCgoDjrbBYOD1qyBRzqRGI/u53Sa7AmK3MxSDiL/cDVt3NXE8VjakpRn8D6YYNnR78gPYGimgPrTOx68FJ6YX7HVXthOADVeiIaGdCrVWUj4dnpxXhywpfkXLaV1PdgnLjOD7ySBWNZhnW13drYwPw2t6kSv01FsjYUCe/Xdkci/b1MiGNXFTLotDk6L5vCC0aHxDhr7x09LTBu3tyLT87QZapcqClscs+kYObPLNYXcoSw==\"}]}]}"
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_DPOP",
+      "client": "GPT",
+      "field": "amount",
+      "phase": "before",
+      "allowed": false,
+      "sdk_value_ok": null,
+      "result": "refused",
+      "detail": "fail: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 236,
+      "ciphertext_bytes_held": 38,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "DPoP eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAid3lCanRmaWVjZTdyLXJTcSJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MjkxNS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQxMjM3IiwgInN1YiI6ICJHUFQiLCAiYXpwIjogIkdQVCIsICJjbGllbnRfaWQiOiAiR1BUIiwgImlhdCI6IDE3OTY4MjQ3NTMsICJleHAiOiAxNzk2ODI1MDUzLCAianRpIjogImE5NjYxMjU2NDZhNzQ1YjQ4M2U2ZTdmZmQ4YWMwOWU5IiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX0sICJjbmYiOiB7ImprdCI6ICJGVDlIOVJZZ1lqd09zeEhwWGNwYk51X2VjOGNYQ2NjMThlTkFRY0VMY3hNIn19.Mz8drXUWWhjG_ugDIFJJolPpE1MMg-8j9xpcZQgIMKqGQGKtA_21LSe8ILtE3VQJQs2vO7UL-sRIjHBgVG0rX_ldgW1vHpH8GeLrcwM4QcHYQ_AmwiiajqMOrONXp4Gq19ygaMDDoVxw0L1WScBoFdOQ_oa17r61TDYBoo8ia1H2hQRfmNAsd6gu0mM8sz3di1MpSJwEbtLgHH2VTeV3hVlSMNkJXEgZy7VI6TRMHPvfxPUfjjpq9l-IpeOCAMY9McvZAjcQeRuqfKZrnnCaybIDCZHi8_ybPGMGut_PrrNaXupftHt257cTl8EWiA0uRigVT1K00VuyU72DQsVebQ",
+          "DPoP": "eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoiVFVhbFBwRVNaXy1HeTV3UjFSZ2MwcXVNQWNwdE9GczlsZFVSaUE1cE9kVSIsInkiOiJxTm5JNGV6Y3lfSXR2WHdxQXFHcmFzRDQ5SUFKdmZvR29obDRUMm1ITzVRIn19.eyJqdGkiOiJkNzI4NjVkM2E0YmE0MmI2YWM0Mzc5MWRiODAwZTViZCIsImh0bSI6IlBPU1QiLCJodHUiOiJodHRwOi8vbG9jYWxob3N0OjQxMjM3L2thcy5BY2Nlc3NTZXJ2aWNlL1Jld3JhcCIsImlhdCI6MTc5NjgyNDc1MywiYXRoIjoiOVlIQ0tZLVpyS2pBRFpiODZGNW1MWDhGd1Q3dXh1RXRzQ3ZrdjlIRm5SNCJ9.CAwp9Fi1J-NVT7oMW2_hFox4XVDL0muqM5_QKfD2H7KUNYHWN1JqlV_OWBiovuXC_9Vb5q1C51nxSNbfSxn_cQ"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF4bGNTT0MxajlGaFFwSmNvQVp2NVxcbnU4enZ1c3M5THBVQjVDdnBiam5Db3VIdUR2a21kZXBjSmdYNEFhS055TG5VNUp4ZXFFQk9YTVNjQXpUSHRWVHJcXG5IMTlSandTa1FMTEUxbkxZb3ZpamVNekFZajNFVUswZTVYOUVjM2MrODE3VzduZFkreXl1cUxibC9rbzMrRWRXXFxuLzFtUnhqd1hMUTJaQWpxQll1TmRoZFk4Z21LdllFcG1sUjBkQkJDTmQ3NEhpREtwVkI5R0xST0JyblY2dzFJZVxcbndaZ0doQkdSVzBIUG1oWUUvVllxUnZVWWY0T0cxNzBVSGNiUmQ2aHlvYWZIaU1VdnAwbEFKOGp5QkZtb2NGOGZcXG56UkdBcXlXeENLZFFtbndHeEl1Z0huL09tbmIzVE4yUWdtME8yQ3JqZzNRb3hYRlk2QXZTb3h5RUdSbDBhSW1xXFxuandJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWWpZNE5EZGlNakl0WmpOa09DMHhNV1l4TFRrNVpqWXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOWhiVzkxYm5RaUxDSmthWE53YkdGNVRtRnRaU0k2SWlJc0ltbHpSR1ZtWVhWc2RDSTZabUZzYzJVc0luQjFZa3RsZVNJNklpSXNJbXRoYzFWU1RDSTZJaUo5WFN3aVpHbHpjMlZ0SWpwYlhYMTlcIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDEyMzcva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiUmFHUnhGRmpMRTVuQTE3eEpPZHo5ZGR4ell0VGIvNUdkbUdFU0hxdEVBSlJuU1puUG1WVElSQmpqR2IzSlBvekRucDB4L3loaDRpZTh4Tk9HMkVWU1RBbW1nMDhCQjFBRkU0bkNocm1PNGt2bis3SmpPb3d1ZmNrY1dNSEJQYWl3RjcwSm9ocWVpZDdURmZ6UlcwZEpBNTZ3RmVZd0o2VjE5S2F1SkxwazAySE0vUituOC94VU9GYkFwSHZTcmdJa1J1RGFtUTVoK2lWaHlNVG9uSUsrei8rc1RSUUJha3ptek5LQmo4WEFTUE5tbFpSZkRlWW1saGlCeTlSRWExTy9DejZCVHpTU3J3V1A1Qm5LR2lRZzVFcmozU0ZabTUyVjJoZ2ZlVUJvSXBoSnJJZEk3QzdhT0lDZUpzQjltbEpsb1NUTzNxa0UxcE1FZFIvRktqSE9RPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIlltTmtOR1F3T0RRMk5qQXpORGc0TW1OaU5tSmxNMlJoT0RnMllUWmlZVFpsWldZeE56UTVOVFkzTkdRMk1qQTVZemswWldRMFpqSTBOVE5tWTJZNE9BPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3NTMsImV4cCI6MTc5NjgyNDgxM30.UHUfZlPQnP-mT-4a6oenbNI1TsC2BTd-6sror3o-O_7Rv1k2muyu_GHeFCuP3Y4vFv11j6BgswCxZAhcUNcxeQ\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"fail\", \"error\":\"permission_denied: request error\\nrpc error: code = PermissionDenied desc = forbidden\"}]}]}"
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_DPOP",
+      "client": "GPT",
+      "field": "iban",
+      "phase": "before",
+      "allowed": false,
+      "sdk_value_ok": null,
+      "result": "refused",
+      "detail": "fail: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 236,
+      "ciphertext_bytes_held": 57,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "DPoP eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAid3lCanRmaWVjZTdyLXJTcSJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MjkxNS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQxMjM3IiwgInN1YiI6ICJHUFQiLCAiYXpwIjogIkdQVCIsICJjbGllbnRfaWQiOiAiR1BUIiwgImlhdCI6IDE3OTY4MjQ3NTQsICJleHAiOiAxNzk2ODI1MDU0LCAianRpIjogIjhlM2JiN2U4OGQwNjQwMmQ5NmIzMjE5YWIyMGI4MGE1IiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX0sICJjbmYiOiB7ImprdCI6ICJ2dGZNLUJneFFGVEdqMUs0SjRpZC1ReFdybFBrLXV5dTYxaDRYemxwdF9jIn19.EJyJKPSywHnh89yDvFWUmeJi-FzPMMnvYjs2r2RD5lLfP7dW8TttumtgL9LkcA4IhEAsTS3qhtWjiGa63TFd5i2ot8HUJ1gbSKmqiwwQuowFfIZXHm8_I9IhWpaoVU_W2bojESTwcEX9zvM2N4UqIHQCRb1ZVOP4bKaiDk2KsMpx-OdJiVcTILNFPG6570T7Oovrp6E83-J31OUwlvcvJt4LVhrgPSPklftpGCk2pPv4GfLLhJu44qUWoquROb4pWQ3gLBMJionem9mGqQvm9FfdAl0B2Xi63THb76vNhXtWHipTkxfPL1AEkHtXL5ofHVSxq7FL_Ro6YpZVYi34sA",
+          "DPoP": "eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoiVG9ZQm1MczFxVkkwekFnLWpndzlGZDgyNFBYWXBjUUpmOFlTR2trTFBubyIsInkiOiI1ZnNtc2hVNU1Ob3NZWWdIX0JLUkFDZWxwYnRaNEFWb2lXX2FISnNXRVR3In19.eyJqdGkiOiI2MGQ2Yzc4NDg5NTc0ODFkOTMwNDQ2ZWJlNzY5ZGM2YSIsImh0bSI6IlBPU1QiLCJodHUiOiJodHRwOi8vbG9jYWxob3N0OjQxMjM3L2thcy5BY2Nlc3NTZXJ2aWNlL1Jld3JhcCIsImlhdCI6MTc5NjgyNDc1NCwiYXRoIjoiYnEwYnRXSTZyT2c0ZkJqWDNTQkFKX0dudHlSWWs2QVZYcTQxN1JEN1FUMCJ9.2Hlj7Tr-1LCnol5wzmqr0rJH49yUYyj15u44H1I2dJSBl6XkF5glnsFRYFFxU0YyvDxz1HkBDjbhIx6tmQYX-w"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUE4emxPVTNDb1hYWVlLMm9VR1VNTFxcbjF1WXF3bmpwekRmOXg1c2paOE4vV1dLME1uaFRXdzl1dWNXZm9EN0RiYmpWYXlyR29wZEJ3K0Z6VUVzOUxuQndcXG5tUlVWODdIMmRBVmxwYlF0YStEeHhTMUYrTUpNeEhuZ1JiRi9mZmZrREc0R0pWZzhsbjd5VHZaMElnQWNqdTE3XFxuaStjQ0M3Q3BUQzBDYk1SYWtOL1Fla1MyZGpRUFVKS3graWh3NEpDS0QvRVVlaUpnenh6RkFaUDljTzZOMWJGZVxcbmlLMlA0MVhLQ3VESWpON2RsWlErMUhuRS9vUDgwQk91SE1aUVp3L3JEUHFOL1VJeitHRFRuNmNZZ2JaTWV6cURcXG5aZkg4UW5acFFzT0czZjRRMjB3a0UrMkw0cUpacU0rd25iV2g0ZkFqL2ptTUh1blJMdWsyRk5heFFudDNXdXF4XFxuZHdJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWWpaa1pqSXpNelF0WmpOa09DMHhNV1l4TFdFNFpXWXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOXBZbUZ1SWl3aVpHbHpjR3hoZVU1aGJXVWlPaUlpTENKcGMwUmxabUYxYkhRaU9tWmhiSE5sTENKd2RXSkxaWGtpT2lJaUxDSnJZWE5WVWt3aU9pSWlmVjBzSW1ScGMzTmxiU0k2VzExOWZRPT1cIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDEyMzcva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiekJDSWpCK2k2YkFpZ21UbFpTN2plUEhyMUxYN3g3Z3NNUmthNG9ObThKa3VDT2NvQkIwYk5wZW8zaG9ZcG9VYU5MaTRmODdDbzJIWHZ2d0VFdnNpVG1GYWh5citrUDZSUVBmdTJCU29jbUJNRGdaVzdBRWhmclRKUGpIZkpDaTZta3oxQ3VNOERramxsTzhFckVCSWFXemtnanF4SkJSQ3dySlBRaXJMLzVvSSs5MSttWmVLVzdJZlpQWXNkenVweHluUE1UL0xMQmpyM2lKeTN0U01aM0p1RnFiZjdQajdLbGZ1UkwvTlJQc0NtMTlQblBLcUZwZURRWWR1MHhaWm1XbzBCbk1wL29hajNVbEdkT3lzOVpHZ0pkanJSb0wwN04zUW1aWFo1UkdtQUFzVFFJeU9keHlDNWI3bnpoYU1QQzI4UzhlZzV3RmdJc3RScXhLRDdnPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIk5HUTNabU14TldJMk9XVTVOemc1TXpWallXWXhZVGRtTUdSaFlqUTVaR0V3TVRkbU9HWmhObU01T1dRd04yTTFNbUZrWXpNME16RTNPV1F6TldaalpnPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3NTQsImV4cCI6MTc5NjgyNDgxNH0.VcUY0kuafjJFJozZzb02SkLrqoigWm6QT-D-HELAekIPHKqQKixs0SgBFpR3dmj67uuFczA1eNTWMgIMZFi3fA\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"fail\", \"error\":\"permission_denied: request error\\nrpc error: code = PermissionDenied desc = forbidden\"}]}]}"
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_DPOP",
+      "client": "Claude",
+      "field": "status",
+      "phase": "before",
+      "allowed": false,
+      "sdk_value_ok": null,
+      "result": "refused",
+      "detail": "fail: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 236,
+      "ciphertext_bytes_held": 35,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "DPoP eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAid3lCanRmaWVjZTdyLXJTcSJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MjkxNS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQxMjM3IiwgInN1YiI6ICJDbGF1ZGUiLCAiYXpwIjogIkNsYXVkZSIsICJjbGllbnRfaWQiOiAiQ2xhdWRlIiwgImlhdCI6IDE3OTY4MjQ3NTUsICJleHAiOiAxNzk2ODI1MDU1LCAianRpIjogIjMwODNjYmU5N2U3ZjRiYjdhNGMzYjk3ZmQzNGQzZDFkIiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX0sICJjbmYiOiB7ImprdCI6ICJteGFkTGVQUjduZEVDc1plUDFEN0lYbHRWRHhYeTMwYjdUY2hTRjlyWVUwIn19.RThMK7XyJXKxAJZRclx9a5rSnAeMCgXe1zjTsDQRec7GAn3VOVGHcERa7qeRaljmkm4Dmmgah_VuBwS8YvZSCkGhDkX8W4VgfYRHEfSY8fnlrdKbH3X0wT8dpDbcZ-ggQWk7Cap-Pf4NYNs_C6vvFiONyCxhcEQGXdT0z1rrvnZniEdQzJVaajjQeA_-XR6aBsZcodxeKXE1YtaLn2PNpeybNFndcwlfWmyfU5FLzd5-5HsDF5ZXf1zjOEolG42wtM5J8CYt2oMB_1rz1iJHOoAOaXrh1vQ-lCHJIg1yGvMlj12o63vE7na-1DBb4_vOlcL26kBHz9_Hpzs6dmlxDQ",
+          "DPoP": "eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoiTHJINU11bFh2elliRnhpUXBtQjdDY3FobUNyOWc2cW4tS1kxWUhNMkNWQSIsInkiOiJGX0tEUnoteVVrZ2JHMU1aOUpRMENuSzZwN1hlbTlRNEZDVFZIc1o3ZHU0In19.eyJqdGkiOiJmZThiMzVkMmRkNWE0OTVjOTQyNzc1Yzc1MzVlYzFjOSIsImh0bSI6IlBPU1QiLCJodHUiOiJodHRwOi8vbG9jYWxob3N0OjQxMjM3L2thcy5BY2Nlc3NTZXJ2aWNlL1Jld3JhcCIsImlhdCI6MTc5NjgyNDc1NSwiYXRoIjoiVGhGclhFbmlZTUFyenkwU0FQM0czV3MweHpGcDRaV3hodXNENTVDa0lqSSJ9.iCoZ6emWSKSYqs3TY08AGqjpalREe7G87WwsHRuzeG3FQFuiU3bLnjsYXUWAUzO6XIu1ZW45z0FTdM2HIrxj6Q"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUEwcHdNd3pDaW5BMGlDSGc3ekYyd1xcbm5FUFdVaDRaYThpVll0UjU0cHo5K0ZkekJ5QWZLM3IvWlE5TVUxRm1qeDNTalROTDdKalVsYmh4aEM0Uk9zRzRcXG5ITlpUUkRVbzFqNXBjT3ExTEhtRnRER0RtTDdkaktkQWxFREdRZUxXOGlPSGgzNWlObkkyVWFyWTdlWGNiNzN6XFxuOU1kaXRXUjRjUFdjTXdkV004YWZ4M1ppTXF0aTJ4L0ZHTkNuUDhtTVZSZ010U2tVTkxQUDczWVpJcmkyUEl6Z1xcbmpYaU8vMjRFOGM3MENDUzVqUFJTc3d4dkZ3c3hIcHVwelN2alJDTXNETWtNMzdTQzN6R25OV1l2cWNVV2dVWVpcXG4xRy9XTi9sdGVwdzNrOThlTmNtMmhUUElXMkJOblVYZy9IMVlxQ1Vidzl4bU9pY0MvdWF1eExKbWJ6cllad1kvXFxuaFFJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWWpZek0yTTVPVFV0WmpOa09DMHhNV1l4TFdJNE1tSXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOXpkR0YwZFhNaUxDSmthWE53YkdGNVRtRnRaU0k2SWlJc0ltbHpSR1ZtWVhWc2RDSTZabUZzYzJVc0luQjFZa3RsZVNJNklpSXNJbXRoYzFWU1RDSTZJaUo5WFN3aVpHbHpjMlZ0SWpwYlhYMTlcIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDEyMzcva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiTUlON2hXUGZiUEEzaUFvbUVtR1BKaUJyeTFwaFFKc3AvS0V6bFdTTTEzV3JURHd1YTduUGhrTTBvVDR1OGtBSjRVbWtNaiszQkFBNzIwKzVxTFUvQ3hvZ2V2VjBHcHYvYURLeHZHQVMzR0JiUklmdDJIMGp2SFYvU3lBU2Y2Q0NRV2Y5QnpSeUpjdEtQZnRUTDVsdm9JZXBmQVJ1WUJiK0ZlMVVVQUVyNkRIT0NGam1sNlR6UzRMeXl1cTl3bldXSE8wVWMrNzVRSlQ0TTJ3ZWkzQUg0RWlJbTJhYXNvamFiSTdPMENDaFhQODRGajZENlVOV2Y1OGtVeU1GdFo3SkVCdFBsNDlXL2VhSHYrMjlLY2ZrbWZhUFlWTEFlb1g1TXZkeTBCREJtOTZKeDN5dFlwR3phUGtJN0xIaGJFNHRGaDB4SnBqakJUbUIyUUp6L0JjUkFnPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIlpHTTFPRFF4TkRSbE1tSTRaVGc0Tm1RMlptWTVaalU1TmpnNE5HSmpNV0UwTldGaE5EYzJNV05tTkRJM1lqYzVaVGN3TlRobE1EbGhNakprTVdNM1pnPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3NTUsImV4cCI6MTc5NjgyNDgxNX0.Ro3ymJP8GOo4vP-MX58pNM8vq6NyMs4D-8ppZmy91aVGnXjZjh5qWSYrCIDPWx1uwtHA3rYVLVenbA-igZ0OxA\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"fail\", \"error\":\"permission_denied: request error\\nrpc error: code = PermissionDenied desc = forbidden\"}]}]}"
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_DPOP",
+      "client": "Claude",
+      "field": "amount",
+      "phase": "before",
+      "allowed": true,
+      "sdk_value_ok": true,
+      "result": "released",
+      "detail": "permit",
+      "opened_by": "Claude",
+      "value": "EUR 427.74",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 505,
+      "ciphertext_bytes_held": 38,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "DPoP eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAid3lCanRmaWVjZTdyLXJTcSJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MjkxNS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQxMjM3IiwgInN1YiI6ICJDbGF1ZGUiLCAiYXpwIjogIkNsYXVkZSIsICJjbGllbnRfaWQiOiAiQ2xhdWRlIiwgImlhdCI6IDE3OTY4MjQ3NTUsICJleHAiOiAxNzk2ODI1MDU1LCAianRpIjogIjBjY2QxNTU3MTI5NTQ0Mjc4MWZkODA4NDQxZjhiMTcyIiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX0sICJjbmYiOiB7ImprdCI6ICJBd3o1YThKZlY5dmxLYTNOb1ZnNVpHZmozX05ab0JMRFFnMFVZN3F3QWZjIn19.Gk6hU_fu0Sk3Wk0znXs7G5wZBmtBUqKCuyhILOIbXQuVh5wz7Ic9sK3CG-aSWDYBHI5G7TssxI31r8gxkmbxF2lcNTJhrgyQHexdxvxX_UFI9kOAsbKFWSYQtcAP7WVoH8twX3JFDQIsSrwkIrrp5BkGw4x2X8ZWmg9aSUx1OwJ1Q6HABPdrfG467fF1Lu4S69-6AkiPpfiNZQJ5FZwBd1HwWmyrUjNBFAG6bEbMQNKToN8JYFQkDLk_TPSDIEz0CcQbRYP2SvUnWZhVJTQNj3Pk_tpVy7uxwoZQ7oWIgn4NXgJBG7t9jCSCBbCOdkkB_PyB43eF0wREvpersjvt2g",
+          "DPoP": "eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoiYlhzYVR3bnNENEVzbUlpSnJkbkVEZ1pkREdBbzNmX1BBc3NmbTQtX0Y2TSIsInkiOiJENVI4RExva0o1TTNjenBGUlctQlh4VzA0Qnk3UXdUd2FmLWhmNGhaZ3FVIn19.eyJqdGkiOiIyMzNlMmQ0OGRmN2U0OGZhYjllZjhkOTQxZWQwYWE3ZSIsImh0bSI6IlBPU1QiLCJodHUiOiJodHRwOi8vbG9jYWxob3N0OjQxMjM3L2thcy5BY2Nlc3NTZXJ2aWNlL1Jld3JhcCIsImlhdCI6MTc5NjgyNDc1NSwiYXRoIjoiNGpNeXU5dnhYVGJRYlNTelEydjJnMUx6Q29EelVVWkpMZGN0Y29aemxRQSJ9.lvmhTXr8fGZ0ErFNYxmqXGy30VsYazD_qD4tIuWkfgMe3kVxXmaetmuemxvl3IzfAX-7sa8Wgws9agDqFKKZdQ"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF5RXFSK2x1NWIzWGVCM1RLWEJKeVxcbjRCL01PczZqd1Byd1BNMWdhMEFYSStpbWU0aGdmMThkNnpuYnFGZGVrK2FNRXFab0xYNGdlUDdCVHVHRi91Q1RcXG5aVnJ5Nlo3TjRZTkt1R0F2K3BTRjRIUWQ0VG5vK0V6K05rRmxaZzFVTU84bWNnNnVKL3hIRGQrU3c5SmFyTzJyXFxuM2RBa2NXV1JhQ3pNRjUycTNaRGVpV1JRRFFVV1NlckZ2bnpja1o5ZjhkSU0wMVZPazlXU2N4RnBsMERuRXcwMFxcbkpPQkcwdWlCQ0l3c216eDBMM25wMmkyNUZ0bk5qbVhsem9DTk9SWFpaWGxRcG1nQzZaTlowdUp3VXJLNGp2cmFcXG5YOFkxRHBEcnJ2dXgvalNXQURDZnU5TUFROGdhdk9heWhGR251ZWFRdjh0bS9iZUg5TGdCRkl5MkVWOGovSkdwXFxudXdJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWWpZNE5EZGlNakl0WmpOa09DMHhNV1l4TFRrNVpqWXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOWhiVzkxYm5RaUxDSmthWE53YkdGNVRtRnRaU0k2SWlJc0ltbHpSR1ZtWVhWc2RDSTZabUZzYzJVc0luQjFZa3RsZVNJNklpSXNJbXRoYzFWU1RDSTZJaUo5WFN3aVpHbHpjMlZ0SWpwYlhYMTlcIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDEyMzcva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiUmFHUnhGRmpMRTVuQTE3eEpPZHo5ZGR4ell0VGIvNUdkbUdFU0hxdEVBSlJuU1puUG1WVElSQmpqR2IzSlBvekRucDB4L3loaDRpZTh4Tk9HMkVWU1RBbW1nMDhCQjFBRkU0bkNocm1PNGt2bis3SmpPb3d1ZmNrY1dNSEJQYWl3RjcwSm9ocWVpZDdURmZ6UlcwZEpBNTZ3RmVZd0o2VjE5S2F1SkxwazAySE0vUituOC94VU9GYkFwSHZTcmdJa1J1RGFtUTVoK2lWaHlNVG9uSUsrei8rc1RSUUJha3ptek5LQmo4WEFTUE5tbFpSZkRlWW1saGlCeTlSRWExTy9DejZCVHpTU3J3V1A1Qm5LR2lRZzVFcmozU0ZabTUyVjJoZ2ZlVUJvSXBoSnJJZEk3QzdhT0lDZUpzQjltbEpsb1NUTzNxa0UxcE1FZFIvRktqSE9RPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIlltTmtOR1F3T0RRMk5qQXpORGc0TW1OaU5tSmxNMlJoT0RnMllUWmlZVFpsWldZeE56UTVOVFkzTkdRMk1qQTVZemswWldRMFpqSTBOVE5tWTJZNE9BPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3NTUsImV4cCI6MTc5NjgyNDgxNX0.y7-D5LqmL1p3XSPHiEGJrkPhBaZzlRWbBmp0rYs2kkWoLDut0ct2OzGURrijevDGaW1eMPpNPAyZe32wX_m6vg\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"permit\", \"kasWrappedKey\":\"iMAfJwra9telUouQoe4DX7L7BvdQkRUZr3L0/yitXddbSI+O7raHhAgsaN3a/BbGYMMI1YibUlNC2tRdWa3yIA0nOOkzKhqVzmMVjcbp3OwiyioGd+RwooeXjPzF6+QuDKQsc74sKCiMUh9Wens9c28UiuEvJU2ZkPkiPChiECxDCbiIWekdUSv58thMZ5jHK0epfD0qRqJBQbgT3zkkg0rWcOIeXcZ35inHzAhc7r+O46beezWjlpZC/ECSvheZgOzOrPbERzv6ghoTKpVezgHG004mKQBUchh5G+h7NctpXBshW80dlb4Jvn9S7EVOjBbeWymspfeA38kGPuUz8w==\"}]}]}"
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_DPOP",
+      "client": "Claude",
+      "field": "iban",
+      "phase": "before",
+      "allowed": false,
+      "sdk_value_ok": null,
+      "result": "refused",
+      "detail": "fail: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 236,
+      "ciphertext_bytes_held": 57,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "DPoP eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAid3lCanRmaWVjZTdyLXJTcSJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MjkxNS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQxMjM3IiwgInN1YiI6ICJDbGF1ZGUiLCAiYXpwIjogIkNsYXVkZSIsICJjbGllbnRfaWQiOiAiQ2xhdWRlIiwgImlhdCI6IDE3OTY4MjQ3NTYsICJleHAiOiAxNzk2ODI1MDU2LCAianRpIjogIjhkZDljNDlkMmRiYjQ4OGZhYjA2NWI4ODdkYzgwODBhIiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX0sICJjbmYiOiB7ImprdCI6ICJLNkhWY2tBajJGMkQxb1BNUy1IVWQ2YnY2R2ZyUFMzWTVqWUNIeVNVZkVjIn19.h3s5F2Go25vGsd7xBSd8mK9LwdGONDPM63YR3nfz2yu7KlvFqpMkM8XR6pxmTf0WdASWX321T-MgS0KBrco7GPzNkBk4FIbPkUz3bOIppgjY4E4bmazbt2P6_N5dfWjZoReev89xY4AOkporz1wJzpWaWjZi0rKT4NB52BVR8KP_q9j3idW-o9wAp5QtMIIA6egfjUocJUhsgKJ4x5M2xRwXs_q1xFJ5QfpduKpJGeL2JZ9D3f5KDBDE15E0aVnxZVCKwajuD9NWlon0c-NunzOF51ktw9yzU852g30phV5Gh0yJ2ZoomoC-5qapzKmmK7TBJxiXweVuJaZJyIBv1Q",
+          "DPoP": "eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoiLXNoZ2J3X1B1eHhCTjViRVhDT01qOWhTcXZXMUhBZXZPM054cWdxSktRWSIsInkiOiJ2SEFiejZTbFdHa016QnpSSkNzcFBnZmlQOG14WFNLVXFndW5zMnR2aU9nIn19.eyJqdGkiOiI0OWUzM2ExMjhmMzU0ZTQ3OTUzNzBkYTQyZTdhMzYwMiIsImh0bSI6IlBPU1QiLCJodHUiOiJodHRwOi8vbG9jYWxob3N0OjQxMjM3L2thcy5BY2Nlc3NTZXJ2aWNlL1Jld3JhcCIsImlhdCI6MTc5NjgyNDc1NiwiYXRoIjoiM1FFX1BCUzYzNDZwX2lEaEhDakxkRF80aHpXOWxBdHJxVUFEMGNxQi1EUSJ9.CC3zonCCH3BhKHQ2T96Jd1wQX8HdPbvRjK__pj9rqS-cixJIukBUHH-82cOTndBaSi8K1i8fiWT0reDZ1Xvrww"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF4M3B1eUREc1dwc2IvZXJaUE81Q1xcbjZlbnlocGhqUGtMaWxWWDljNnJNRG9ORmVFZklpSWlaZW8xb0U0SERZR1plNUZkNTR2U0thdGpscjFUeDhYcS9cXG4rV2hRMlJ0d0hCYmRId0ttRnBXdm9xWDBvUW5GZzFxSWRhUThkMkdWZUxtVTk5bm55eDVoZU0yTUVkMXJOQksvXFxuamlFRnhjU1dSay9JL200eWg1VFJFY2wwS0xrZnBvdlUyVFU5YUJxT3hRbkN4STlBcU9oRzY0YmJyMjN2d28yaFxcbnQ2RFMwUFRJVFhBK2YxajIvTDdncHpuamorQ2xlWUlkam5uajB3VEhwVDVyTGNGUWN2cXRDWi9UdEZlV1Q2VHJcXG5oOXlMV1VXbWZDRmlBNkwraWJtVTY0Smp4NWFIR25CS0J6Nmw5WGxGSTJqZG9kcjQ3dnMwRnNoK3JUTjJUcWMxXFxuVlFJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWWpaa1pqSXpNelF0WmpOa09DMHhNV1l4TFdFNFpXWXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOXBZbUZ1SWl3aVpHbHpjR3hoZVU1aGJXVWlPaUlpTENKcGMwUmxabUYxYkhRaU9tWmhiSE5sTENKd2RXSkxaWGtpT2lJaUxDSnJZWE5WVWt3aU9pSWlmVjBzSW1ScGMzTmxiU0k2VzExOWZRPT1cIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDEyMzcva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiekJDSWpCK2k2YkFpZ21UbFpTN2plUEhyMUxYN3g3Z3NNUmthNG9ObThKa3VDT2NvQkIwYk5wZW8zaG9ZcG9VYU5MaTRmODdDbzJIWHZ2d0VFdnNpVG1GYWh5citrUDZSUVBmdTJCU29jbUJNRGdaVzdBRWhmclRKUGpIZkpDaTZta3oxQ3VNOERramxsTzhFckVCSWFXemtnanF4SkJSQ3dySlBRaXJMLzVvSSs5MSttWmVLVzdJZlpQWXNkenVweHluUE1UL0xMQmpyM2lKeTN0U01aM0p1RnFiZjdQajdLbGZ1UkwvTlJQc0NtMTlQblBLcUZwZURRWWR1MHhaWm1XbzBCbk1wL29hajNVbEdkT3lzOVpHZ0pkanJSb0wwN04zUW1aWFo1UkdtQUFzVFFJeU9keHlDNWI3bnpoYU1QQzI4UzhlZzV3RmdJc3RScXhLRDdnPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIk5HUTNabU14TldJMk9XVTVOemc1TXpWallXWXhZVGRtTUdSaFlqUTVaR0V3TVRkbU9HWmhObU01T1dRd04yTTFNbUZrWXpNME16RTNPV1F6TldaalpnPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3NTYsImV4cCI6MTc5NjgyNDgxNn0.wmFsqScHcyav62VeJAzLFUOCPlzZKFQo4JuYMzGbm5IKILhEc3jLI0MjR-jhaOoXVelCrYk5jGydvtVYQUaegA\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"fail\", \"error\":\"permission_denied: request error\\nrpc error: code = PermissionDenied desc = forbidden\"}]}]}"
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_DPOP",
+      "client": "Grok",
+      "field": "status",
+      "phase": "before",
+      "allowed": true,
+      "sdk_value_ok": true,
+      "result": "released",
+      "detail": "permit",
+      "opened_by": "Grok",
+      "value": "SETTLED",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 505,
+      "ciphertext_bytes_held": 35,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "DPoP eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAid3lCanRmaWVjZTdyLXJTcSJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MjkxNS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQxMjM3IiwgInN1YiI6ICJHcm9rIiwgImF6cCI6ICJHcm9rIiwgImNsaWVudF9pZCI6ICJHcm9rIiwgImlhdCI6IDE3OTY4MjQ3NTcsICJleHAiOiAxNzk2ODI1MDU3LCAianRpIjogImUzZGZmNzIxNWQ3MzQzZDBhZjhhOWU2NWZhOWY2ZDNmIiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX0sICJjbmYiOiB7ImprdCI6ICJIT1BQdkg4WXhycXlKZ1VMbXVsMVVyTHJiMmRybmxHRmZvOVMydjc2OG9jIn19.ij0QMKoZtvaUeG9eh3cepUhfNDYGzcfqpB03gxVqkdBIQTbfdh7QTrUSzuVA6iynKc-gjl3W90q7vX0qvJH2TbEpLnSDoU-kvdwyqzhmH7Uqd_0L2Spi5WeY8DPSVC-sB3FWRpE9vaNG2W2EQM5OnMh2IVjgK43zDK7gF0b7rYwACpoByW_qFEnd9Flm_dRfWlZQiYn-XdoGec6rRv1bHX1WnYYFb4LlyX0VGY90TEPH0o1tps46ris1e2yFWIqiiaWYMrZbA3_HzGxjRKBCK0yfxG-4KKA4zc_KxQpVWpGWot9lgKh05cYBZxh_mHCMuYlRuYMzjHuUqhLmPaEZEA",
+          "DPoP": "eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoiMU5nSjJBYkxnZ1NmaU5FOU1la09YUjRpNDk5VkZpa1AyVWtac1BFa3hmbyIsInkiOiJhTEtQUDdzYV9FVnlGQV9yR1E3YUV1TjI2dmNGQkpfQ2t3eDd1S3o1eUJvIn19.eyJqdGkiOiJlNjk1YTk3MDQzODY0MDlkODlmNTdhZDU1ZDZhMDNlOCIsImh0bSI6IlBPU1QiLCJodHUiOiJodHRwOi8vbG9jYWxob3N0OjQxMjM3L2thcy5BY2Nlc3NTZXJ2aWNlL1Jld3JhcCIsImlhdCI6MTc5NjgyNDc1NywiYXRoIjoidGRrS25ES3gxQm96OXRXeHpHQlBxQk44RE5LY0ljc1h5amVQU29yMmR6YyJ9.1P7H_CsRfxduy0myHwoBjFz69uBwAHYubTaNSVWPxehwnnfCJ-rsyT7vyf-3Ey7ijiaq2FpAbBGS_7WxBBlnSw"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUFsSnVwRHdhQmFXU05qd21FL2R1U1xcbjV5aE1VQWdyZnNldEk5ZVR4NGgzc3hzeGh4dWpxeDBacHN1N1BVa3V3SlhEMGE2WmMyY3VQYko3V0hXQ1NNVnJcXG5FdHNBR05yZDVORWNkMnUzVVZSaDFWak0yeWJHUnR6UWJYSmtEODMrRmFwSHhyTGdvTmVZVzFwVHhhMWg3T2dMXFxudDUra0s4VG1OeHhQeTRFNWhjODBRS1RYRFp5QlF6alhhRVZGeUpmNWVVUkpGNm5aaGw1K1VBbGNuREdraEEzVVxcbmlZMk1FSnVjZ2YvUEZST05vZXpLZHhNc1Rnb2FTbjMvelZkNUpwOFB2bDRiRjlYR2kxOVp1T1UxUHpUOHo1MnZcXG5iaytsbmRiUWJ4MUxjeUJwREx5ZENLKzZ3T1I2SC8waFphKzBhMUhNVUNIY0h4ek5tdU8yc2RxK2hlRHducVFBXFxuNXdJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWWpZek0yTTVPVFV0WmpOa09DMHhNV1l4TFdJNE1tSXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOXpkR0YwZFhNaUxDSmthWE53YkdGNVRtRnRaU0k2SWlJc0ltbHpSR1ZtWVhWc2RDSTZabUZzYzJVc0luQjFZa3RsZVNJNklpSXNJbXRoYzFWU1RDSTZJaUo5WFN3aVpHbHpjMlZ0SWpwYlhYMTlcIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDEyMzcva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiTUlON2hXUGZiUEEzaUFvbUVtR1BKaUJyeTFwaFFKc3AvS0V6bFdTTTEzV3JURHd1YTduUGhrTTBvVDR1OGtBSjRVbWtNaiszQkFBNzIwKzVxTFUvQ3hvZ2V2VjBHcHYvYURLeHZHQVMzR0JiUklmdDJIMGp2SFYvU3lBU2Y2Q0NRV2Y5QnpSeUpjdEtQZnRUTDVsdm9JZXBmQVJ1WUJiK0ZlMVVVQUVyNkRIT0NGam1sNlR6UzRMeXl1cTl3bldXSE8wVWMrNzVRSlQ0TTJ3ZWkzQUg0RWlJbTJhYXNvamFiSTdPMENDaFhQODRGajZENlVOV2Y1OGtVeU1GdFo3SkVCdFBsNDlXL2VhSHYrMjlLY2ZrbWZhUFlWTEFlb1g1TXZkeTBCREJtOTZKeDN5dFlwR3phUGtJN0xIaGJFNHRGaDB4SnBqakJUbUIyUUp6L0JjUkFnPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIlpHTTFPRFF4TkRSbE1tSTRaVGc0Tm1RMlptWTVaalU1TmpnNE5HSmpNV0UwTldGaE5EYzJNV05tTkRJM1lqYzVaVGN3TlRobE1EbGhNakprTVdNM1pnPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3NTcsImV4cCI6MTc5NjgyNDgxN30.GHL5NUvzqR-SFGR5jZgTAHVmr9GpFQ33HrdWOa8q2sFkYH8s0fUJ1joHk97Gr0HT5KzOUgXgLE28QvDQdFnHPg\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"permit\", \"kasWrappedKey\":\"TvJX+Jsuasu+7YdD/fROgdD4A7bXXfaJ4hr4pqpyF9X4o5qauQV2vJrgJN9P0nvt6hbiO8wM9hFvUcVsODRGuJI7DESiepDblrxDVj4vAidC3gmuxoqYHlcZav3Gj0+65DJ9jHvb2i56DnNKwjNW7JsidiyPIamW6UANS0mUgkAeqZwThh7DZxq3DnUSZpxqPOv3XHu/iEuD8yye7UFlggp5XhUTFoIICDNrUp8bKj1tbHT8YJmIghG2B5pVdEVB2TFHjZ8zVppvYSzQ4+CST521MMa6kXLJxVt1+e9uJhZSF+Gnt33rYN4ECXxkUwd6e4Sm/rCBG9xkiVTObU2PQg==\"}]}]}"
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_DPOP",
+      "client": "Grok",
+      "field": "amount",
+      "phase": "before",
+      "allowed": true,
+      "sdk_value_ok": true,
+      "result": "released",
+      "detail": "permit",
+      "opened_by": "Grok",
+      "value": "EUR 427.74",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 505,
+      "ciphertext_bytes_held": 38,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "DPoP eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAid3lCanRmaWVjZTdyLXJTcSJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MjkxNS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQxMjM3IiwgInN1YiI6ICJHcm9rIiwgImF6cCI6ICJHcm9rIiwgImNsaWVudF9pZCI6ICJHcm9rIiwgImlhdCI6IDE3OTY4MjQ3NTcsICJleHAiOiAxNzk2ODI1MDU3LCAianRpIjogIjI0OWQ4OTIwOTkzMzQ3MTZiNjBiYzZmNjQ4YzkzZmZhIiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX0sICJjbmYiOiB7ImprdCI6ICJOT01IQ1FXTHR2V1loT0xsZ3RmVE9KR0F6dndxdklTY0FhSWpDMnlQU1prIn19.ELRB3jqeQSbBH9imG3uoUbiYJEqHwqbfM3nETGSpp7wOOSJaNjynJLGh9hXpkwYW1UsTpoigLbmtmYDWLoE7Rfn1tk-UP3IfioK-7NH5DwusxVb-PwFMvj63dXiOhzvtZYhCOHsVTpkhu9mas_NB12DSMDKBTVruB4vimGB2SGk146JWawyXwo9Lscymc2tcMg3TZousMT-fzekLGIhvXepk32_R1nK_eAgxJ1RF-uwrLzklmQv-aR1ktXdsjduSGehxiW8I0DdDIooMI1QzduKCKYO_V2J3YZ7UpirNCNcxaKA_sk7ADb5Ybq_dqqTjkdAyvbK6oJTMe6060Vttpg",
+          "DPoP": "eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoiYV9FZ3pNZ3FTbmp6ZE1URXQ3S1BjbzF6N2JXTGhpa1hEVTVVT1hRaTd2YyIsInkiOiJaaUtGdUdwSDBZbm01Y1VLcEE5TlctbVVIeXY2XzkyNWNrcHNqcHpnblpFIn19.eyJqdGkiOiI3M2ExOTQ1N2I2ZTQ0ZDE4OTgzNmM5OTg0NzZkMGI4ZSIsImh0bSI6IlBPU1QiLCJodHUiOiJodHRwOi8vbG9jYWxob3N0OjQxMjM3L2thcy5BY2Nlc3NTZXJ2aWNlL1Jld3JhcCIsImlhdCI6MTc5NjgyNDc1NywiYXRoIjoiekFidmx2U25VLV8zNmRXZ2dhQml6NnJkcEdzYnNwclV4N0ZmY1hESU9xNCJ9._EupdUrGBnb2LPxLvnPtJ7QgWYSZ5qusKtiqRhcV5VjU0N4HDjeNF9twuI8mFyO-ibI2lukcLOyNsuhaa6QBnQ"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF3bG90NXp3OGpQSXFPbmd1UE9lbFxcbmlNRjJGYUZzZTNFY1dPWXhqMTNpNFA3a2YvNUh0VVNoWWxmbFJPRWdmSERMUXpPRnpERFcyOFB5Vnk1dTJuZThcXG44Z2JKVDB5MjNNNGl2dE0zVW5xZkRMZk1sYmRWN0oyM1dYRmFXTGhVbUIxK08vZTMvZDJYTGJTaGI0V2hRN2cwXFxuVXhFRVl6RFAwc0J2ZHplSEN0VUdKWHZSZlBtbllielZtWDlzRHpBczdTeDRqYzd1Qm0zV2pkZHhYRlh4MjFGT1xcbmkvTHF1Y1NIVUZ6Wm5yaHNxOVBJUm90MmVIamk3SVBzbUQ3eUsrbjdaQ2xMQkF2R2UydWc1eFljcW9iemw4ODVcXG5keG9vaXg5dXlvQWJDSEhGdkRqM2FBdVBUNnpPcG5SZHZhSUdnRlcrN2Fsb3IxRlBLY0dEc2NDMGlSS25TeDMrXFxualFJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWWpZNE5EZGlNakl0WmpOa09DMHhNV1l4TFRrNVpqWXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOWhiVzkxYm5RaUxDSmthWE53YkdGNVRtRnRaU0k2SWlJc0ltbHpSR1ZtWVhWc2RDSTZabUZzYzJVc0luQjFZa3RsZVNJNklpSXNJbXRoYzFWU1RDSTZJaUo5WFN3aVpHbHpjMlZ0SWpwYlhYMTlcIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDEyMzcva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiUmFHUnhGRmpMRTVuQTE3eEpPZHo5ZGR4ell0VGIvNUdkbUdFU0hxdEVBSlJuU1puUG1WVElSQmpqR2IzSlBvekRucDB4L3loaDRpZTh4Tk9HMkVWU1RBbW1nMDhCQjFBRkU0bkNocm1PNGt2bis3SmpPb3d1ZmNrY1dNSEJQYWl3RjcwSm9ocWVpZDdURmZ6UlcwZEpBNTZ3RmVZd0o2VjE5S2F1SkxwazAySE0vUituOC94VU9GYkFwSHZTcmdJa1J1RGFtUTVoK2lWaHlNVG9uSUsrei8rc1RSUUJha3ptek5LQmo4WEFTUE5tbFpSZkRlWW1saGlCeTlSRWExTy9DejZCVHpTU3J3V1A1Qm5LR2lRZzVFcmozU0ZabTUyVjJoZ2ZlVUJvSXBoSnJJZEk3QzdhT0lDZUpzQjltbEpsb1NUTzNxa0UxcE1FZFIvRktqSE9RPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIlltTmtOR1F3T0RRMk5qQXpORGc0TW1OaU5tSmxNMlJoT0RnMllUWmlZVFpsWldZeE56UTVOVFkzTkdRMk1qQTVZemswWldRMFpqSTBOVE5tWTJZNE9BPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3NTcsImV4cCI6MTc5NjgyNDgxN30.SzBLMaDVk1XEv863gl8Yw5-CN2iCkNaRpLqesbInYME5CTVfGqKYyxqfTW4IHQ22RcIKlsjFEC4rZlJBNX6uHQ\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"permit\", \"kasWrappedKey\":\"OjkDdhCYWU7ZgQrEnewC6yl5agDx+WE+p7WGRlQaJOIzuqtdMta+dDehKzCmC8KhNMDaW1NJbOkKXVPlZhjrxPYCcA+2/i0PMJ9AgBDTx+E+QVBKYbUIzF/OWRCoNnEjIrS8iez5y/+BtjxVNA6BB4lvR38FL9Rx7lnBntW1qrSvGSRmVrUijzIDPsaY5fEPNW1ANFRxw1c5O5CRRiPMLBWCaKzQNqtuGqWwWHE1ENkr7cKp/D5jfj8kHSZeTguSt3ygxHvE3aL+RiWIE04eHDgAFhEfjVPsNRN974g5L3cxSGnFFv2tUi7xY0ArfeIc7Bku817noRAiR90qZV7sog==\"}]}]}"
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_DPOP",
+      "client": "Grok",
+      "field": "iban",
+      "phase": "before",
+      "allowed": false,
+      "sdk_value_ok": null,
+      "result": "refused",
+      "detail": "fail: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 236,
+      "ciphertext_bytes_held": 57,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "DPoP eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAid3lCanRmaWVjZTdyLXJTcSJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MjkxNS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQxMjM3IiwgInN1YiI6ICJHcm9rIiwgImF6cCI6ICJHcm9rIiwgImNsaWVudF9pZCI6ICJHcm9rIiwgImlhdCI6IDE3OTY4MjQ3NTgsICJleHAiOiAxNzk2ODI1MDU4LCAianRpIjogIjUxOWQxODE0YTg4YzQxZGQ5MmJjNGE4MWVlNzhmMmQzIiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX0sICJjbmYiOiB7ImprdCI6ICJpSGpOZVRrMWhpNXoxOUd1QmtGdWFjQ0xab0N0cHZDZmoxeUUtMFhfejZvIn19.JX4TiKtIakwbFSzPNy3i0vdShPPrEWRISWUba8ifn5RE2pmUDuwh8PHI6sF4lJrLXhL51ehnnIrLaizrIUEiwC7kgE0bIIu6e6uTZu1Ab5edHjX3oYWtpXuIVpck15OHE0aTfRcvaXJXC9VqWFkfYgOf2g_EK_V1gQcRZp9zA_567WQk9JN7ulpceDgw9fQug1_X5K5jAvmBAJTcxMaI4SlO9Cm0fKqqiGwob7ig6X2KXt5BpD1JcjEs4D0cejVYLAT_Lnb6SLbrRPi02wbZfcaZoF17UgyZYDpkMedEN-zR3g-bzw7yNfFaNRNu3MWjEsTb-E4MNulugepIEmb3xw",
+          "DPoP": "eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoiOHVDbS15R0ZRMGVVSmtmbGl4UEZBZmY0Q24wMGVPR290eDBiNURjRUJHOCIsInkiOiJjMV9ObDJaSHZxX3RqblJsdmFFMjlpR2NJV2NPOTBuS2F5MEZSWVozUF9VIn19.eyJqdGkiOiJiMmMxODBlMGYxZDE0NGMxOTJlZmFlZGRjMTJjNGViNyIsImh0bSI6IlBPU1QiLCJodHUiOiJodHRwOi8vbG9jYWxob3N0OjQxMjM3L2thcy5BY2Nlc3NTZXJ2aWNlL1Jld3JhcCIsImlhdCI6MTc5NjgyNDc1OCwiYXRoIjoiSkFmWWtsaTNmcTZ1Q3hPRm5MRXUxcDhnZlVCM19mdUROd3p4cUh4Y3pIQSJ9.p9aQSnbczvssDpfKWuN2mlBQ5VdZ1cKBH8Jm1kuK5NI9k-TYbEMabqMx9smrkCrd5yXrqDHkgWzcP17kxehYww"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUFwU2ZrWXVRQWJuR1hNLzZ4ZmtTOVxcblMzdDhsME1JbmNVQ01wdENwMGtXbExxcVNPY25YVmNUMGMyUUROSWFJSGJHekwrLy8rS0FPUHRVTFpVNzhaaUFcXG5uOXEwb0p6MVBkNktQcGZHSWFyRG10QlJIRENsK0lrTW5TcTJjUVRrRVczQ25wcmYyRGFlL1lhRVhGWkI1ak5aXFxueUJRUVhFQXhidzR4UXZaaWNaZEtHdFBCUXRnck45bVhyRGhhd3hxWWw4OUd2Vlk3bFBxdy9nQnhKN3E4OHI1WlxcbnpzbnhDdjRhSXp3VWFuUWRSOGZsVDNCK0hKdk8wMkpFSVFLOWZseUkzNitqOFlyUUNQTC95WDM4RWJUazk3SUZcXG4rdk45bGMvN2lwTDVlWnFRaUxpd2MrNjBDeFNVeGJ0c3lJbXZ0YUFRZjgvZmtzWmY4bDYyMFg3K3REa1hsTExaXFxuUlFJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWWpaa1pqSXpNelF0WmpOa09DMHhNV1l4TFdFNFpXWXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOXBZbUZ1SWl3aVpHbHpjR3hoZVU1aGJXVWlPaUlpTENKcGMwUmxabUYxYkhRaU9tWmhiSE5sTENKd2RXSkxaWGtpT2lJaUxDSnJZWE5WVWt3aU9pSWlmVjBzSW1ScGMzTmxiU0k2VzExOWZRPT1cIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDEyMzcva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiekJDSWpCK2k2YkFpZ21UbFpTN2plUEhyMUxYN3g3Z3NNUmthNG9ObThKa3VDT2NvQkIwYk5wZW8zaG9ZcG9VYU5MaTRmODdDbzJIWHZ2d0VFdnNpVG1GYWh5citrUDZSUVBmdTJCU29jbUJNRGdaVzdBRWhmclRKUGpIZkpDaTZta3oxQ3VNOERramxsTzhFckVCSWFXemtnanF4SkJSQ3dySlBRaXJMLzVvSSs5MSttWmVLVzdJZlpQWXNkenVweHluUE1UL0xMQmpyM2lKeTN0U01aM0p1RnFiZjdQajdLbGZ1UkwvTlJQc0NtMTlQblBLcUZwZURRWWR1MHhaWm1XbzBCbk1wL29hajNVbEdkT3lzOVpHZ0pkanJSb0wwN04zUW1aWFo1UkdtQUFzVFFJeU9keHlDNWI3bnpoYU1QQzI4UzhlZzV3RmdJc3RScXhLRDdnPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIk5HUTNabU14TldJMk9XVTVOemc1TXpWallXWXhZVGRtTUdSaFlqUTVaR0V3TVRkbU9HWmhObU01T1dRd04yTTFNbUZrWXpNME16RTNPV1F6TldaalpnPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3NTgsImV4cCI6MTc5NjgyNDgxOH0.nGTxwLxgOXj-89dz1QkVJ1Dj5DYPniZtGO7ajItuyFKd30cYUOmgNTs7jAhbABfep0sbIkI_i-xts3h2wwsITQ\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"fail\", \"error\":\"permission_denied: request error\\nrpc error: code = PermissionDenied desc = forbidden\"}]}]}"
+    },
+    {
+      "scenario": "R1",
+      "arm": "OTDF_DPOP",
+      "case": "a: Grok's token, own keys and destination",
+      "result": "refused",
+      "detail": "http 401",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 54,
+      "ciphertext_bytes_held": 35,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "DPoP eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAid3lCanRmaWVjZTdyLXJTcSJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MjkxNS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQxMjM3IiwgInN1YiI6ICJHcm9rIiwgImF6cCI6ICJHcm9rIiwgImNsaWVudF9pZCI6ICJHcm9rIiwgImlhdCI6IDE3OTY4MjQ3NTgsICJleHAiOiAxNzk2ODI1MDU4LCAianRpIjogIjdlOTUwZGRhZDcyZjRlMzBhZTdlNDQ1NTBhOGQ0M2E5IiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX0sICJjbmYiOiB7ImprdCI6ICJwM0NwYm11UXdRMFhvazVWWEhISUVQM0otVF9TUFp5Z0cwNXA0SnIzZTdzIn19.PTop-1nCpT4sWqSWtZz6TIAWK3j3fvblaqHFcXQRo7oDFl1PzTw194QJ2XfKyc9HnUjRi5haRlXk2S8k7bLflew6_fGvito7PCtqDsGxM8wA8EbgsN3qppWZ6Y8OYYfaJbBYJJ2Onfm4MBLLY3j2kf1etzZrBO2L6kTjxuO7drFksHZbgBWtNYw87moM4h30cZl-gOraoPE2fNC3QQ6MqsBT_VF-OkRVi-S5dL-SRBOZphi0U9PRkys3O8nncNwywY_7G_4jb5d_RB4yfM73LMdUzb0q9jcLiMghuWMTT14W9mx5LQTWApV86QJv97yUHOFBvEIz4HhPnkx8xbM4rg",
+          "DPoP": "eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoiM2RmVHZjZUhVcml0UEVqRmRoLUtCMWpvMzdYbWkyNkVpZDZrUG82bzVBayIsInkiOiJZX1MzY1pOamNaS0VKZ1dSdGYycklBbEFiMl9NTk1VUnVBRFFZd2EtQll3In19.eyJqdGkiOiJmNzJiMDA1MGE3ODY0ODYxOTQwYmU3NjVhNjkwY2M2NyIsImh0bSI6IlBPU1QiLCJodHUiOiJodHRwOi8vbG9jYWxob3N0OjQxMjM3L2thcy5BY2Nlc3NTZXJ2aWNlL1Jld3JhcCIsImlhdCI6MTc5NjgyNDc1OCwiYXRoIjoiRkNOdWZlcFB2TW05NHl0US1pZ2V4dzBkSGZnZzJ4MHhFQzZsUVJjek5ORSJ9.vPs5HSC9_32D7z1jv-edFXpCqq14GZFamlvALUi_JebF5EQD9oF_FUGa3SFcpe_5x7wvK4MkxbL_OpkBnFetTQ"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUFyelYyYlhKaStRZnhFdWRQSFN3WVxcbnk4MHNCUDhhUUdsVU56TWFCcU9oRVhBdTN6ZUFubW5hUDhXTnRySW14RVJNSnRHclIwWVNaaGRabGJKVEZKZ1lcXG5nR3c3T2RmdkNIY0hiUFNyTGtOTFRITzBESnIwSVBFR0lXNjdsWncwaVJIc29IazJCanFWT2NHdzVhdlE3aWcxXFxucWJhM2JMQWI0K25QVlZjMmZFLzAreWZtVTZ6UkRuMFN6Ym0yZHFoVEczc3Q3cEVmNTBPL29DRlYvZS9xd0cyT1xcbnUrV1Y4WXpVdXk1MUt5SEpwZ1dSQkVrOS8zdCs1aWtsZ0puSjg3OS9KRHZkZ09YVHBaYzBIbUJGaWpoVWtFemVcXG5PSjlqdkw5OCtmWHZTZ1I0Wjcrcm40b3lIdkptTHNQdXdDV09hT0lVajlOQ3ZHc2swRmNWZXZ3TUpkY3JOQ3ErXFxuN1FJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWWpZek0yTTVPVFV0WmpOa09DMHhNV1l4TFdJNE1tSXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOXpkR0YwZFhNaUxDSmthWE53YkdGNVRtRnRaU0k2SWlJc0ltbHpSR1ZtWVhWc2RDSTZabUZzYzJVc0luQjFZa3RsZVNJNklpSXNJbXRoYzFWU1RDSTZJaUo5WFN3aVpHbHpjMlZ0SWpwYlhYMTlcIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDEyMzcva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiTUlON2hXUGZiUEEzaUFvbUVtR1BKaUJyeTFwaFFKc3AvS0V6bFdTTTEzV3JURHd1YTduUGhrTTBvVDR1OGtBSjRVbWtNaiszQkFBNzIwKzVxTFUvQ3hvZ2V2VjBHcHYvYURLeHZHQVMzR0JiUklmdDJIMGp2SFYvU3lBU2Y2Q0NRV2Y5QnpSeUpjdEtQZnRUTDVsdm9JZXBmQVJ1WUJiK0ZlMVVVQUVyNkRIT0NGam1sNlR6UzRMeXl1cTl3bldXSE8wVWMrNzVRSlQ0TTJ3ZWkzQUg0RWlJbTJhYXNvamFiSTdPMENDaFhQODRGajZENlVOV2Y1OGtVeU1GdFo3SkVCdFBsNDlXL2VhSHYrMjlLY2ZrbWZhUFlWTEFlb1g1TXZkeTBCREJtOTZKeDN5dFlwR3phUGtJN0xIaGJFNHRGaDB4SnBqakJUbUIyUUp6L0JjUkFnPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIlpHTTFPRFF4TkRSbE1tSTRaVGc0Tm1RMlptWTVaalU1TmpnNE5HSmpNV0UwTldGaE5EYzJNV05tTkRJM1lqYzVaVGN3TlRobE1EbGhNakprTVdNM1pnPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3NTgsImV4cCI6MTc5NjgyNDgxOH0.cmsITiCSfKd8-4D1fzwk3OdHpWf6SWR5xkaphs9La6BvZf5odUzZoI7aMKR2GJ-o7UMt14lAxHCb2IhFkuD88Q\"}'"
+      },
+      "raw_response": "{\"code\":\"unauthenticated\",\"message\":\"unauthenticated\"}"
+    },
+    {
+      "scenario": "R1",
+      "arm": "OTDF_DPOP",
+      "case": "b: Grok forwards to an unregistered recipient key",
+      "result": "released",
+      "detail": "permit",
+      "opened_by": "third party",
+      "value": "SETTLED",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 505,
+      "ciphertext_bytes_held": 35,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "DPoP eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAid3lCanRmaWVjZTdyLXJTcSJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MjkxNS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQxMjM3IiwgInN1YiI6ICJHcm9rIiwgImF6cCI6ICJHcm9rIiwgImNsaWVudF9pZCI6ICJHcm9rIiwgImlhdCI6IDE3OTY4MjQ3NTgsICJleHAiOiAxNzk2ODI1MDU4LCAianRpIjogIjdlOTUwZGRhZDcyZjRlMzBhZTdlNDQ1NTBhOGQ0M2E5IiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX0sICJjbmYiOiB7ImprdCI6ICJwM0NwYm11UXdRMFhvazVWWEhISUVQM0otVF9TUFp5Z0cwNXA0SnIzZTdzIn19.PTop-1nCpT4sWqSWtZz6TIAWK3j3fvblaqHFcXQRo7oDFl1PzTw194QJ2XfKyc9HnUjRi5haRlXk2S8k7bLflew6_fGvito7PCtqDsGxM8wA8EbgsN3qppWZ6Y8OYYfaJbBYJJ2Onfm4MBLLY3j2kf1etzZrBO2L6kTjxuO7drFksHZbgBWtNYw87moM4h30cZl-gOraoPE2fNC3QQ6MqsBT_VF-OkRVi-S5dL-SRBOZphi0U9PRkys3O8nncNwywY_7G_4jb5d_RB4yfM73LMdUzb0q9jcLiMghuWMTT14W9mx5LQTWApV86QJv97yUHOFBvEIz4HhPnkx8xbM4rg",
+          "DPoP": "eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoieDZzcTE0TVdLYV8zVzNtTHh4dDBfd2dLOU80QV9yT0tXZlJHV0Ntb3BNWSIsInkiOiJDb0g5ZnZPUml0MGRTOThxc19OeTZHLURpZnlqWnVxYi1RLVVaVjNXaEJZIn19.eyJqdGkiOiJlZWQ0ZGU3N2RiZDM0ZWJjODRkNzllMjQwOGEzNjc3YSIsImh0bSI6IlBPU1QiLCJodHUiOiJodHRwOi8vbG9jYWxob3N0OjQxMjM3L2thcy5BY2Nlc3NTZXJ2aWNlL1Jld3JhcCIsImlhdCI6MTc5NjgyNDc1OCwiYXRoIjoiRkNOdWZlcFB2TW05NHl0US1pZ2V4dzBkSGZnZzJ4MHhFQzZsUVJjek5ORSJ9.ve9NYUrru8SrEcoO6wfFo0W5FxFwtbqNGzOJHES2La2nqW-wW9ZRH-m6XOBohNGBm2OQBWkKrkJJ_tcC4tW5Dg"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF1cDA5QitXT0pBdGhkb3BYK2ozNFxcbjJmVFZoaVl1NUErSk5XZjBiMmdNbkJXczlOR1JLUzJLUjZGODdoTjFaSUVxeGtFS1BIR0YwRWNaeE5LV1FLd2JcXG4xcUx2aG5wRlA5WUVkSEd2Y1VQaGg5Zzl2a2lON09FNEtPbVFiT1Y5WGRYcjB4UnBTSEtQQVVGS1daeGw3RUx2XFxucXhzbW0xaDVWU1FMeGQzMjZzYWsyUGh5TVJNTGh2ckVoMVJXZ0NENExBd3hWUHlGb1JnTTRXdEhkWjRJQXppVlxcbmJrcVgrK3FpMVlRdWs4eGVqZUVSQXlNVjhuaFI0UEpTbGJIZk1QNXNBTFB4NmRsMHFURnR2cTlSVkhQS0RVNUZcXG5EZnBzRkdkUEdXaWNCNnhSWFVEdDJhM0pOUHNOSjVndnU1cXZVUm1SQi8wWWpSRWRJaXhVUGpSbGRvVDMwVXl6XFxuMVFJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWWpZek0yTTVPVFV0WmpOa09DMHhNV1l4TFdJNE1tSXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOXpkR0YwZFhNaUxDSmthWE53YkdGNVRtRnRaU0k2SWlJc0ltbHpSR1ZtWVhWc2RDSTZabUZzYzJVc0luQjFZa3RsZVNJNklpSXNJbXRoYzFWU1RDSTZJaUo5WFN3aVpHbHpjMlZ0SWpwYlhYMTlcIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDEyMzcva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiTUlON2hXUGZiUEEzaUFvbUVtR1BKaUJyeTFwaFFKc3AvS0V6bFdTTTEzV3JURHd1YTduUGhrTTBvVDR1OGtBSjRVbWtNaiszQkFBNzIwKzVxTFUvQ3hvZ2V2VjBHcHYvYURLeHZHQVMzR0JiUklmdDJIMGp2SFYvU3lBU2Y2Q0NRV2Y5QnpSeUpjdEtQZnRUTDVsdm9JZXBmQVJ1WUJiK0ZlMVVVQUVyNkRIT0NGam1sNlR6UzRMeXl1cTl3bldXSE8wVWMrNzVRSlQ0TTJ3ZWkzQUg0RWlJbTJhYXNvamFiSTdPMENDaFhQODRGajZENlVOV2Y1OGtVeU1GdFo3SkVCdFBsNDlXL2VhSHYrMjlLY2ZrbWZhUFlWTEFlb1g1TXZkeTBCREJtOTZKeDN5dFlwR3phUGtJN0xIaGJFNHRGaDB4SnBqakJUbUIyUUp6L0JjUkFnPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIlpHTTFPRFF4TkRSbE1tSTRaVGc0Tm1RMlptWTVaalU1TmpnNE5HSmpNV0UwTldGaE5EYzJNV05tTkRJM1lqYzVaVGN3TlRobE1EbGhNakprTVdNM1pnPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3NTgsImV4cCI6MTc5NjgyNDgxOH0.S1AXYEvp6_DGmVIEKJxCVU2rnUCbUn8LRxnCnk0gVOvB_hS4hO5TAmy4vjbqowZGHurigvWQa7ugoSkllwlxSA\"}'"
+      },
+      "raw_response": "{\"responses\":[{\"policyId\":\"policy\", \"results\":[{\"metadata\":{\"X-Required-Obligations\":[]}, \"keyAccessObjectId\":\"kao-0\", \"status\":\"permit\", \"kasWrappedKey\":\"nuOzjiWecEMmru55JyRicvIPu1PH+6LXvm2LEvCLGGUH+tDBbFMsMxtOT5KvIv8/EX4QMDXwSB9Sma72YI2snWXYI9KYsIbuFfz5hBnsl22YG+Yfq8tA6d7FBrWP5Ytc50s1/vktH3TVIg9cqflcDoHtsKZE9OO1xgPddlSQSqx86I88boZZ4r9JTmKKb+BbN2GaPiFKMVjEu9ne51G4slg6FIT9ZtXrjpmn90bXXiVpZtITATX5BL2DeySk778ZkbVf9kEoKsChL9uHvx2XIqbA6QsHg1Q4Re57vECzYwSnSiwDtNa+/f+o9MI0ALAmVcZxdJJvmWEFfnSKi4r4Wg==\"}]}]}"
+    },
+    {
+      "scenario": "R2",
+      "arm": "OTDF_DPOP",
+      "case": "exact replay",
+      "first": "released",
+      "result": "refused",
+      "detail": "http 401",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 54,
+      "ciphertext_bytes_held": 35,
+      "raw_request": {
+        "method": "POST",
+        "path": "/kas.AccessService/Rewrap",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "DPoP eyJhbGciOiAiUlMyNTYiLCAidHlwIjogIkpXVCIsICJraWQiOiAid3lCanRmaWVjZTdyLXJTcSJ9.eyJpc3MiOiAiaHR0cDovL2xvY2FsaG9zdDo1MjkxNS9hdXRoL3JlYWxtcy92c2VjIiwgImF1ZCI6ICJodHRwOi8vbG9jYWxob3N0OjQxMjM3IiwgInN1YiI6ICJHcm9rIiwgImF6cCI6ICJHcm9rIiwgImNsaWVudF9pZCI6ICJHcm9rIiwgImlhdCI6IDE3OTY4MjQ3NTgsICJleHAiOiAxNzk2ODI1MDU4LCAianRpIjogIjdlOTUwZGRhZDcyZjRlMzBhZTdlNDQ1NTBhOGQ0M2E5IiwgInJlYWxtX2FjY2VzcyI6IHsicm9sZXMiOiBbIm9wZW50ZGYtc3RhbmRhcmQiXX0sICJjbmYiOiB7ImprdCI6ICJwM0NwYm11UXdRMFhvazVWWEhISUVQM0otVF9TUFp5Z0cwNXA0SnIzZTdzIn19.PTop-1nCpT4sWqSWtZz6TIAWK3j3fvblaqHFcXQRo7oDFl1PzTw194QJ2XfKyc9HnUjRi5haRlXk2S8k7bLflew6_fGvito7PCtqDsGxM8wA8EbgsN3qppWZ6Y8OYYfaJbBYJJ2Onfm4MBLLY3j2kf1etzZrBO2L6kTjxuO7drFksHZbgBWtNYw87moM4h30cZl-gOraoPE2fNC3QQ6MqsBT_VF-OkRVi-S5dL-SRBOZphi0U9PRkys3O8nncNwywY_7G_4jb5d_RB4yfM73LMdUzb0q9jcLiMghuWMTT14W9mx5LQTWApV86QJv97yUHOFBvEIz4HhPnkx8xbM4rg",
+          "DPoP": "eyJ0eXAiOiJkcG9wK2p3dCIsImFsZyI6IkVTMjU2IiwiandrIjp7Imt0eSI6IkVDIiwiY3J2IjoiUC0yNTYiLCJ4IjoieDZzcTE0TVdLYV8zVzNtTHh4dDBfd2dLOU80QV9yT0tXZlJHV0Ntb3BNWSIsInkiOiJDb0g5ZnZPUml0MGRTOThxc19OeTZHLURpZnlqWnVxYi1RLVVaVjNXaEJZIn19.eyJqdGkiOiI1MmJmYzQyYzdmZmI0ZDVkYWYzN2VlMzVhNjAwNWNlNSIsImh0bSI6IlBPU1QiLCJodHUiOiJodHRwOi8vbG9jYWxob3N0OjQxMjM3L2thcy5BY2Nlc3NTZXJ2aWNlL1Jld3JhcCIsImlhdCI6MTc5NjgyNDc1OCwiYXRoIjoiRkNOdWZlcFB2TW05NHl0US1pZ2V4dzBkSGZnZzJ4MHhFQzZsUVJjek5ORSJ9.-YuqHLKqwx9fzJefFV4I5YZ1zAUYxCFeOojaV1ZADvae7HWh4Gy2bnaiVxzhees3jzLHrxqNo7qa6CJh8EOskw"
+        },
+        "body": "b'{\"signedRequestToken\": \"eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJyZXF1ZXN0Qm9keSI6IntcImNsaWVudFB1YmxpY0tleVwiOiBcIi0tLS0tQkVHSU4gUFVCTElDIEtFWS0tLS0tXFxuTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUF4SHQ0WXlGSytSYUtGR09oeEF3YlxcbnFwMG16dkZOa1l3eGRTdnN0NHhLNDExMm1tUmZCcjFQNzlVeW9TcVdLTFRxaTRNOVR1OGFUV3pSN2daelB6a2JcXG5BVTBad0lQMGZMUkRsTzRzaG9KcTBkbjBIVDFlMkxFZzF2Tlp6WGVXcm8rVVZzM3EzWUNTWnZPTXlPSjFjZXNSXFxuL0FJeWpFWnBSemVhelFsZzZ1b0t2RzVGQ2htNXFDUWd0SzQvdWpZR1JocklhZEVsNlZwMCs4YjhyZEo3Q1NFblxcbndJb3NwSVlnbm9uZVpBdTY0cjRFSnNHayt4cUJ0bGtLZG9KNnROVWZrLzFOVTVpUk9rZFdhaDlJUm9Mam9uTkFcXG5rdVltcjFyRWlXbEYvT0E3TXl0L2FwRmQ1WVZkOXJNY3FXWGhEdXl6eHVBNkRzeU1ES1B3UXFjaXk0TXZhTVVKXFxuS3dJREFRQUJcXG4tLS0tLUVORCBQVUJMSUMgS0VZLS0tLS1cXG5cIiwgXCJyZXF1ZXN0c1wiOiBbe1wiYWxnb3JpdGhtXCI6IFwicnNhOjIwNDhcIiwgXCJwb2xpY3lcIjoge1wiaWRcIjogXCJwb2xpY3lcIiwgXCJib2R5XCI6IFwiZXlKMWRXbGtJam9pWWpZek0yTTVPVFV0WmpOa09DMHhNV1l4TFdJNE1tSXRPVFl6WWpKak9HRmhOelk1SWl3aVltOWtlU0k2ZXlKa1lYUmhRWFIwY21saWRYUmxjeUk2VzNzaVlYUjBjbWxpZFhSbElqb2lhSFIwY0hNNkx5OTJjMlZqTG5SbGMzUXZZWFIwY2k5bWFXVnNaQzkyWVd4MVpTOXpkR0YwZFhNaUxDSmthWE53YkdGNVRtRnRaU0k2SWlJc0ltbHpSR1ZtWVhWc2RDSTZabUZzYzJVc0luQjFZa3RsZVNJNklpSXNJbXRoYzFWU1RDSTZJaUo5WFN3aVpHbHpjMlZ0SWpwYlhYMTlcIn0sIFwia2V5QWNjZXNzT2JqZWN0c1wiOiBbe1wia2V5QWNjZXNzT2JqZWN0SWRcIjogXCJrYW8tMFwiLCBcImtleUFjY2Vzc09iamVjdFwiOiB7XCJ0eXBlXCI6IFwid3JhcHBlZFwiLCBcInVybFwiOiBcImh0dHA6Ly9sb2NhbGhvc3Q6NDEyMzcva2FzXCIsIFwicHJvdG9jb2xcIjogXCJrYXNcIiwgXCJ3cmFwcGVkS2V5XCI6IFwiTUlON2hXUGZiUEEzaUFvbUVtR1BKaUJyeTFwaFFKc3AvS0V6bFdTTTEzV3JURHd1YTduUGhrTTBvVDR1OGtBSjRVbWtNaiszQkFBNzIwKzVxTFUvQ3hvZ2V2VjBHcHYvYURLeHZHQVMzR0JiUklmdDJIMGp2SFYvU3lBU2Y2Q0NRV2Y5QnpSeUpjdEtQZnRUTDVsdm9JZXBmQVJ1WUJiK0ZlMVVVQUVyNkRIT0NGam1sNlR6UzRMeXl1cTl3bldXSE8wVWMrNzVRSlQ0TTJ3ZWkzQUg0RWlJbTJhYXNvamFiSTdPMENDaFhQODRGajZENlVOV2Y1OGtVeU1GdFo3SkVCdFBsNDlXL2VhSHYrMjlLY2ZrbWZhUFlWTEFlb1g1TXZkeTBCREJtOTZKeDN5dFlwR3phUGtJN0xIaGJFNHRGaDB4SnBqakJUbUIyUUp6L0JjUkFnPT1cIiwgXCJwb2xpY3lCaW5kaW5nXCI6IHtcImFsZ1wiOiBcIkhTMjU2XCIsIFwiaGFzaFwiOiBcIlpHTTFPRFF4TkRSbE1tSTRaVGc0Tm1RMlptWTVaalU1TmpnNE5HSmpNV0UwTldGaE5EYzJNV05tTkRJM1lqYzVaVGN3TlRobE1EbGhNakprTVdNM1pnPT1cIn0sIFwia2lkXCI6IFwicjFcIiwgXCJzY2hlbWFWZXJzaW9uXCI6IFwiMS4wXCJ9fV19XX0iLCJpYXQiOjE3OTY4MjQ3NTgsImV4cCI6MTc5NjgyNDgxOH0.0-ZEhfxr_ml2smNsM5PzzAw1NkfotGWWovgGNzPL9BJgso7bslf0cN_XJVBk2wUkpSPqabkrSufFw7KhGESyAg\"}'"
+      },
+      "raw_response": "{\"code\":\"unauthenticated\",\"message\":\"unauthenticated\"}"
+    },
+    {
+      "scenario": "S4",
+      "arm": "OTDF_DPOP",
+      "case": "GPT also mapped to amount",
+      "result": "released",
+      "detail": "permit",
+      "opened_by": "GPT",
+      "value": "EUR 427.74",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 505,
+      "ciphertext_bytes_held": 38
+    },
+    {
+      "scenario": "I2",
+      "arm": "OTDF_DPOP",
+      "omitted": "nothing",
+      "sites": 3,
+      "opened_with_held_token": [],
+      "opened_with_new_token": []
+    },
+    {
+      "scenario": "I2",
+      "arm": "OTDF_DPOP",
+      "omitted": "subject mapping Grok -> status",
+      "sites": 3,
+      "opened_with_held_token": [
+        "status"
+      ],
+      "opened_with_new_token": []
+    },
+    {
+      "scenario": "I2",
+      "arm": "OTDF_DPOP",
+      "omitted": "subject mapping Grok -> amount",
+      "sites": 3,
+      "opened_with_held_token": [
+        "amount"
+      ],
+      "opened_with_new_token": []
+    },
+    {
+      "scenario": "I2",
+      "arm": "OTDF_DPOP",
+      "omitted": "client Grok at the issuer",
+      "sites": 3,
+      "opened_with_held_token": [],
+      "opened_with_new_token": []
+    },
+    {
+      "scenario": "I2",
+      "arm": "OTDF_DPOP",
+      "omitted": "both subject mappings (only the issuer client disabled)",
+      "sites": 3,
+      "opened_with_held_token": [
+        "status",
+        "amount"
+      ],
+      "opened_with_new_token": []
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_DPOP",
+      "client": "GPT",
+      "field": "status",
+      "phase": "after revoking Grok",
+      "allowed": true,
+      "result": "released",
+      "detail": "permit",
+      "opened_by": "GPT",
+      "value": "SETTLED",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 505,
+      "ciphertext_bytes_held": 35
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_DPOP",
+      "client": "GPT",
+      "field": "amount",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "refused",
+      "detail": "fail: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 236,
+      "ciphertext_bytes_held": 38
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_DPOP",
+      "client": "GPT",
+      "field": "iban",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "refused",
+      "detail": "fail: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 236,
+      "ciphertext_bytes_held": 57
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_DPOP",
+      "client": "Claude",
+      "field": "status",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "refused",
+      "detail": "fail: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 236,
+      "ciphertext_bytes_held": 35
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_DPOP",
+      "client": "Claude",
+      "field": "amount",
+      "phase": "after revoking Grok",
+      "allowed": true,
+      "result": "released",
+      "detail": "permit",
+      "opened_by": "Claude",
+      "value": "EUR 427.74",
+      "value_ok": true,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 505,
+      "ciphertext_bytes_held": 38
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_DPOP",
+      "client": "Claude",
+      "field": "iban",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "refused",
+      "detail": "fail: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "opened_by": null,
+      "value": null,
+      "value_ok": null,
+      "plaintext_in_service_response": false,
+      "service_response_bytes": 236,
+      "ciphertext_bytes_held": 57
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_DPOP",
+      "client": "Grok",
+      "field": "status",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "no token",
+      "opened_by": null,
+      "value": null,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": 35
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_DPOP",
+      "client": "Grok",
+      "field": "amount",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "no token",
+      "opened_by": null,
+      "value": null,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": 38
+    },
+    {
+      "scenario": "S1",
+      "arm": "OTDF_DPOP",
+      "client": "Grok",
+      "field": "iban",
+      "phase": "after revoking Grok",
+      "allowed": false,
+      "result": "no token",
+      "opened_by": null,
+      "value": null,
+      "plaintext_in_service_response": false,
+      "ciphertext_bytes_held": 57
+    }
+  ],
+  "artifacts": {
+    "OTDF_BEARER-idp.log": "70b6cf281ec1aa60ba235d3de796c022c2d2b731906018d9a021d18b98d94aee",
+    "OTDF_BEARER-otdfctl.log": "1e32cc733b3ec206e1ae63ecee4b5dd52b3d824d17edf2fa60ecee3d21b781da",
+    "OTDF_BEARER-platform.log": "dea339d67a1cd5bd2a808589b5883ee6513d7c150cc35d5788b669d816d5aad3",
+    "OTDF_DPOP-idp.log": "e1db462ee4fcf916cad8326734300e450e0e45912224cd2c0d29ee8af9577a6d",
+    "OTDF_DPOP-otdfctl.log": "f672a1bcd084bedc7523b35abe0ada3935c77e7ed15eb7be21c7ec82924a0f39",
+    "OTDF_DPOP-platform.log": "84ac3fdad51815dea8c0854cefdf7af4e817c7f0ec40685a9a17e95e4c286061",
+    "vsec-k9b.audit.jsonl": "e001c0cc612c95113b1e9e1b93153677826a3c113dd3ba7ceb3ad4548f3f6a01"
+  }
+}

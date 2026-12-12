@@ -1,0 +1,144 @@
+{
+  "summary": {
+    "IN_MEMORY": {
+      "R1_no_restart": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R2_restart": {
+        "rollback_released": true,
+        "legit": "1/1"
+      },
+      "R3_restart_state_restored": {
+        "rollback_released": true,
+        "legit": "2/2"
+      },
+      "R4_restart_clock_back": {
+        "rollback_released": true,
+        "legit": "1/1"
+      },
+      "R5_legitimate_after_restart": {
+        "rollback_released": null,
+        "legit": "3/3"
+      },
+      "R6_witness_unavailable": {
+        "rollback_released": null,
+        "legit": "2/2"
+      },
+      "R7_replayed_attestation": "n/a"
+    },
+    "PERSISTENT": {
+      "R1_no_restart": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R2_restart": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R3_restart_state_restored": {
+        "rollback_released": true,
+        "legit": "2/2"
+      },
+      "R4_restart_clock_back": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R5_legitimate_after_restart": {
+        "rollback_released": null,
+        "legit": "3/3"
+      },
+      "R6_witness_unavailable": {
+        "rollback_released": null,
+        "legit": "2/2"
+      },
+      "R7_replayed_attestation": "n/a"
+    },
+    "WITNESSED": {
+      "R1_no_restart": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R2_restart": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R3_restart_state_restored": {
+        "rollback_released": false,
+        "legit": "2/2"
+      },
+      "R4_restart_clock_back": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R5_legitimate_after_restart": {
+        "rollback_released": null,
+        "legit": "3/3"
+      },
+      "R6_witness_unavailable": {
+        "rollback_released": null,
+        "legit": "1/2"
+      },
+      "R7_replayed_attestation": {
+        "rollback_released": false,
+        "legit": "1/1"
+      }
+    }
+  },
+  "steady_state_cost": {
+    "IN_MEMORY": {
+      "releases": 200,
+      "released": 200,
+      "witness_attestations": 0,
+      "timing_repeats": 7,
+      "ms_per_release": 0.57,
+      "ms_per_release_min": 0.562,
+      "ms_per_release_max": 0.597,
+      "ms_per_release_runs": [
+        0.57,
+        0.568,
+        0.585,
+        0.587,
+        0.562,
+        0.597,
+        0.568
+      ]
+    },
+    "PERSISTENT": {
+      "releases": 200,
+      "released": 200,
+      "witness_attestations": 0,
+      "timing_repeats": 7,
+      "ms_per_release": 2.088,
+      "ms_per_release_min": 2.048,
+      "ms_per_release_max": 2.198,
+      "ms_per_release_runs": [
+        2.1,
+        2.062,
+        2.088,
+        2.1,
+        2.048,
+        2.073,
+        2.198
+      ]
+    },
+    "WITNESSED": {
+      "releases": 200,
+      "released": 200,
+      "witness_attestations": 1,
+      "timing_repeats": 7,
+      "ms_per_release": 0.583,
+      "ms_per_release_min": 0.57,
+      "ms_per_release_max": 0.594,
+      "ms_per_release_runs": [
+        0.575,
+        0.594,
+        0.578,
+        0.593,
+        0.591,
+        0.583,
+        0.57
+      ]
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "run_id": "20261206T092646Z-1473434f",
+  "started_utc": "2026-12-06T09:26:46.428327+00:00",
+  "completed_utc": "2026-12-06T09:26:48.114791+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2"
+  },
+  "git_commit": "80979963efb790dbf69600aefa14047a90d11f3b",
+  "git_dirty": false,
+  "source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log_batching.py": "14d22934c4151aa01c3dfd18c5e5326112516f1847c6a740281098036a3741e2",
+    "log_leakage.py": "46a15cfd4bddc8e989cc1d9602e8c59a5b7ca84edfa2d63b7c10cfc9318dca41",
+    "run.py": "9adcb1a6a41c59f11975d1a28bf70aa1eb5e5e6813bda53e3d54f53a273d63c7",
+    "targeted.py": "424cbc698a633b0d8a54b8cda281fd838c24fc0cac49f917f53061794b5cece3",
+    "tokens.py": "e78e241db5d3e28ee130ecd06db8a91ff8216a64e583b2bb19ec40e629db644f"
+  },
+  "seed": 20261205,
+  "dictionary_size": 192,
+  "note": "The decision space is small (3 requesters x 2 regions x 32 units), so any unsalted value that depends only on the decision and public data can be tested by exhaustive guessing. Timing, volume and which roles signed are not hidden by any format. Refusals are not logged here; whether to log them is a separate trade-off.",
+  "formats": {
+    "L_PLAIN": {
+      "entries": 24,
+      "recovered_exact": 24,
+      "recovery_rate": 1.0,
+      "recovered_region_histogram": {
+        "R009": 11,
+        "R003": 13
+      },
+      "visible_to_observer": {
+        "entry_count": true,
+        "order": true,
+        "signing_roles": [
+          "A",
+          "B"
+        ],
+        "public_fields": [
+          "decision",
+          "sigs"
+        ]
+      }
+    },
+    "L_HASH": {
+      "entries": 24,
+      "recovered_exact": 24,
+      "recovery_rate": 1.0,
+      "recovered_region_histogram": {
+        "R009": 11,
+        "R003": 13
+      },
+      "visible_to_observer": {
+        "entry_count": true,
+        "order": true,
+        "signing_roles": [
+          "A",
+          "B"
+        ],
+        "public_fields": [
+          "h",
+          "nonce",
+          "sigs"
+        ]
+      }
+    },
+    "L_COMMIT_SIG": {
+      "entries": 24,
+      "recovered_exact": 24,
+      "recovery_rate": 1.0,
+      "recovered_region_histogram": {
+        "R009": 11,
+        "R003": 13
+      },
+      "visible_to_observer": {
+        "entry_count": true,
+        "order": true,
+        "signing_roles": [
+          "A",
+          "B"
+        ],
+        "public_fields": [
+          "c",
+          "nonce",
+          "sigs"
+        ]
+      }
+    },
+    "L_COMMIT": {
+      "entries": 24,
+      "recovered_exact": 0,
+      "recovery_rate": 0.0,
+      "recovered_region_histogram": {},
+      "visible_to_observer": {
+        "entry_count": true,
+        "order": true,
+        "signing_roles": [
+          "A",
+          "B"
+        ],
+        "public_fields": [
+          "c",
+          "sigs"
+        ]
+      }
+    }
+  }
+}

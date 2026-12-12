@@ -1,0 +1,3 @@
+Operatornotitie, 10 december 2026. Model opgegeven als Security Key NFC. Emil meldt dat één sleutel is geactiveerd. Geen fysiek label A of B bevestigd. Firmware onbekend. Emil heeft PIN-invoer en aanraking in de sessie gemeld. Een afzonderlijke PIN-prompt specifiek tijdens de PASS-run is niet bevestigd. Geen fabrikantattestatie.
+Chronologie: 20261210T194342Z-cbdd993c en 20261210T194629Z-c1578762 waren eerdere afgebroken pogingen, lokaal bewaard. De bijgevoegde mislukte poging met kleine letters ja was de derde poging. De vierde poging gaf PASS.
+De wrapper kiest de lokale Python en afhankelijkheden en start experiments.approval_binding.hardware. De operator bevestigt in de adapter.

@@ -1,0 +1,3 @@
+Building the instrumented reader and the uploaded writer.
+Preparing 4096 sealed projections before measurement.
+Measuring the 76 E6 queries against the independent fixture oracle.

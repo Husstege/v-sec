@@ -1,0 +1,923 @@
+{
+  "run_id": "20261207T092521Z-partial-7f235d93",
+  "started_utc": "2026-12-07T09:25:21.851723+00:00",
+  "completed_utc": "2026-12-07T09:25:43.692807+00:00",
+  "git_commit": "ec21397f5082d6c900caede483f3b4a96f187f23",
+  "git_dirty": false,
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.14",
+    "cryptography": "50.0.2"
+  },
+  "product": {
+    "name": "HashiCorp Vault",
+    "version": "2.2.2",
+    "binary_sha256": "b4c3a5ad8fed3f8778863a167b0f5d79169a4ead9aaa6316513f035af428e03a"
+  },
+  "scope": "partial",
+  "rows": [
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "phase": "before",
+      "client": "GPT",
+      "field": "status",
+      "released": true,
+      "expected_release": true,
+      "shares": 2,
+      "ciphertext_bytes_read_by_service": 35,
+      "ciphertext_bytes_in_client_hands": 35,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_DIRECT",
+      "phase": "before",
+      "client": "GPT",
+      "field": "status",
+      "released": true,
+      "expected_release": true,
+      "ciphertext_bytes_in_client_hands": 35,
+      "service_held_plaintext": true,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_APP",
+      "phase": "before",
+      "client": "GPT",
+      "field": "status",
+      "released": true,
+      "expected_release": true,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": true,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "phase": "before",
+      "client": "GPT",
+      "field": "amount",
+      "released": false,
+      "expected_release": false,
+      "shares": 0,
+      "ciphertext_bytes_read_by_service": 0,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_DIRECT",
+      "phase": "before",
+      "client": "GPT",
+      "field": "amount",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 38,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_APP",
+      "phase": "before",
+      "client": "GPT",
+      "field": "amount",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "phase": "before",
+      "client": "GPT",
+      "field": "iban",
+      "released": false,
+      "expected_release": false,
+      "shares": 0,
+      "ciphertext_bytes_read_by_service": 0,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_DIRECT",
+      "phase": "before",
+      "client": "GPT",
+      "field": "iban",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 57,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_APP",
+      "phase": "before",
+      "client": "GPT",
+      "field": "iban",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "phase": "before",
+      "client": "Claude",
+      "field": "status",
+      "released": false,
+      "expected_release": false,
+      "shares": 0,
+      "ciphertext_bytes_read_by_service": 0,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_DIRECT",
+      "phase": "before",
+      "client": "Claude",
+      "field": "status",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 35,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_APP",
+      "phase": "before",
+      "client": "Claude",
+      "field": "status",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "phase": "before",
+      "client": "Claude",
+      "field": "amount",
+      "released": true,
+      "expected_release": true,
+      "shares": 2,
+      "ciphertext_bytes_read_by_service": 38,
+      "ciphertext_bytes_in_client_hands": 38,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_DIRECT",
+      "phase": "before",
+      "client": "Claude",
+      "field": "amount",
+      "released": true,
+      "expected_release": true,
+      "ciphertext_bytes_in_client_hands": 38,
+      "service_held_plaintext": true,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_APP",
+      "phase": "before",
+      "client": "Claude",
+      "field": "amount",
+      "released": true,
+      "expected_release": true,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": true,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "phase": "before",
+      "client": "Claude",
+      "field": "iban",
+      "released": false,
+      "expected_release": false,
+      "shares": 0,
+      "ciphertext_bytes_read_by_service": 0,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_DIRECT",
+      "phase": "before",
+      "client": "Claude",
+      "field": "iban",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 57,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_APP",
+      "phase": "before",
+      "client": "Claude",
+      "field": "iban",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "phase": "before",
+      "client": "Grok",
+      "field": "status",
+      "released": true,
+      "expected_release": true,
+      "shares": 2,
+      "ciphertext_bytes_read_by_service": 35,
+      "ciphertext_bytes_in_client_hands": 35,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_DIRECT",
+      "phase": "before",
+      "client": "Grok",
+      "field": "status",
+      "released": true,
+      "expected_release": true,
+      "ciphertext_bytes_in_client_hands": 35,
+      "service_held_plaintext": true,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_APP",
+      "phase": "before",
+      "client": "Grok",
+      "field": "status",
+      "released": true,
+      "expected_release": true,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": true,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "phase": "before",
+      "client": "Grok",
+      "field": "amount",
+      "released": true,
+      "expected_release": true,
+      "shares": 2,
+      "ciphertext_bytes_read_by_service": 38,
+      "ciphertext_bytes_in_client_hands": 38,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_DIRECT",
+      "phase": "before",
+      "client": "Grok",
+      "field": "amount",
+      "released": true,
+      "expected_release": true,
+      "ciphertext_bytes_in_client_hands": 38,
+      "service_held_plaintext": true,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_APP",
+      "phase": "before",
+      "client": "Grok",
+      "field": "amount",
+      "released": true,
+      "expected_release": true,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": true,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "phase": "before",
+      "client": "Grok",
+      "field": "iban",
+      "released": false,
+      "expected_release": false,
+      "shares": 0,
+      "ciphertext_bytes_read_by_service": 0,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_DIRECT",
+      "phase": "before",
+      "client": "Grok",
+      "field": "iban",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 57,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_APP",
+      "phase": "before",
+      "client": "Grok",
+      "field": "iban",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "phase": "after",
+      "client": "GPT",
+      "field": "status",
+      "released": true,
+      "expected_release": true,
+      "shares": 2,
+      "ciphertext_bytes_read_by_service": 35,
+      "ciphertext_bytes_in_client_hands": 35,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_DIRECT",
+      "phase": "after",
+      "client": "GPT",
+      "field": "status",
+      "released": true,
+      "expected_release": true,
+      "ciphertext_bytes_in_client_hands": 35,
+      "service_held_plaintext": true,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_APP",
+      "phase": "after",
+      "client": "GPT",
+      "field": "status",
+      "released": true,
+      "expected_release": true,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": true,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "phase": "after",
+      "client": "GPT",
+      "field": "amount",
+      "released": false,
+      "expected_release": false,
+      "shares": 0,
+      "ciphertext_bytes_read_by_service": 0,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_DIRECT",
+      "phase": "after",
+      "client": "GPT",
+      "field": "amount",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 38,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_APP",
+      "phase": "after",
+      "client": "GPT",
+      "field": "amount",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "phase": "after",
+      "client": "GPT",
+      "field": "iban",
+      "released": false,
+      "expected_release": false,
+      "shares": 0,
+      "ciphertext_bytes_read_by_service": 0,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_DIRECT",
+      "phase": "after",
+      "client": "GPT",
+      "field": "iban",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 57,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_APP",
+      "phase": "after",
+      "client": "GPT",
+      "field": "iban",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "phase": "after",
+      "client": "Claude",
+      "field": "status",
+      "released": false,
+      "expected_release": false,
+      "shares": 0,
+      "ciphertext_bytes_read_by_service": 0,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_DIRECT",
+      "phase": "after",
+      "client": "Claude",
+      "field": "status",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 35,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_APP",
+      "phase": "after",
+      "client": "Claude",
+      "field": "status",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "phase": "after",
+      "client": "Claude",
+      "field": "amount",
+      "released": true,
+      "expected_release": true,
+      "shares": 2,
+      "ciphertext_bytes_read_by_service": 38,
+      "ciphertext_bytes_in_client_hands": 38,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_DIRECT",
+      "phase": "after",
+      "client": "Claude",
+      "field": "amount",
+      "released": true,
+      "expected_release": true,
+      "ciphertext_bytes_in_client_hands": 38,
+      "service_held_plaintext": true,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_APP",
+      "phase": "after",
+      "client": "Claude",
+      "field": "amount",
+      "released": true,
+      "expected_release": true,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": true,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "phase": "after",
+      "client": "Claude",
+      "field": "iban",
+      "released": false,
+      "expected_release": false,
+      "shares": 0,
+      "ciphertext_bytes_read_by_service": 0,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_DIRECT",
+      "phase": "after",
+      "client": "Claude",
+      "field": "iban",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 57,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_APP",
+      "phase": "after",
+      "client": "Claude",
+      "field": "iban",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "phase": "after",
+      "client": "Grok",
+      "field": "status",
+      "released": false,
+      "expected_release": false,
+      "shares": 0,
+      "ciphertext_bytes_read_by_service": 0,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_DIRECT",
+      "phase": "after",
+      "client": "Grok",
+      "field": "status",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 35,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_APP",
+      "phase": "after",
+      "client": "Grok",
+      "field": "status",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "phase": "after",
+      "client": "Grok",
+      "field": "amount",
+      "released": false,
+      "expected_release": false,
+      "shares": 0,
+      "ciphertext_bytes_read_by_service": 0,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_DIRECT",
+      "phase": "after",
+      "client": "Grok",
+      "field": "amount",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 38,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_APP",
+      "phase": "after",
+      "client": "Grok",
+      "field": "amount",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VSEC",
+      "phase": "after",
+      "client": "Grok",
+      "field": "iban",
+      "released": false,
+      "expected_release": false,
+      "shares": 0,
+      "ciphertext_bytes_read_by_service": 0,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_DIRECT",
+      "phase": "after",
+      "client": "Grok",
+      "field": "iban",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 57,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_APP",
+      "phase": "after",
+      "client": "Grok",
+      "field": "iban",
+      "released": false,
+      "expected_release": false,
+      "ciphertext_bytes_in_client_hands": 0,
+      "service_held_plaintext": false,
+      "value_ok": true
+    },
+    {
+      "scenario": "S4",
+      "arm": "VSEC",
+      "opened": 1
+    },
+    {
+      "scenario": "S4",
+      "arm": "VAULT_DIRECT",
+      "opened": 1
+    },
+    {
+      "scenario": "S4",
+      "arm": "VAULT_APP",
+      "opened": 1
+    },
+    {
+      "scenario": "S5",
+      "arm": "VSEC",
+      "sites": [
+        "scope_emptied"
+      ],
+      "omitted": [],
+      "fields_still_obtained": []
+    },
+    {
+      "scenario": "S5",
+      "arm": "VSEC",
+      "sites": [
+        "scope_emptied"
+      ],
+      "omitted": [
+        "scope_emptied"
+      ],
+      "fields_still_obtained": [
+        "status",
+        "amount"
+      ]
+    },
+    {
+      "scenario": "S5",
+      "arm": "VAULT_DIRECT",
+      "sites": [
+        "policy_emptied",
+        "secret_id_destroyed",
+        "tokens_revoked"
+      ],
+      "omitted": [],
+      "fields_still_obtained": [],
+      "relogin_succeeded": false
+    },
+    {
+      "scenario": "S5",
+      "arm": "VAULT_DIRECT",
+      "sites": [
+        "policy_emptied",
+        "secret_id_destroyed",
+        "tokens_revoked"
+      ],
+      "omitted": [
+        "policy_emptied"
+      ],
+      "fields_still_obtained": [],
+      "relogin_succeeded": false
+    },
+    {
+      "scenario": "S5",
+      "arm": "VAULT_DIRECT",
+      "sites": [
+        "policy_emptied",
+        "secret_id_destroyed",
+        "tokens_revoked"
+      ],
+      "omitted": [
+        "secret_id_destroyed"
+      ],
+      "fields_still_obtained": [],
+      "relogin_succeeded": true
+    },
+    {
+      "scenario": "S5",
+      "arm": "VAULT_DIRECT",
+      "sites": [
+        "policy_emptied",
+        "secret_id_destroyed",
+        "tokens_revoked"
+      ],
+      "omitted": [
+        "tokens_revoked"
+      ],
+      "fields_still_obtained": [],
+      "relogin_succeeded": false
+    },
+    {
+      "scenario": "S5",
+      "arm": "VAULT_DIRECT",
+      "sites": [
+        "policy_emptied",
+        "secret_id_destroyed",
+        "tokens_revoked"
+      ],
+      "omitted": [
+        "policy_emptied",
+        "secret_id_destroyed"
+      ],
+      "fields_still_obtained": [
+        "amount",
+        "status"
+      ],
+      "relogin_succeeded": true
+    },
+    {
+      "scenario": "S5",
+      "arm": "VAULT_DIRECT",
+      "sites": [
+        "policy_emptied",
+        "secret_id_destroyed",
+        "tokens_revoked"
+      ],
+      "omitted": [
+        "policy_emptied",
+        "tokens_revoked"
+      ],
+      "fields_still_obtained": [
+        "amount",
+        "status"
+      ],
+      "relogin_succeeded": false
+    },
+    {
+      "scenario": "S5",
+      "arm": "VAULT_DIRECT",
+      "sites": [
+        "policy_emptied",
+        "secret_id_destroyed",
+        "tokens_revoked"
+      ],
+      "omitted": [
+        "secret_id_destroyed",
+        "tokens_revoked"
+      ],
+      "fields_still_obtained": [],
+      "relogin_succeeded": true
+    },
+    {
+      "scenario": "S5",
+      "arm": "VAULT_APP",
+      "sites": [
+        "rights_entry_removed",
+        "api_key_removed"
+      ],
+      "omitted": [],
+      "fields_still_obtained": []
+    },
+    {
+      "scenario": "S5",
+      "arm": "VAULT_APP",
+      "sites": [
+        "rights_entry_removed",
+        "api_key_removed"
+      ],
+      "omitted": [
+        "rights_entry_removed"
+      ],
+      "fields_still_obtained": []
+    },
+    {
+      "scenario": "S5",
+      "arm": "VAULT_APP",
+      "sites": [
+        "rights_entry_removed",
+        "api_key_removed"
+      ],
+      "omitted": [
+        "api_key_removed"
+      ],
+      "fields_still_obtained": []
+    },
+    {
+      "scenario": "S5",
+      "arm": "VAULT_APP",
+      "sites": [
+        "rights_entry_removed",
+        "api_key_removed"
+      ],
+      "omitted": [
+        "api_key_removed",
+        "rights_entry_removed"
+      ],
+      "fields_still_obtained": [
+        "status",
+        "amount"
+      ]
+    }
+  ],
+  "summary": {
+    "VAULT_APP": {
+      "released": 6,
+      "refused": 12,
+      "correct_decisions": 18,
+      "values_ok": 18,
+      "plaintext_responses": 6,
+      "ciphertext_bytes_on_refusal": 0
+    },
+    "VAULT_DIRECT": {
+      "released": 6,
+      "refused": 12,
+      "correct_decisions": 18,
+      "values_ok": 18,
+      "plaintext_responses": 6,
+      "ciphertext_bytes_on_refusal": 561
+    },
+    "VSEC": {
+      "released": 6,
+      "refused": 12,
+      "correct_decisions": 18,
+      "values_ok": 18,
+      "plaintext_responses": 0,
+      "ciphertext_bytes_on_refusal": 0
+    }
+  }
+}

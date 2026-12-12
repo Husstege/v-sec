@@ -1,0 +1,67 @@
+{
+  "S1": {
+    "reference": 54,
+    "current": 54,
+    "equal": true,
+    "differences": []
+  },
+  "S4": {
+    "reference": 3,
+    "current": 3,
+    "equal": true,
+    "differences": []
+  },
+  "S5": {
+    "reference": 13,
+    "current": 13,
+    "equal": true,
+    "differences": []
+  },
+  "S8": {
+    "VAULT_APP": {
+      "reference": {
+        "releases_where_the_service_held_plaintext": 6,
+        "releases": 6,
+        "ciphertext_bytes_in_client_hands_on_refusal": 0,
+        "refusals": 12
+      },
+      "current": {
+        "releases_where_the_service_held_plaintext": 6,
+        "releases": 6,
+        "ciphertext_bytes_in_client_hands_on_refusal": 0,
+        "refusals": 12
+      },
+      "equal": true
+    },
+    "VAULT_DIRECT": {
+      "reference": {
+        "releases_where_the_service_held_plaintext": 6,
+        "releases": 6,
+        "ciphertext_bytes_in_client_hands_on_refusal": 561,
+        "refusals": 12
+      },
+      "current": {
+        "releases_where_the_service_held_plaintext": 6,
+        "releases": 6,
+        "ciphertext_bytes_in_client_hands_on_refusal": 561,
+        "refusals": 12
+      },
+      "equal": true
+    },
+    "VSEC": {
+      "reference": {
+        "releases_where_the_service_held_plaintext": 0,
+        "releases": 6,
+        "ciphertext_bytes_in_client_hands_on_refusal": 0,
+        "refusals": 12
+      },
+      "current": {
+        "releases_where_the_service_held_plaintext": 0,
+        "releases": 6,
+        "ciphertext_bytes_in_client_hands_on_refusal": 0,
+        "refusals": 12
+      },
+      "equal": true
+    }
+  }
+}

@@ -1,0 +1,437 @@
+{
+  "test": "dead-index",
+  "run_id": "20261205T092046Z-3eaf29aa",
+  "started_utc": "2026-12-05T09:20:46.716088+00:00",
+  "completed_utc": "2026-12-05T09:20:59.326212+00:00",
+  "source_commit": "1d1d362693735ad59b5418d03bf6f18d08576423",
+  "runner_sha256": "e04421d0338fc8a7ca30399dfd3ac311cfdf77172fc83b8254fbf9b25c8243a8",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2",
+    "dotnet_sdk": "8.0.428"
+  },
+  "reference": "Bloom with exact dictionary and pointer retrieval; standalone Bloom is an inexact screen only.",
+  "key_count": 4096,
+  "authorized_misses": 50000,
+  "logical_reference_bytes": 74752,
+  "logical_reference_storage_definition": "Fixed-width ASCII identifier and uint32 pointer per entry plus the Bloom bitmap; excludes dictionary overhead and is not a measured runtime footprint.",
+  "source_sha256": {
+    "O2DeadIndexPrototypeProbe": "25a2e779b6340a58a3b098641f32b22573267b360dde108f6d2c585736c9891a",
+    "O2DeadIndexFileProbe": "d49948c4c194bd6412c7fd0de5ddbe3f0bad9d5aff4fa8469c9f53edad1ebb39"
+  },
+  "visibility": "The stored VSEC format is an experimental sealed bucket layout. The deterministic probe key and synthetic fixture provide no production confidentiality claim.",
+  "runs": [
+    {
+      "repeat": 1,
+      "memory": {
+        "test": "O2 purpose-built dead-index negative lookup prototype",
+        "created_local": "2026-12-05T10:20:54.7027793+01:00",
+        "output_root": "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\projectietest\\vsec-followup-k9bha8w3\\memory-1",
+        "key_count": 4096,
+        "negative_query_count": 50000,
+        "bucket_count": 16384,
+        "slots_per_bucket": 8,
+        "bucket_plain_bytes": 192,
+        "bytes_touched_per_probe": 208,
+        "build_ms": 20.4111,
+        "activate_once_us": 9206.4,
+        "green_latency_target": "probe p95 <= 250 us, reported separately from activate_once_us",
+        "overflow_count": 0,
+        "max_bucket_occupancy": 4,
+        "bloom": {
+          "bytes": 5120,
+          "bits_per_key": 10,
+          "hash_count": 7,
+          "negative": {
+            "QueryCount": 50000,
+            "AverageMicroseconds": 0.5657960000000001,
+            "P50Microseconds": 0.5,
+            "P95Microseconds": 0.7000000000000001,
+            "PresentCount": 399,
+            "FalsePositiveCount": 399,
+            "FalseNegativeCount": 0
+          },
+          "positive": {
+            "QueryCount": 4096,
+            "AverageMicroseconds": 0.7710205078125001,
+            "P50Microseconds": 0.7000000000000001,
+            "P95Microseconds": 0.9,
+            "PresentCount": 4096,
+            "FalsePositiveCount": 0,
+            "FalseNegativeCount": 0
+          },
+          "bloom_plus_pointer_map_negative": {
+            "QueryCount": 50000,
+            "AverageMicroseconds": 0.660298,
+            "P50Microseconds": 0.5,
+            "P95Microseconds": 0.7000000000000001,
+            "PresentCount": 0,
+            "FalsePositiveCount": 0,
+            "FalseNegativeCount": 0
+          },
+          "bloom_plus_pointer_map_positive": {
+            "QueryCount": 4096,
+            "AverageMicroseconds": 0.7342041015625,
+            "P50Microseconds": 0.7000000000000001,
+            "P95Microseconds": 0.9,
+            "PresentCount": 4096,
+            "FalsePositiveCount": 0,
+            "FalseNegativeCount": 0
+          }
+        },
+        "dead_index": {
+          "blob_path": "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\projectietest\\vsec-followup-k9bha8w3\\memory-1\\dead-index-prototype.blob",
+          "bytes": 3407936,
+          "activate_once_us": 9206.4,
+          "bytes_touched_per_probe": 208,
+          "entropy_cipher_region": 7.99994052461334,
+          "zlib_ratio_cipher_region": 1.0003069364107573,
+          "distinct_byte_values": 256,
+          "plaintext_token_hits": [],
+          "empty_vs_filled_bucket_distinguisher": {
+            "EmptyBucketSamples": 12776,
+            "FilledBucketSamples": 3608,
+            "EntropyAuc": 0.49989126993934024,
+            "MeanByteAuc": 0.4989571719840555,
+            "HammingWeightAuc": 0.5026358796010257,
+            "CompressedLengthAuc": 0.5,
+            "MaxAuc": 0.5026358796010257
+          },
+          "negative": {
+            "QueryCount": 50000,
+            "AverageMicroseconds": 1.4286960000000002,
+            "P50Microseconds": 1.3,
+            "P95Microseconds": 1.9000000000000001,
+            "PresentCount": 0,
+            "FalsePositiveCount": 0,
+            "FalseNegativeCount": 0
+          },
+          "positive": {
+            "QueryCount": 4096,
+            "AverageMicroseconds": 1.4794677734375001,
+            "P50Microseconds": 1.4000000000000001,
+            "P95Microseconds": 2,
+            "PresentCount": 4096,
+            "FalsePositiveCount": 0,
+            "FalseNegativeCount": 0
+          }
+        },
+        "interpretation": "Prototype demonstrates the intended O2 shape: exact negative lookup, pointer-returning positive lookup, no plaintext token hits, fixed encrypted buckets, and latency in the same microsecond order as Bloom, while using materially more bytes than a Bloom bitset alone."
+      },
+      "file_backed": {
+        "test": "O2 dead-index file-backed probe",
+        "created_local": "2026-12-05T10:20:55.6166483+01:00",
+        "blob_path": "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\projectietest\\vsec-followup-k9bha8w3\\memory-1\\dead-index-prototype.blob",
+        "output_root": "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\projectietest\\vsec-followup-k9bha8w3\\file-1",
+        "key_count": 4096,
+        "negative_query_count": 50000,
+        "bucket_count": 16384,
+        "bytes": 3407936,
+        "bytes_touched_per_probe": 208,
+        "streaming_entropy_cipher_region": 7.99994052461334,
+        "streaming_zlib_ratio_cipher_region": 1.0003069364107573,
+        "distinct_byte_values": 256,
+        "empty_vs_filled_bucket_distinguisher": {
+          "EmptyBucketSamples": 12776,
+          "FilledBucketSamples": 3608,
+          "MaxAuc": 0.5010419602580781
+        },
+        "negative": {
+          "QueryCount": 50000,
+          "AverageMicroseconds": 5.577324000000001,
+          "P50Microseconds": 4.4,
+          "P95Microseconds": 8.5,
+          "PresentCount": 0,
+          "FalsePositiveCount": 0,
+          "FalseNegativeCount": 0
+        },
+        "positive": {
+          "QueryCount": 4096,
+          "AverageMicroseconds": 5.5423828125000005,
+          "P50Microseconds": 4.3,
+          "P95Microseconds": 8.5,
+          "PresentCount": 4096,
+          "FalsePositiveCount": 0,
+          "FalseNegativeCount": 0
+        }
+      },
+      "pointer_checks_each": 4096,
+      "same_blob_sha256": "53066844c2b2aad2423f4d08ef1ad6bfd852d8acb31e805e1abfb46ea8876400"
+    },
+    {
+      "repeat": 2,
+      "memory": {
+        "test": "O2 purpose-built dead-index negative lookup prototype",
+        "created_local": "2026-12-05T10:20:56.6337171+01:00",
+        "output_root": "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\projectietest\\vsec-followup-k9bha8w3\\memory-2",
+        "key_count": 4096,
+        "negative_query_count": 50000,
+        "bucket_count": 16384,
+        "slots_per_bucket": 8,
+        "bucket_plain_bytes": 192,
+        "bytes_touched_per_probe": 208,
+        "build_ms": 20.4598,
+        "activate_once_us": 8871.2,
+        "green_latency_target": "probe p95 <= 250 us, reported separately from activate_once_us",
+        "overflow_count": 0,
+        "max_bucket_occupancy": 4,
+        "bloom": {
+          "bytes": 5120,
+          "bits_per_key": 10,
+          "hash_count": 7,
+          "negative": {
+            "QueryCount": 50000,
+            "AverageMicroseconds": 0.5840200000000001,
+            "P50Microseconds": 0.5,
+            "P95Microseconds": 0.8,
+            "PresentCount": 399,
+            "FalsePositiveCount": 399,
+            "FalseNegativeCount": 0
+          },
+          "positive": {
+            "QueryCount": 4096,
+            "AverageMicroseconds": 0.7367187500000001,
+            "P50Microseconds": 0.7000000000000001,
+            "P95Microseconds": 0.8,
+            "PresentCount": 4096,
+            "FalsePositiveCount": 0,
+            "FalseNegativeCount": 0
+          },
+          "bloom_plus_pointer_map_negative": {
+            "QueryCount": 50000,
+            "AverageMicroseconds": 0.653412,
+            "P50Microseconds": 0.5,
+            "P95Microseconds": 0.7000000000000001,
+            "PresentCount": 0,
+            "FalsePositiveCount": 0,
+            "FalseNegativeCount": 0
+          },
+          "bloom_plus_pointer_map_positive": {
+            "QueryCount": 4096,
+            "AverageMicroseconds": 0.796630859375,
+            "P50Microseconds": 0.8,
+            "P95Microseconds": 0.9,
+            "PresentCount": 4096,
+            "FalsePositiveCount": 0,
+            "FalseNegativeCount": 0
+          }
+        },
+        "dead_index": {
+          "blob_path": "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\projectietest\\vsec-followup-k9bha8w3\\memory-2\\dead-index-prototype.blob",
+          "bytes": 3407936,
+          "activate_once_us": 8871.2,
+          "bytes_touched_per_probe": 208,
+          "entropy_cipher_region": 7.999942398992767,
+          "zlib_ratio_cipher_region": 1.0003069364107573,
+          "distinct_byte_values": 256,
+          "plaintext_token_hits": [],
+          "empty_vs_filled_bucket_distinguisher": {
+            "EmptyBucketSamples": 12776,
+            "FilledBucketSamples": 3608,
+            "EntropyAuc": 0.49195026584629997,
+            "MeanByteAuc": 0.5037195681655043,
+            "HammingWeightAuc": 0.5070366919265197,
+            "CompressedLengthAuc": 0.5,
+            "MaxAuc": 0.5080497341537
+          },
+          "negative": {
+            "QueryCount": 50000,
+            "AverageMicroseconds": 1.47326,
+            "P50Microseconds": 1.4000000000000001,
+            "P95Microseconds": 2.2,
+            "PresentCount": 0,
+            "FalsePositiveCount": 0,
+            "FalseNegativeCount": 0
+          },
+          "positive": {
+            "QueryCount": 4096,
+            "AverageMicroseconds": 1.4780029296875001,
+            "P50Microseconds": 1.4000000000000001,
+            "P95Microseconds": 1.9000000000000001,
+            "PresentCount": 4096,
+            "FalsePositiveCount": 0,
+            "FalseNegativeCount": 0
+          }
+        },
+        "interpretation": "Prototype demonstrates the intended O2 shape: exact negative lookup, pointer-returning positive lookup, no plaintext token hits, fixed encrypted buckets, and latency in the same microsecond order as Bloom, while using materially more bytes than a Bloom bitset alone."
+      },
+      "file_backed": {
+        "test": "O2 dead-index file-backed probe",
+        "created_local": "2026-12-05T10:20:57.4158268+01:00",
+        "blob_path": "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\projectietest\\vsec-followup-k9bha8w3\\memory-2\\dead-index-prototype.blob",
+        "output_root": "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\projectietest\\vsec-followup-k9bha8w3\\file-2",
+        "key_count": 4096,
+        "negative_query_count": 50000,
+        "bucket_count": 16384,
+        "bytes": 3407936,
+        "bytes_touched_per_probe": 208,
+        "streaming_entropy_cipher_region": 7.999942398992767,
+        "streaming_zlib_ratio_cipher_region": 1.0003069364107573,
+        "distinct_byte_values": 256,
+        "empty_vs_filled_bucket_distinguisher": {
+          "EmptyBucketSamples": 12776,
+          "FilledBucketSamples": 3608,
+          "MaxAuc": 0.5037214880797838
+        },
+        "negative": {
+          "QueryCount": 50000,
+          "AverageMicroseconds": 5.195868000000001,
+          "P50Microseconds": 4.5,
+          "P95Microseconds": 8.9,
+          "PresentCount": 0,
+          "FalsePositiveCount": 0,
+          "FalseNegativeCount": 0
+        },
+        "positive": {
+          "QueryCount": 4096,
+          "AverageMicroseconds": 4.9305419921875,
+          "P50Microseconds": 4.2,
+          "P95Microseconds": 8.5,
+          "PresentCount": 4096,
+          "FalsePositiveCount": 0,
+          "FalseNegativeCount": 0
+        }
+      },
+      "pointer_checks_each": 4096,
+      "same_blob_sha256": "b85594c57e7ac013d3e6d978a8d8f0358b6969e897a535d51a2dca08f4412ac9"
+    },
+    {
+      "repeat": 3,
+      "memory": {
+        "test": "O2 purpose-built dead-index negative lookup prototype",
+        "created_local": "2026-12-05T10:20:58.4254140+01:00",
+        "output_root": "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\projectietest\\vsec-followup-k9bha8w3\\memory-3",
+        "key_count": 4096,
+        "negative_query_count": 50000,
+        "bucket_count": 16384,
+        "slots_per_bucket": 8,
+        "bucket_plain_bytes": 192,
+        "bytes_touched_per_probe": 208,
+        "build_ms": 24.8784,
+        "activate_once_us": 12296.6,
+        "green_latency_target": "probe p95 <= 250 us, reported separately from activate_once_us",
+        "overflow_count": 0,
+        "max_bucket_occupancy": 4,
+        "bloom": {
+          "bytes": 5120,
+          "bits_per_key": 10,
+          "hash_count": 7,
+          "negative": {
+            "QueryCount": 50000,
+            "AverageMicroseconds": 0.6405620000000001,
+            "P50Microseconds": 0.5,
+            "P95Microseconds": 0.7000000000000001,
+            "PresentCount": 399,
+            "FalsePositiveCount": 399,
+            "FalseNegativeCount": 0
+          },
+          "positive": {
+            "QueryCount": 4096,
+            "AverageMicroseconds": 0.7216064453125001,
+            "P50Microseconds": 0.6000000000000001,
+            "P95Microseconds": 0.7000000000000001,
+            "PresentCount": 4096,
+            "FalsePositiveCount": 0,
+            "FalseNegativeCount": 0
+          },
+          "bloom_plus_pointer_map_negative": {
+            "QueryCount": 50000,
+            "AverageMicroseconds": 0.6685460000000001,
+            "P50Microseconds": 0.5,
+            "P95Microseconds": 0.7000000000000001,
+            "PresentCount": 0,
+            "FalsePositiveCount": 0,
+            "FalseNegativeCount": 0
+          },
+          "bloom_plus_pointer_map_positive": {
+            "QueryCount": 4096,
+            "AverageMicroseconds": 1.0798095703125001,
+            "P50Microseconds": 0.8,
+            "P95Microseconds": 1.1,
+            "PresentCount": 4096,
+            "FalsePositiveCount": 0,
+            "FalseNegativeCount": 0
+          }
+        },
+        "dead_index": {
+          "blob_path": "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\projectietest\\vsec-followup-k9bha8w3\\memory-3\\dead-index-prototype.blob",
+          "bytes": 3407936,
+          "activate_once_us": 12296.6,
+          "bytes_touched_per_probe": 208,
+          "entropy_cipher_region": 7.999943513731534,
+          "zlib_ratio_cipher_region": 1.0003069364107573,
+          "distinct_byte_values": 256,
+          "plaintext_token_hits": [],
+          "empty_vs_filled_bucket_distinguisher": {
+            "EmptyBucketSamples": 12776,
+            "FilledBucketSamples": 3608,
+            "EntropyAuc": 0.505855141968658,
+            "MeanByteAuc": 0.4945987496303351,
+            "HammingWeightAuc": 0.4992420135037008,
+            "CompressedLengthAuc": 0.5,
+            "MaxAuc": 0.505855141968658
+          },
+          "negative": {
+            "QueryCount": 50000,
+            "AverageMicroseconds": 1.3928580000000002,
+            "P50Microseconds": 1.3,
+            "P95Microseconds": 1.9000000000000001,
+            "PresentCount": 0,
+            "FalsePositiveCount": 0,
+            "FalseNegativeCount": 0
+          },
+          "positive": {
+            "QueryCount": 4096,
+            "AverageMicroseconds": 1.4453125,
+            "P50Microseconds": 1.4000000000000001,
+            "P95Microseconds": 1.9000000000000001,
+            "PresentCount": 4096,
+            "FalsePositiveCount": 0,
+            "FalseNegativeCount": 0
+          }
+        },
+        "interpretation": "Prototype demonstrates the intended O2 shape: exact negative lookup, pointer-returning positive lookup, no plaintext token hits, fixed encrypted buckets, and latency in the same microsecond order as Bloom, while using materially more bytes than a Bloom bitset alone."
+      },
+      "file_backed": {
+        "test": "O2 dead-index file-backed probe",
+        "created_local": "2026-12-05T10:20:59.2072953+01:00",
+        "blob_path": "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\projectietest\\vsec-followup-k9bha8w3\\memory-3\\dead-index-prototype.blob",
+        "output_root": "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\projectietest\\vsec-followup-k9bha8w3\\file-3",
+        "key_count": 4096,
+        "negative_query_count": 50000,
+        "bucket_count": 16384,
+        "bytes": 3407936,
+        "bytes_touched_per_probe": 208,
+        "streaming_entropy_cipher_region": 7.999943513731534,
+        "streaming_zlib_ratio_cipher_region": 1.0003069364107573,
+        "distinct_byte_values": 256,
+        "empty_vs_filled_bucket_distinguisher": {
+          "EmptyBucketSamples": 12776,
+          "FilledBucketSamples": 3608,
+          "MaxAuc": 0.5054023784548911
+        },
+        "negative": {
+          "QueryCount": 50000,
+          "AverageMicroseconds": 5.304782,
+          "P50Microseconds": 4.5,
+          "P95Microseconds": 9.1,
+          "PresentCount": 0,
+          "FalsePositiveCount": 0,
+          "FalseNegativeCount": 0
+        },
+        "positive": {
+          "QueryCount": 4096,
+          "AverageMicroseconds": 4.855908203125001,
+          "P50Microseconds": 4.2,
+          "P95Microseconds": 8.3,
+          "PresentCount": 4096,
+          "FalsePositiveCount": 0,
+          "FalseNegativeCount": 0
+        }
+      },
+      "pointer_checks_each": 4096,
+      "same_blob_sha256": "969e7652ffbb2f97277e3032a71ab7a95522402ef387ce866102926df266085b"
+    }
+  ]
+}

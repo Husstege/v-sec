@@ -1,0 +1,70 @@
+{
+  "run_id": "20261205T194111Z-1171969d",
+  "runner_command": [
+    "python",
+    "-B",
+    "-m",
+    "experiments.aggregate.run",
+    "--out",
+    "results/runs"
+  ],
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2"
+  },
+  "checkout": {
+    "git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+    "git_status_porcelain": "",
+    "strategy": "Verified sparse checkout of the exact signed Git commit; required code and reference blobs checked against the Git tree."
+  },
+  "runner_provenance": {
+    "git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+    "git_dirty": false,
+    "source_sha256": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run.py": "e715ee53d276473a3959aa40a8c571bed0b07d04b8d414e53cd7cc24340d94b6"
+    }
+  },
+  "compare_tool_sha256": "e916c46a572c69ca2ea4ba3e6e34e3644bf6dbbdebc6313d066a5b646cb22bf6",
+  "references": [
+    {
+      "evidence": "E30 (E16)",
+      "reference": "20261205T182918Z-385a3cdb",
+      "command": [
+        "python",
+        "-B",
+        "tools/rerun_check.py",
+        "results/runs/20261205T182918Z-385a3cdb",
+        "results/runs/20261205T194111Z-1171969d"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "registered": "20261205T182918Z-385a3cdb",
+        "rerun": "20261205T194111Z-1171969d",
+        "rerun_environment": {
+          "platform": "Windows-11-10.0.26300-SP0",
+          "python": "3.12.16",
+          "cryptography": "50.0.2"
+        },
+        "rerun_git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+        "rerun_git_dirty": false,
+        "sections": {
+          "rows": {
+            "equal": true,
+            "differences": []
+          }
+        },
+        "equal": true
+      },
+      "stdout_text": "{\r\n  \"registered\": \"20261205T182918Z-385a3cdb\",\r\n  \"rerun\": \"20261205T194111Z-1171969d\",\r\n  \"rerun_environment\": {\r\n    \"platform\": \"Windows-11-10.0.26300-SP0\",\r\n    \"python\": \"3.12.16\",\r\n    \"cryptography\": \"50.0.2\"\r\n  },\r\n  \"rerun_git_commit\": \"af2387b0ac013db13eaa628dee8ec12bf4a240a5\",\r\n  \"rerun_git_dirty\": false,\r\n  \"sections\": {\r\n    \"rows\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    }\r\n  },\r\n  \"equal\": true\r\n}\r\n",
+      "reference_stdout_sha256": "e353889ab3d29d84f94b5f15fb4a2f52f5178ab5b97e5b8af80975c19acce2fc"
+    }
+  ],
+  "artifacts": {
+    "stdout.json": {
+      "bytes": 7645,
+      "sha256": "9fa771b3465ae20b705b4499d5448e9cfc9a10508333a4765e8a8f33d57a3016"
+    }
+  }
+}

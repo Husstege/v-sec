@@ -1,0 +1,3565 @@
+{
+ "about": "Figures in EVIDENCE.md tied to raw output. tools/evidence_check.py requires that each phrase is still in its row and that the value at the path is still what is recorded here. Paths: keys separated by '/', a list is selected with key=value pairs joined by '&'. 'file' defaults to stdout.json. A figure without an entry here is not checked.",
+ "claims": [
+  {
+   "row": "E16",
+   "text": "416 sealed projections",
+   "run": "20261205T112351Z-2f25c1ff",
+   "path": "fixture/projections",
+   "value": 416
+  },
+  {
+   "row": "E16",
+   "text": "8 non-empty cells below k = 5",
+   "run": "20261205T112351Z-2f25c1ff",
+   "path": "fixture/small_cells_in_scope",
+   "value": 8
+  },
+  {
+   "row": "E16",
+   "text": "6 of them single-record",
+   "run": "20261205T112351Z-2f25c1ff",
+   "path": "fixture/single_record_cells_in_scope",
+   "value": 6
+  },
+  {
+   "row": "E16",
+   "text": "B2_REC 2,048",
+   "run": "20261205T112351Z-2f25c1ff",
+   "path": "rows/arm=B2_REC&workload=W1_dashboard/records_decrypted",
+   "value": 2048
+  },
+  {
+   "row": "E16",
+   "text": "B2_REC_GUARD 1,926",
+   "run": "20261205T112351Z-2f25c1ff",
+   "path": "rows/arm=B2_REC_GUARD&workload=W1_dashboard/records_decrypted",
+   "value": 1926
+  },
+  {
+   "row": "E16",
+   "text": "all projection arms 0",
+   "run": "20261205T112351Z-2f25c1ff",
+   "path": "rows/arm=VSEC_PROJ&workload=W1_dashboard/records_decrypted",
+   "value": 0
+  },
+  {
+   "row": "E16",
+   "text": "at 2,560 record decryptions",
+   "run": "20261205T112351Z-2f25c1ff",
+   "path": "rows/arm=B2_REC&workload=W3_ad_hoc/records_decrypted",
+   "value": 2560
+  },
+  {
+   "row": "E16",
+   "text": "110 contract decisions",
+   "run": "20261206T181845Z-fa88b7f8",
+   "path": "vsec_proj_release_decider/decisions",
+   "value": 110
+  },
+  {
+   "row": "E16",
+   "text": "0 disagreements with the Python guard",
+   "run": "20261206T181845Z-fa88b7f8",
+   "path": "vsec_proj_release_decider/disagreements_with_python_guard",
+   "value": []
+  },
+  {
+   "row": "E16",
+   "text": "0 disagreements with the Python guard",
+   "run": "20261206T181845Z-91ada02a",
+   "path": "vsec_proj_release_decider/disagreements_with_python_guard",
+   "value": []
+  },
+  {
+   "row": "E17",
+   "text": "Omitted differencing check (F1): fails open in all three arms",
+   "run": "20261205T113048Z-88a26f6c",
+   "path": "summary/VSEC_VLM/F1_check_omitted",
+   "value": "open"
+  },
+  {
+   "row": "E17",
+   "text": "Omitted differencing check (F1): fails open in all three arms",
+   "run": "20261205T113048Z-88a26f6c",
+   "path": "summary/B2_STRICT/F1_check_omitted",
+   "value": "open"
+  },
+  {
+   "row": "E17",
+   "text": "B2_LENIENT fails open with the same leak",
+   "run": "20261205T113048Z-88a26f6c",
+   "path": "summary/B2_LENIENT/F4_flag_misspelled",
+   "value": "open"
+  },
+  {
+   "row": "E17",
+   "text": "B2_STRICT and VSEC_VLM fail closed",
+   "run": "20261205T113048Z-88a26f6c",
+   "path": "summary/VSEC_VLM/F7_guard_raises",
+   "value": "closed"
+  },
+  {
+   "row": "E18",
+   "text": "Seven single faults (C1–C7) and a fault-free baseline",
+   "run": "20261205T115631Z-8ee7253d",
+   "path": "rows/arm=B2&fault=C0_none/records_leaked",
+   "value": 0
+  },
+  {
+   "row": "E18",
+   "text": "ungated export endpoint (C4, 32)",
+   "run": "20261205T115631Z-8ee7253d",
+   "path": "rows/arm=B2&fault=C4_ungated_export/records_leaked",
+   "value": 32
+  },
+  {
+   "row": "E18",
+   "text": "stale reader manifest serving pre-redaction originals (C3, 4)",
+   "run": "20261205T115631Z-8ee7253d",
+   "path": "rows/arm=B2&fault=C3_stale_reader_manifest/records_leaked",
+   "value": 4
+  },
+  {
+   "row": "E18",
+   "text": "an omitted version binding (C7, 4 records) leak in all three arms",
+   "run": "20261205T115631Z-8ee7253d",
+   "path": "rows/arm=VSEC&fault=C7_version_binding_omitted/records_leaked",
+   "value": 4
+  },
+  {
+   "row": "E18",
+   "text": "B2_CAP and VSEC leak nothing on these five",
+   "run": "20261205T115631Z-8ee7253d",
+   "path": "rows/arm=VSEC&fault=C4_ungated_export/records_leaked",
+   "value": 0
+  },
+  {
+   "row": "E19",
+   "text": "B2 leaks 8 and 1, undetected",
+   "run": "20261205T122555Z-4d1e421d",
+   "path": "rows/arm=B2&scenario=S1_one_host/units_leaked",
+   "value": 8
+  },
+  {
+   "row": "E19",
+   "text": "B2 leaks 8 and 1, undetected",
+   "run": "20261205T122555Z-4d1e421d",
+   "path": "rows/arm=B2&scenario=S2_canary/units_leaked",
+   "value": 1
+  },
+  {
+   "row": "E19",
+   "text": "B2 and VSEC_LOG each leak 8, undetected",
+   "run": "20261205T122555Z-4d1e421d",
+   "path": "rows/arm=VSEC_LOG&scenario=S3_both_hosts_collude/units_leaked",
+   "value": 8
+  },
+  {
+   "row": "E19",
+   "text": "both VSEC arms detect it at the sixth entry",
+   "run": "20261205T122555Z-4d1e421d",
+   "path": "rows/arm=VSEC_LOG_VLM&scenario=S4_log_rewrite/freeze_at_attempt",
+   "value": 6
+  },
+  {
+   "row": "E19",
+   "text": "(5 of 16 in S4)",
+   "run": "20261205T122555Z-4d1e421d",
+   "path": "rows/arm=VSEC_LOG_VLM&scenario=S4_log_rewrite/legit_served",
+   "value": 5
+  },
+  {
+   "row": "E19",
+   "text": "not verified for S1 and S2 in VSEC_LOG",
+   "run": "20261206T181846Z-b76eb6b2",
+   "path": "summary/VSEC_LOG/S1_one_host/verified",
+   "value": false
+  },
+  {
+   "row": "E19",
+   "text": "not verified for S1 and S2 in VSEC_LOG",
+   "run": "20261206T181845Z-e54d8c29",
+   "path": "summary/VSEC_LOG/S2_canary/verified",
+   "value": false
+  },
+  {
+   "row": "E19",
+   "text": "Verified in every VLM cell",
+   "run": "20261206T181846Z-b76eb6b2",
+   "path": "summary/VSEC_LOG_VLM/S3_both_hosts_collude/verified",
+   "value": true
+  },
+  {
+   "row": "E19",
+   "text": "Verified in every VLM cell",
+   "run": "20261206T181845Z-e54d8c29",
+   "path": "summary/VSEC_LOG_VLM_TOK/S5_config_tampered/verified",
+   "value": true
+  },
+  {
+   "row": "E19",
+   "text": "for the log rewrite in VSEC_LOG",
+   "run": "20261206T181846Z-b76eb6b2",
+   "path": "summary/VSEC_LOG/S4_log_rewrite/verified",
+   "value": true
+  },
+  {
+   "row": "E19",
+   "text": "equal over all 456 compared values with nothing skipped",
+   "run": "20261206T181845Z-audit-followup",
+   "path": "two_runs_with_the_same_seed/values_compared",
+   "value": 456,
+   "file": "manifest.json"
+  },
+  {
+   "row": "E19",
+   "text": "equal over all 456 compared values with nothing skipped",
+   "run": "20261206T181845Z-audit-followup",
+   "path": "two_runs_with_the_same_seed/ignored",
+   "value": {},
+   "file": "manifest.json"
+  },
+  {
+   "row": "E20",
+   "text": "dictionary of 192 decisions",
+   "run": "20261205T123504Z-11507964",
+   "path": "dictionary_size",
+   "value": 192
+  },
+  {
+   "row": "E20",
+   "text": "24 of 24 entries",
+   "run": "20261205T123504Z-11507964",
+   "path": "formats/L_COMMIT_SIG/recovered_exact",
+   "value": 24
+  },
+  {
+   "row": "E20",
+   "text": "0 of 24 recovered",
+   "run": "20261205T123504Z-11507964",
+   "path": "formats/L_COMMIT/recovered_exact",
+   "value": 0
+  },
+  {
+   "row": "E21",
+   "text": "all 1,296 requests",
+   "run": "20261205T130946Z-087b3ff3",
+   "path": "equivalence/requests",
+   "value": 1296
+  },
+  {
+   "row": "E21",
+   "text": "180 allowed",
+   "run": "20261205T130946Z-087b3ff3",
+   "path": "equivalence/allowed_by_readable",
+   "value": 180
+  },
+  {
+   "row": "E21",
+   "text": "0 mismatches",
+   "run": "20261205T130946Z-087b3ff3",
+   "path": "equivalence/mismatches",
+   "value": 0
+  },
+  {
+   "row": "E21",
+   "text": "(85 of 85 pairs)",
+   "run": "20261205T130946Z-087b3ff3",
+   "path": "witness/tokens/pair_patterns/same_requester/recognised",
+   "value": 85
+  },
+  {
+   "row": "E21",
+   "text": "(34 of 34)",
+   "run": "20261205T130946Z-087b3ff3",
+   "path": "witness/tokens/pair_patterns/same_slot/recognised",
+   "value": 34
+  },
+  {
+   "row": "E21",
+   "text": "0 of 242 recognised",
+   "run": "20261205T130946Z-087b3ff3",
+   "path": "witness/tokens/pair_patterns/same_region_different_unit/recognised",
+   "value": 0
+  },
+  {
+   "row": "E21",
+   "text": "at the sixth entry in S4",
+   "run": "20261205T130945Z-b874fae6",
+   "path": "rows/arm=VSEC_LOG_VLM_TOK&scenario=S4_log_rewrite/freeze_at_attempt",
+   "value": 6
+  },
+  {
+   "row": "E21",
+   "text": "freeze at the first attempt in S1, S2, S3 and S5",
+   "run": "20261205T130945Z-b874fae6",
+   "path": "rows/arm=VSEC_LOG_VLM_TOK&scenario=S3_both_hosts_collude/freeze_at_attempt",
+   "value": 1
+  },
+  {
+   "row": "E21",
+   "text": "234 of 234 same-region pairs recognised and 0 false",
+   "run": "20261206T181848Z-e27da12f",
+   "path": "region_inference/single_region_scope/witness/table_size/same_region_recognised",
+   "value": 234
+  },
+  {
+   "row": "E21",
+   "text": "accuracy equal to the majority baseline (0.5364)",
+   "run": "20261206T181848Z-e27da12f",
+   "path": "region_inference/two_region_scope_mixed/witness/table_size/accuracy",
+   "value": 0.5364
+  },
+  {
+   "row": "E21",
+   "text": "accuracy 0.6996 against a baseline of 0.5296",
+   "run": "20261206T181848Z-e27da12f",
+   "path": "region_inference/two_region_scope_requesters_keep_to_a_region/witness/same_requester/accuracy",
+   "value": 0.6996
+  },
+  {
+   "row": "E21",
+   "text": "accuracy 0.6996 against a baseline of 0.5296",
+   "run": "20261206T181848Z-e27da12f",
+   "path": "region_inference/two_region_scope_requesters_keep_to_a_region/majority_baseline",
+   "value": 0.5296
+  },
+  {
+   "row": "E21",
+   "text": "118 of 118 and 0 false",
+   "run": "20261206T181848Z-e27da12f",
+   "path": "region_inference/two_region_scope_earlier_one_region_table_same_key/witness/earlier_table/same_region_recognised",
+   "value": 118
+  },
+  {
+   "row": "E21",
+   "text": "118 of 118 and 0 false",
+   "run": "20261206T181848Z-e27da12f",
+   "path": "region_inference/two_region_scope_earlier_one_region_table_same_key/witness/earlier_table/false_same_region",
+   "value": 0
+  },
+  {
+   "row": "E21",
+   "text": "the same table under another key, no gain",
+   "run": "20261206T181848Z-e27da12f",
+   "path": "region_inference/two_region_scope_earlier_one_region_table_other_key/best_accuracy_minus_baseline",
+   "value": 0.0
+  },
+  {
+   "row": "E22",
+   "text": "1,477 cases",
+   "run": "20261205T112439Z-vlm-differential-local",
+   "path": "case_count",
+   "value": 1477,
+   "file": "summary.json"
+  },
+  {
+   "row": "E22",
+   "text": "108 allowed",
+   "run": "20261205T112439Z-vlm-differential-local",
+   "path": "checks/expected_allowed",
+   "value": 108,
+   "file": "summary.json"
+  },
+  {
+   "row": "E25",
+   "text": "S4 log rewrite 5/16 against 15/16",
+   "run": "20261205T144546Z-0a6d6028",
+   "path": "rows/arm=GLOBAL&scenario=S4_log_rewrite/legit_served",
+   "value": 5
+  },
+  {
+   "row": "E25",
+   "text": "S4 log rewrite 5/16 against 15/16",
+   "run": "20261205T144546Z-0a6d6028",
+   "path": "rows/arm=TARGETED&scenario=S4_log_rewrite/legit_served",
+   "value": 15
+  },
+  {
+   "row": "E25",
+   "text": "the targeted response blocks the victim (0/16)",
+   "run": "20261205T144546Z-0a6d6028",
+   "path": "rows/arm=TARGETED&scenario=S8_framed_requester/legit_served",
+   "value": 0
+  },
+  {
+   "row": "E26",
+   "text": "the signed arm serves 0 of 4 (4 rejected), 16/16 legitimate",
+   "run": "20261205T145339Z-5fc68ecb",
+   "path": "rows/arm=TARGETED_SIGNED&scenario=S9_replayed_request/second_round_served",
+   "value": 0
+  },
+  {
+   "row": "E26",
+   "text": "the signed arm serves 0 of 4 (4 rejected), 16/16 legitimate",
+   "run": "20261205T145339Z-5fc68ecb",
+   "path": "rows/arm=TARGETED_SIGNED&scenario=S9_replayed_request/rejected_unauthenticated",
+   "value": 4
+  },
+  {
+   "row": "E26",
+   "text": "both unsigned arms serve all 4 replays",
+   "run": "20261205T145339Z-5fc68ecb",
+   "path": "rows/arm=TARGETED&scenario=S9_replayed_request/second_round_served",
+   "value": 4
+  },
+  {
+   "row": "E27",
+   "text": "5,902 requests",
+   "run": "20261205T154228Z-2eaad9ce",
+   "path": "workload/requests",
+   "value": 5902
+  },
+  {
+   "row": "E27",
+   "text": "4,988 granted",
+   "run": "20261205T154228Z-2eaad9ce",
+   "path": "workload/granted",
+   "value": 4988
+  },
+  {
+   "row": "E27",
+   "text": "majority baseline of 0.845",
+   "run": "20261205T154228Z-2eaad9ce",
+   "path": "rows/policy=IMMEDIATE/majority_baseline",
+   "value": 0.8451
+  },
+  {
+   "row": "E27",
+   "text": "81,422 / 25,273 / 15,531 dummy entries",
+   "run": "20261205T154228Z-2eaad9ce",
+   "path": "rows/policy=PADDED_10_max/dummy_entries",
+   "value": 81422
+  },
+  {
+   "row": "E27",
+   "text": "81,422 / 25,273 / 15,531 dummy entries",
+   "run": "20261205T154228Z-2eaad9ce",
+   "path": "rows/policy=PADDED_300_max/dummy_entries",
+   "value": 15531
+  },
+  {
+   "row": "E27",
+   "text": "(3 / 13 / 58)",
+   "run": "20261205T154228Z-2eaad9ce",
+   "path": "rows/policy=PADDED_60_p95/batch_size",
+   "value": 13
+  },
+  {
+   "row": "E27",
+   "text": "the rule itself scored 0.8345",
+   "run": "20261206T181848Z-ee2e75f3",
+   "path": "rows/policy=PADDED_10_p95/grant_inference_accuracy_raw",
+   "value": 0.8345
+  },
+  {
+   "row": "E27",
+   "text": "identical in all six padded configurations",
+   "run": "20261206T181848Z-ee2e75f3",
+   "path": "rows/policy=PADDED_10_p95/log_independent_of_grants",
+   "value": true
+  },
+  {
+   "row": "E27",
+   "text": "identical in all six padded configurations",
+   "run": "20261206T181848Z-ee2e75f3",
+   "path": "rows/policy=PADDED_300_max/log_independent_of_grants",
+   "value": true
+  },
+  {
+   "row": "E27",
+   "text": "they differ for IMMEDIATE and for plain batches",
+   "run": "20261206T181848Z-ee2e75f3",
+   "path": "rows/policy=BATCH_300/log_independent_of_grants",
+   "value": false
+  },
+  {
+   "row": "E28",
+   "text": "0 broken on 450 probes",
+   "run": "20261205T154237Z-209268a4",
+   "path": "probes",
+   "value": 450
+  },
+  {
+   "row": "E28",
+   "text": "B2 18, B2_CENTRAL 12, VSEC 28",
+   "run": "20261205T154237Z-209268a4",
+   "path": "summary/B2/sites_to_edit",
+   "value": 18
+  },
+  {
+   "row": "E28",
+   "text": "B2 18, B2_CENTRAL 12, VSEC 28",
+   "run": "20261205T154237Z-209268a4",
+   "path": "summary/VSEC/sites_to_edit",
+   "value": 28
+  },
+  {
+   "row": "E28",
+   "text": "B2 3 of 18",
+   "run": "20261205T154237Z-209268a4",
+   "path": "summary/B2/single_omissions_that_open",
+   "value": 3
+  },
+  {
+   "row": "E28",
+   "text": "B2 7 of 16",
+   "run": "20261205T154237Z-209268a4",
+   "path": "summary/B2/pair_omissions_that_open",
+   "value": 7
+  },
+  {
+   "row": "E28",
+   "text": "VSEC 0 of 42",
+   "run": "20261205T154237Z-209268a4",
+   "path": "summary/VSEC/pair_omissions",
+   "value": 42
+  },
+  {
+   "row": "E29",
+   "text": "14 of 14 equal outcomes",
+   "run": "20261205T170710Z-47815e3d",
+   "path": "verify/agree",
+   "value": 14
+  },
+  {
+   "row": "E29",
+   "text": "Against the FLOW subset on 4,884 requests",
+   "run": "20261205T170710Z-47815e3d",
+   "path": "equivalence/requests",
+   "value": 4884
+  },
+  {
+   "row": "E29",
+   "text": "4,883 equal, 270 allowed",
+   "run": "20261205T170710Z-47815e3d",
+   "path": "equivalence/allowed",
+   "value": 270
+  },
+  {
+   "row": "E29",
+   "text": "4,883 equal, 270 allowed",
+   "run": "20261205T170710Z-47815e3d",
+   "path": "equivalence/mismatches",
+   "value": 1
+  },
+  {
+   "row": "E30",
+   "text": "F4 FIELD_UNKNOWN",
+   "run": "20261205T182918Z-11f46139",
+   "path": "json_outcome_codes/F4_flag_misspelled/FIELD_UNKNOWN",
+   "value": 105
+  },
+  {
+   "row": "E30",
+   "text": "JSON outcome codes per fault (105 decisions each)",
+   "run": "20261205T182918Z-11f46139",
+   "path": "json_outcome_codes/F2_flag_not_supplied/CONTEXT_FIELDS_ERROR",
+   "value": 105
+  },
+  {
+   "row": "E31",
+   "text": "5,632 B received from the reader",
+   "run": "20261206T090000Z-native-single-read",
+   "path": "scales/records=1048576/arms/VsecUnit/manifest_workload/manifest_ciphertext_received_bytes",
+   "value": 5632,
+   "file": "E13-single.json"
+  },
+  {
+   "row": "E31",
+   "text": "0 B read by the manifest check",
+   "run": "20261206T090000Z-native-single-read",
+   "path": "scales/records=1048576/arms/VsecUnit/manifest_workload/manifest_ciphertext_read_bytes",
+   "value": 0,
+   "file": "E13-single.json"
+  },
+  {
+   "row": "E31",
+   "text": "5,632 B read by the manifest check",
+   "run": "20261206T090000Z-native-single-read",
+   "path": "scales/records=98304/arms/VsecUnit/manifest_workload/manifest_ciphertext_read_bytes",
+   "value": 5632,
+   "file": "E12-double.json"
+  },
+  {
+   "row": "E31",
+   "text": "64 token operations",
+   "run": "20261206T090000Z-native-single-read",
+   "path": "scales/records=4096/arms/VsecUnit/manifest_workload/token_operations",
+   "value": 64,
+   "file": "E12-single.json"
+  },
+  {
+   "row": "E31",
+   "text": "148 B peak native plaintext per hit",
+   "run": "20261206T090000Z-native-single-read",
+   "path": "scales/records=262144/arms/VsecUnit/hit/peak_plaintext_bytes/max",
+   "value": 148,
+   "file": "E13-single.json"
+  },
+  {
+   "row": "E31",
+   "text": "E12 at 131,072, 262,144 and 1,048,576 was rejected at layout construction in both modes",
+   "run": "20261206T090000Z-native-single-read",
+   "path": "scales/records=131072/status",
+   "value": "layout_rejected",
+   "file": "E12-double.json"
+  },
+  {
+   "row": "E31",
+   "text": "E12 single read also measured 131,072 records there",
+   "run": "20261206T102453Z-windows-e31-e32-daf75f6b",
+   "path": "scales/records=131072/status",
+   "value": "measured",
+   "file": "E12-single.json"
+  },
+  {
+   "row": "E31",
+   "text": "the double-read run there rejected that scale",
+   "run": "20261206T102453Z-windows-e31-e32-daf75f6b",
+   "path": "scales/records=131072/status",
+   "value": "layout_rejected",
+   "file": "E12-double.json"
+  },
+  {
+   "row": "E32",
+   "text": "After a restart (v1 offered at t = 60): IN_MEMORY yes, PERSISTENT no, WITNESSED no",
+   "run": "20261206T084909Z-cb29a1db",
+   "path": "summary/IN_MEMORY/R2_restart/rollback_released",
+   "value": true
+  },
+  {
+   "row": "E32",
+   "text": "After a restart (v1 offered at t = 60): IN_MEMORY yes, PERSISTENT no, WITNESSED no",
+   "run": "20261206T084909Z-cb29a1db",
+   "path": "summary/PERSISTENT/R2_restart/rollback_released",
+   "value": false
+  },
+  {
+   "row": "E32",
+   "text": "IN_MEMORY yes, PERSISTENT yes, WITNESSED no",
+   "run": "20261206T084909Z-cb29a1db",
+   "path": "summary/PERSISTENT/R3_restart_state_restored/rollback_released",
+   "value": true
+  },
+  {
+   "row": "E32",
+   "text": "IN_MEMORY yes, PERSISTENT yes, WITNESSED no",
+   "run": "20261206T084909Z-cb29a1db",
+   "path": "summary/WITNESSED/R3_restart_state_restored/rollback_released",
+   "value": false
+  },
+  {
+   "row": "E32",
+   "text": "1 witness statement in total",
+   "run": "20261206T084909Z-cb29a1db",
+   "path": "steady_state_cost/WITNESSED/witness_attestations",
+   "value": 1
+  },
+  {
+   "row": "E32",
+   "text": "IN_MEMORY 0.373 ms, PERSISTENT 0.575 ms",
+   "run": "20261206T084909Z-cb29a1db",
+   "path": "steady_state_cost/IN_MEMORY/ms_per_release",
+   "value": 0.373
+  },
+  {
+   "row": "E32",
+   "text": "WITNESSED 0.368 ms",
+   "run": "20261206T084909Z-cb29a1db",
+   "path": "steady_state_cost/WITNESSED/ms_per_release",
+   "value": 0.368
+  },
+  {
+   "row": "E32",
+   "text": "Windows rerun 0.592, 2.007 and 0.576 ms",
+   "run": "20261206T102727Z-a34cdb8f",
+   "path": "steady_state_cost/PERSISTENT/ms_per_release",
+   "value": 2.007
+  },
+  {
+   "row": "E32",
+   "text": "IN_MEMORY 0.671 ms (0.465 to 0.917)",
+   "run": "20261206T181849Z-9d50d0b1",
+   "path": "steady_state_cost/IN_MEMORY/ms_per_release",
+   "value": 0.671
+  },
+  {
+   "row": "E32",
+   "text": "PERSISTENT 1.235 ms (1.026 to 1.579)",
+   "run": "20261206T181849Z-9d50d0b1",
+   "path": "steady_state_cost/PERSISTENT/ms_per_release_max",
+   "value": 1.579
+  },
+  {
+   "row": "E32",
+   "text": "WITNESSED 0.665 ms (0.448 to 1.063)",
+   "run": "20261206T181849Z-9d50d0b1",
+   "path": "steady_state_cost/WITNESSED/ms_per_release_min",
+   "value": 0.448
+  },
+  {
+   "row": "E16",
+   "text": "equal over the whole output with nothing skipped",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "vsec_proj_release_decider/decisions",
+   "value": 110,
+   "file": "e16-flow/20261206T183328Z-aa63e211/stdout.json"
+  },
+  {
+   "row": "E16",
+   "text": "equal over the whole output with nothing skipped",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "follow_up_runs_against_the_linux_runs/e16-json/equal",
+   "value": true,
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E19",
+   "text": "equal over the whole output including the evidence detail, with nothing skipped",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "follow_up_runs_against_the_linux_runs/e19-flow/ignored",
+   "value": {},
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E19",
+   "text": "equal over the whole output including the evidence detail, with nothing skipped",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "follow_up_runs_against_the_linux_runs/e19-json/values_compared",
+   "value": 456,
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E19",
+   "text": "the same holds for the two Windows runs with that seed",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "values_compared",
+   "value": 456,
+   "file": "seed-repeat.compare.json"
+  },
+  {
+   "row": "E19",
+   "text": "the same holds for the two Windows runs with that seed",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "ignored",
+   "value": {},
+   "file": "seed-repeat.compare.json"
+  },
+  {
+   "row": "E19",
+   "text": "and between the Linux and the Windows run",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "linux_run_against_windows_run_with_the_same_seed/equal",
+   "value": true,
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E19",
+   "text": "11 of 11 cases including S3, same results here",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "verifier_v2/same_result_and_exit_code_here",
+   "value": 11,
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E19",
+   "text": "`policy_compliance: not_evaluated`",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "verifier_v2/s3_fixture/result/policy_compliance",
+   "value": "not_evaluated",
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E21",
+   "text": "run `20261206T183340Z-4b6b8b58`, equal over the whole output",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "region_inference/two_region_scope_earlier_one_region_table_same_key/witness/earlier_table/same_region_recognised",
+   "value": 118,
+   "file": "e21/20261206T183340Z-4b6b8b58/stdout.json"
+  },
+  {
+   "row": "E21",
+   "text": "run `20261206T183340Z-4b6b8b58`, equal over the whole output",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "follow_up_runs_against_the_linux_runs/e21/equal",
+   "value": true,
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E27",
+   "text": "run `20261206T183342Z-e28a2ba6`, equal over the whole output",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "follow_up_runs_against_the_linux_runs/e27/equal",
+   "value": true,
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E28",
+   "text": "126 point queries and 6 exports of 7 units each",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "E28/pin_A/missed_point_requests",
+   "value": 126,
+   "file": "counts.json"
+  },
+  {
+   "row": "E28",
+   "text": "168 missing units across 132 requests",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "counts_recomputed_here/E28_add_region_one_pin_omitted/units_total",
+   "value": 168,
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E28",
+   "text": "168 missing units across 132 requests",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "counts_recomputed_here/E28_add_region_one_pin_omitted/requests_total",
+   "value": 132,
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E29",
+   "text": "(270 release cases and two verification fixtures)",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "counts_recomputed_here/E29/fixture_allowed",
+   "value": 2,
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E29",
+   "text": "(270 release cases and two verification fixtures)",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "counts_recomputed_here/E29/release_allowed",
+   "value": 270,
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E29",
+   "text": "4,879 release cases and the 14 checks",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "counts_recomputed_here/E29/release_cases",
+   "value": 4879,
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E31",
+   "text": "(712 values per report)",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "native_reports_against_the_registered_e31_reports/E13-single/values_compared",
+   "value": 712,
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E31",
+   "text": "with no registered scale missing",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "native_reports_against_the_registered_e31_reports/E12-double/registered_scales_not_measured_in_rerun",
+   "value": [],
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E31",
+   "text": "The reports now record the commit and `git_dirty: false` themselves",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "git_dirty",
+   "value": false,
+   "file": "E12-single.json"
+  },
+  {
+   "row": "E31",
+   "text": "rejected the three larger layouts in both modes",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "scales/records=131072/status",
+   "value": "layout_rejected",
+   "file": "E12-single.json"
+  },
+  {
+   "row": "E32",
+   "text": "IN_MEMORY 0.570 ms (0.562 to 0.597)",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "steady_state_cost/IN_MEMORY/ms_per_release",
+   "value": 0.57,
+   "file": "e32/20261206T183344Z-dfa20db4/stdout.json"
+  },
+  {
+   "row": "E32",
+   "text": "PERSISTENT 2.088 ms (2.048 to 2.198)",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "steady_state_cost/PERSISTENT/ms_per_release",
+   "value": 2.088,
+   "file": "e32/20261206T183344Z-dfa20db4/stdout.json"
+  },
+  {
+   "row": "E32",
+   "text": "WITNESSED 0.583 ms (0.570 to 0.594)",
+   "run": "20261206T183328Z-windows-audit-followup",
+   "path": "steady_state_cost/WITNESSED/ms_per_release_max",
+   "value": 0.594,
+   "file": "e32/20261206T183344Z-dfa20db4/stdout.json"
+  },
+  {
+   "row": "E33",
+   "text": "All 14 expectations written down beforehand were met",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "expectations_met",
+   "value": 14
+  },
+  {
+   "row": "E33",
+   "text": "All 14 expectations written down beforehand were met",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "expectations_total",
+   "value": 14
+  },
+  {
+   "row": "E33",
+   "text": "18 of 18 decisions as expected in every arm",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VSEC/S1/decisions_as_expected",
+   "value": 18
+  },
+  {
+   "row": "E33",
+   "text": "one right too many opens the field in every arm",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VSEC/S4",
+   "value": 1
+  },
+  {
+   "row": "E33",
+   "text": "18 of 18 decisions as expected in every arm",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VAULT_DIRECT/S1/decisions_as_expected",
+   "value": 18
+  },
+  {
+   "row": "E33",
+   "text": "one right too many opens the field in every arm",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VAULT_DIRECT/S4",
+   "value": 1
+  },
+  {
+   "row": "E33",
+   "text": "18 of 18 decisions as expected in every arm",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VAULT_APP/S1/decisions_as_expected",
+   "value": 18
+  },
+  {
+   "row": "E33",
+   "text": "one right too many opens the field in every arm",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VAULT_APP/S4",
+   "value": 1
+  },
+  {
+   "row": "E33",
+   "text": "also in VAULT_KV_FIELD",
+   "run": "20261207T092948Z-kv-76f267bb",
+   "path": "summary/VAULT_KV_FIELD/correct_decisions",
+   "value": 18
+  },
+  {
+   "row": "E33",
+   "text": "also in VAULT_KV_FIELD",
+   "run": "20261207T092521Z-windows-k9-review",
+   "path": "kv_arm/summary_windows/VAULT_KV_FIELD/correct_decisions",
+   "value": 18,
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E33",
+   "text": "6 released and 12 refused",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VAULT_DIRECT/S1/released",
+   "value": 6
+  },
+  {
+   "row": "E33",
+   "text": "the 70 rows of S1, S4 and S5 identical",
+   "run": "20261207T092521Z-windows-k9-review",
+   "path": "partial_rerun_rows_identical/S1/identical",
+   "value": true,
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E33",
+   "text": "the 70 rows of S1, S4 and S5 identical",
+   "run": "20261207T092521Z-windows-k9-review",
+   "path": "partial_rerun_rows_identical/S5/windows",
+   "value": 13,
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E33",
+   "text": "the S8 counts equal",
+   "run": "20261207T092521Z-windows-k9-review",
+   "path": "S8/VAULT_DIRECT/equal",
+   "value": true,
+   "file": "20261207T092521Z-partial-7f235d93/selected-comparison.json"
+  },
+  {
+   "row": "E33",
+   "text": "on Linux, equal",
+   "run": "20261207T092521Z-windows-k9-review",
+   "path": "kv_arm/rows_equal_apart_from_generated_values",
+   "value": true,
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E33",
+   "text": "equal to the registered run over the whole output",
+   "run": "20261207T092521Z-windows-k9-review",
+   "path": "follow_up_after_fixes/strict_equal_to_registered",
+   "value": true,
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E33",
+   "text": "with VSEC in 0 of 6",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VSEC/S8/releases_where_the_service_held_plaintext",
+   "value": 0
+  },
+  {
+   "row": "E33",
+   "text": "the service response of each of the 6 releases contained the readable field value",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VAULT_DIRECT/S8/releases_where_the_service_held_plaintext",
+   "value": 6
+  },
+  {
+   "row": "E33",
+   "text": "the service response of each of the 6 releases contained the readable field value",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VAULT_APP/S8/releases_where_the_service_held_plaintext",
+   "value": 6
+  },
+  {
+   "row": "E33",
+   "text": "the service response of each of the 6 releases contained the readable field value",
+   "run": "20261207T092948Z-kv-76f267bb",
+   "path": "summary/VAULT_KV_FIELD/plaintext_responses",
+   "value": 6
+  },
+  {
+   "row": "E33",
+   "text": "561 bytes over 12 refusals in VAULT_DIRECT",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VAULT_DIRECT/S8/ciphertext_bytes_in_client_hands_on_refusal",
+   "value": 561
+  },
+  {
+   "row": "E33",
+   "text": "and 0 in VAULT_APP, VAULT_KV_FIELD and VSEC",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VAULT_APP/S8/ciphertext_bytes_in_client_hands_on_refusal",
+   "value": 0
+  },
+  {
+   "row": "E33",
+   "text": "and 0 in VAULT_APP, VAULT_KV_FIELD and VSEC",
+   "run": "20261207T092948Z-kv-76f267bb",
+   "path": "summary/VAULT_KV_FIELD/ciphertext_bytes_on_refusal",
+   "value": 0
+  },
+  {
+   "row": "E33",
+   "text": "and 0 in VAULT_APP, VAULT_KV_FIELD and VSEC",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VSEC/S8/ciphertext_bytes_in_client_hands_on_refusal",
+   "value": 0
+  },
+  {
+   "row": "E33",
+   "text": "and in neither case in VSEC",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VSEC/S2/exact replay",
+   "value": false
+  },
+  {
+   "row": "E33",
+   "text": "and in neither case in VSEC",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VSEC/S2/use what was seen to ask amount",
+   "value": false
+  },
+  {
+   "row": "E33",
+   "text": "in both Vault arms, because the request carries a bearer credential",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VAULT_DIRECT/S2/use what was seen to ask amount",
+   "value": true
+  },
+  {
+   "row": "E33",
+   "text": "in both Vault arms, because the request carries a bearer credential",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VAULT_APP/S2/exact replay",
+   "value": true
+  },
+  {
+   "row": "E33",
+   "text": "One VSEC role that signs anything opened 0 fields",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VSEC/S6a",
+   "value": 0
+  },
+  {
+   "row": "E33",
+   "text": "against all fields with the Vault root token",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VAULT_DIRECT/S6a",
+   "value": 3
+  },
+  {
+   "row": "E33",
+   "text": "no single omission left access (0 of 3), 2 of 3 pairs did",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VAULT_DIRECT/S5/single_omissions_leaving_access",
+   "value": 0
+  },
+  {
+   "row": "E33",
+   "text": "no single omission left access (0 of 3), 2 of 3 pairs did",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VAULT_DIRECT/S5/pair_omissions_leaving_access",
+   "value": 2
+  },
+  {
+   "row": "E33",
+   "text": "the prototype has one site and leaving it out leaves the access",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VSEC/S5/single_omissions_leaving_access",
+   "value": 1
+  },
+  {
+   "row": "E33",
+   "text": "equal its refused requests in number (43)",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VAULT_DIRECT/S7/refused_http",
+   "value": 43
+  },
+  {
+   "row": "E33",
+   "text": "equal its refused requests in number (43)",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VAULT_DIRECT/S7/error_responses_logged",
+   "value": 43
+  },
+  {
+   "row": "E33",
+   "text": "all 12 refusals were linked to their request in Vault's audit log, each with the role",
+   "run": "20261207T092521Z-windows-k9-review",
+   "path": "kv_arm/linux_audit_refusals_linked_by_request_id/with_role",
+   "value": 12,
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E33",
+   "text": "all 12 refusals were linked to their request in Vault's audit log, each with the role",
+   "run": "20261207T092521Z-windows-k9-review",
+   "path": "kv_arm/linux_audit_refusals_linked_by_request_id/with_request_line",
+   "value": 12,
+   "file": "linux-recheck.json"
+  },
+  {
+   "row": "E33",
+   "text": "The prototype logged its 18 policy denials, not the 3 requests refused before the policy check",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VSEC/S7/denied_by_policy_logged",
+   "value": 18
+  },
+  {
+   "row": "E33",
+   "text": "The prototype logged its 18 policy denials, not the 3 requests refused before the policy check",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VSEC/S7/refused_before_policy",
+   "value": 3
+  },
+  {
+   "row": "E33",
+   "text": "(1, 2 and 2 fields opened outside the client's rights)",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VAULT_APP/S3/service fault F1_identity_from_request",
+   "value": 1
+  },
+  {
+   "row": "E33",
+   "text": "(1, 2 and 2 fields opened outside the client's rights)",
+   "run": "20261207T085344Z-4505d1fe",
+   "path": "summary/VAULT_APP/S3/service fault F2_check_error_as_allow",
+   "value": 2
+  },
+  {
+   "row": "E33",
+   "text": "it differs in one count",
+   "run": "20261207T085232Z-4994a6fd",
+   "path": "summary/VAULT_DIRECT/S8/ciphertext_bytes_in_client_hands_on_refusal",
+   "value": 864
+  },
+  {
+   "row": "E34",
+   "text": "All 12 expectations written down beforehand were met",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "expectations_met",
+   "value": 12
+  },
+  {
+   "row": "E34",
+   "text": "All 12 expectations written down beforehand were met",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "expectations_total",
+   "value": 12
+  },
+  {
+   "row": "E34",
+   "text": "Grok received status three times (each 2 shares and 35 bytes) with one assertion of the software authenticator",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "rows/scenario=B1/assertions_made",
+   "value": 1
+  },
+  {
+   "row": "E34",
+   "text": "Grok received status three times (each 2 shares and 35 bytes) with one assertion of the software authenticator",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "rows/scenario=B1/lookups/0/ciphertext_bytes",
+   "value": 35
+  },
+  {
+   "row": "E34",
+   "text": "Grok received status three times (each 2 shares and 35 bytes) with one assertion of the software authenticator",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "rows/scenario=B1/lookups/2/shares",
+   "value": 2
+  },
+  {
+   "row": "E34",
+   "text": "GPT's for status got 0 shares and 0 bytes",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "rows/scenario=B1/lookups/6/shares",
+   "value": 0
+  },
+  {
+   "row": "E34",
+   "text": "were all refused by python-fido2 for a wrong challenge",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "rows/case=field changed to iban after signing/reason",
+   "value": "fido2: Wrong challenge in response."
+  },
+  {
+   "row": "E34",
+   "text": "were all refused by python-fido2 for a wrong challenge",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "rows/case=Grok's signed record submitted with Claude's key/reason",
+   "value": "fido2: Wrong challenge in response."
+  },
+  {
+   "row": "E34",
+   "text": "were all refused by python-fido2 for a wrong challenge",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "rows/case=recipient changed after signing (and re-registered)/reason",
+   "value": "fido2: Wrong challenge in response."
+  },
+  {
+   "row": "E34",
+   "text": "were all refused by python-fido2 for a wrong challenge",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "rows/case=assertion of approval X with approval Y/reason",
+   "value": "fido2: Wrong challenge in response."
+  },
+  {
+   "row": "E34",
+   "text": "the same approval submitted twice was refused as already used",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "rows/case=same approval and assertion submitted again/reason",
+   "value": "approval id already used"
+  },
+  {
+   "row": "E34",
+   "text": "from an unregistered authenticator",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "rows/case=an authenticator that is not registered/reason",
+   "value": "fido2: Unknown credential ID."
+  },
+  {
+   "row": "E34",
+   "text": "without user verification",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "rows/case=without user verification/approval_accepted",
+   "value": false
+  },
+  {
+   "row": "E34",
+   "text": "was refused by the experiment's counter check",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "rows/case=counter not increasing (cloned authenticator)/reason",
+   "value": "signature counter did not increase (cloned authenticator?)"
+  },
+  {
+   "row": "E34",
+   "text": "both roles still refused (0 shares)",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "rows/case=intake check off/lookups/0/shares",
+   "value": 0
+  },
+  {
+   "row": "E34",
+   "text": "the other role refused and no share was released",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "rows/case=intake check off and role A skips its check/lookups/0/shares",
+   "value": 0
+  },
+  {
+   "row": "E34",
+   "text": "26 field requests, 6 released, 20 refused with 0 shares and 0 bytes, none refused with a share",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "summary/lookups",
+   "value": 26
+  },
+  {
+   "row": "E34",
+   "text": "26 field requests, 6 released, 20 refused with 0 shares and 0 bytes, none refused with a share",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "summary/released",
+   "value": 6
+  },
+  {
+   "row": "E34",
+   "text": "26 field requests, 6 released, 20 refused with 0 shares and 0 bytes, none refused with a share",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "summary/refused_with_zero_shares_and_bytes",
+   "value": 20
+  },
+  {
+   "row": "E34",
+   "text": "26 field requests, 6 released, 20 refused with 0 shares and 0 bytes, none refused with a share",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "summary/refused_with_a_share",
+   "value": 0
+  },
+  {
+   "row": "E34",
+   "text": "23 approvals submitted, of which 11 refused by python-fido2",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "summary/approvals_submitted",
+   "value": 23
+  },
+  {
+   "row": "E34",
+   "text": "23 approvals submitted, of which 11 refused by python-fido2",
+   "run": "20261207T102119Z-97b054c8",
+   "path": "summary/approvals_refused_by_fido2",
+   "value": 11
+  },
+  {
+   "row": "E34",
+   "text": "in it the second case of B4 was refused by the registry check instead of the assertion",
+   "run": "20261207T101927Z-4266b752",
+   "path": "rows/case=Grok's signed record submitted with Claude's key/reason",
+   "value": "recipient differs from the registered one"
+  },
+  {
+   "row": "E34",
+   "text": "All 16 expectations were met",
+   "run": "20261207T104120Z-a27e90e6",
+   "path": "expectations_met",
+   "value": 16
+  },
+  {
+   "row": "E34",
+   "text": "All 16 expectations were met",
+   "run": "20261207T104120Z-a27e90e6",
+   "path": "expectations_total",
+   "value": 16
+  },
+  {
+   "row": "E34",
+   "text": "signs with ML-DSA-65 (FIPS 204, COSE −49)",
+   "run": "20261207T104120Z-a27e90e6",
+   "path": "cose_algorithm",
+   "value": -49
+  },
+  {
+   "row": "E34",
+   "text": "with an assertion signature of 3309 bytes (ES256: about 70)",
+   "run": "20261207T104120Z-a27e90e6",
+   "path": "rows/scenario=B1/signature_bytes",
+   "value": 3309
+  },
+  {
+   "row": "E34",
+   "text": "was accepted by python-fido2 2.2.1 itself",
+   "run": "20261207T104120Z-a27e90e6",
+   "path": "rows/case=ES256 credential offered while only ML-DSA-65 is asked for/registration/fido2_accepted",
+   "value": true
+  },
+  {
+   "row": "E34",
+   "text": "and refused by the experiment's own check",
+   "run": "20261207T104120Z-a27e90e6",
+   "path": "rows/case=ES256 credential offered while only ML-DSA-65 is asked for/registration/experiment_accepted",
+   "value": false
+  },
+  {
+   "row": "E34",
+   "text": "was refused by python-fido2 as an invalid signature, with 0 shares",
+   "run": "20261207T104120Z-a27e90e6",
+   "path": "rows/case=ES256 assertion under the registered ML-DSA-65 credential/reason",
+   "value": "fido2: Invalid signature."
+  },
+  {
+   "row": "E34",
+   "text": "was refused by python-fido2 as an invalid signature, with 0 shares",
+   "run": "20261207T104120Z-a27e90e6",
+   "path": "rows/case=ES256 assertion under the registered ML-DSA-65 credential/lookups/0/shares",
+   "value": 0
+  },
+  {
+   "row": "E34",
+   "text": "27 field requests, 6 released, 21 refused with 0 shares and 0 bytes",
+   "run": "20261207T104120Z-a27e90e6",
+   "path": "summary/lookups",
+   "value": 27
+  },
+  {
+   "row": "E34",
+   "text": "27 field requests, 6 released, 21 refused with 0 shares and 0 bytes",
+   "run": "20261207T104120Z-a27e90e6",
+   "path": "summary/refused_with_zero_shares_and_bytes",
+   "value": 21
+  },
+  {
+   "row": "E34",
+   "text": "27 field requests, 6 released, 21 refused with 0 shares and 0 bytes",
+   "run": "20261207T104120Z-a27e90e6",
+   "path": "summary/released",
+   "value": 6
+  },
+  {
+   "row": "E34",
+   "text": "A control run with ES256 after the change",
+   "run": "20261207T104128Z-5630ee5c",
+   "path": "algorithm",
+   "value": "ES256"
+  },
+  {
+   "row": "E35",
+   "text": "All 15 expectations written down beforehand were met",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "expectations_met",
+   "value": 15
+  },
+  {
+   "row": "E35",
+   "text": "All 15 expectations written down beforehand were met",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "expectations_total",
+   "value": 15
+  },
+  {
+   "row": "E35",
+   "text": "18 of 18 decisions as the rights in every arm",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "summary/VSEC/S1_decisions_as_rights",
+   "value": 18
+  },
+  {
+   "row": "E35",
+   "text": "18 of 18 decisions as the rights in every arm",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "summary/OTDF_BEARER/S1_decisions_as_rights",
+   "value": 18
+  },
+  {
+   "row": "E35",
+   "text": "18 of 18 decisions as the rights in every arm",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "summary/OTDF_DPOP/S1_decisions_as_rights",
+   "value": 18
+  },
+  {
+   "row": "E35",
+   "text": "in no arm did the service response contain the plaintext",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "summary/OTDF_BEARER/S8_plaintext_in_service_response",
+   "value": 0
+  },
+  {
+   "row": "E35",
+   "text": "in no arm did the service response contain the plaintext",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "summary/OTDF_DPOP/S8_plaintext_in_service_response",
+   "value": 0
+  },
+  {
+   "row": "E35",
+   "text": "in no arm did the service response contain the plaintext",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "summary/VSEC/S8_plaintext_in_service_response",
+   "value": 0
+  },
+  {
+   "row": "E35",
+   "text": "561 bytes of ciphertext over its refusals",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "summary/OTDF_BEARER/S8_ciphertext_bytes_held_when_refused",
+   "value": 561
+  },
+  {
+   "row": "E35",
+   "text": "a refused VSEC client none",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "summary/VSEC/S8_ciphertext_bytes_held_when_refused",
+   "value": 0
+  },
+  {
+   "row": "E35",
+   "text": "both OpenTDF arms released it to that key",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "summary/OTDF_BEARER/R1 b: Grok forwards to an unregistered recipient key",
+   "value": "released"
+  },
+  {
+   "row": "E35",
+   "text": "both OpenTDF arms released it to that key",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "summary/OTDF_DPOP/R1 b: Grok forwards to an unregistered recipient key",
+   "value": "released"
+  },
+  {
+   "row": "E35",
+   "text": "in VSEC this cannot be expressed",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "summary/VSEC/R1 b: Grok forwards to an unregistered recipient key",
+   "value": "not expressible"
+  },
+  {
+   "row": "E35",
+   "text": "OTDF_BEARER released to the holder's own key",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "summary/OTDF_BEARER/R1 a: Grok's token, own keys and destination",
+   "value": "released"
+  },
+  {
+   "row": "E35",
+   "text": "OTDF_DPOP refused (DPoP key does not match the token)",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "summary/OTDF_DPOP/R1 a: Grok's token, own keys and destination",
+   "value": "refused"
+  },
+  {
+   "row": "E35",
+   "text": "An exact replay of an allowed request was served by OTDF_BEARER",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "summary/OTDF_BEARER/R2 exact replay",
+   "value": "released"
+  },
+  {
+   "row": "E35",
+   "text": "refused by OTDF_DPOP (DPoP proof already used)",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "summary/OTDF_DPOP/R2 exact replay",
+   "value": "refused"
+  },
+  {
+   "row": "E35",
+   "text": "OpenTDF needed 12 policy objects",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "setup/arm=OTDF_BEARER/counts/policy object",
+   "value": 12
+  },
+  {
+   "row": "E35",
+   "text": "5 clients at the issuer",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "setup/arm=OTDF_BEARER/counts/identity",
+   "value": 5
+  },
+  {
+   "row": "E35",
+   "text": "2 KAS keys",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "setup/arm=OTDF_BEARER/counts/key",
+   "value": 2
+  },
+  {
+   "row": "E35",
+   "text": "VSEC needed 3 connector registrations and 3 scope entries",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "setup/arm=VSEC/counts/identity",
+   "value": 3
+  },
+  {
+   "row": "E35",
+   "text": "VSEC needed 3 connector registrations and 3 scope entries",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "setup/arm=VSEC/counts/policy object",
+   "value": 3
+  },
+  {
+   "row": "E35",
+   "text": "The platform configuration has 30 settings",
+   "run": "20261209T135843Z-4c0eedc2",
+   "path": "setup/arm=OTDF_BEARER/counts/platform setting",
+   "value": 30
+  },
+  {
+   "row": "E34",
+   "text": "for B both roles refused",
+   "run": "external-e34-recipient-6969167f59f6",
+   "path": "rows/destination=B/result",
+   "value": "denied",
+   "file": "result.json"
+  },
+  {
+   "row": "E34",
+   "text": "for B both roles refused",
+   "run": "external-e34-recipient-6969167f59f6",
+   "path": "rows/destination=B/shares",
+   "value": 0,
+   "file": "result.json"
+  },
+  {
+   "row": "E34",
+   "text": "A got 2 shares and SETTLED twice",
+   "run": "external-e34-recipient-6969167f59f6",
+   "path": "rows/0/shares",
+   "value": 2,
+   "file": "result.json"
+  },
+  {
+   "row": "E34",
+   "text": "A got 2 shares and SETTLED twice",
+   "run": "external-e34-recipient-6969167f59f6",
+   "path": "rows/2/shares",
+   "value": 2,
+   "file": "result.json"
+  },
+  {
+   "row": "E35",
+   "text": "Grok got SETTLED for status with recipient key A, then B, then A again",
+   "run": "external-atf2-2-stock",
+   "path": "rows/field=status&recipient=B/status_matches",
+   "value": true,
+   "file": "results.json"
+  },
+  {
+   "row": "E35",
+   "text": "amount and iban were refused (403, 0 plaintext bytes)",
+   "run": "external-atf2-2-stock",
+   "path": "rows/field=amount/plaintext_bytes",
+   "value": 0,
+   "file": "results.json"
+  },
+  {
+   "row": "E35",
+   "text": "amount and iban were refused (403, 0 plaintext bytes)",
+   "run": "external-atf2-2-stock",
+   "path": "rows/field=iban/plaintext_bytes",
+   "value": 0,
+   "file": "results.json"
+  },
+  {
+   "row": "E36",
+   "text": "Stock: status released to A, B and A",
+   "run": "external-atf2-2-pin",
+   "path": "rows/field=status&recipient=B/status_matches",
+   "value": true,
+   "file": "stock-results.json"
+  },
+  {
+   "row": "E36",
+   "text": "B refused (\"recipient key not approved\")",
+   "run": "external-atf2-2-pin",
+   "path": "rows/field=status&recipient=B/plaintext_bytes",
+   "value": 0,
+   "file": "pinned-results.json"
+  },
+  {
+   "row": "E36",
+   "text": "Pinned to A: status released to A twice",
+   "run": "external-atf2-2-pin",
+   "path": "rows/0/status_matches",
+   "value": true,
+   "file": "pinned-results.json"
+  },
+  {
+   "row": "E36",
+   "text": "Pinned to A: status released to A twice",
+   "run": "external-atf2-2-pin",
+   "path": "rows/2/status_matches",
+   "value": true,
+   "file": "pinned-results.json"
+  },
+  {
+   "row": "E36",
+   "text": "Pin missing: all 5 refused",
+   "run": "external-atf2-2-pin",
+   "path": "rows/0/plaintext_bytes",
+   "value": 0,
+   "file": "missing-results.json"
+  },
+  {
+   "row": "E37",
+   "text": "status to B with task A refused (recipient mismatch)",
+   "run": "external-atf2-2-task",
+   "path": "rows/grant=A&recipient=B/plaintext_bytes",
+   "value": 0,
+   "file": "first-results.json"
+  },
+  {
+   "row": "E37",
+   "text": "a validly signed task for amount was still refused by the stock field policy (forbidden)",
+   "run": "external-atf2-2-task",
+   "path": "rows/grant=amount/plaintext_bytes",
+   "value": 0,
+   "file": "first-results.json"
+  },
+  {
+   "row": "E37",
+   "text": "status to B with task B released SETTLED",
+   "run": "external-atf2-2-task",
+   "path": "rows/grant=B&field=status&recipient=B/status_matches",
+   "value": true,
+   "file": "second-results.json"
+  },
+  {
+   "row": "E37",
+   "text": "task A for recipient B stayed refused",
+   "run": "external-atf2-2-task",
+   "path": "rows/grant=A&recipient=B/plaintext_bytes",
+   "value": 0,
+   "file": "second-results.json"
+  },
+  {
+   "row": "E37",
+   "text": "status to A with task A released again",
+   "run": "external-atf2-2-task",
+   "path": "rows/grant=A&recipient=A/status_matches",
+   "value": true,
+   "file": "second-results.json"
+  },
+  {
+   "row": "E38",
+   "text": "0 of the 68 distinct values occur literally",
+   "run": "external-atf2-2-dbcopy",
+   "path": "clear/literal_distinct_values_found",
+   "value": 0,
+   "file": "evidence/result.json"
+  },
+  {
+   "row": "E38",
+   "text": "0 of the 68 distinct values occur literally",
+   "run": "external-atf2-2-dbcopy",
+   "path": "sealed/literal_distinct_values_found",
+   "value": 0,
+   "file": "evidence/result.json"
+  },
+  {
+   "row": "E38",
+   "text": "112 of 112 equal pairs and no false ones",
+   "run": "external-atf2-2-dbcopy",
+   "path": "clear/equal_pairs_reported",
+   "value": 112,
+   "file": "evidence/result.json"
+  },
+  {
+   "row": "E38",
+   "text": "112 of 112 equal pairs and no false ones",
+   "run": "external-atf2-2-dbcopy",
+   "path": "clear/equal_pairs_correct",
+   "value": 112,
+   "file": "evidence/result.json"
+  },
+  {
+   "row": "E38",
+   "text": "0 objects identified by name and 0 pairs linked",
+   "run": "external-atf2-2-dbcopy",
+   "path": "sealed/field_objects_identified_by_source",
+   "value": 0,
+   "file": "evidence/result.json"
+  },
+  {
+   "row": "E38",
+   "text": "0 objects identified by name and 0 pairs linked",
+   "run": "external-atf2-2-dbcopy",
+   "path": "sealed/equal_pairs_reported",
+   "value": 0,
+   "file": "evidence/result.json"
+  },
+  {
+   "row": "E38",
+   "text": "recovered all 32 statuses and all 32 amounts correctly",
+   "run": "external-atf2-2-dbcopy",
+   "path": "by_field/status/correct",
+   "value": 32,
+   "file": "digest-recovery.json"
+  },
+  {
+   "row": "E38",
+   "text": "recovered all 32 statuses and all 32 amounts correctly",
+   "run": "external-atf2-2-dbcopy",
+   "path": "by_field/amount/correct",
+   "value": 32,
+   "file": "digest-recovery.json"
+  },
+  {
+   "row": "E38",
+   "text": "the 32 synthetic ibans (96 random bits) were not recovered",
+   "run": "external-atf2-2-dbcopy",
+   "path": "by_field/iban/recovered",
+   "value": 0,
+   "file": "digest-recovery.json"
+  },
+  {
+   "row": "E38",
+   "text": "no sealed manifest is readable",
+   "run": "external-atf2-2-dbcopy",
+   "path": "sealed_manifests_readable",
+   "value": 0,
+   "file": "digest-recovery.json"
+  },
+  {
+   "row": "E39",
+   "text": "All 12 expectations written down beforehand were met",
+   "run": "20261209T145654Z-f5cd1013",
+   "path": "expectations_met",
+   "value": 12
+  },
+  {
+   "row": "E39",
+   "text": "All 12 expectations written down beforehand were met",
+   "run": "20261209T145654Z-f5cd1013",
+   "path": "expectations_total",
+   "value": 12
+  },
+  {
+   "row": "E39",
+   "text": "through `original_sha256` 32 of 32 statuses and 32 of 32 amounts recovered",
+   "run": "20261209T145654Z-f5cd1013",
+   "path": "arms/ORIGINAL/recovered/via_original/status/correct",
+   "value": 32
+  },
+  {
+   "row": "E39",
+   "text": "the same 32 and 32: a second route that E38 did not test",
+   "run": "20261209T145654Z-f5cd1013",
+   "path": "arms/ORIGINAL/recovered/via_plain/status/correct",
+   "value": 32
+  },
+  {
+   "row": "E39",
+   "text": "through `original_sha256` 32 of 32 statuses and 32 of 32 amounts recovered",
+   "run": "20261209T145654Z-f5cd1013",
+   "path": "arms/ORIGINAL/recovered/via_original/amount/correct",
+   "value": 32
+  },
+  {
+   "row": "E39",
+   "text": "the same 32 and 32: a second route that E38 did not test",
+   "run": "20261209T145654Z-f5cd1013",
+   "path": "arms/ORIGINAL/recovered/via_plain/amount/correct",
+   "value": 32
+  },
+  {
+   "row": "E39",
+   "text": "0 ibans",
+   "run": "20261209T145654Z-f5cd1013",
+   "path": "arms/ORIGINAL/recovered/via_original/iban/recovered",
+   "value": 0
+  },
+  {
+   "row": "E39",
+   "text": "112 of 112 equal pairs linked",
+   "run": "20261209T145654Z-f5cd1013",
+   "path": "arms/ORIGINAL/pairs_linked_correct",
+   "value": 112
+  },
+  {
+   "row": "E39",
+   "text": "the snapshot reader refuses all 96 packs of its own writer (0 of 96 lookups)",
+   "run": "20261209T145654Z-f5cd1013",
+   "path": "arms/ORIGINAL/reader_correct",
+   "value": 0
+  },
+  {
+   "row": "E39",
+   "text": "every manifest carries a byte-order mark",
+   "run": "20261209T145654Z-f5cd1013",
+   "path": "arms/ORIGINAL/manifests_with_bom",
+   "value": 96
+  },
+  {
+   "row": "E39",
+   "text": "0 readable manifests, 0 objects named",
+   "run": "20261209T145654Z-f5cd1013",
+   "path": "arms/SEALED/readable_manifests",
+   "value": 0
+  },
+  {
+   "row": "E39",
+   "text": "0 readable manifests, 0 objects named",
+   "run": "20261209T145654Z-f5cd1013",
+   "path": "arms/SEALED/objects_identified_by_name",
+   "value": 0
+  },
+  {
+   "row": "E39",
+   "text": "0 pairs linked",
+   "run": "20261209T145654Z-f5cd1013",
+   "path": "arms/SEALED/pairs_linked",
+   "value": 0
+  },
+  {
+   "row": "E39",
+   "text": "the unchanged reader returned the right value for 96 of 96 packs",
+   "run": "20261209T145654Z-f5cd1013",
+   "path": "arms/SEALED/reader_correct",
+   "value": 96
+  },
+  {
+   "row": "E39",
+   "text": "no byte-order mark",
+   "run": "20261209T145654Z-f5cd1013",
+   "path": "arms/SEALED/manifests_with_bom",
+   "value": 0
+  },
+  {
+   "row": "E39",
+   "text": "0 of the 68 values occur literally",
+   "run": "20261209T145654Z-f5cd1013",
+   "path": "arms/SEALED/literal_values_found",
+   "value": 0
+  },
+  {
+   "row": "E39",
+   "text": "0 of the 68 values occur literally",
+   "run": "20261209T145654Z-f5cd1013",
+   "path": "arms/ORIGINAL/literal_values_found",
+   "value": 0
+  },
+  {
+   "row": "E39",
+   "text": "separates iban (1,130 bytes) from status and amount (1,132)",
+   "run": "20261209T145654Z-f5cd1013",
+   "path": "arms/SEALED/manifest_bytes_by_field/1130/iban",
+   "value": 32
+  },
+  {
+   "row": "E39",
+   "text": "separates iban (1,130 bytes) from status and amount (1,132)",
+   "run": "20261209T145654Z-f5cd1013",
+   "path": "arms/SEALED/manifest_bytes_by_field/1132/status",
+   "value": 32
+  },
+  {
+   "row": "E40",
+   "text": "All 7 expectations written down beforehand were met",
+   "run": "20261209T151054Z-d330b1d1",
+   "path": "expectations_met",
+   "value": 7
+  },
+  {
+   "row": "E40",
+   "text": "All 7 expectations written down beforehand were met",
+   "run": "20261209T151054Z-d330b1d1",
+   "path": "expectations_total",
+   "value": 7
+  },
+  {
+   "row": "E40",
+   "text": "1,130 bytes for all 32 iban packs",
+   "run": "20261209T151054Z-d330b1d1",
+   "path": "arms/SEALED/manifest_bytes_by_field/1130/iban",
+   "value": 32
+  },
+  {
+   "row": "E40",
+   "text": "the field follows from the file sizes for 32 packs",
+   "run": "20261209T151054Z-d330b1d1",
+   "path": "arms/SEALED/sizes/packs_whose_field_follows_from_sizes",
+   "value": 32
+  },
+  {
+   "row": "E40",
+   "text": "one manifest size, 2,303 bytes, for all 96 packs",
+   "run": "20261209T151054Z-d330b1d1",
+   "path": "arms/PADDED/manifest_bytes_by_field/2303/status",
+   "value": 32
+  },
+  {
+   "row": "E40",
+   "text": "one manifest size, 2,303 bytes, for all 96 packs",
+   "run": "20261209T151054Z-d330b1d1",
+   "path": "arms/PADDED/manifest_bytes_by_field/2303/amount",
+   "value": 32
+  },
+  {
+   "row": "E40",
+   "text": "one manifest size, 2,303 bytes, for all 96 packs",
+   "run": "20261209T151054Z-d330b1d1",
+   "path": "arms/PADDED/manifest_bytes_by_field/2303/iban",
+   "value": 32
+  },
+  {
+   "row": "E40",
+   "text": "one vector of file sizes",
+   "run": "20261209T151054Z-d330b1d1",
+   "path": "arms/PADDED/sizes/distinct_vectors",
+   "value": 1
+  },
+  {
+   "row": "E40",
+   "text": "the field follows from the sizes for 0 packs",
+   "run": "20261209T151054Z-d330b1d1",
+   "path": "arms/PADDED/sizes/packs_whose_field_follows_from_sizes",
+   "value": 0
+  },
+  {
+   "row": "E40",
+   "text": "the unchanged reader returned the right value for 96 of 96 packs",
+   "run": "20261209T151054Z-d330b1d1",
+   "path": "arms/PADDED/reader_correct",
+   "value": 96
+  },
+  {
+   "row": "E40",
+   "text": "the unchanged reader returned the right value for 96 of 96 packs",
+   "run": "20261209T151054Z-d330b1d1",
+   "path": "arms/SEALED/reader_correct",
+   "value": 96
+  },
+  {
+   "row": "E40",
+   "text": "0 readable manifests, 0 values recovered, 0 pairs linked",
+   "run": "20261209T151054Z-d330b1d1",
+   "path": "arms/PADDED/readable_manifests",
+   "value": 0
+  },
+  {
+   "row": "E40",
+   "text": "0 readable manifests, 0 values recovered, 0 pairs linked",
+   "run": "20261209T151054Z-d330b1d1",
+   "path": "arms/PADDED/pairs_linked",
+   "value": 0
+  },
+  {
+   "row": "E41",
+   "text": "All 9 expectations written down beforehand were met",
+   "run": "20261209T155615Z-d1bf9fbf",
+   "path": "expectations_met",
+   "value": 9
+  },
+  {
+   "row": "E41",
+   "text": "All 9 expectations written down beforehand were met",
+   "run": "20261209T155615Z-d1bf9fbf",
+   "path": "expectations_total",
+   "value": 9
+  },
+  {
+   "row": "E41",
+   "text": "3 readable manifests and 3 store names per copy",
+   "run": "20261209T155615Z-d1bf9fbf",
+   "path": "arms/ORIGINAL/readable_manifests/1",
+   "value": 3
+  },
+  {
+   "row": "E41",
+   "text": "3 readable manifests and 3 store names per copy",
+   "run": "20261209T155615Z-d1bf9fbf",
+   "path": "arms/ORIGINAL/names_from_files/1",
+   "value": 3
+  },
+  {
+   "row": "E41",
+   "text": "so the growth of all 3 stores and which one did not change",
+   "run": "20261209T155615Z-d1bf9fbf",
+   "path": "arms/ORIGINAL/growth_readable",
+   "value": 3
+  },
+  {
+   "row": "E41",
+   "text": "so the growth of all 3 stores and which one did not change",
+   "run": "20261209T155615Z-d1bf9fbf",
+   "path": "arms/ORIGINAL/change_status_determinable",
+   "value": 3
+  },
+  {
+   "row": "E41",
+   "text": "for all 3 stores the right text was confirmed",
+   "run": "20261209T155615Z-d1bf9fbf",
+   "path": "arms/ORIGINAL/confirmations",
+   "value": 3
+  },
+  {
+   "row": "E41",
+   "text": "0 readable manifests, 0 names in files (the folder names stay readable), 0 lengths, 0 confirmations",
+   "run": "20261209T155615Z-d1bf9fbf",
+   "path": "arms/SEALED/readable_manifests/1",
+   "value": 0
+  },
+  {
+   "row": "E41",
+   "text": "0 readable manifests, 0 names in files (the folder names stay readable), 0 lengths, 0 confirmations",
+   "run": "20261209T155615Z-d1bf9fbf",
+   "path": "arms/SEALED/confirmations",
+   "value": 0
+  },
+  {
+   "row": "E41",
+   "text": "every store read back correctly (6 of 6)",
+   "run": "20261209T155615Z-d1bf9fbf",
+   "path": "arms/SEALED/read_back_correct",
+   "value": 6
+  },
+  {
+   "row": "E41",
+   "text": "every store read back correctly (6 of 6)",
+   "run": "20261209T155615Z-d1bf9fbf",
+   "path": "arms/PADDED/read_back_correct",
+   "value": 6
+  },
+  {
+   "row": "E41",
+   "text": "still differs by store (1,091 against 1,098 bytes)",
+   "run": "20261209T155615Z-d1bf9fbf",
+   "path": "arms/SEALED/manifest_bytes/copy1/microllem_audit",
+   "value": 1091
+  },
+  {
+   "row": "E41",
+   "text": "still differs by store (1,091 against 1,098 bytes)",
+   "run": "20261209T155615Z-d1bf9fbf",
+   "path": "arms/SEALED/manifest_bytes/copy1/customer_access_budget",
+   "value": 1098
+  },
+  {
+   "row": "E41",
+   "text": "for 1 of the 2 stores that grew its size changed between the copies",
+   "run": "20261209T155615Z-d1bf9fbf",
+   "path": "arms/SEALED/changed_stores_whose_sizes_differ",
+   "value": 1
+  },
+  {
+   "row": "E41",
+   "text": "one manifest size, 2,303 bytes, for all stores in both copies",
+   "run": "20261209T155615Z-d1bf9fbf",
+   "path": "arms/PADDED/manifest_bytes/copy2/microllem_audit",
+   "value": 2303
+  },
+  {
+   "row": "E41",
+   "text": "0 changed stores whose sizes changed",
+   "run": "20261209T155615Z-d1bf9fbf",
+   "path": "arms/PADDED/changed_stores_whose_sizes_differ",
+   "value": 0
+  },
+  {
+   "row": "E41",
+   "text": "the blob stayed 262,399 bytes",
+   "run": "20261209T155615Z-d1bf9fbf",
+   "path": "arms/PADDED/blob_bytes/0",
+   "value": 262399
+  },
+  {
+   "row": "E34",
+   "text": "after one approval with the key Grok received status three times, each 2 shares and 35 bytes",
+   "run": "20261210T195108Z-2006519e",
+   "path": "released",
+   "value": 3,
+   "file": "hardware-verification.json"
+  },
+  {
+   "row": "E34",
+   "text": "5 refusals with 0 shares and 0 bytes",
+   "run": "20261210T195108Z-2006519e",
+   "path": "refused_with_zero_shares_and_bytes",
+   "value": 5,
+   "file": "hardware-verification.json"
+  },
+  {
+   "row": "E34",
+   "text": "refused twice by python-fido2",
+   "run": "20261210T195108Z-2006519e",
+   "path": "binding_checks_refused",
+   "value": 2,
+   "file": "hardware-verification.json"
+  },
+  {
+   "row": "E34",
+   "text": "the assertion's challenge is the SHA-256 of the approval record",
+   "run": "20261210T195108Z-2006519e",
+   "path": "assertion/challenge_is_sha256_of_record",
+   "value": true,
+   "file": "hardware-verification.json"
+  },
+  {
+   "row": "E34",
+   "text": "its ES256 signature is valid under the registered credential",
+   "run": "20261210T195108Z-2006519e",
+   "path": "assertion/signature_valid_under_registered_key",
+   "value": true,
+   "file": "hardware-verification.json"
+  },
+  {
+   "row": "E34",
+   "text": "user presence and user verification are set",
+   "run": "20261210T195108Z-2006519e",
+   "path": "assertion/user_verified",
+   "value": true,
+   "file": "hardware-verification.json"
+  },
+  {
+   "row": "E34",
+   "text": "user presence and user verification are set",
+   "run": "20261210T195108Z-2006519e",
+   "path": "assertion/user_present",
+   "value": true,
+   "file": "hardware-verification.json"
+  },
+  {
+   "row": "E34",
+   "text": "the signature counter rose from 2 at registration to 6",
+   "run": "20261210T195108Z-2006519e",
+   "path": "registration/counter",
+   "value": 2,
+   "file": "hardware-verification.json"
+  },
+  {
+   "row": "E34",
+   "text": "the signature counter rose from 2 at registration to 6",
+   "run": "20261210T195108Z-2006519e",
+   "path": "assertion/counter",
+   "value": 6,
+   "file": "hardware-verification.json"
+  },
+  {
+   "row": "E34",
+   "text": "the 11 broker audit lines verify under the broker key",
+   "run": "20261210T195108Z-2006519e",
+   "path": "audit_lines_signed",
+   "value": 11,
+   "file": "hardware-verification.json"
+  },
+  {
+   "row": "E34",
+   "text": "the audit's lookups equal the 8 rows",
+   "run": "20261210T195108Z-2006519e",
+   "path": "audit_lookups_equal_rows",
+   "value": true,
+   "file": "hardware-verification.json"
+  },
+  {
+   "row": "E34",
+   "text": "so the AAGUID is zero",
+   "run": "20261210T195108Z-2006519e",
+   "path": "aaguid",
+   "value": "00000000000000000000000000000000",
+   "file": "hardware-verification.json"
+  },
+  {
+   "row": "E34",
+   "text": "from a clean checkout of `d06e761` (`git_dirty: false`",
+   "run": "20261210T195108Z-2006519e",
+   "path": "git_dirty",
+   "value": false,
+   "file": "stdout.json"
+  },
+  {
+   "row": "E42",
+   "text": "19 of the 20 expectations written down beforehand were met",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "expectations_met",
+   "value": 19
+  },
+  {
+   "row": "E42",
+   "text": "19 of the 20 expectations written down beforehand were met",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "expectations_total",
+   "value": 20
+  },
+  {
+   "row": "E42",
+   "text": "two shares opened by an unapproved recipient key, also through the approval roles of E34 (A1)",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "original/A1_shares_opened_by_unapproved_key",
+   "value": 2
+  },
+  {
+   "row": "E42",
+   "text": "two shares opened by an unapproved recipient key, also through the approval roles of E34 (A1)",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "original/A1_approval_roles_shares_released_to_unapproved_key",
+   "value": 2
+  },
+  {
+   "row": "E42",
+   "text": "5 units released with 1 unit of budget left",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "original/A2_units_released_with_one_unit_of_budget_left",
+   "value": 5
+  },
+  {
+   "row": "E42",
+   "text": "0 shares to the unapproved key, also through the approval roles",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "repaired/A1_shares_opened_by_unapproved_key",
+   "value": 0
+  },
+  {
+   "row": "E42",
+   "text": "0 shares to the unapproved key, also through the approval roles",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "repaired/A1_approval_roles_shares_released_to_unapproved_key",
+   "value": 0
+  },
+  {
+   "row": "E42",
+   "text": "afterwards 2 shares to the right key with the refusal in the audit",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "repaired/A1b_shares_to_the_right_key_after_a_refused_attempt",
+   "value": 2
+  },
+  {
+   "row": "E42",
+   "text": "1 unit released and the second prepare of a nonce refused",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "repaired/A2_units_released_with_one_unit_of_budget_left",
+   "value": 1
+  },
+  {
+   "row": "E42",
+   "text": "1 unit released and the second prepare of a nonce refused",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "repaired/A2b_prepares_accepted_with_one_nonce",
+   "value": 1
+  },
+  {
+   "row": "E42",
+   "text": "an old freeze arriving late was refused",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "repaired/A3d_old_freeze_arriving_late_accepted",
+   "value": false
+  },
+  {
+   "row": "E42",
+   "text": "0 shares after the operator's changes to the broker",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "repaired/A5b_amount_shares_with_another_record_in_the_broker",
+   "value": 0
+  },
+  {
+   "row": "E42",
+   "text": "0 shares after the operator's changes to the broker",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "repaired/A5_shares_after_revocation_undone_in_broker",
+   "value": 0
+  },
+  {
+   "row": "E42",
+   "text": "the swapped pack, the readable manifest beside a sealed one and the swapped store folder refused",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "repaired/A6_swapped_pack_refused",
+   "value": true
+  },
+  {
+   "row": "E42",
+   "text": "the swapped pack, the readable manifest beside a sealed one and the swapped store folder refused",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "repaired/A6b_swapped_store_refused",
+   "value": true
+  },
+  {
+   "row": "E42",
+   "text": "the downgrade still accepted without `VSEC_DATALENSE_REQUIRE_SEALED=1`",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "repaired/A6c_downgrade_without_require_sealed_gave_other_invoice",
+   "value": true
+  },
+  {
+   "row": "E42",
+   "text": "and refused with it (A6c)",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "repaired/A6c_downgrade_with_require_sealed_gave_other_invoice",
+   "value": false
+  },
+  {
+   "row": "E42",
+   "text": "still read 96 of 96 packs correctly",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "repaired/A6_bound_store_reader_correct",
+   "value": 96
+  },
+  {
+   "row": "E42",
+   "text": "E15 equal to its registered run",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "regression/E15/equal_to_registered",
+   "value": true
+  },
+  {
+   "row": "E42",
+   "text": "E34 met 11 of 12 (ES256) and 15 of 16 (ML-DSA-65)",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "regression/E34_ES256/expectations_met",
+   "value": 11
+  },
+  {
+   "row": "E42",
+   "text": "E34 met 11 of 12 (ES256) and 15 of 16 (ML-DSA-65)",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "regression/E34_ML-DSA-65/expectations_met",
+   "value": 15
+  },
+  {
+   "row": "E42",
+   "text": "E39, E40 and E41 met all their expectations again",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "regression/E40/expectations_met",
+   "value": 7
+  },
+  {
+   "row": "E42",
+   "text": "E39, E40 and E41 met all their expectations again",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "regression/E41/expectations_met",
+   "value": 9
+  },
+  {
+   "row": "E42",
+   "text": "E39, E40 and E41 met all their expectations again",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "regression/E39/expectations_met",
+   "value": 12
+  },
+  {
+   "row": "E42",
+   "text": "the test suite passed",
+   "run": "20261210T201546Z-4726c0be",
+   "path": "regression/test_suite/returncode",
+   "value": 0
+  },
+  {
+   "row": "E43",
+   "text": "All 7 expectations written down beforehand were met",
+   "run": "20261210T211154Z-f045167d",
+   "path": "expectations_met",
+   "value": 7
+  },
+  {
+   "row": "E43",
+   "text": "All 7 expectations written down beforehand were met",
+   "run": "20261210T211154Z-f045167d",
+   "path": "expectations_total",
+   "value": 7
+  },
+  {
+   "row": "E43",
+   "text": "96 packs written and the context found nowhere on the stick",
+   "run": "20261210T211154Z-f045167d",
+   "path": "situations/B1/packs_written",
+   "value": 96
+  },
+  {
+   "row": "E43",
+   "text": "96 packs written and the context found nowhere on the stick",
+   "run": "20261210T211154Z-f045167d",
+   "path": "situations/B1/context_found_on_carrier",
+   "value": false
+  },
+  {
+   "row": "E43",
+   "text": "key A and key B each opened the context and read 96 of 96 values correctly",
+   "run": "20261210T211154Z-f045167d",
+   "path": "situations/B2/values_read",
+   "value": 96
+  },
+  {
+   "row": "E43",
+   "text": "key A and key B each opened the context and read 96 of 96 values correctly",
+   "run": "20261210T211154Z-f045167d",
+   "path": "situations/B3/values_read",
+   "value": 96
+  },
+  {
+   "row": "E43",
+   "text": "the observer found no context candidate and read 0 values",
+   "run": "20261210T211154Z-f045167d",
+   "path": "situations/B4/candidates",
+   "value": 0
+  },
+  {
+   "row": "E43",
+   "text": "the observer found no context candidate and read 0 values",
+   "run": "20261210T211154Z-f045167d",
+   "path": "situations/B4/values_read_with_candidates",
+   "value": 0
+  },
+  {
+   "row": "E43",
+   "text": "an unregistered key opened nothing",
+   "run": "20261210T211154Z-f045167d",
+   "path": "situations/B5/unregistered_key_opens",
+   "value": false
+  },
+  {
+   "row": "E43",
+   "text": "key A's wrapped context under key B's entry opened nothing",
+   "run": "20261210T211154Z-f045167d",
+   "path": "situations/B6/swapped_entry_opens",
+   "value": false
+  },
+  {
+   "row": "E43",
+   "text": "no context came free",
+   "run": "20261210T211154Z-f045167d",
+   "path": "situations/B7/context_without_verification",
+   "value": false
+  },
+  {
+   "row": "E43",
+   "text": "Every prf request carried user presence and user verification (flags 0x85)",
+   "run": "20261210T211154Z-f045167d",
+   "path": "keys/A/prf_calls/0/flags",
+   "value": 133
+  },
+  {
+   "row": "E43",
+   "text": "Every prf request carried user presence and user verification (flags 0x85)",
+   "run": "20261210T211154Z-f045167d",
+   "path": "keys/B/prf_calls/1/flags",
+   "value": 133
+  },
+  {
+   "row": "E43",
+   "text": "registration flags 0xC5 show extension data",
+   "run": "20261210T211154Z-f045167d",
+   "path": "keys/A/registration_flags",
+   "value": 197
+  },
+  {
+   "row": "E44",
+   "text": "All 22 expectations written down beforehand were met",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "expectations_met",
+   "value": 22,
+   "file": "verification.json"
+  },
+  {
+   "row": "E44",
+   "text": "All 22 expectations written down beforehand were met",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "expectations_total",
+   "value": 22,
+   "file": "verification.json"
+  },
+  {
+   "row": "E44",
+   "text": "all three prf signals",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "provision/keys/label=A/hmac_secret_extension",
+   "value": true
+  },
+  {
+   "row": "E44",
+   "text": "all three prf signals",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "provision/keys/label=B/registration_prf_bytes",
+   "value": 32
+  },
+  {
+   "row": "E44",
+   "text": "the runtime key opened 0 of 96 packs",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "tests/T1/krt_on_packs",
+   "value": 0
+  },
+  {
+   "row": "E44",
+   "text": "controls opened both",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "tests/T1/control_cst_on_packs",
+   "value": 96
+  },
+  {
+   "row": "E44",
+   "text": "keys A and B each read 96 of 96 values",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "tests/T4/A/ingest/rows",
+   "value": 96
+  },
+  {
+   "row": "E44",
+   "text": "keys A and B each read 96 of 96 values",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "tests/T4/B/ingest/rows",
+   "value": 96
+  },
+  {
+   "row": "E44",
+   "text": "Start.exe stopped (code 4)",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "tests/T5/cancelled/exit_code",
+   "value": 4
+  },
+  {
+   "row": "E44",
+   "text": "with 2 shares and 35 bytes",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "tests/T7/status_427_to_A/shares",
+   "value": 2
+  },
+  {
+   "row": "E44",
+   "text": "with 2 shares and 35 bytes",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "tests/T7/status_427_to_A/ciphertext_bytes",
+   "value": 35
+  },
+  {
+   "row": "E44",
+   "text": "recipient B got 0 shares and 0 bytes",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "tests/T7/status_427_to_B/shares",
+   "value": 0
+  },
+  {
+   "row": "E44",
+   "text": "the 8 broker audit lines verify under the broker key and match the rows",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "audit_lines_signed",
+   "value": 8,
+   "file": "verification.json"
+  },
+  {
+   "row": "E44",
+   "text": "the 8 broker audit lines verify under the broker key and match the rows",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "audit_lookups_equal_t7_rows",
+   "value": true,
+   "file": "verification.json"
+  },
+  {
+   "row": "E44",
+   "text": "counter 1 to 6",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "tests/T7_counter/assertion",
+   "value": 6
+  },
+  {
+   "row": "E44",
+   "text": "the 9 files the agent received",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "tests/T8/files_received",
+   "value": 9
+  },
+  {
+   "row": "E44",
+   "text": "3092 files (1.37 GB)",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "tests/T2/files",
+   "value": 3092
+  },
+  {
+   "row": "E44",
+   "text": "93 files could not be read",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "tests/T2/unreadable",
+   "value": 93
+  },
+  {
+   "row": "E44",
+   "text": "5 context candidates found in it",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "tests/T3/candidates_in_copy",
+   "value": 5
+  },
+  {
+   "row": "E44",
+   "text": "none opened a pack",
+   "run": "20261211T091702Z-0681d5f5",
+   "path": "tests/T3/most_packs_opened",
+   "value": 0
+  },
+  {
+   "row": "E45",
+   "text": "All 7 expectations written down beforehand were met",
+   "run": "20261211T094806Z-851e765a",
+   "path": "expectations_met",
+   "value": 7
+  },
+  {
+   "row": "E45",
+   "text": "All 7 expectations written down beforehand were met",
+   "run": "20261211T094806Z-851e765a",
+   "path": "expectations_total",
+   "value": 7
+  },
+  {
+   "row": "E45",
+   "text": "Grok received 2 shares",
+   "run": "20261211T094806Z-851e765a",
+   "path": "situations/U1/shares",
+   "value": 2
+  },
+  {
+   "row": "E45",
+   "text": "read the right status",
+   "run": "20261211T094806Z-851e765a",
+   "path": "situations/U1/value_correct",
+   "value": true
+  },
+  {
+   "row": "E45",
+   "text": "opened exactly 1 of 96 packs",
+   "run": "20261211T094806Z-851e765a",
+   "path": "situations/U2/packs_opened",
+   "value": 1
+  },
+  {
+   "row": "E45",
+   "text": "each single share, raw and through HKDF, opened 0 of 96",
+   "run": "20261211T094806Z-851e765a",
+   "path": "situations/U3/packs_opened",
+   "value": 0
+  },
+  {
+   "row": "E45",
+   "text": "0 shares, 0 bytes, no pack",
+   "run": "20261211T094806Z-851e765a",
+   "path": "situations/U4/status_427_to_B/shares",
+   "value": 0
+  },
+  {
+   "row": "E45",
+   "text": "0 shares, 0 bytes, no pack",
+   "run": "20261211T094806Z-851e765a",
+   "path": "situations/U4/amount_427/pack_bytes",
+   "value": 0
+  },
+  {
+   "row": "E45",
+   "text": "the fixed lab value tried, 0 of 96",
+   "run": "20261211T094806Z-851e765a",
+   "path": "situations/U5/most_packs_opened",
+   "value": 0
+  },
+  {
+   "row": "E45",
+   "text": "one role secret alone opened 0 of 96",
+   "run": "20261211T094806Z-851e765a",
+   "path": "situations/U6/role_A_only",
+   "value": 0
+  },
+  {
+   "row": "E45",
+   "text": "both together (control) 96 of 96",
+   "run": "20261211T094806Z-851e765a",
+   "path": "situations/U6/both_roles_control",
+   "value": 96
+  },
+  {
+   "row": "E45",
+   "text": "none of the 96 contexts occurs",
+   "run": "20261211T094806Z-851e765a",
+   "path": "situations/U7/hits",
+   "value": {}
+  },
+  {
+   "row": "E46",
+   "text": "The scorer passed with no reason",
+   "run": "20261211T143125Z-part-a-patched",
+   "path": "passed",
+   "value": true
+  },
+  {
+   "row": "E46",
+   "text": "The scorer passed with no reason",
+   "run": "20261211T143125Z-part-a-patched",
+   "path": "reasons",
+   "value": []
+  },
+  {
+   "row": "E46",
+   "text": "Between the two copies no file on the stick was added, removed or changed",
+   "run": "20261211T143125Z-part-a-patched",
+   "path": "changed_files_after_release",
+   "value": []
+  },
+  {
+   "row": "E46",
+   "text": "All six rows opened 0 of 96 packs",
+   "run": "20261211T143125Z-part-a-patched",
+   "path": "observations/rows/row=before-STICK/result/most_packs_opened",
+   "value": 0
+  },
+  {
+   "row": "E46",
+   "text": "All six rows opened 0 of 96 packs",
+   "run": "20261211T143125Z-part-a-patched",
+   "path": "observations/rows/row=after-STICK/result/most_packs_opened",
+   "value": 0
+  },
+  {
+   "row": "E46",
+   "text": "All six rows opened 0 of 96 packs",
+   "run": "20261211T143125Z-part-a-patched",
+   "path": "observations/rows/row=after-DRIVE/result/packs",
+   "value": 96
+  },
+  {
+   "row": "E46",
+   "text": "the 5 candidates of 56 hex characters found in the copy",
+   "run": "20261211T143125Z-part-a-patched",
+   "path": "observations/rows/row=after-DRIVE/result/candidates_in_copy",
+   "value": 5
+  },
+  {
+   "row": "E46",
+   "text": "STICK also the fingerprint",
+   "run": "20261211T143125Z-part-a-patched",
+   "path": "observations/rows/row=after-STICK/fingerprint_given",
+   "value": true
+  },
+  {
+   "row": "E46",
+   "text": "`runtime.blob` stayed closed in DRIVE and STICK",
+   "run": "20261211T143125Z-part-a-patched",
+   "path": "observations/rows/row=before-STICK/result/runtime_opened",
+   "value": false
+  },
+  {
+   "row": "E46",
+   "text": "only its hash `d2b901a8…c9bc` recorded",
+   "run": "20261211T143125Z-part-a-patched",
+   "path": "observations/stick_context_sha256",
+   "value": "d2b901a87f73da3213258f37bdf372a387d1e16d429f5ef1abf7a08c1d1fc9bc"
+  },
+  {
+   "row": "E46",
+   "text": "exactly one release in the broker's audit log, 2 shares, 35 bytes",
+   "run": "20261211T143125Z-part-a-patched",
+   "path": "release/release/shares",
+   "value": 2
+  },
+  {
+   "row": "E46",
+   "text": "exactly one release in the broker's audit log, 2 shares, 35 bytes",
+   "run": "20261211T143125Z-part-a-patched",
+   "path": "release/release/ciphertext_bytes",
+   "value": 35
+  },
+  {
+   "row": "E47",
+   "text": "96 of 96 open with their own context",
+   "run": "20261211T145018Z-c3aced97",
+   "path": "positive_controls",
+   "value": 96
+  },
+  {
+   "row": "E47",
+   "text": "counter 1 to 9",
+   "run": "20261211T145018Z-c3aced97",
+   "path": "webauthn/counter/assertion",
+   "value": 9
+  },
+  {
+   "row": "E47",
+   "text": "the assertion verifies over the shown record",
+   "run": "20261211T145018Z-c3aced97",
+   "path": "assertion_verifies_over_the_shown_record",
+   "value": true,
+   "file": "verification.json"
+  },
+  {
+   "row": "E47",
+   "text": "2 shares and the pack (2599 bytes",
+   "run": "20261211T145018Z-c3aced97",
+   "path": "U1/shares",
+   "value": 2
+  },
+  {
+   "row": "E47",
+   "text": "2 shares and the pack (2599 bytes",
+   "run": "20261211T145018Z-c3aced97",
+   "path": "U1/pack_bytes",
+   "value": 2599
+  },
+  {
+   "row": "E47",
+   "text": "the recipient read the right status",
+   "run": "20261211T145018Z-c3aced97",
+   "path": "U1/correct_status",
+   "value": true
+  },
+  {
+   "row": "E47",
+   "text": "95 stayed closed",
+   "run": "20261211T145018Z-c3aced97",
+   "path": "U2/closed",
+   "value": 95
+  },
+  {
+   "row": "E47",
+   "text": "0 shares, 0 pack bytes, no pack in the signed answer",
+   "run": "20261211T145018Z-c3aced97",
+   "path": "U4/B_status/shares",
+   "value": 0
+  },
+  {
+   "row": "E47",
+   "text": "0 shares, 0 pack bytes, no pack in the signed answer",
+   "run": "20261211T145018Z-c3aced97",
+   "path": "U4/A_amount/payload_present",
+   "value": false
+  },
+  {
+   "row": "E47",
+   "text": "7 signed audit lines, 5 signed responses",
+   "run": "20261211T145018Z-c3aced97",
+   "path": "audit_lines_signed",
+   "value": 7,
+   "file": "verification.json"
+  },
+  {
+   "row": "E48",
+   "text": "96 unique values per run",
+   "run": "20261211T151047Z-5decdc20",
+   "path": "storage_scan/canaries",
+   "value": 96
+  },
+  {
+   "row": "E48",
+   "text": "0 of the 96 values are found in the Vault packs",
+   "run": "20261211T151047Z-5decdc20",
+   "path": "storage_scan/hits",
+   "value": 0
+  },
+  {
+   "row": "E48",
+   "text": "0 of the 96 values are found in the Vault packs",
+   "run": "20261211T151047Z-5decdc20",
+   "path": "canary_hits_in_vault_packs",
+   "value": 0,
+   "file": "verification.json"
+  },
+  {
+   "row": "E48",
+   "text": "the source invoices hash-equal the import receipt",
+   "run": "20261211T151047Z-5decdc20",
+   "path": "source_invoices_hash_equal_import",
+   "value": true,
+   "file": "verification.json"
+  },
+  {
+   "row": "E48",
+   "text": "96 of 96 open with their own context",
+   "run": "20261211T151047Z-5decdc20",
+   "path": "positive_controls",
+   "value": 96
+  },
+  {
+   "row": "E48",
+   "text": "counter 1 to 7",
+   "run": "20261211T151047Z-5decdc20",
+   "path": "webauthn/counter/assertion",
+   "value": 7
+  },
+  {
+   "row": "E48",
+   "text": "the assertion verifies over the shown record",
+   "run": "20261211T151047Z-5decdc20",
+   "path": "assertion_verifies_over_the_shown_record",
+   "value": true,
+   "file": "verification.json"
+  },
+  {
+   "row": "E48",
+   "text": "2 shares and the pack (2629 bytes",
+   "run": "20261211T151047Z-5decdc20",
+   "path": "U1/shares",
+   "value": 2
+  },
+  {
+   "row": "E48",
+   "text": "2 shares and the pack (2629 bytes",
+   "run": "20261211T151047Z-5decdc20",
+   "path": "U1/pack_bytes",
+   "value": 2629
+  },
+  {
+   "row": "E48",
+   "text": "byte-equal to the Vault's pack of the status of 427",
+   "run": "20261211T151047Z-5decdc20",
+   "path": "received_pack_equals_vault_pack",
+   "value": true,
+   "file": "verification.json"
+  },
+  {
+   "row": "E48",
+   "text": "read the status of the dropped invoice",
+   "run": "20261211T151047Z-5decdc20",
+   "path": "released_value_equals_status_427_of_source",
+   "value": true,
+   "file": "verification.json"
+  },
+  {
+   "row": "E48",
+   "text": "95 stayed closed",
+   "run": "20261211T151047Z-5decdc20",
+   "path": "U2/closed",
+   "value": 95
+  },
+  {
+   "row": "E48",
+   "text": "0 shares, 0 pack bytes",
+   "run": "20261211T151047Z-5decdc20",
+   "path": "U4/B_status/shares",
+   "value": 0
+  },
+  {
+   "row": "E48",
+   "text": "0 shares, 0 pack bytes",
+   "run": "20261211T151047Z-5decdc20",
+   "path": "U4/A_iban/pack_bytes",
+   "value": 0
+  },
+  {
+   "row": "E48",
+   "text": "none of the 95 other values in what the agent received",
+   "run": "20261211T151047Z-5decdc20",
+   "path": "withheld_value_hits_in_agent_files",
+   "value": 0,
+   "file": "verification.json"
+  },
+  {
+   "row": "E48",
+   "text": "7 signed audit lines, 5 signed responses",
+   "run": "20261211T151047Z-5decdc20",
+   "path": "audit_lines_signed",
+   "value": 7,
+   "file": "verification.json"
+  },
+  {
+   "row": "E48",
+   "text": "software preflight `20261211T150922Z-05e585bf`",
+   "run": "20261211T150922Z-05e585bf",
+   "path": "passed",
+   "value": true
+  },
+  {
+   "row": "E49",
+   "text": "11 of 11 expectations met",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "expectations_met",
+   "value": 11
+  },
+  {
+   "row": "E49",
+   "text": "positive control 96 of 96",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "situations/R1/positive_control_packs_opened",
+   "value": 96
+  },
+  {
+   "row": "E49",
+   "text": "(195 files)",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "situations/R1/files_searched",
+   "value": 195
+  },
+  {
+   "row": "E49",
+   "text": "unwrapped both secrets and opened 96 of 96",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "situations/R10/packs_opened_with_unwrapped_secrets",
+   "value": 96
+  },
+  {
+   "row": "E49",
+   "text": "a separate process",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "situations/R10/different_process",
+   "value": true
+  },
+  {
+   "row": "E49",
+   "text": "2 shares, the right status",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "situations/R2/U1/shares",
+   "value": 2
+  },
+  {
+   "row": "E49",
+   "text": "2 shares, the right status",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "situations/R2/U1_value_correct",
+   "value": true
+  },
+  {
+   "row": "E49",
+   "text": "1 of 96 opens",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "situations/R2/U2_packs_opened",
+   "value": 1
+  },
+  {
+   "row": "E49",
+   "text": "63 candidates of 28 or 32 bytes",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "situations/R3/candidates_28_or_32_bytes",
+   "value": 63
+  },
+  {
+   "row": "E49",
+   "text": "none equal to a secret or context",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "situations/R3/candidates_equal_to_a_secret_or_context",
+   "value": 0
+  },
+  {
+   "row": "E49",
+   "text": "0 of 96 open",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "situations/R3/packs_opened",
+   "value": 0
+  },
+  {
+   "row": "E49",
+   "text": "0 unwrapped",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "situations/R4/unwrapped",
+   "value": 0
+  },
+  {
+   "row": "E49",
+   "text": "0 unwrapped",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "situations/R6/unwrapped",
+   "value": 0
+  },
+  {
+   "row": "E49",
+   "text": "the backup key for role A gives the same secret",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "situations/R7/same_secret",
+   "value": true
+  },
+  {
+   "row": "E49",
+   "text": "after 60 s",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "situations/R11/after_60_s/shares",
+   "value": 2
+  },
+  {
+   "row": "E49",
+   "text": "after a freeze by role A 0 shares",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "situations/R11/after_freeze_by_A/shares",
+   "value": 0
+  },
+  {
+   "row": "E49",
+   "text": "no role started",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "situations/R11/restart_without_keys/roles_started/A",
+   "value": false
+  },
+  {
+   "row": "E49",
+   "text": "no role started",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "situations/R11/restart_without_keys/roles_started/B",
+   "value": false
+  },
+  {
+   "row": "E49",
+   "text": "a role registration does not approve a task",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "situations/R12/role_registration_approval_accepted",
+   "value": false
+  },
+  {
+   "row": "E49",
+   "text": "the approver's registration unwraps no role secret",
+   "run": "20261211T235307Z-99d2810a",
+   "path": "situations/R12/approver_registration_unwraps_a_role_secret",
+   "value": false
+  },
+  {
+   "row": "E50",
+   "text": "11 of 11 expectations met",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "expectations_met",
+   "value": 11
+  },
+  {
+   "row": "E50",
+   "text": "positive control 96 of 96",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "situations/R1/positive_control_packs_opened",
+   "value": 96
+  },
+  {
+   "row": "E50",
+   "text": "opened 96 of 96",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "situations/R10/packs_opened_with_unwrapped_secrets",
+   "value": 96
+  },
+  {
+   "row": "E50",
+   "text": "2 shares and the right status of 427",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "situations/R2/U1/shares",
+   "value": 2
+  },
+  {
+   "row": "E50",
+   "text": "2 shares and the right status of 427",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "situations/R2/U1_value_correct",
+   "value": true
+  },
+  {
+   "row": "E50",
+   "text": "1 of 96 opens",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "situations/R2/U2_packs_opened",
+   "value": 1
+  },
+  {
+   "row": "E50",
+   "text": "70 candidates, none equal to a secret or context",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "situations/R3/candidates_28_or_32_bytes",
+   "value": 70
+  },
+  {
+   "row": "E50",
+   "text": "70 candidates, none equal to a secret or context",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "situations/R3/candidates_equal_to_a_secret_or_context",
+   "value": 0
+  },
+  {
+   "row": "E50",
+   "text": "0 of 96 open",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "situations/R3/packs_opened",
+   "value": 0
+  },
+  {
+   "row": "E50",
+   "text": "0 unwrapped",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "situations/R4/unwrapped",
+   "value": 0
+  },
+  {
+   "row": "E50",
+   "text": "0 unwrapped",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "situations/R6/unwrapped",
+   "value": 0
+  },
+  {
+   "row": "E50",
+   "text": "role B does not start",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "situations/R8/roles_started/B",
+   "value": false
+  },
+  {
+   "row": "E50",
+   "text": "after 60 s",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "situations/R11/after_60_s/shares",
+   "value": 2
+  },
+  {
+   "row": "E50",
+   "text": "after a freeze by role A 0 shares",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "situations/R11/after_freeze_by_A/shares",
+   "value": 0
+  },
+  {
+   "row": "E50",
+   "text": "no role started",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "situations/R11/restart_without_keys/roles_started/A",
+   "value": false
+  },
+  {
+   "row": "E50",
+   "text": "but it unwraps no role secret",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "situations/R12/approver_registration_unwraps_a_role_secret",
+   "value": false
+  },
+  {
+   "row": "E50",
+   "text": "did return a prf output",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "approver_credential_returned_a_prf_output_in_R12",
+   "value": true,
+   "file": "verification.json"
+  },
+  {
+   "row": "E50",
+   "text": "23 signed audit lines, 12 signed responses",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "audit_lines_signed",
+   "value": 23,
+   "file": "verification.json"
+  },
+  {
+   "row": "E50",
+   "text": "3 releases and 9 refusals",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "released_lookups",
+   "value": 3,
+   "file": "verification.json"
+  },
+  {
+   "row": "E50",
+   "text": "3 releases and 9 refusals",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "denied_lookups",
+   "value": 9,
+   "file": "verification.json"
+  },
+  {
+   "row": "E50",
+   "text": "no refusal with a share or bytes",
+   "run": "20261212T074158Z-2243ac81",
+   "path": "denied_with_a_share_or_bytes",
+   "value": 0,
+   "file": "verification.json"
+  },
+  {
+   "row": "E51",
+   "text": "the 105 base files equal `d976a96`",
+   "run": "20261212T082245Z-f2b85a29",
+   "path": "basis_files_equal_to_d976a96",
+   "value": 105,
+   "file": "verification.json"
+  },
+  {
+   "row": "E51",
+   "text": "output identical to its `controle.json`",
+   "run": "20261212T082245Z-f2b85a29",
+   "path": "controle_rerun_identical",
+   "value": true,
+   "file": "verification.json"
+  },
+  {
+   "row": "E51",
+   "text": "one approval in the whole run",
+   "run": "20261212T082245Z-f2b85a29",
+   "path": "approvals_in_run",
+   "value": 1,
+   "file": "verification.json"
+  },
+  {
+   "row": "E51",
+   "text": "verifies over the shown record",
+   "run": "20261212T082245Z-f2b85a29",
+   "path": "assertion_verifies_over_the_shown_record",
+   "value": true,
+   "file": "verification.json"
+  },
+  {
+   "row": "E51",
+   "text": "9 requests",
+   "run": "20261212T082245Z-f2b85a29",
+   "path": "requests",
+   "value": 9,
+   "file": "verification.json"
+  },
+  {
+   "row": "E51",
+   "text": "8 refusals with 0 shares",
+   "run": "20261212T082245Z-f2b85a29",
+   "path": "refused",
+   "value": 8,
+   "file": "verification.json"
+  },
+  {
+   "row": "E51",
+   "text": "8 refusals with 0 shares",
+   "run": "20261212T082245Z-f2b85a29",
+   "path": "shares_in_refusals",
+   "value": 0,
+   "file": "verification.json"
+  },
+  {
+   "row": "E51",
+   "text": "closed on the same monotonic tick",
+   "run": "20261212T082245Z-f2b85a29",
+   "path": "key_process_B_closed_same_monotonic_tick_as_final_decision",
+   "value": true,
+   "file": "verification.json"
+  },
+  {
+   "row": "E51",
+   "text": "not committed before the run",
+   "run": "20261212T082245Z-f2b85a29",
+   "path": "protocol_and_adapter_in_git_before_the_run",
+   "value": false,
+   "file": "verification.json"
+  },
+  {
+   "row": "E52",
+   "text": "132 files",
+   "run": "nacht-20261212-045623",
+   "path": "manifest_files",
+   "value": 132,
+   "file": "verification.json"
+  },
+  {
+   "row": "E52",
+   "text": "all 18 checks give output identical",
+   "run": "nacht-20261212-045623",
+   "path": "checks_identical",
+   "value": 18,
+   "file": "verification.json"
+  },
+  {
+   "row": "E52",
+   "text": "51 signed role messages",
+   "run": "nacht-20261212-045623",
+   "path": "counts/processen_verified_role_messages",
+   "value": 51,
+   "file": "verification.json"
+  },
+  {
+   "row": "E52",
+   "text": "9 signed decisions",
+   "run": "nacht-20261212-045623",
+   "path": "counts/processen_signed_decisions",
+   "value": 9,
+   "file": "verification.json"
+  },
+  {
+   "row": "E52",
+   "text": "48 sessions, 2952 unique requests",
+   "run": "nacht-20261212-045623",
+   "path": "counts/volgorde_sessions",
+   "value": 48,
+   "file": "verification.json"
+  },
+  {
+   "row": "E52",
+   "text": "48 sessions, 2952 unique requests",
+   "run": "nacht-20261212-045623",
+   "path": "counts/volgorde_unique_requests",
+   "value": 2952,
+   "file": "verification.json"
+  },
+  {
+   "row": "E52",
+   "text": "26 worker processes",
+   "run": "nacht-20261212-045623",
+   "path": "counts/eenmalig_worker_processes",
+   "value": 26,
+   "file": "verification.json"
+  },
+  {
+   "row": "E52",
+   "text": "8 approvals",
+   "run": "nacht-20261212-045623",
+   "path": "counts/combinatie_approvals",
+   "value": 8,
+   "file": "verification.json"
+  },
+  {
+   "row": "E52",
+   "text": "so not shown to precede the runs",
+   "run": "nacht-20261212-045623",
+   "path": "protocols_anchored_before_runs",
+   "value": false,
+   "file": "verification.json"
+  },
+  {
+   "row": "E51",
+   "text": "are byte-equal to the zip",
+   "run": "nacht-20261212-045623",
+   "path": "e51_loose_sources_equal_zip",
+   "value": 12,
+   "file": "verification.json"
+  },
+  {
+   "row": "E51",
+   "text": "the launch records name tree 6342ab3 of `18d0251` with a clean worktree",
+   "run": "20261212T084125Z-b6f10d3e",
+   "path": "git_tree_equals_commit",
+   "value": true,
+   "file": "verification.json"
+  },
+  {
+   "row": "E51",
+   "text": "the 124 source hashes equal those committed",
+   "run": "20261212T084125Z-b6f10d3e",
+   "path": "source_hashes_equal_committed",
+   "value": 124,
+   "file": "verification.json"
+  },
+  {
+   "row": "E51",
+   "text": "Codex' check rerun gives identical output",
+   "run": "20261212T084125Z-b6f10d3e",
+   "path": "controle_rerun_identical",
+   "value": true,
+   "file": "verification.json"
+  },
+  {
+   "row": "E51",
+   "text": "its assertion verifies over the shown record",
+   "run": "20261212T084125Z-b6f10d3e",
+   "path": "assertion_verifies_over_the_shown_record",
+   "value": true,
+   "file": "verification.json"
+  },
+  {
+   "row": "E51",
+   "text": "1 release with 2 shares, 8 refusals with 0 shares",
+   "run": "20261212T084125Z-b6f10d3e",
+   "path": "refused",
+   "value": 8,
+   "file": "verification.json"
+  },
+  {
+   "row": "E51",
+   "text": "1 release with 2 shares, 8 refusals with 0 shares",
+   "run": "20261212T084125Z-b6f10d3e",
+   "path": "shares_in_refusals",
+   "value": 0,
+   "file": "verification.json"
+  },
+  {
+   "row": "E51",
+   "text": "22 signed events",
+   "run": "20261212T084125Z-b6f10d3e",
+   "path": "signed_events",
+   "value": 22,
+   "file": "verification.json"
+  },
+  {
+   "row": "E51",
+   "text": "18 checking processes exited",
+   "run": "20261212T084125Z-b6f10d3e",
+   "path": "key_processes_exited",
+   "value": 18,
+   "file": "verification.json"
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+  "run_id": "20261205T194129Z-f045bb5d",
+  "runner_command": [
+    "python",
+    "-B",
+    "-m",
+    "experiments.composition.run",
+    "--out",
+    "results/runs",
+    "--evaluator",
+    "flow"
+  ],
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2"
+  },
+  "checkout": {
+    "git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+    "git_status_porcelain": "",
+    "strategy": "Verified sparse checkout of the exact signed Git commit; required code and reference blobs checked against the Git tree."
+  },
+  "runner_provenance": {
+    "git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+    "git_dirty": false,
+    "source_sha256": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run.py": "8d7a79837455a9cdb94398aa06bf71f4bc30c1e3a1c61383c4b109267e326be5"
+    }
+  },
+  "compare_tool_sha256": "e916c46a572c69ca2ea4ba3e6e34e3644bf6dbbdebc6313d066a5b646cb22bf6",
+  "references": [
+    {
+      "evidence": "E30 (E18)",
+      "reference": "20261205T172550Z-471720d9",
+      "command": [
+        "python",
+        "-B",
+        "tools/rerun_check.py",
+        "results/runs/20261205T172550Z-471720d9",
+        "results/runs/20261205T194129Z-f045bb5d"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "registered": "20261205T172550Z-471720d9",
+        "rerun": "20261205T194129Z-f045bb5d",
+        "rerun_environment": {
+          "platform": "Windows-11-10.0.26300-SP0",
+          "python": "3.12.16",
+          "cryptography": "50.0.2"
+        },
+        "rerun_git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+        "rerun_git_dirty": false,
+        "sections": {
+          "summary": {
+            "equal": true,
+            "differences": []
+          }
+        },
+        "equal": true
+      },
+      "stdout_text": "{\r\n  \"registered\": \"20261205T172550Z-471720d9\",\r\n  \"rerun\": \"20261205T194129Z-f045bb5d\",\r\n  \"rerun_environment\": {\r\n    \"platform\": \"Windows-11-10.0.26300-SP0\",\r\n    \"python\": \"3.12.16\",\r\n    \"cryptography\": \"50.0.2\"\r\n  },\r\n  \"rerun_git_commit\": \"af2387b0ac013db13eaa628dee8ec12bf4a240a5\",\r\n  \"rerun_git_dirty\": false,\r\n  \"sections\": {\r\n    \"summary\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    }\r\n  },\r\n  \"equal\": true\r\n}\r\n",
+      "reference_stdout_sha256": "525e6daebd8a280e4b74a5f1d073de959976f432bc9b36b3a11959048561ed13"
+    },
+    {
+      "evidence": "E30 JSON vs FLOW",
+      "reference": "20261205T194116Z-99b2257f",
+      "command": [
+        "python",
+        "-B",
+        "tools/rerun_check.py",
+        "results/runs/20261205T194116Z-99b2257f",
+        "results/runs/20261205T194129Z-f045bb5d"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "registered": "20261205T194116Z-99b2257f",
+        "rerun": "20261205T194129Z-f045bb5d",
+        "rerun_environment": {
+          "platform": "Windows-11-10.0.26300-SP0",
+          "python": "3.12.16",
+          "cryptography": "50.0.2"
+        },
+        "rerun_git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+        "rerun_git_dirty": false,
+        "sections": {
+          "summary": {
+            "equal": true,
+            "differences": []
+          }
+        },
+        "equal": true
+      },
+      "stdout_text": "{\r\n  \"registered\": \"20261205T194116Z-99b2257f\",\r\n  \"rerun\": \"20261205T194129Z-f045bb5d\",\r\n  \"rerun_environment\": {\r\n    \"platform\": \"Windows-11-10.0.26300-SP0\",\r\n    \"python\": \"3.12.16\",\r\n    \"cryptography\": \"50.0.2\"\r\n  },\r\n  \"rerun_git_commit\": \"af2387b0ac013db13eaa628dee8ec12bf4a240a5\",\r\n  \"rerun_git_dirty\": false,\r\n  \"sections\": {\r\n    \"summary\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    }\r\n  },\r\n  \"equal\": true\r\n}\r\n",
+      "reference_stdout_sha256": "fde6b488e939f00135689b241b417c0e91954d5a2c6a336072151fee6d8a7126"
+    }
+  ],
+  "artifacts": {
+    "stdout.json": {
+      "bytes": 11348,
+      "sha256": "f7cfa2a7320a49dabd572da49be742f0360a497b1fbac5bbc8c48f2a3047f76d"
+    }
+  }
+}

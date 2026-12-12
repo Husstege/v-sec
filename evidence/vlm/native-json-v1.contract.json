@@ -1,0 +1,24 @@
+{
+  "FLOW": "vsec_projection_lookup",
+  "VERSION": 1,
+  "CONTEXT": {
+    "region": "text",
+    "unit": "int",
+    "version": "int",
+    "release_ready": "bool"
+  },
+  "ROUTE": [
+    {
+      "NAME": "point_lookup",
+      "GUARD": [
+        {"FIELD": "region", "OP": "eq", "VALUE": "R003"},
+        {"FIELD": "unit", "OP": "in", "VALUE": [7, 11]},
+        {"FIELD": "version", "OP": "eq", "VALUE": 3},
+        {"FIELD": "release_ready", "OP": "eq", "VALUE": true}
+      ],
+      "ACTION": "publish_gate",
+      "ARGS": {"region": "region", "unit": "unit", "version": "version"}
+    }
+  ],
+  "DEFAULT": "DENY"
+}

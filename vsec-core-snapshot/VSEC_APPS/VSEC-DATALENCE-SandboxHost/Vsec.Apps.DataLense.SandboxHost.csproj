@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Vsec.Apps.DataLense.SandboxHost</RootNamespace>
+    <AssemblyName>Vsec.Apps.DataLense.SandboxHost</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableUnsafeBinaryFormatterSerialization>false</EnableUnsafeBinaryFormatterSerialization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VSEC-DATALENCE\Vsec.Apps.DataLense.csproj" />
+    <ProjectReference Include="..\..\Mother_ui3_v3_H1D\src\Vsec.AppBase\Vsec.AppBase.csproj" />
+  </ItemGroup>
+
+</Project>

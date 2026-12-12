@@ -1,0 +1,13 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261211T143125Z-part-a-patched",
+  "registered": "EVIDENCE.md E46",
+  "command": "Start-DeelA-afronden.cmd --carrier J:\\ --work T:\\partA-patched --truth <E44 cells.json> --mother-core <Mother.Core.csproj of the build tree>   (python -B -m experiments.product_key.part_a finish; Windows 11, the user's own account)",
+  "raw_file": "stdout.json",
+  "raw_sha256": "07eb1a85c4eaba35a969f35ad54c73223edf83aaaa4370d092710db9c841c5c7",
+  "git_commit": "372ba0976ab1b45a3fdfeb293b0bd2b628640d1a",
+  "git_dirty": false,
+  "environment": null,
+  "started_utc": null,
+  "manifest_provenance": "Run by the user on the Windows PC from a clean checkout of 372ba09; received as a zip (SHA-256 96852ca9...4c41) kept unchanged in received/ and unpacked in received/run/; the interim package (release.json, listings, broker log; archived by Codex in results/transfers/20261211T101010Z-part-a-patched/, SHA-256 0dc949cc...1717) unpacked in received/interim/; stdout.json here is a copy of received/run/score.json; rescore-here.json is the scorer run here on the same inputs."
+}

@@ -1,0 +1,29 @@
+{
+  "run_id": "20261211T151047Z-5decdc20",
+  "commit": "6744b1650a11d6841a092338e5c437f1b73e987b",
+  "hashes_verified": 241,
+  "source_invoices": 32,
+  "unique_source_values": 96,
+  "verified_audit_signatures": 7,
+  "verified_signed_requests": 5,
+  "verified_signed_responses": 5,
+  "verified_original_assertion": true,
+  "rejected_modified_tasks": 3,
+  "value_from_source_matches_recipient_report": "STATUS-85D2BA3033B5DC05D79FEE8A0E4083CD",
+  "approved_pack_bytes": 2629,
+  "denied_requests": 4,
+  "reported_reader_result": {
+    "packs_tested": 96,
+    "opened": [
+      "vsec_ec82625496bf7607676aba43"
+    ],
+    "closed": 95
+  },
+  "stored_vault_blobs_scanned": 192,
+  "agent_files_scanned": 7,
+  "withheld_values_found": 0,
+  "empty_directories_at_recheck": [
+    "sleepmap",
+    "scratch"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261211T235307Z-99d2810a",
+  "registered": "EVIDENCE.md E49",
+  "command": "python -B -m experiments.product_key.role_keys --software --out <folder outside the checkout>",
+  "raw_file": "stdout.json",
+  "raw_sha256": "5881abfb1aef9c3090f9c0067a55d2e2f7683815dc379f776ec9c7ee5d47ac5b",
+  "git_commit": "dae7c4b04c793e962260b4381849bd13baa865e1",
+  "git_dirty": false,
+  "environment": null,
+  "started_utc": null,
+  "manifest_provenance": "Run here (Linux, software role keys and a software approver) from a clean checkout of dae7c4b. Stored: the whole run folder except keys/ (the three software role keys, which stand in for YubiKeys: with them the packs open, so they are not kept) and clients-*/ (the test clients' private keys of each server process). The server logs are kept."
+}

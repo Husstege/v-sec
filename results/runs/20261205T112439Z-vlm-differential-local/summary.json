@@ -1,0 +1,101 @@
+{
+  "case_count": 1477,
+  "corpus_sha256": "50d12f1f015ccaec0565979e5b3502c1e8a26550cfb070bf1dc69e41bbe9a19b",
+  "corpus_git_blob_sha1": "1148b0f367a3327dfc60979fcfce686eea63e835",
+  "evaluator": {
+    "version": "0.1.1",
+    "sha256": "229b01c0299a35eabdf51dc1e2ed567b27dced28efc474c605a8fa1a48c03435",
+    "source": "basis/vlm_lab.py"
+  },
+  "checks": {
+    "raw_exact_agreements": 1369,
+    "raw_allowed": 0,
+    "expected_allowed": 108,
+    "adapted_allowed": 108,
+    "adapted_exact_agreements": 1477,
+    "adapted_allows_reference_denies": 0,
+    "adapted_denies_reference_allows": 0
+  },
+  "raw_text_result_codes": {
+    "SYNTAX_ERROR": 1477
+  },
+  "families": {
+    "pinned": {
+      "cases": 211,
+      "ALLOW": 21,
+      "differences": 0,
+      "DEFAULT_DENY": 54,
+      "CONTEXT_TYPE_ERROR": 111,
+      "CONTEXT_FIELDS_ERROR": 24,
+      "ADAPTER_CONTEXT_SHADOW": 1
+    },
+    "permissive": {
+      "cases": 211,
+      "ALLOW": 43,
+      "differences": 0,
+      "DEFAULT_DENY": 32,
+      "CONTEXT_TYPE_ERROR": 107,
+      "CONTEXT_FIELDS_ERROR": 28,
+      "ADAPTER_CONTEXT_SHADOW": 1
+    },
+    "zero_operand": {
+      "cases": 211,
+      "ALLOW": 21,
+      "differences": 0,
+      "DEFAULT_DENY": 60,
+      "CONTEXT_TYPE_ERROR": 104,
+      "CONTEXT_FIELDS_ERROR": 25,
+      "ADAPTER_CONTEXT_SHADOW": 1
+    },
+    "division_by_zero": {
+      "cases": 211,
+      "CONTRACT_INVALID": 210,
+      "differences": 0,
+      "ADAPTER_CONTEXT_SHADOW": 1
+    },
+    "missing_default": {
+      "cases": 211,
+      "CONTRACT_INVALID": 210,
+      "differences": 0,
+      "ADAPTER_CONTEXT_SHADOW": 1
+    },
+    "unknown_identifier": {
+      "cases": 211,
+      "FIELD_UNKNOWN": 210,
+      "differences": 0,
+      "ADAPTER_CONTEXT_SHADOW": 1
+    },
+    "empty_guard": {
+      "cases": 211,
+      "ALLOW": 23,
+      "differences": 0,
+      "DEFAULT_DENY": 56,
+      "CONTEXT_TYPE_ERROR": 100,
+      "CONTEXT_FIELDS_ERROR": 31,
+      "ADAPTER_CONTEXT_SHADOW": 1
+    }
+  },
+  "mismatches": [],
+  "missing_default_json_control": {
+    "valid_contract_allowed": true,
+    "missing_default_allowed": false,
+    "error": "CONTRACT_INVALID"
+  },
+  "extra_numeric_type_control": {
+    "part_of_corpus": false,
+    "predicate_evaluation_only": true,
+    "type": "non-integer unit",
+    "subset_number_allowed": true,
+    "native_vlm_int_allowed": false,
+    "native_error": "CONTEXT_TYPE_ERROR"
+  },
+  "repository_comparator": {
+    "cases": 1477,
+    "answered": 1477,
+    "missing": [],
+    "unknown_case_ids": [],
+    "mismatches": [],
+    "agreement": true
+  },
+  "adapter_limits": "Finite templates for the seven known fixture contracts only; integer guards are expanded over the fixture domain. Division is unsupported and explicitly denied by the native schema. The original source contracts are not accepted as native VLM syntax."
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261205T122555Z-4d1e421d",
+  "registered": "EVIDENCE.md E19",
+  "command": "python -B -m experiments.compromise.run --out results/runs",
+  "raw_file": "stdout.json",
+  "raw_sha256": "d0c78e9a706c1014ea58a89c4284f9ecfab01a5f412c45fd06ecc881c4948df4",
+  "git_commit": "16b98ae3e1b9a0aa4b51036415dd9b804730158b",
+  "git_dirty": false,
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cryptography": "50.0.1"
+  },
+  "started_utc": "2026-12-05T12:25:55.636397+00:00",
+  "manifest_provenance": "Written on 2026-12-06 from the run's own stdout.json, after the run; the raw output is unchanged. The command is the documented one for this module at the recorded commit, not a capture."
+}

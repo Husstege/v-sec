@@ -1,0 +1,37 @@
+   0.55s opentdf policy attributes namespaces create --name vsec.test
+   0.53s opentdf policy attributes create --name field --namespace 84effa22-b731-4020-9011-bb7192d0c726 --rule ANY_OF --value status --value amount --value iban
+   0.55s opentdf policy subject-condition-sets create --subject-sets [{"condition_groups": [{"boolean_operator": "CONDITION_BOOLEAN_TYPE_ENUM_AND", "conditions": [{"subject_external_selector_value": ".azp", "operator"
+   0.34s opentdf policy subject-condition-sets create --subject-sets [{"condition_groups": [{"boolean_operator": "CONDITION_BOOLEAN_TYPE_ENUM_AND", "conditions": [{"subject_external_selector_value": ".azp", "operator"
+   0.42s opentdf policy subject-condition-sets create --subject-sets [{"condition_groups": [{"boolean_operator": "CONDITION_BOOLEAN_TYPE_ENUM_AND", "conditions": [{"subject_external_selector_value": ".azp", "operator"
+   0.39s opentdf policy subject-mappings create --attribute-value-id 91ab9194-c3bb-42af-b195-5d83d6e0668f --action read --subject-condition-set-id 1130a260-20fc-4e83-801f-cd32d694813d
+   0.34s opentdf policy subject-mappings create --attribute-value-id b7c48f10-714d-47c3-8d9a-60f480db2c54 --action read --subject-condition-set-id 0d88674a-9021-4660-9b19-8a5d086611a0
+   0.57s opentdf policy subject-mappings create --attribute-value-id 91ab9194-c3bb-42af-b195-5d83d6e0668f --action read --subject-condition-set-id fd6e76df-64e0-431f-86e9-6a22bea7fc47
+   0.38s opentdf policy subject-mappings create --attribute-value-id b7c48f10-714d-47c3-8d9a-60f480db2c54 --action read --subject-condition-set-id fd6e76df-64e0-431f-86e9-6a22bea7fc47
+   0.58s encryptor encrypt status.txt --out status.tdf --attr https://vsec.test/attr/field/value/status
+   0.53s encryptor encrypt amount.txt --out amount.tdf --attr https://vsec.test/attr/field/value/amount
+   0.59s encryptor encrypt iban.txt --out iban.tdf --attr https://vsec.test/attr/field/value/iban
+   0.37s GPT decrypt status.tdf
+   0.72s GPT decrypt amount.tdf
+   0.42s GPT decrypt iban.tdf
+   0.37s Claude decrypt status.tdf
+   0.50s Claude decrypt amount.tdf
+   0.52s Claude decrypt iban.tdf
+   0.47s Grok decrypt status.tdf
+   0.36s Grok decrypt amount.tdf
+   0.51s Grok decrypt iban.tdf
+   0.39s opentdf policy subject-mappings create --attribute-value-id b7c48f10-714d-47c3-8d9a-60f480db2c54 --action read --subject-condition-set-id 1130a260-20fc-4e83-801f-cd32d694813d
+   0.43s opentdf policy subject-mappings delete --id 57233839-b9f7-42ea-b29c-935dc364db76 --force
+   0.45s opentdf policy subject-mappings delete --id 70803179-c0f2-48ed-930a-555800732d0e --force
+   0.42s opentdf policy subject-mappings delete --id dc76691a-118b-44a3-bf65-d7d0b1ff9cab --force
+   0.52s opentdf policy subject-mappings create --attribute-value-id 91ab9194-c3bb-42af-b195-5d83d6e0668f --action read --subject-condition-set-id fd6e76df-64e0-431f-86e9-6a22bea7fc47
+   0.49s opentdf policy subject-mappings create --attribute-value-id b7c48f10-714d-47c3-8d9a-60f480db2c54 --action read --subject-condition-set-id fd6e76df-64e0-431f-86e9-6a22bea7fc47
+   0.38s opentdf policy subject-mappings delete --id 0064ded4-0d27-4efc-b63f-bf14121b5224 --force
+   0.30s opentdf policy subject-mappings create --attribute-value-id b7c48f10-714d-47c3-8d9a-60f480db2c54 --action read --subject-condition-set-id fd6e76df-64e0-431f-86e9-6a22bea7fc47
+   0.47s opentdf policy subject-mappings delete --id 2d970104-17d5-4545-a030-002dcd3db1aa --force
+   0.43s opentdf policy subject-mappings create --attribute-value-id 91ab9194-c3bb-42af-b195-5d83d6e0668f --action read --subject-condition-set-id fd6e76df-64e0-431f-86e9-6a22bea7fc47
+   0.31s opentdf policy subject-mappings delete --id f28fa8d0-0bf8-46f3-b4fd-436d848c43ac --force
+   0.37s opentdf policy subject-mappings delete --id 5b914b86-5fae-4037-bc2c-93ceab5a97a8 --force
+   0.46s opentdf policy subject-mappings create --attribute-value-id 91ab9194-c3bb-42af-b195-5d83d6e0668f --action read --subject-condition-set-id fd6e76df-64e0-431f-86e9-6a22bea7fc47
+   0.55s opentdf policy subject-mappings create --attribute-value-id b7c48f10-714d-47c3-8d9a-60f480db2c54 --action read --subject-condition-set-id fd6e76df-64e0-431f-86e9-6a22bea7fc47
+   0.36s opentdf policy subject-mappings delete --id 22a669de-6855-4a87-9be4-847ef2525fa2 --force
+   0.49s opentdf policy subject-mappings delete --id c5ead2ce-646b-4be7-af62-dfd2026dfb4d --force

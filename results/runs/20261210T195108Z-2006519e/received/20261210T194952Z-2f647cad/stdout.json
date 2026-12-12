@@ -1,0 +1,84 @@
+{
+  "run_id": "20261210T194952Z-2f647cad",
+  "mode": "windows-webauthn",
+  "algorithm": "ES256",
+  "phase": "approval",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "fido2": "2.2.1",
+  "cryptography": "50.0.2",
+  "protocol": "docs/APPROVAL_BINDING_HARDWARE_PROTOCOL.md",
+  "counter": {
+    "registration": 2,
+    "assertion": null,
+    "status": "not_observed"
+  },
+  "lookups": [
+    {
+      "step": "before approval",
+      "client": "Grok",
+      "field": "status",
+      "result": "denied",
+      "shares": 0,
+      "ciphertext_bytes": 0,
+      "readable": false,
+      "value_ok": null
+    }
+  ],
+  "passed": false,
+  "git_commit": "d06e761b3d3249363646c71f60f5cb4836e631db",
+  "git_dirty": false,
+  "registration_options": {
+    "rp": {
+      "name": "VSEC E34",
+      "id": "approve.vsec.test"
+    },
+    "user": {
+      "name": "VSEC-testbeheerder",
+      "id": "U59SoPHNRyqLhSG7D5hSDw"
+    },
+    "challenge": "6bzlD1SdWfH3PvEdVbcZSoxch5fa1a-r82057O88xdc",
+    "pubKeyCredParams": [
+      {
+        "type": "public-key",
+        "alg": -7
+      }
+    ],
+    "timeout": 90000,
+    "authenticatorSelection": {
+      "authenticatorAttachment": "cross-platform",
+      "residentKey": "discouraged",
+      "userVerification": "required",
+      "requireResidentKey": false
+    },
+    "hints": [
+      "security-key"
+    ]
+  },
+  "registration_response": {
+    "id": "AqKw2DVEU1kAOfiw8D0OjkYL0cJAIxRHrIuzlGtRqLIxVXPJUMif11Iq05W6WlUOE5yHVnbkx3UgNYPUg-GoIA",
+    "rawId": "AqKw2DVEU1kAOfiw8D0OjkYL0cJAIxRHrIuzlGtRqLIxVXPJUMif11Iq05W6WlUOE5yHVnbkx3UgNYPUg-GoIA",
+    "response": {
+      "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiNmJ6bEQxU2RXZkgzUHZFZFZiY1pTb3hjaDVmYTFhLXI4MjA1N084OHhkYyIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwcm92ZS52c2VjLnRlc3QiLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+      "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVjEmt0sFgVDBAzttnbK0MFLMnL2_A44izdMg_pvXIf0IRFFAAAAAgAAAAAAAAAAAAAAAAAAAAAAQAKisNg1RFNZADn4sPA9Do5GC9HCQCMUR6yLs5RrUaiyMVVzyVDIn9dSKtOVulpVDhOch1Z25Md1IDWD1IPhqCClAQIDJiABIVgg0QKN2RYxKhHNZTEPoRGHmI2zMqYWSmLkcCxh6O_yXwQiWCDaAoIXfs2TyQpXV-VRBfqBfQPZKZw5x3L5QefrEI-47g"
+    },
+    "authenticatorAttachment": "cross-platform",
+    "clientExtensionResults": {},
+    "type": "public-key"
+  },
+  "record": {
+    "type": "vsec-approval/v1",
+    "approval_id": "d9987ea7c1c74eaaa0d08f78763875b3",
+    "invoice": 427,
+    "agent_label": "Grok",
+    "agent_key": "b398e9216a44d423bf4e41d96cc9758d5d8ea86197c824eaa8293aa480691f36",
+    "destination_sha256": "5611ccba06bf1fc775f607222de90d5cdcdb7011a0d5b1b7bd1864cfac88a8eb",
+    "fields": [
+      "status"
+    ],
+    "not_after": 1796932816,
+    "purpose": "Maandrapport betaalstatus"
+  },
+  "display": "Goedkeuring d9987ea7c1c74eaaa0d08f78763875b3: agent Grok (sleutel b398e9216a44d423bf4e41d96cc9758d5d8ea86197c824eaa8293aa480691f36) mag de velden status van factuur 427 lezen tot 2026-12-10 20:00:16 UTC, alleen naar ontvanger 5611ccba06bf1fc775f607222de90d5cdcdb7011a0d5b1b7bd1864cfac88a8eb. Doel: Maandrapport betaalstatus. (vsec-approval/v1)",
+  "error": "RuntimeError: Approval cancelled by operator"
+}

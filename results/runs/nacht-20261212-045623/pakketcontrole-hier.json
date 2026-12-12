@@ -1,0 +1,144 @@
+{
+  "package": "VSEC-nacht-controle-20261212-045623.zip",
+  "sha256": "481e698e1540c68cc3977f0bc5989d1a4e8f00138ebb16c1f165b194a291fdb1",
+  "manifest_files": 132,
+  "verified_checkers": 17,
+  "python": "3.13.18",
+  "versions": {
+    "cryptography": "50.0.1",
+    "fido2": "2.2.1"
+  },
+  "git_check": true,
+  "excluded_fields": [
+    "controle-E49.json.utc"
+  ],
+  "tests": [
+    {
+      "test": "controle_e49.py",
+      "result_file": "controle-E49.json",
+      "exit_code": 0,
+      "equal": true,
+      "computed_digest": "7956ccb8380da9b5783326ee6e8946b52c07a889da95db02b8f3176cb6a707f9"
+    },
+    {
+      "test": "narekenen.py",
+      "result_file": "Nacontrole-sessie-budget.json",
+      "exit_code": 0,
+      "equal": true,
+      "computed_digest": "dde3845474056abb09d9e09263f97e4ae45b8274576a4aab8ba67bf422eb9f09"
+    },
+    {
+      "test": "controle_processen.py",
+      "result_file": "Processen-20261212T001506Z-controle.json",
+      "exit_code": 0,
+      "equal": true,
+      "computed_digest": "ad6bedf6e5692fd860828451602a8e7c47c244a7d6cbff0c27876492762e0b21"
+    },
+    {
+      "test": "controle_verwijzingen.py",
+      "result_file": "Links-20261212T002447Z-controle.json",
+      "exit_code": 0,
+      "equal": true,
+      "computed_digest": "a10b0180ae9604bd8076db9d0cdf13c47d2725f7b12a6234589f2ba295f92af9"
+    },
+    {
+      "test": "controle_verwijzingen.py",
+      "result_file": "Lengte-20261212T002659Z-controle.json",
+      "exit_code": 0,
+      "equal": true,
+      "computed_digest": "87a60210d5bcb0bc24852ab92598523f4d8e9caa01dbb9f4823eb9fde11d0a38"
+    },
+    {
+      "test": "controle_eenmalig.py",
+      "result_file": "Eenmalig-20261212T004047Z-controle.json",
+      "exit_code": 0,
+      "equal": true,
+      "computed_digest": "f133632de0077eb59d6c9d955a0eaa417820b70de5f5623521d6d052d4549102"
+    },
+    {
+      "test": "controle_dubbel.py",
+      "result_file": "Dubbel-20261212T004509Z-controle.json",
+      "exit_code": 0,
+      "equal": true,
+      "computed_digest": "b2866de02d979929bf9111960714ccb1773dcea46874a543c235d84ccd6b3d2f"
+    },
+    {
+      "test": "controle_lengte.py",
+      "result_file": "Lengte-20261212T002659Z-lengtecontrole.json",
+      "exit_code": 0,
+      "equal": true,
+      "computed_digest": "7a08965059a6de3398184a8758928f81777b4775f5541d9b1447971574137c21"
+    },
+    {
+      "test": "controle_volgorde.py",
+      "result_file": "Volgorde-20261212T005445Z-controle.json",
+      "exit_code": 0,
+      "equal": true,
+      "computed_digest": "9a23f7d6b92d4e6e4f274071882af57cde1a70f937c6a87ab34c94b7b9b69eb2"
+    },
+    {
+      "test": "controle_herstel.py",
+      "result_file": "Herstel-20261212T012342Z-controle.json",
+      "exit_code": 0,
+      "equal": true,
+      "computed_digest": "48a20221258855c106801df8596643263cd3d202c7948171f275a5fac34ac1a6"
+    },
+    {
+      "test": "zelftest_herstel.py",
+      "result_file": "Herstel-20261212T012342Z-zelftest.json",
+      "exit_code": 0,
+      "equal": true,
+      "computed_digest": "53237fd46130d51289029e443e3480307e6cdbf1407febe373eaa35cc2e29cf9"
+    },
+    {
+      "test": "controle_actualiteit.py",
+      "result_file": "Actualiteit-20261212T015319Z-controle.json",
+      "exit_code": 0,
+      "equal": true,
+      "computed_digest": "11363aeb6f0a4476762b61a920b8097b5c69db58ffb338429b6ee9a7ee688281"
+    },
+    {
+      "test": "controle_ontvangst.py",
+      "result_file": "Ontvangst-20261212T022459Z-controle.json",
+      "exit_code": 0,
+      "equal": true,
+      "computed_digest": "b20df451b547b742add48b479f7d9fe4088740d31aaf3756981d24e599a50819"
+    },
+    {
+      "test": "zelftest_ontvangst.py",
+      "result_file": "Ontvangst-20261212T022459Z-zelftest.json",
+      "exit_code": 0,
+      "equal": true,
+      "computed_digest": "553f7db989c6847ed86a7a6fcb9347c1c419bc1976660d205a4dff291b662f00"
+    },
+    {
+      "test": "controle_combinatie.py",
+      "result_file": "Combinatie-20261212T025457Z-controle.json",
+      "exit_code": 0,
+      "equal": true,
+      "computed_digest": "b7166b0afdcbea38e8d7a5e1e5a346c48ae1611f1c475181ebee12e510abc26b"
+    },
+    {
+      "test": "zelftest_combinatie.py",
+      "result_file": "Combinatie-20261212T025457Z-zelftest.json",
+      "exit_code": 0,
+      "equal": true,
+      "computed_digest": "1d36a3f13d48ea35dc4e18a5e2850cc38330c9f881d45a9e68f89c8e52a10ec0"
+    },
+    {
+      "test": "controle_wachttijd.py",
+      "result_file": "Wachttijd-20261212T035334Z-controle.json",
+      "exit_code": 0,
+      "equal": true,
+      "computed_digest": "871850447078e32daa24ede8f4b5b23f3689a0ca0f83aede40175d8e194d2a1a"
+    },
+    {
+      "test": "zelftest_wachttijd.py",
+      "result_file": "Wachttijd-20261212T035334Z-zelftest.json",
+      "exit_code": 0,
+      "equal": true,
+      "computed_digest": "a20036dfb09ce1944b252f13d44d5629c3bebdbf01692b98b72e34645f4c6163"
+    }
+  ],
+  "passed": true
+}

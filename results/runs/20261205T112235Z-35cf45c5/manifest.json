@@ -1,0 +1,30 @@
+{
+  "evidence": "E14",
+  "run_id": "20261205T112235Z-35cf45c5",
+  "kind": "independent rerun of an in-process software simulation",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2"
+  },
+  "started_utc": "2026-12-05T11:22:35.728714+00:00",
+  "completed_utc": "2026-12-05T11:22:38.313297+00:00",
+  "historical_export_ref": "65adce8",
+  "reference_run_id": "20261205T110436Z-67489b44",
+  "reference_stdout_sha256": "7f9b7dc8abe4de52538dcf2f7590c91dcf68c4519499c656a2c7557478ca8da9",
+  "source_sha256": {
+    "run.py": "1ea60093bcd68b7a08d8d84c02cc61a944f3cec82f4c7c49fc0c3162b1cdf2e3",
+    "vlm_subset.py": "d036f9cc01612ff0986f7048afbcb1ed9c2d31fcae89ac7f757892d968b21491"
+  },
+  "command": "python -B -m experiments.vlm_gate.run --out <run-root>",
+  "provenance": "Historical GitHub source export without a local Git checkout. Raw git_commit and git_dirty fields are preserved.",
+  "rows_identical": 24,
+  "rows_total": 24,
+  "archive_base": "c76430f0739d425a33df1eae9fdb19aabb905396",
+  "artifacts": {
+    "stdout.json": {
+      "sha256": "ef16606bfcf9433ad3327e66162e2a208bbc865628d52c776b7d2be9df1dfabb",
+      "bytes": 8142
+    }
+  }
+}

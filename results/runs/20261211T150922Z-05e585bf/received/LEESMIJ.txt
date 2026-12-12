@@ -1,0 +1,16 @@
+Private herhaalset voor de VSEC Vault-sleepmapproef op Windows
+Voor testers met een clone van de prive-onderzoeksrepo op E47 (9986e5d9c4c4889b38fba83d4b62daf512ce7a7f of afstammeling).
+Dit pakket bevat geen YubiKey-geheimen. De voorbeeldresultaten bevatten synthetische operatorwaarden.
+
+Pak dit pakket bijvoorbeeld uit naar C:\VSEC-test\pakket. Open PowerShell in een aparte clone van VSEC-Research.
+Gebruik een nieuwe branchnaam als deze naam al bestaat.
+git fetch C:\VSEC-test\pakket\vault-factuur.bundle refs/heads/codex/vault-invoice-demo
+git switch --detach FETCH_HEAD
+git rev-parse HEAD
+De meetcommit moet zijn: 6744b1650a11d6841a092338e5c437f1b73e987b
+Vereisten: Windows, .NET 8 SDK, Git, Python 3.12 en de E47-dependencies. Voor een venv buiten de checkout:
+py -3.12 -m venv C:\VSEC-test\venv
+C:\VSEC-test\venv\Scripts\python.exe -m pip install cryptography==50.0.2 fido2==2.2.1
+.\Start-Vault-factuur.ps1 -Python C:\VSEC-test\venv\Scripts\python.exe -ConsumerUi C:\VSEC-test\pakket\consumer-ui -Out C:\VSEC-test\metingen -SoftwarePreflight
+Herhaal zonder -SoftwarePreflight voor de fysieke sleutel. De hardwaredialoog wordt door de operator bediend.
+Volg VAULT_INVOICE_DROP.md. Gebruik uitsluitend de gegenereerde JSON-testfacturen. Elke nieuwe run heeft nieuwe waarden.

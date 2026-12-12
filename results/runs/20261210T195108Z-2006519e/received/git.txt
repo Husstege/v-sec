@@ -1,0 +1,5 @@
+$ git log --oneline -1
+d06e761 Repairs protocol: amendments from the second review round, before any code
+$ git rev-parse HEAD
+d06e761b3d3249363646c71f60f5cb4836e631db
+$ git status --short

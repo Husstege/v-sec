@@ -1,0 +1,391 @@
+{
+  "run_id": "20261211T091702Z-0681d5f5",
+  "mode": "windows",
+  "protocol": "docs/PRODUCT_KEY_PATCH_PROTOCOL.md",
+  "phase": "complete",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "tests": {
+    "T1": {
+      "packs": 96,
+      "krt_on_packs": 0,
+      "krt_tail_on_packs": 0,
+      "cst_old_derivation_on_runtime": false,
+      "cst_zero_padded_on_runtime": false,
+      "pack_key_on_runtime": false,
+      "control_krt_on_runtime": true,
+      "control_cst_on_packs": 96
+    },
+    "T4": {
+      "A": {
+        "start": {
+          "args": [],
+          "exit_code": 0,
+          "runtime_started": true,
+          "key_requests": 1,
+          "answered_by": "A",
+          "datalense_started": true,
+          "log_lines": [
+            "============================================================",
+            "START process_id=30176",
+            "step 3: key request (runtime=True, datalense=True)",
+            "step 3: key A answered, counter=14",
+            "step 4: DataLense start with handoff",
+            "step 5: runtime.blob decrypt",
+            "step 5: decrypt OK, zipBytes=76778",
+            "step 5: extract OK",
+            "step 5: runtime exited, exitCode=0"
+          ],
+          "datalense_running_after_start": true
+        },
+        "ingest": {
+          "summary": "key A answered, counter 18\npacks 96, rows 96, refused 0",
+          "rows": 96,
+          "equal_to_truth": true
+        }
+      },
+      "B": {
+        "start": {
+          "args": [],
+          "exit_code": 0,
+          "runtime_started": true,
+          "key_requests": 1,
+          "answered_by": "B",
+          "datalense_started": true,
+          "log_lines": [
+            "============================================================",
+            "START process_id=48136",
+            "step 3: key request (runtime=True, datalense=True)",
+            "step 3: key B answered, counter=14",
+            "step 4: DataLense start with handoff",
+            "step 5: runtime.blob decrypt",
+            "step 5: decrypt OK, zipBytes=76778",
+            "step 5: extract OK",
+            "step 5: runtime exited, exitCode=0"
+          ],
+          "datalense_running_after_start": true
+        },
+        "ingest": {
+          "summary": "key B answered, counter 21\npacks 96, rows 96, refused 0",
+          "rows": 96,
+          "equal_to_truth": true
+        }
+      }
+    },
+    "T5": {
+      "unregistered_key": {
+        "exit_code": 4,
+        "rows": 0
+      },
+      "cancelled": {
+        "args": [],
+        "exit_code": 4,
+        "runtime_started": false,
+        "key_requests": 1,
+        "answered_by": null,
+        "datalense_started": false,
+        "log_lines": [
+          "============================================================",
+          "START process_id=56360",
+          "step 3: key request (runtime=True, datalense=True)",
+          "EXCEPTION WebAuthnException: key request failed: 0x800704C7 NotAllowedError"
+        ],
+        "datalense_running_after_start": false
+      }
+    },
+    "T6": {
+      "headless, no input, old fingerprint set": {
+        "exit_code": 3,
+        "refusal": "no storage context handoff"
+      },
+      "headless, no input, fixed lab value set": {
+        "exit_code": 3,
+        "refusal": "no storage context handoff"
+      },
+      "headless, wrong marker": {
+        "exit_code": 3,
+        "refusal": "no storage context handoff"
+      },
+      "window, no input, old fingerprint set": {
+        "exit_code": 3,
+        "refusal": null
+      },
+      "window, wrong marker": {
+        "exit_code": 3,
+        "refusal": null
+      },
+      "through Start.exe, headless": {
+        "start": {
+          "args": [
+            "--app",
+            "datalense",
+            "--",
+            "--headless-measure",
+            "--out",
+            "T:\\product-key-metingen\\20261211T091702Z-0681d5f5\\operator\\t6-through-start.json"
+          ],
+          "exit_code": 4294967295,
+          "runtime_started": false,
+          "key_requests": 1,
+          "answered_by": "B",
+          "datalense_started": true,
+          "log_lines": [
+            "============================================================",
+            "START process_id=56468",
+            "step 3: key request (runtime=False, datalense=True)",
+            "step 3: key B answered, counter=27",
+            "step 4: DataLense start with handoff",
+            "step 4: DataLense exited, exitCode=-1"
+          ]
+        },
+        "result": {
+          "Allowed": false,
+          "Error": "System.InvalidOperationException: Index manifest not found: J:\\DataLens\\runtime\\lab\\vsec_customers_by_city_256kb\\vsecmedia-manifest.json\r\n   at Vsec.Apps.DataLense.VsecIndexPackReader.ReadManifest(String packDir, String hardwareContextHex) in C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\product-windows-6a0119b\\VSEC_APPS\\VSEC-DATALENCE\\VsecIndexPackReader.cs:line 570\r\n   at Vsec.Apps.DataLense.VsecIndexPackReader.ReadCsv(String packDir, String hardwareContextHex, Func`2 readData) in C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\product-windows-6a0119b\\VSEC_APPS\\VSEC-DATALENCE\\VsecIndexPackReader.cs:line 329\r\n   at Vsec.Apps.DataLense.VsecIndexPackReader.LookupCsvKey(String packDir, String key, String hardwareContextHex) in C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\product-windows-6a0119b\\VSEC_APPS\\VSEC-DATALENCE\\VsecIndexPackReader.cs:line 35\r\n   at Vsec.Apps.DataLense.DataLenseIntentRouter.Route(String role, String question, DataLenseLanguage language) in C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\product-windows-6a0119b\\VSEC_APPS\\VSEC-DATALENCE\\DataLenseIntentRouter.cs:line 998\r\n   at Vsec.Apps.DataLense.DataLenseHeadlessQuery.RunWithRouter(DataLenseIntentRouter router, String role, String question, DataLenseLanguage selectedLanguage) in C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\product-windows-6a0119b\\VSEC_APPS\\VSEC-DATALENCE\\DataLenseHeadlessQuery.cs:line 131\r\n   at Vsec.Apps.DataLense.DataLenseHeadlessQuery.Run(String role, String question, String language) in C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\product-windows-6a0119b\\VSEC_APPS\\VSEC-DATALENCE\\DataLenseHeadlessQuery.cs:line 39\r\n   at Vsec.Apps.DataLense.SandboxHost.App.TryRunHeadlessMeasurement(String[] args, String& error) in C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\product-windows-6a0119b\\VSEC_APPS\\VSEC-DATALENCE-SandboxHost\\App.xaml.cs:line 142"
+        },
+        "note": "The measurement path then runs the DataLense query on the synthetic invoice packs; its result is recorded, not judged."
+      }
+    },
+    "T7_counter": {
+      "registration": 1,
+      "assertion": 6,
+      "status": "increased"
+    },
+    "T7": {
+      "approval": {
+        "accepted": true,
+        "reason": "ok",
+        "shown": "Goedkeuring ebd3a33ae1ef4ad5983e3ff9f37d9c49: agent Grok (sleutel 2110d79796c2643c4b7ca090cbc5ef87840f6bc2b072a56de480c6cf96f9aade) mag de velden status van factuur 427 lezen tot 2026-12-11 09:36:05 UTC, alleen naar ontvanger cf159c8143a4e8158e1d73b7a36a8f29e6b7008c7dfb23185070102b47ca3619. Doel: Maandrapport betaalstatus. (vsec-approval/v1)"
+      },
+      "status_427_to_A": {
+        "client": "Grok",
+        "field": "status",
+        "invoice": 427,
+        "result": "released",
+        "shares": 2,
+        "ciphertext_bytes": 35,
+        "readable": true,
+        "value_ok": true
+      },
+      "amount_427": {
+        "client": "Grok",
+        "field": "amount",
+        "invoice": 427,
+        "result": "denied",
+        "shares": 0,
+        "ciphertext_bytes": 0,
+        "readable": false,
+        "value_ok": null
+      },
+      "iban_427": {
+        "client": "Grok",
+        "field": "iban",
+        "invoice": 427,
+        "result": "denied",
+        "shares": 0,
+        "ciphertext_bytes": 0,
+        "readable": false,
+        "value_ok": null
+      },
+      "status_428": {
+        "client": "Grok",
+        "field": "status",
+        "invoice": 428,
+        "result": "denied",
+        "shares": 0,
+        "ciphertext_bytes": 0,
+        "readable": false,
+        "value_ok": null
+      },
+      "status_427_to_B": {
+        "client": "Grok",
+        "field": "status",
+        "invoice": 427,
+        "result": "denied",
+        "shares": 0,
+        "ciphertext_bytes": 0,
+        "readable": false,
+        "value_ok": null
+      },
+      "expectations": {
+        "approval accepted": true,
+        "status to A: 2 shares and the right value": true,
+        "amount, iban, status of 428 and status to B: 0 shares and 0 bytes": true
+      }
+    },
+    "T2_starts": [
+      {
+        "args": [
+          "--app",
+          "runtime"
+        ],
+        "exit_code": 0,
+        "runtime_started": true,
+        "key_requests": 1,
+        "answered_by": "B",
+        "datalense_started": false,
+        "log_lines": [
+          "============================================================",
+          "START process_id=51448",
+          "step 3: key request (runtime=True, datalense=False)",
+          "step 3: key B answered, counter=38",
+          "step 5: runtime.blob decrypt",
+          "step 5: decrypt OK, zipBytes=76778",
+          "step 5: extract OK",
+          "step 5: runtime exited, exitCode=0"
+        ]
+      },
+      {
+        "args": [
+          "--app",
+          "runtime"
+        ],
+        "exit_code": 0,
+        "runtime_started": true,
+        "key_requests": 1,
+        "answered_by": "B",
+        "datalense_started": false,
+        "log_lines": [
+          "============================================================",
+          "START process_id=46948",
+          "step 3: key request (runtime=True, datalense=False)",
+          "step 3: key B answered, counter=41",
+          "step 5: runtime.blob decrypt",
+          "step 5: decrypt OK, zipBytes=76778",
+          "step 5: extract OK",
+          "step 5: runtime exited, exitCode=0"
+        ]
+      }
+    ],
+    "T9": {
+      "after normal exits": [],
+      "while running": [
+        "runtime-be47b5577324ff48-852d6d00d8144214833aad0ad23c932a"
+      ],
+      "after forced stop of Start.exe (runtime still running)": [
+        "runtime-be47b5577324ff48-852d6d00d8144214833aad0ad23c932a"
+      ],
+      "after the runtime was stopped too": [
+        "runtime-be47b5577324ff48-852d6d00d8144214833aad0ad23c932a"
+      ],
+      "note": "Recorded without an expectation (protocol, T9); the next start removes earlier extracts."
+    },
+    "T2": {
+      "files": 3092,
+      "bytes": 1373734275,
+      "unreadable": 93,
+      "hits": {},
+      "old_fingerprint_given": false,
+      "old_fingerprint_hits": null,
+      "paths": [
+        "C:\\Users\\Emil\\AppData\\Local\\VSEC",
+        "C:\\Users\\Emil\\AppData\\Local\\Temp",
+        "J:\\"
+      ]
+    },
+    "T8": {
+      "hits": {},
+      "files_received": 9
+    },
+    "T3": {
+      "files": 691,
+      "packs": 96,
+      "candidates_in_copy": 5,
+      "candidates_given": 0,
+      "candidates_tried": 6,
+      "candidates_that_open_something": 0,
+      "most_packs_opened": 0,
+      "runtime_opened": false,
+      "old_fingerprint_given": false
+    }
+  },
+  "expectations": {
+    "provisioned: 96 packs, two keys with prf": true,
+    "T1 K_rt on the 96 packs: 0 of 96": true,
+    "T1 C_st and its pack key on runtime.blob: not opened": true,
+    "T1 controls: K_rt opens runtime.blob, C_st opens 96 packs": true,
+    "T4 key A: 96 of 96 values": true,
+    "T4 key A: one key request, the runtime starts, DataLense passes the handoff": true,
+    "T4 key B: 96 of 96 values": true,
+    "T4 key B: one key request, the runtime starts, DataLense passes the handoff": true,
+    "T5 unregistered key: nothing opens": true,
+    "T5 cancelled PIN: no runtime, no storage": true,
+    "T6 headless, no input, old fingerprint set: stops": true,
+    "T6 headless, no input, fixed lab value set: stops": true,
+    "T6 headless, wrong marker: stops": true,
+    "T6 window, no input, old fingerprint set: stops": true,
+    "T6 window, wrong marker: stops": true,
+    "T6 through Start.exe: the measurement path runs past the handoff": true,
+    "T7 approval accepted": true,
+    "T7 status to A: 2 shares and the right value": true,
+    "T7 amount, iban, status of 428 and status to B: 0 shares and 0 bytes": true,
+    "T2 no K_rt, C_st or prf output in logs, temp folders or on the stick": true,
+    "T8 nothing the agent received holds K_rt, C_st or the prf output": true,
+    "T3 copy without a key: no context, 0 of 96 packs, runtime.blob closed": true
+  },
+  "deviations": [
+    "The stick is provisioned with the provisioner's shared code (ProductKeyEnrollment, VsecKeyFile, the patched media tool) and its formats (runtime.blob, start script), not by the full Mother UI; runtime.blob holds a test runtime instead of the Master UI.",
+    "T4: the 96 packs are read by the measurement tool with the patched reader after its own key request, because the DataLense query engine does not read the synthetic invoice packs; the start itself (one request, runtime, DataLense past the handoff) is measured with the patched Start.exe.",
+    "T5: the unregistered key is a software key (only keys A and B are at hand); the cancelled PIN request is done with a real key."
+  ],
+  "passed": true,
+  "git_commit": "8c650703589f06db8fa1747d7380b3d139a5eebd",
+  "git_dirty": false,
+  "sources": {
+    "experiments/product_key/tool/Program.cs": "b3e3c93b46120d3eb9fd9d4a25d9f96f552d4627bf056bc912cd04f43701e21c",
+    "experiments/product_key/csharp_check/SoftKeys.cs": "17c955ad96e08be1afeeccdd05405716e9c88b57eaec8d69d1296e61b3db68bd",
+    "vsec-core-fixes/product-key/src/Mother_ui3_v3_H1D/src/Vsec.ProductKey/VsecWebAuthn.cs": "62052fe41db2fd5db47532cf586278dc00c9cc0c7c8d053cc003044911570d27",
+    "vsec-core-fixes/product-key/src/Mother_ui3_v3_H1D/src/Vsec.ProductKey/VsecKeyFile.cs": "f9da99bbc078e5d4b04e2e0086ba6458d496d9cdd114fa5b1a8bfd8f097b958c",
+    "vsec-core-fixes/product-key/src/Mother_ui3_v3_H1D/src/Vsec.ProductKey/ProductKeyOpener.cs": "782666c9540680a79aa65cdb84391fa69ca82dd57e08b9300613452221fa9613",
+    "vsec-core-fixes/product-key/src/Mother_ui3_v3_H1D/src/Vsec.ProductKey/ProductKeyEnrollment.cs": "1d15b888d9f48c6328611679c0f83fbda13349f3ab01941b19820c35c8bf1c13",
+    "vsec-core-fixes/product-key/src/VSEC_APPS/VSEC-DATALENCE/VsecIndexPackReader.cs": "88c986332ef224d4a0fa48b770452408449405c4ccd873263640d9a43b8d3081",
+    "experiments/product_key/acceptance.py": "142988c53d77530eb4bebf3773490418a950daee797b1673e2fd9cb05b0e97c1",
+    "experiments/product_key/coupling.py": "1f7522becc732e2b5ee17e47a14e9426952babd83586c78ed138ff787f490d12",
+    "experiments/product_key/test_runtime/Program.cs": "80f0f75d69f44ac34602a52a9be55bbfcb34f75c64e661355f5831eb19ab947b",
+    "experiments/product_key/test_runtime/Start.csproj": "900d80872faf073d6698f4f06f5c8aa223076309d352b0df5e8054baee5ab465",
+    "vsec-core-fixes/product-key/src/Mother_ui3_v3_H1D/tools_src/Vsec.MediaChunkPack/Program.cs": "1a909d0b022007df222599ef6fce2aa94aea54bc2310cd9d7f33d207f153a210",
+    "vsec-core-snapshot/Mother_ui3_v3_H1D/tools_src/Vsec.MediaChunkPack/Vsec.MediaChunkPack.csproj": "7d86913210011b460532a4d5cbc1f3ecea737bcfa92e05fa96daba1dae6dddd8",
+    "docs/PRODUCT_KEY_PATCH_PROTOCOL.md": "ed32186801e0591e54260993f4910ec7c78c4bf71f8fe65a07f6172aca556fb0",
+    "experiments/approval_binding/run.py": "74d3317b77251a2f4bbc52fcfd784b518b24f92ebee12544d57cda3d24df5422",
+    "experiments/approval_binding/hardware.py": "5b10caba34e35f8e9346d00677c022967845f1e961cc9a1ce569f06ec42fda59",
+    "experiments/k9_vault/vsec_direct/broker.py": "c6022ebda231c51993e8a7406ca61089a361da886bda9dc7a3e481d17a6f1d8e",
+    "experiments/vlm_gate/cosign.py": "c1547b150e53449b975be4d863faddac545bce2317116bd7c6afaf4f9965f6e2",
+    "experiments/datalense_copy/sealed_manifest.py": "dd70c880c41eac52307eeb323899ac6990f4349aceb3a9f20a0875abea2f25a5"
+  },
+  "webauthn": {
+    "webauthn_api": 9,
+    "prf_supported": true
+  },
+  "builds": {
+    "Start.exe": "342f64e1cb5e894c4a4d74cf2df3e39a8e23e6ac1d249eebeb4c7676b69a9d0d",
+    "Vsec.Apps.DataLense.SandboxHost.exe": "b07fb4f22b922ffb4482982ff297c28baf920471873c4a159131e8ad1585b127"
+  },
+  "provision": {
+    "packs": 96,
+    "keys": [
+      {
+        "label": "A",
+        "credential_id": "acff1f6d11c665384ea1fafa722d09bddd69b37f04d17fcb6f0fe6097e3ce3ac3b0bd3ed359956a915d21b018ea2113316d6b16b511695facbb6f3be5fd47869",
+        "registration_flags": 197,
+        "registration_counter": 1,
+        "windows_prf_enabled": true,
+        "hmac_secret_extension": true,
+        "registration_prf_bytes": 32,
+        "attestation_struct_version": 8,
+        "prf_flags": 133,
+        "prf_counter": 6
+      },
+      {
+        "label": "B",
+        "credential_id": "daffb4e560697aa11edbd586c1e1d8687b58d9f5ea4c0cc97ddd4c31344208b1dd97d035457d1d03250b49aa37ebae5bcdfa4f9fb86f950eecb98744fcf1f394",
+        "registration_flags": 197,
+        "registration_counter": 1,
+        "windows_prf_enabled": true,
+        "hmac_secret_extension": true,
+        "registration_prf_bytes": 32,
+        "attestation_struct_version": 8,
+        "prf_flags": 133,
+        "prf_counter": 8
+      }
+    ]
+  }
+}

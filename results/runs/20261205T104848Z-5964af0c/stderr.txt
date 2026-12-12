@@ -1,0 +1,4 @@
+4,096: all three paths verified (512 pages per region).
+131,072: all three paths verified (16,384 pages per region).
+262,144: all three paths verified (32,768 pages per region).
+1,048,576: all three paths verified (131,072 pages per region).

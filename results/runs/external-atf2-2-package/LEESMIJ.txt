@@ -1,0 +1,7 @@
+E35 - aanvullende controle op ATF2-2.
+Het md-verslag beschrijft de eerste proef. De twee latere varianten hebben hun eigen code en resultaten in de tar.gz-pakketten.
+1. Standaard OpenTDF met Keycloak: gedeeltelijke bevestiging van veldrechten en ontvangerkeuze. Replay en intrekking zijn hier niet herhaald.
+2. Vaste pin: een ontvanger per KAS, onafhankelijk van de taak.
+3. Taakvariant: een aangepaste KAS verifieert de ondertekende taak bij vrijgave. Vergelijk first-results.json, second-results.json, run.sh en kas-audit.jsonl. B is pas na fase 1 goedgekeurd. 3 vrijgaven en 11 weigeringen. Softwarematige ondertekenaar, een KAS. Geen meting van ontwikkeluren, hardware, transparantielog of onafhankelijke rolhosts.
+4. recipient-6969167f59f6 bevat de ontbrekende ruwe Windows-controle van E34 (A/B/A). De testbeheerder wijzigde de bestemmingsregistratie.
+De protocollen in de pakketten hebben geen onafhankelijk verankerd tijdstempel. Archiefcontrole en heruitvoering afzonderlijk vermelden.

@@ -1,0 +1,31 @@
+{
+ "version": "vsec-role-keys/v1",
+ "store_id": "062a0c91d096dfca3f24c0a550b3738f",
+ "roles": {
+  "A": [
+   {
+    "label": "A",
+    "credential_id": "46f95c262d47d3a27f453b4033de9e8152e40d0937c280214b53b8bb3ed579f9",
+    "salt": "857dd1fb5cac02eb7bf135f4b3468f376abc355bcdbeddd9251801d08653fb35",
+    "nonce": "128cd7e52a93f282d5fa9b14",
+    "wrapped": "fad614e1bd7e9a5362f1598d2caf7a4aebf4012d6c65e64e3092def65f837ede66ac7a6c21c5df41d6366ce60930792d"
+   },
+   {
+    "label": "A2",
+    "credential_id": "b58aca9aa3df154c2871a994b806a6161b4029cba5625139f2938ca357b6ea3e",
+    "salt": "2c5d5d19f682c8268ac6b0f2d3ababe681237713917ed46e3933d9221483c4b3",
+    "nonce": "f5b8745411b592b5a9fa75f1",
+    "wrapped": "d577e5ed4056f2590732d0af3795bcf5fbcaaef28c4472649bac340234b1925eb09100de253203755ed820becc0d80ad"
+   }
+  ],
+  "B": [
+   {
+    "label": "B",
+    "credential_id": "c58ff3a5379b8df9eb36b59f04e6b19271525687ae1f8a011ba4c783946dd06a",
+    "salt": "c7a6743d30476dc1b08c7dffd6de22b22d5eea1a6eb6a4880b66d53935e45e4d",
+    "nonce": "cc400a8b7ed11e4a21bfc7ea",
+    "wrapped": "89fc79c5cda4fdf69e1411133915158195c266ab85885a23067226b3236217e51bf93b303057a85f361e4ec868b64799"
+   }
+  ]
+ }
+}

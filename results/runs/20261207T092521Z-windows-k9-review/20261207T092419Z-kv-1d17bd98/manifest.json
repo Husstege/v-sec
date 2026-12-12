@@ -1,0 +1,18 @@
+{
+  "commit": "ec21397f5082d6c900caede483f3b4a96f187f23",
+  "branch": "claude/k9-vault-comparison",
+  "git_status_porcelain": "",
+  "platform_source": "GitHub sparse checkout, exact signed commit object and selected blob IDs verified",
+  "vault_version": "Vault v2.2.2 (c56e7e670bd8c79104c27b6c10138226538a6db2), built 2026-11-11T13:53:02Z",
+  "download": "https://releases.hashicorp.com/vault/2.2.2/vault_2.2.2_windows_amd64.zip",
+  "vault_zip_sha256": "23dc7f8928d755c5b885a82bcc69323616bb856a28973c0dad7aaa24ce0a7d6d",
+  "vault_binary_sha256": "b4c3a5ad8fed3f8778863a167b0f5d79169a4ead9aaa6316513f035af428e03a",
+  "harness_sha256": "2c5059e02dcc958b41cc03e2bc6181090bccafffa3a30666d497e393ae5d5d71",
+  "reference_id": "20261207T085344Z-4505d1fe",
+  "reference_stdout_sha256": "2655845751023a8c56e5d6780b517881957fd3e9ece968eb4dd8a8d4e4da9336",
+  "run_id": "20261207T092419Z-kv-1d17bd98",
+  "status": "Interrupted at temporary directory cleanup (WinError 145), prior to writing stdout.json. Audit artifacts preserved. Excluded from measurements.",
+  "sha256": {
+    "vault-audit.log": "4eac596afa340263523efab2b6dc0a49f7aa4e5ec1c6150d4b6035e20b459416"
+  }
+}

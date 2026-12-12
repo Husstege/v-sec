@@ -1,0 +1,21 @@
+{
+  "id": "d4bf3d09-bd1c-411a-aadd-885bed610229",
+  "attribute": {
+    "id": "7fccf015-3ba9-48c4-8e2d-6600df70875e"
+  },
+  "value": "iban",
+  "fqn": "https://invoice427.test/attr/field/value/iban",
+  "active": {
+    "value": true
+  },
+  "metadata": {
+    "created_at": {
+      "seconds": 1796823940,
+      "nanos": 201590000
+    },
+    "updated_at": {
+      "seconds": 1796823940,
+      "nanos": 201590000
+    }
+  }
+}

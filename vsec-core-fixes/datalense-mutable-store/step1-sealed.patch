@@ -1,0 +1,100 @@
+--- a/VsecMutableTextStore.cs	2026-12-06 17:54:55.275744461 +0000
++++ b/VsecMutableTextStore.cs	2026-12-09 15:54:27.314313136 +0000
+@@ -17,7 +17,7 @@
+     {
+         lock (Gate)
+         {
+-            return File.Exists(ManifestPath(name)) || File.Exists(LegacyPath(name));
++            return File.Exists(SealedManifestPath(name)) || File.Exists(ManifestPath(name)) || File.Exists(LegacyPath(name));
+         }
+     }
+ 
+@@ -63,10 +63,10 @@
+ 
+     private static string ReadAllTextNoLock(string name)
+     {
+-        string manifestPath = ManifestPath(name);
++        string manifestPath = File.Exists(SealedManifestPath(name)) ? SealedManifestPath(name) : ManifestPath(name);
+         if (File.Exists(manifestPath))
+         {
+-            MutableManifest? manifest = JsonSerializer.Deserialize<MutableManifest>(File.ReadAllText(manifestPath, Encoding.UTF8));
++            MutableManifest? manifest = ReadManifestNoLock(manifestPath);
+             if (manifest is null || manifest.Chunks.Count != 1)
+                 throw new InvalidOperationException("Mutable VSEC manifest is invalid: " + manifestPath);
+ 
+@@ -95,6 +95,27 @@
+         return File.Exists(legacyPath) ? File.ReadAllText(legacyPath, Encoding.UTF8) : string.Empty;
+     }
+ 
++    /// <summary>Reads a sealed manifest, or a readable one written by an earlier version.</summary>
++    private static MutableManifest? ReadManifestNoLock(string manifestPath)
++    {
++        if (!manifestPath.EndsWith(".blob", StringComparison.Ordinal))
++            return JsonSerializer.Deserialize<MutableManifest>(File.ReadAllText(manifestPath, Encoding.UTF8));
++
++        byte[] hardwareContext = VsecChunkCrypto.ParseHardwareContextV2(DataLenseLabPacks.LabHardwareContextHex);
++        byte[]? json = null;
++        try
++        {
++            json = VsecChunkCrypto.DecryptSinglePayload(File.ReadAllBytes(manifestPath), hardwareContext);
++            return JsonSerializer.Deserialize<MutableManifest>(json);
++        }
++        finally
++        {
++            CryptographicOperations.ZeroMemory(hardwareContext);
++            if (json is not null)
++                CryptographicOperations.ZeroMemory(json);
++        }
++    }
++
+     private static void WriteAllTextNoLock(string name, string text)
+     {
+         Directory.CreateDirectory(ChunksDir(name));
+@@ -102,6 +123,7 @@
+         byte[] payload = BuildPaddedPayload(text);
+         byte[] hardwareContext = VsecChunkCrypto.ParseHardwareContextV2(DataLenseLabPacks.LabHardwareContextHex);
+         byte[]? container = null;
++        byte[]? manifestBytes = null;
+         try
+         {
+             string plainSha = Sha256Hex(payload);
+@@ -138,10 +160,17 @@
+                 ]
+             };
+ 
+-            string manifestJson = JsonSerializer.Serialize(manifest, JsonOptions);
+-            File.WriteAllText(ManifestPath(name) + ".tmp", manifestJson, Encoding.UTF8);
+-            File.Copy(ManifestPath(name) + ".tmp", ManifestPath(name), overwrite: true);
+-            File.Delete(ManifestPath(name) + ".tmp");
++            // The manifest names the store and holds its exact length and SHA-256 digests of the clear text. In a
++            // readable file that shows how much was logged and when it changed, and confirms guessed content
++            // (EVIDENCE.md E38, E39), so it is written sealed under the store's hardware context, as UTF-8 without a
++            // byte-order mark. A readable manifest of an earlier version is removed once the sealed one is in place.
++            manifestBytes = JsonSerializer.SerializeToUtf8Bytes(manifest, JsonOptions);
++            string sealedPath = SealedManifestPath(name);
++            File.WriteAllBytes(sealedPath + ".tmp", VsecChunkCrypto.EncryptSinglePayload(manifestBytes, hardwareContext));
++            File.Copy(sealedPath + ".tmp", sealedPath, overwrite: true);
++            File.Delete(sealedPath + ".tmp");
++            if (File.Exists(ManifestPath(name)))
++                File.Delete(ManifestPath(name));
+             RemoveOldChunks(name, chunkName);
+         }
+         finally
+@@ -150,6 +179,8 @@
+             CryptographicOperations.ZeroMemory(hardwareContext);
+             if (container is not null)
+                 CryptographicOperations.ZeroMemory(container);
++            if (manifestBytes is not null)
++                CryptographicOperations.ZeroMemory(manifestBytes);
+         }
+     }
+ 
+@@ -194,6 +225,8 @@
+ 
+     private static string ManifestPath(string name) => Path.Combine(PackDir(name), "vsecmedia-manifest.json");
+ 
++    private static string SealedManifestPath(string name) => Path.Combine(PackDir(name), "vsecmedia-manifest.blob");
++
+     private static string LegacyPath(string name) => Path.Combine(DataLenseLabPacks.LabRoot, name + ".jsonl");
+ 
+     private static string Sha256Hex(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();

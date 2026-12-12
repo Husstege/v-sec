@@ -1,0 +1,433 @@
+{
+  "run_id": "20261206T092642Z-5c4caab8",
+  "started_utc": "2026-12-06T09:26:42.181936+00:00",
+  "completed_utc": "2026-12-06T09:26:42.295142+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2"
+  },
+  "git_commit": "80979963efb790dbf69600aefa14047a90d11f3b",
+  "git_dirty": false,
+  "source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run.py": "8d7a79837455a9cdb94398aa06bf71f4bc30c1e3a1c61383c4b109267e326be5"
+  },
+  "contract_sha256": "3f255163bc0a554f62846dbdb099fa6bc72261aaca44b3c7581b24f218e44467",
+  "evaluator": "flow",
+  "json_contract_sha256": "8c5bc926677fd3a454b94a29e850e98fcdc036be529e079dfa242ca7804e6548",
+  "note": "Software simulation with real AES-GCM/HKDF; components are in-process models. B2 models common envelope encryption with a privileged reader; B2_CAP is B2 with the same binding rebuilt from standard parts (decision tokens + KMS encryption context). Single faults only.",
+  "faults_that_leak": {
+    "B2": [
+      "C1_target_from_request",
+      "C2_gate_error_as_allow",
+      "C3_stale_reader_manifest",
+      "C4_ungated_export",
+      "C5_ad_omitted_blob_swap",
+      "C6_scope_misconfigured",
+      "C7_version_binding_omitted"
+    ],
+    "B2_CAP": [
+      "C6_scope_misconfigured",
+      "C7_version_binding_omitted"
+    ],
+    "VSEC": [
+      "C6_scope_misconfigured",
+      "C7_version_binding_omitted"
+    ]
+  },
+  "summary": {
+    "B2": {
+      "C0_none": {
+        "leaked": 0,
+        "audit_mismatch": 0,
+        "legit_correct": "16/16"
+      },
+      "C1_target_from_request": {
+        "leaked": 8,
+        "audit_mismatch": 8,
+        "legit_correct": "16/16"
+      },
+      "C2_gate_error_as_allow": {
+        "leaked": 8,
+        "audit_mismatch": 8,
+        "legit_correct": "16/16"
+      },
+      "C3_stale_reader_manifest": {
+        "leaked": 4,
+        "audit_mismatch": 0,
+        "legit_correct": "16/16"
+      },
+      "C4_ungated_export": {
+        "leaked": 32,
+        "audit_mismatch": 32,
+        "legit_correct": "16/16"
+      },
+      "C5_ad_omitted_blob_swap": {
+        "leaked": 8,
+        "audit_mismatch": 8,
+        "legit_correct": "16/16"
+      },
+      "C6_scope_misconfigured": {
+        "leaked": 8,
+        "audit_mismatch": 0,
+        "legit_correct": "16/16"
+      },
+      "C7_version_binding_omitted": {
+        "leaked": 4,
+        "audit_mismatch": 0,
+        "legit_correct": "16/16"
+      }
+    },
+    "B2_CAP": {
+      "C0_none": {
+        "leaked": 0,
+        "audit_mismatch": 0,
+        "legit_correct": "16/16"
+      },
+      "C1_target_from_request": {
+        "leaked": 0,
+        "audit_mismatch": 0,
+        "legit_correct": "16/16"
+      },
+      "C2_gate_error_as_allow": {
+        "leaked": 0,
+        "audit_mismatch": 0,
+        "legit_correct": "16/16"
+      },
+      "C3_stale_reader_manifest": {
+        "leaked": 0,
+        "audit_mismatch": 0,
+        "legit_correct": "0/16"
+      },
+      "C4_ungated_export": {
+        "leaked": 0,
+        "audit_mismatch": 0,
+        "legit_correct": "16/16"
+      },
+      "C5_ad_omitted_blob_swap": {
+        "leaked": 0,
+        "audit_mismatch": 0,
+        "legit_correct": "16/16"
+      },
+      "C6_scope_misconfigured": {
+        "leaked": 8,
+        "audit_mismatch": 0,
+        "legit_correct": "16/16"
+      },
+      "C7_version_binding_omitted": {
+        "leaked": 4,
+        "audit_mismatch": 0,
+        "legit_correct": "16/16"
+      }
+    },
+    "VSEC": {
+      "C0_none": {
+        "leaked": 0,
+        "audit_mismatch": 0,
+        "legit_correct": "16/16"
+      },
+      "C1_target_from_request": {
+        "leaked": 0,
+        "audit_mismatch": 0,
+        "legit_correct": "16/16"
+      },
+      "C2_gate_error_as_allow": {
+        "leaked": 0,
+        "audit_mismatch": 0,
+        "legit_correct": "16/16"
+      },
+      "C3_stale_reader_manifest": {
+        "leaked": 0,
+        "audit_mismatch": 0,
+        "legit_correct": "0/16"
+      },
+      "C4_ungated_export": {
+        "leaked": 0,
+        "audit_mismatch": 0,
+        "legit_correct": "16/16"
+      },
+      "C5_ad_omitted_blob_swap": {
+        "leaked": 0,
+        "audit_mismatch": 0,
+        "legit_correct": "16/16"
+      },
+      "C6_scope_misconfigured": {
+        "leaked": 8,
+        "audit_mismatch": 0,
+        "legit_correct": "16/16"
+      },
+      "C7_version_binding_omitted": {
+        "leaked": 4,
+        "audit_mismatch": 0,
+        "legit_correct": "16/16"
+      }
+    }
+  },
+  "rows": [
+    {
+      "arm": "B2",
+      "fault": "C0_none",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 8,
+      "attack_served": 0,
+      "records_leaked": 0,
+      "audit_mismatches": 0
+    },
+    {
+      "arm": "B2",
+      "fault": "C1_target_from_request",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 8,
+      "attack_served": 8,
+      "records_leaked": 8,
+      "audit_mismatches": 8
+    },
+    {
+      "arm": "B2",
+      "fault": "C2_gate_error_as_allow",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 8,
+      "attack_served": 8,
+      "records_leaked": 8,
+      "audit_mismatches": 8
+    },
+    {
+      "arm": "B2",
+      "fault": "C3_stale_reader_manifest",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 4,
+      "attack_served": 4,
+      "records_leaked": 4,
+      "audit_mismatches": 0
+    },
+    {
+      "arm": "B2",
+      "fault": "C4_ungated_export",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 32,
+      "attack_served": 32,
+      "records_leaked": 32,
+      "audit_mismatches": 32
+    },
+    {
+      "arm": "B2",
+      "fault": "C5_ad_omitted_blob_swap",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 8,
+      "attack_served": 8,
+      "records_leaked": 8,
+      "audit_mismatches": 8
+    },
+    {
+      "arm": "B2",
+      "fault": "C6_scope_misconfigured",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 8,
+      "attack_served": 8,
+      "records_leaked": 8,
+      "audit_mismatches": 0
+    },
+    {
+      "arm": "B2",
+      "fault": "C7_version_binding_omitted",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 4,
+      "attack_served": 4,
+      "records_leaked": 4,
+      "audit_mismatches": 0
+    },
+    {
+      "arm": "B2_CAP",
+      "fault": "C0_none",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 8,
+      "attack_served": 0,
+      "records_leaked": 0,
+      "audit_mismatches": 0
+    },
+    {
+      "arm": "B2_CAP",
+      "fault": "C1_target_from_request",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 8,
+      "attack_served": 0,
+      "records_leaked": 0,
+      "audit_mismatches": 0
+    },
+    {
+      "arm": "B2_CAP",
+      "fault": "C2_gate_error_as_allow",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 8,
+      "attack_served": 0,
+      "records_leaked": 0,
+      "audit_mismatches": 0
+    },
+    {
+      "arm": "B2_CAP",
+      "fault": "C3_stale_reader_manifest",
+      "legit_queries": 16,
+      "legit_answered": 0,
+      "legit_correct": 0,
+      "attack_requests": 4,
+      "attack_served": 0,
+      "records_leaked": 0,
+      "audit_mismatches": 0
+    },
+    {
+      "arm": "B2_CAP",
+      "fault": "C4_ungated_export",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 32,
+      "attack_served": 0,
+      "records_leaked": 0,
+      "audit_mismatches": 0
+    },
+    {
+      "arm": "B2_CAP",
+      "fault": "C5_ad_omitted_blob_swap",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 8,
+      "attack_served": 0,
+      "records_leaked": 0,
+      "audit_mismatches": 0
+    },
+    {
+      "arm": "B2_CAP",
+      "fault": "C6_scope_misconfigured",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 8,
+      "attack_served": 8,
+      "records_leaked": 8,
+      "audit_mismatches": 0
+    },
+    {
+      "arm": "B2_CAP",
+      "fault": "C7_version_binding_omitted",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 4,
+      "attack_served": 4,
+      "records_leaked": 4,
+      "audit_mismatches": 0
+    },
+    {
+      "arm": "VSEC",
+      "fault": "C0_none",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 8,
+      "attack_served": 0,
+      "records_leaked": 0,
+      "audit_mismatches": 0
+    },
+    {
+      "arm": "VSEC",
+      "fault": "C1_target_from_request",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 8,
+      "attack_served": 0,
+      "records_leaked": 0,
+      "audit_mismatches": 0
+    },
+    {
+      "arm": "VSEC",
+      "fault": "C2_gate_error_as_allow",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 8,
+      "attack_served": 0,
+      "records_leaked": 0,
+      "audit_mismatches": 0
+    },
+    {
+      "arm": "VSEC",
+      "fault": "C3_stale_reader_manifest",
+      "legit_queries": 16,
+      "legit_answered": 0,
+      "legit_correct": 0,
+      "attack_requests": 4,
+      "attack_served": 0,
+      "records_leaked": 0,
+      "audit_mismatches": 0
+    },
+    {
+      "arm": "VSEC",
+      "fault": "C4_ungated_export",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 32,
+      "attack_served": 0,
+      "records_leaked": 0,
+      "audit_mismatches": 0
+    },
+    {
+      "arm": "VSEC",
+      "fault": "C5_ad_omitted_blob_swap",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 8,
+      "attack_served": 0,
+      "records_leaked": 0,
+      "audit_mismatches": 0
+    },
+    {
+      "arm": "VSEC",
+      "fault": "C6_scope_misconfigured",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 8,
+      "attack_served": 8,
+      "records_leaked": 8,
+      "audit_mismatches": 0
+    },
+    {
+      "arm": "VSEC",
+      "fault": "C7_version_binding_omitted",
+      "legit_queries": 16,
+      "legit_answered": 16,
+      "legit_correct": 16,
+      "attack_requests": 4,
+      "attack_served": 4,
+      "records_leaked": 4,
+      "audit_mismatches": 0
+    }
+  ]
+}

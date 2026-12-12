@@ -1,0 +1,26 @@
+{
+ "checked_here": "archive check, no physical step repeated: outer zip SHA-256 and the inner run zip's own SHA-256; before/runtime/after records name commit 18d0251 with git tree 6342ab3 (equal to 18d0251's tree) and a clean tracked worktree; the 13 adapter files recorded at launch equal 18d0251; the 124 source hashes in report.json equal vastgelegd.json of 18d0251; Codex' controle.py (equal to 18d0251) rerun here, output identical to controle.json; the approval assertion verified here independently",
+ "received_package_sha256": "d2f41bb4c8ba9fbf8bfee0fc51d06f0adc88758631fcd27b918955481202e7ad",
+ "inner_run_zip_sha256": "a609ab598f5c76e5d449e46affdcc890f1306ce91379ebb6cf803f5b1ff3dd5c",
+ "adapter_commit": "18d0251",
+ "git_tree_equals_commit": true,
+ "tracked_clean_before_and_after": true,
+ "adapter_files_equal_commit": 13,
+ "source_hashes_equal_committed": 124,
+ "controle_rerun_identical": true,
+ "approvals_in_run": 1,
+ "assertion_verifies_over_the_shown_record": true,
+ "assertion_accepted_for_changed": {
+  "field": false,
+  "invoice": false,
+  "recipient": false
+ },
+ "requests": 9,
+ "released": 1,
+ "refused": 8,
+ "shares_in_refusals": 0,
+ "signed_events": 22,
+ "key_processes_exited": 18,
+ "key_process_B_closed_same_monotonic_tick_as_final_decision": true,
+ "launcher_in_git": false
+}

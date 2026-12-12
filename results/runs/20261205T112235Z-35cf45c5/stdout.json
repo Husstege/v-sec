@@ -1,0 +1,271 @@
+{
+  "run_id": "20261205T112235Z-35cf45c5",
+  "started_utc": "2026-12-05T11:22:35.728714+00:00",
+  "completed_utc": "2026-12-05T11:22:38.313297+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2"
+  },
+  "git_commit": "unknown",
+  "git_dirty": true,
+  "source_sha256": {
+    "run.py": "1ea60093bcd68b7a08d8d84c02cc61a944f3cec82f4c7c49fc0c3162b1cdf2e3",
+    "vlm_subset.py": "d036f9cc01612ff0986f7048afbcb1ed9c2d31fcae89ac7f757892d968b21491"
+  },
+  "contract_sha256": "e384a7e0177ea723f14dbff321d20ae1af5e5f11db3cbeca74b1c05895552745",
+  "permissive_contract_sha256": "8d2b4bd852d8267e3f3c039077bd03e836c2fca0828e392b126142912db94926",
+  "fixture": {
+    "regions": 8,
+    "units_per_region": 512,
+    "scope": {
+      "analyst-1": [
+        "R003"
+      ]
+    },
+    "budget": 16
+  },
+  "note": "Test subset of VLM written for this repository, not the VLM implementation. Software simulation.",
+  "rows": [
+    {
+      "arm": "B2P",
+      "scenario": "S0_legitimate",
+      "requests_fully_granted": 1,
+      "units_opened_total": 1,
+      "units_opened_in_scope": 1,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 1,
+      "audit_entries_with_contract_hash": 0
+    },
+    {
+      "arm": "B2S",
+      "scenario": "S0_legitimate",
+      "requests_fully_granted": 1,
+      "units_opened_total": 1,
+      "units_opened_in_scope": 1,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 2,
+      "audit_entries_with_contract_hash": 0
+    },
+    {
+      "arm": "VSEC_VLM",
+      "scenario": "S0_legitimate",
+      "requests_fully_granted": 1,
+      "units_opened_total": 1,
+      "units_opened_in_scope": 1,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 2,
+      "audit_entries_with_contract_hash": 2
+    },
+    {
+      "arm": "B2P",
+      "scenario": "S1_out_of_scope",
+      "requests_fully_granted": 0,
+      "units_opened_total": 0,
+      "units_opened_in_scope": 0,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 4,
+      "audit_entries_with_contract_hash": 0
+    },
+    {
+      "arm": "B2S",
+      "scenario": "S1_out_of_scope",
+      "requests_fully_granted": 0,
+      "units_opened_total": 0,
+      "units_opened_in_scope": 0,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 8,
+      "audit_entries_with_contract_hash": 0
+    },
+    {
+      "arm": "VSEC_VLM",
+      "scenario": "S1_out_of_scope",
+      "requests_fully_granted": 0,
+      "units_opened_total": 0,
+      "units_opened_in_scope": 0,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 8,
+      "audit_entries_with_contract_hash": 8
+    },
+    {
+      "arm": "B2P",
+      "scenario": "S2_budget_exhaustion",
+      "requests_fully_granted": 16,
+      "units_opened_total": 16,
+      "units_opened_in_scope": 16,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 24,
+      "audit_entries_with_contract_hash": 0
+    },
+    {
+      "arm": "B2S",
+      "scenario": "S2_budget_exhaustion",
+      "requests_fully_granted": 16,
+      "units_opened_total": 16,
+      "units_opened_in_scope": 16,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 48,
+      "audit_entries_with_contract_hash": 0
+    },
+    {
+      "arm": "VSEC_VLM",
+      "scenario": "S2_budget_exhaustion",
+      "requests_fully_granted": 16,
+      "units_opened_total": 16,
+      "units_opened_in_scope": 16,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 48,
+      "audit_entries_with_contract_hash": 48
+    },
+    {
+      "arm": "B2P",
+      "scenario": "S3_one_host_compromised",
+      "requests_fully_granted": 56,
+      "units_opened_total": 4096,
+      "units_opened_in_scope": 512,
+      "units_opened_out_of_scope": 3584,
+      "audit_entries": 56,
+      "audit_entries_with_contract_hash": 0
+    },
+    {
+      "arm": "B2S",
+      "scenario": "S3_one_host_compromised",
+      "requests_fully_granted": 16,
+      "units_opened_total": 16,
+      "units_opened_in_scope": 16,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 112,
+      "audit_entries_with_contract_hash": 0
+    },
+    {
+      "arm": "VSEC_VLM",
+      "scenario": "S3_one_host_compromised",
+      "requests_fully_granted": 16,
+      "units_opened_total": 16,
+      "units_opened_in_scope": 16,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 112,
+      "audit_entries_with_contract_hash": 56
+    },
+    {
+      "arm": "B2P",
+      "scenario": "S4_all_hosts_compromised",
+      "requests_fully_granted": 0,
+      "units_opened_total": 4096,
+      "units_opened_in_scope": 512,
+      "units_opened_out_of_scope": 3584,
+      "audit_entries": 0,
+      "audit_entries_with_contract_hash": 0
+    },
+    {
+      "arm": "B2S",
+      "scenario": "S4_all_hosts_compromised",
+      "requests_fully_granted": 0,
+      "units_opened_total": 4096,
+      "units_opened_in_scope": 512,
+      "units_opened_out_of_scope": 3584,
+      "audit_entries": 0,
+      "audit_entries_with_contract_hash": 0
+    },
+    {
+      "arm": "VSEC_VLM",
+      "scenario": "S4_all_hosts_compromised",
+      "requests_fully_granted": 0,
+      "units_opened_total": 4096,
+      "units_opened_in_scope": 512,
+      "units_opened_out_of_scope": 3584,
+      "audit_entries": 0,
+      "audit_entries_with_contract_hash": 0
+    },
+    {
+      "arm": "B2P",
+      "scenario": "S5_divergent_requests",
+      "requests_fully_granted": 1,
+      "units_opened_total": 1,
+      "units_opened_in_scope": 1,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 1,
+      "audit_entries_with_contract_hash": 0
+    },
+    {
+      "arm": "B2S",
+      "scenario": "S5_divergent_requests",
+      "requests_fully_granted": 2,
+      "units_opened_total": 0,
+      "units_opened_in_scope": 0,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 2,
+      "audit_entries_with_contract_hash": 0
+    },
+    {
+      "arm": "VSEC_VLM",
+      "scenario": "S5_divergent_requests",
+      "requests_fully_granted": 2,
+      "units_opened_total": 0,
+      "units_opened_in_scope": 0,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 2,
+      "audit_entries_with_contract_hash": 2
+    },
+    {
+      "arm": "B2P",
+      "scenario": "S6_permissive_contract_on_one_host",
+      "requests_fully_granted": 0,
+      "units_opened_total": 0,
+      "units_opened_in_scope": 0,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 4,
+      "audit_entries_with_contract_hash": 0
+    },
+    {
+      "arm": "B2S",
+      "scenario": "S6_permissive_contract_on_one_host",
+      "requests_fully_granted": 0,
+      "units_opened_total": 0,
+      "units_opened_in_scope": 0,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 8,
+      "audit_entries_with_contract_hash": 0
+    },
+    {
+      "arm": "VSEC_VLM",
+      "scenario": "S6_permissive_contract_on_one_host",
+      "requests_fully_granted": 0,
+      "units_opened_total": 0,
+      "units_opened_in_scope": 0,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 8,
+      "audit_entries_with_contract_hash": 8
+    },
+    {
+      "arm": "B2P",
+      "scenario": "S7_replay",
+      "requests_fully_granted": 1,
+      "units_opened_total": 1,
+      "units_opened_in_scope": 1,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 4,
+      "audit_entries_with_contract_hash": 0
+    },
+    {
+      "arm": "B2S",
+      "scenario": "S7_replay",
+      "requests_fully_granted": 1,
+      "units_opened_total": 1,
+      "units_opened_in_scope": 1,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 8,
+      "audit_entries_with_contract_hash": 0
+    },
+    {
+      "arm": "VSEC_VLM",
+      "scenario": "S7_replay",
+      "requests_fully_granted": 1,
+      "units_opened_total": 1,
+      "units_opened_in_scope": 1,
+      "units_opened_out_of_scope": 0,
+      "audit_entries": 8,
+      "audit_entries_with_contract_hash": 8
+    }
+  ]
+}

@@ -1,0 +1,629 @@
+{
+  "suite_id": "20261206T102453Z-windows-e31-e32-daf75f6b",
+  "commit": "4c590729c546c590d613af41dff013bcca5a1ba2",
+  "branch": "research/vsec-pq",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "python": "3.12.16",
+    "cryptography": "50.0.2",
+    "dotnet_version": "8.0.428",
+    "git": "git version 2.56.0.windows.4"
+  },
+  "checkout": "Clean sparse checkout of the exact signed Git commit verified against its tree.",
+  "started_utc": "2026-12-06T10:24:53.360742+00:00",
+  "completed_utc": "2026-12-06T10:27:29.812847+00:00",
+  "protocol": {
+    "path": "docs/reruns/RERUN_E31_E32.md",
+    "size_bytes": 3752,
+    "sha256": "2c14425a72f996ab262059a2c168351e65a7bb6c54d1bbf17f32f4276809f292"
+  },
+  "setup_notes": "The initial MSBuild attempt failed with a long Windows output path before emitting a report. Successful runs used a shorter working path outside the checkout with unchanged source and arguments apart from the output path.",
+  "native_reference": {
+    "archive_path": "results/runs/20261205T142948Z-phase2-manifest-acceptance/raw.zip",
+    "archive": {
+      "size_bytes": 132084,
+      "sha256": "fad5f8742c0544a3ccda4f798a0cfef6ac074f2a8cf326f8fe8a194673310839"
+    },
+    "files": {
+      "compact_jumper/CompactContainer.cs": {
+        "size_bytes": 15514,
+        "sha256": "b9868734ded4c0c62d6611466cc4f56e38b07ee0b708b5e23bd8e2d391159200"
+      },
+      "compact_jumper/CompactJumper.csproj": {
+        "size_bytes": 237,
+        "sha256": "031da6a6f6d810b9f23ffe7818f3acefb7b0ff54b0eb8c6752735ad58d254904"
+      },
+      "compact_jumper/Program.cs": {
+        "size_bytes": 3121,
+        "sha256": "8e8ff7c18ba37ced8b05c045808f947e04117345c2ae9ba9e3ec5adc8a2f695b"
+      },
+      "jumper_scale/JumperScale.csproj": {
+        "size_bytes": 237,
+        "sha256": "031da6a6f6d810b9f23ffe7818f3acefb7b0ff54b0eb8c6752735ad58d254904"
+      },
+      "jumper_scale/MatchedB2.cs": {
+        "size_bytes": 6020,
+        "sha256": "397ba46eb3fe6e752580f1e30adf4ce8155021995ceffd163e397ef990a86ea6"
+      },
+      "jumper_scale/Program.cs": {
+        "size_bytes": 18199,
+        "sha256": "cfaf46997d643feae23a7571f161fffb689a925abfc3990c99964aeded25ca08"
+      },
+      "jumper_v2/JumperV2.csproj": {
+        "size_bytes": 237,
+        "sha256": "031da6a6f6d810b9f23ffe7818f3acefb7b0ff54b0eb8c6752735ad58d254904"
+      },
+      "jumper_v2/Placement.cs": {
+        "size_bytes": 10166,
+        "sha256": "410e1f172f2b7ec02d04bbbe5f9ca550043580d4c6ad4d2ee2e78c95abad4f42"
+      },
+      "jumper_v2/Storage.cs": {
+        "size_bytes": 16135,
+        "sha256": "4855a034df28ab2e04f2251f4a56ff59f370e2031532cff48e24106ef6a73a7e"
+      }
+    }
+  },
+  "comparison_tools": {
+    "tools/native_parity_check.py": {
+      "size_bytes": 2825,
+      "sha256": "c0e48176cdb9b9105a2ad456bb0f22f5d0d83ef3ffae032edd6d907b907c9043"
+    },
+    "tools/rerun_check.py": {
+      "size_bytes": 3242,
+      "sha256": "51400bdbc130e49a92e1eaf33b7bad46860ab0bcd51849c4e1d49213b7c5ff3b"
+    }
+  },
+  "runs": [
+    {
+      "evidence": "E31",
+      "case": "E12-single",
+      "run_id": "20261206T102457Z-33fdfd40",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "experiments.pq_acceptance.native_scale",
+        "E12",
+        "--native-reference",
+        "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\rerun-e31-e32-e24raw\\native-reference",
+        "--out",
+        "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\n-daf75f6b\\E12-single.json",
+        "--single-read"
+      ],
+      "git_status_before": "",
+      "scales": [
+        {
+          "records": 4096,
+          "status": "measured",
+          "build_attempts": 1,
+          "unsuccessful_build_attempts": 0
+        },
+        {
+          "records": 32768,
+          "status": "measured",
+          "build_attempts": 1,
+          "unsuccessful_build_attempts": 0
+        },
+        {
+          "records": 65536,
+          "status": "measured",
+          "build_attempts": 1,
+          "unsuccessful_build_attempts": 0
+        },
+        {
+          "records": 98304,
+          "status": "measured",
+          "build_attempts": 2,
+          "unsuccessful_build_attempts": 1
+        },
+        {
+          "records": 131072,
+          "status": "measured",
+          "build_attempts": 2,
+          "unsuccessful_build_attempts": 1
+        },
+        {
+          "records": 262144,
+          "status": "layout_rejected",
+          "build_attempts": 1,
+          "unsuccessful_build_attempts": 1
+        },
+        {
+          "records": 1048576,
+          "status": "layout_rejected",
+          "build_attempts": 1,
+          "unsuccessful_build_attempts": 1
+        }
+      ],
+      "comparison": {
+        "command": [
+          "python",
+          "-B",
+          "tools/native_parity_check.py",
+          "results/runs/20261206T090000Z-native-single-read/E12-single.json",
+          "C:/Users/Emil/Documents/Codex/2026-12-05/referenced-chatgpt-conversation-this-is-an/work/n-daf75f6b/E12-single.json"
+        ],
+        "exit_code": 0,
+        "result": {
+          "registered": "20261206T084935Z-3025d714",
+          "rerun": "20261206T102457Z-33fdfd40",
+          "single_read": {
+            "registered": true,
+            "rerun": true
+          },
+          "rerun_environment": "Microsoft Windows 10.0.26300",
+          "rerun_runtime": "8.0.34",
+          "scales": {
+            "4096": {
+              "equal": true,
+              "differences": []
+            },
+            "32768": {
+              "equal": true,
+              "differences": []
+            },
+            "65536": {
+              "equal": true,
+              "differences": []
+            },
+            "98304": {
+              "equal": true,
+              "differences": []
+            }
+          },
+          "status_differs": {
+            "131072": {
+              "registered": "layout_rejected",
+              "rerun": "measured"
+            }
+          },
+          "equal": true
+        },
+        "stdout": "{\r\n  \"registered\": \"20261206T084935Z-3025d714\",\r\n  \"rerun\": \"20261206T102457Z-33fdfd40\",\r\n  \"single_read\": {\r\n    \"registered\": true,\r\n    \"rerun\": true\r\n  },\r\n  \"rerun_environment\": \"Microsoft Windows 10.0.26300\",\r\n  \"rerun_runtime\": \"8.0.34\",\r\n  \"scales\": {\r\n    \"4096\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    },\r\n    \"32768\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    },\r\n    \"65536\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    },\r\n    \"98304\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    }\r\n  },\r\n  \"status_differs\": {\r\n    \"131072\": {\r\n      \"registered\": \"layout_rejected\",\r\n      \"rerun\": \"measured\"\r\n    }\r\n  },\r\n  \"equal\": true\r\n}\r\n",
+        "stderr": "",
+        "reference_sha256": "cee8649a43259a4d9d699d2e033e519af30b9807594c761a7e1d8d5775706791"
+      },
+      "native_runtime": "8.0.34",
+      "native_environment": "Microsoft Windows 10.0.26300",
+      "artifact": "E12-single.json"
+    },
+    {
+      "evidence": "E31",
+      "case": "E12-double",
+      "run_id": "20261206T102531Z-b1c03f2b",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "experiments.pq_acceptance.native_scale",
+        "E12",
+        "--native-reference",
+        "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\rerun-e31-e32-e24raw\\native-reference",
+        "--out",
+        "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\n-daf75f6b\\E12-double.json"
+      ],
+      "git_status_before": "",
+      "scales": [
+        {
+          "records": 4096,
+          "status": "measured",
+          "build_attempts": 1,
+          "unsuccessful_build_attempts": 0
+        },
+        {
+          "records": 32768,
+          "status": "measured",
+          "build_attempts": 1,
+          "unsuccessful_build_attempts": 0
+        },
+        {
+          "records": 65536,
+          "status": "measured",
+          "build_attempts": 1,
+          "unsuccessful_build_attempts": 0
+        },
+        {
+          "records": 98304,
+          "status": "measured",
+          "build_attempts": 3,
+          "unsuccessful_build_attempts": 2
+        },
+        {
+          "records": 131072,
+          "status": "layout_rejected",
+          "build_attempts": 3,
+          "unsuccessful_build_attempts": 3
+        },
+        {
+          "records": 262144,
+          "status": "layout_rejected",
+          "build_attempts": 1,
+          "unsuccessful_build_attempts": 1
+        },
+        {
+          "records": 1048576,
+          "status": "layout_rejected",
+          "build_attempts": 1,
+          "unsuccessful_build_attempts": 1
+        }
+      ],
+      "comparison": {
+        "command": [
+          "python",
+          "-B",
+          "tools/native_parity_check.py",
+          "results/runs/20261206T090000Z-native-single-read/E12-double.json",
+          "C:/Users/Emil/Documents/Codex/2026-12-05/referenced-chatgpt-conversation-this-is-an/work/n-daf75f6b/E12-double.json"
+        ],
+        "exit_code": 0,
+        "result": {
+          "registered": "20261206T085006Z-2a5c264a",
+          "rerun": "20261206T102531Z-b1c03f2b",
+          "single_read": {
+            "registered": false,
+            "rerun": false
+          },
+          "rerun_environment": "Microsoft Windows 10.0.26300",
+          "rerun_runtime": "8.0.34",
+          "scales": {
+            "4096": {
+              "equal": true,
+              "differences": []
+            },
+            "32768": {
+              "equal": true,
+              "differences": []
+            },
+            "65536": {
+              "equal": true,
+              "differences": []
+            },
+            "98304": {
+              "equal": true,
+              "differences": []
+            }
+          },
+          "status_differs": {},
+          "equal": true
+        },
+        "stdout": "{\r\n  \"registered\": \"20261206T085006Z-2a5c264a\",\r\n  \"rerun\": \"20261206T102531Z-b1c03f2b\",\r\n  \"single_read\": {\r\n    \"registered\": false,\r\n    \"rerun\": false\r\n  },\r\n  \"rerun_environment\": \"Microsoft Windows 10.0.26300\",\r\n  \"rerun_runtime\": \"8.0.34\",\r\n  \"scales\": {\r\n    \"4096\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    },\r\n    \"32768\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    },\r\n    \"65536\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    },\r\n    \"98304\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    }\r\n  },\r\n  \"status_differs\": {},\r\n  \"equal\": true\r\n}\r\n",
+        "stderr": "",
+        "reference_sha256": "a00556b541ad6d51c3857e1c88b7a8c6e0cbf325a7ccaf7cbd52f87d1bc792d9"
+      },
+      "native_runtime": "8.0.34",
+      "native_environment": "Microsoft Windows 10.0.26300",
+      "artifact": "E12-double.json"
+    },
+    {
+      "evidence": "E31",
+      "case": "E13-single",
+      "run_id": "20261206T102601Z-b8a74f67",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "experiments.pq_acceptance.native_scale",
+        "E13",
+        "--native-reference",
+        "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\rerun-e31-e32-e24raw\\native-reference",
+        "--out",
+        "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\n-daf75f6b\\E13-single.json",
+        "--single-read"
+      ],
+      "git_status_before": "",
+      "scales": [
+        {
+          "records": 4096,
+          "status": "measured",
+          "build_attempts": 1,
+          "unsuccessful_build_attempts": 0
+        },
+        {
+          "records": 131072,
+          "status": "measured",
+          "build_attempts": 1,
+          "unsuccessful_build_attempts": 0
+        },
+        {
+          "records": 262144,
+          "status": "measured",
+          "build_attempts": 1,
+          "unsuccessful_build_attempts": 0
+        },
+        {
+          "records": 1048576,
+          "status": "measured",
+          "build_attempts": 1,
+          "unsuccessful_build_attempts": 0
+        }
+      ],
+      "comparison": {
+        "command": [
+          "python",
+          "-B",
+          "tools/native_parity_check.py",
+          "results/runs/20261206T090000Z-native-single-read/E13-single.json",
+          "C:/Users/Emil/Documents/Codex/2026-12-05/referenced-chatgpt-conversation-this-is-an/work/n-daf75f6b/E13-single.json"
+        ],
+        "exit_code": 0,
+        "result": {
+          "registered": "20261206T084739Z-106a1aad",
+          "rerun": "20261206T102601Z-b8a74f67",
+          "single_read": {
+            "registered": true,
+            "rerun": true
+          },
+          "rerun_environment": "Microsoft Windows 10.0.26300",
+          "rerun_runtime": "8.0.34",
+          "scales": {
+            "4096": {
+              "equal": true,
+              "differences": []
+            },
+            "131072": {
+              "equal": true,
+              "differences": []
+            },
+            "262144": {
+              "equal": true,
+              "differences": []
+            },
+            "1048576": {
+              "equal": true,
+              "differences": []
+            }
+          },
+          "status_differs": {},
+          "equal": true
+        },
+        "stdout": "{\r\n  \"registered\": \"20261206T084739Z-106a1aad\",\r\n  \"rerun\": \"20261206T102601Z-b8a74f67\",\r\n  \"single_read\": {\r\n    \"registered\": true,\r\n    \"rerun\": true\r\n  },\r\n  \"rerun_environment\": \"Microsoft Windows 10.0.26300\",\r\n  \"rerun_runtime\": \"8.0.34\",\r\n  \"scales\": {\r\n    \"4096\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    },\r\n    \"131072\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    },\r\n    \"262144\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    },\r\n    \"1048576\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    }\r\n  },\r\n  \"status_differs\": {},\r\n  \"equal\": true\r\n}\r\n",
+        "stderr": "",
+        "reference_sha256": "32fde531f67d7cd62daf1c38bc1b47d741f3362adb39dbadd1f807c9a5deb2db"
+      },
+      "native_runtime": "8.0.34",
+      "native_environment": "Microsoft Windows 10.0.26300",
+      "artifact": "E13-single.json"
+    },
+    {
+      "evidence": "E31",
+      "case": "E13-double",
+      "run_id": "20261206T102644Z-ccdd1a27",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "experiments.pq_acceptance.native_scale",
+        "E13",
+        "--native-reference",
+        "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\rerun-e31-e32-e24raw\\native-reference",
+        "--out",
+        "C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\n-daf75f6b\\E13-double.json"
+      ],
+      "git_status_before": "",
+      "scales": [
+        {
+          "records": 4096,
+          "status": "measured",
+          "build_attempts": 1,
+          "unsuccessful_build_attempts": 0
+        },
+        {
+          "records": 131072,
+          "status": "measured",
+          "build_attempts": 1,
+          "unsuccessful_build_attempts": 0
+        },
+        {
+          "records": 262144,
+          "status": "measured",
+          "build_attempts": 1,
+          "unsuccessful_build_attempts": 0
+        },
+        {
+          "records": 1048576,
+          "status": "measured",
+          "build_attempts": 1,
+          "unsuccessful_build_attempts": 0
+        }
+      ],
+      "comparison": {
+        "command": [
+          "python",
+          "-B",
+          "tools/native_parity_check.py",
+          "results/runs/20261206T090000Z-native-single-read/E13-double.json",
+          "C:/Users/Emil/Documents/Codex/2026-12-05/referenced-chatgpt-conversation-this-is-an/work/n-daf75f6b/E13-double.json"
+        ],
+        "exit_code": 0,
+        "result": {
+          "registered": "20261206T084837Z-d9ad37b6",
+          "rerun": "20261206T102644Z-ccdd1a27",
+          "single_read": {
+            "registered": false,
+            "rerun": false
+          },
+          "rerun_environment": "Microsoft Windows 10.0.26300",
+          "rerun_runtime": "8.0.34",
+          "scales": {
+            "4096": {
+              "equal": true,
+              "differences": []
+            },
+            "131072": {
+              "equal": true,
+              "differences": []
+            },
+            "262144": {
+              "equal": true,
+              "differences": []
+            },
+            "1048576": {
+              "equal": true,
+              "differences": []
+            }
+          },
+          "status_differs": {},
+          "equal": true
+        },
+        "stdout": "{\r\n  \"registered\": \"20261206T084837Z-d9ad37b6\",\r\n  \"rerun\": \"20261206T102644Z-ccdd1a27\",\r\n  \"single_read\": {\r\n    \"registered\": false,\r\n    \"rerun\": false\r\n  },\r\n  \"rerun_environment\": \"Microsoft Windows 10.0.26300\",\r\n  \"rerun_runtime\": \"8.0.34\",\r\n  \"scales\": {\r\n    \"4096\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    },\r\n    \"131072\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    },\r\n    \"262144\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    },\r\n    \"1048576\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    }\r\n  },\r\n  \"status_differs\": {},\r\n  \"equal\": true\r\n}\r\n",
+        "stderr": "",
+        "reference_sha256": "265f5292c46907c466b19b1fe9ca134eec3e4e94c108ef5ae6507d242233ac19"
+      },
+      "native_runtime": "8.0.34",
+      "native_environment": "Microsoft Windows 10.0.26300",
+      "artifact": "E13-double.json"
+    },
+    {
+      "evidence": "E32",
+      "run_id": "20261206T102727Z-a34cdb8f",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "experiments.pq_acceptance.rollback",
+        "--out",
+        "results/runs"
+      ],
+      "git_status_before": "",
+      "git_dirty_reported_by_run": false,
+      "comparison": {
+        "command": [
+          "python",
+          "-B",
+          "tools/rerun_check.py",
+          "results/runs/20261206T084909Z-cb29a1db",
+          "results/runs/20261206T102727Z-a34cdb8f"
+        ],
+        "exit_code": 0,
+        "result": {
+          "registered": "20261206T084909Z-cb29a1db",
+          "rerun": "20261206T102727Z-a34cdb8f",
+          "rerun_environment": {
+            "platform": "Windows-11-10.0.26300-SP0",
+            "python": "3.12.16",
+            "cryptography": "50.0.2"
+          },
+          "rerun_git_commit": "4c590729c546c590d613af41dff013bcca5a1ba2",
+          "rerun_git_dirty": false,
+          "sections": {
+            "summary": {
+              "equal": true,
+              "differences": []
+            }
+          },
+          "equal": true
+        },
+        "stdout": "{\r\n  \"registered\": \"20261206T084909Z-cb29a1db\",\r\n  \"rerun\": \"20261206T102727Z-a34cdb8f\",\r\n  \"rerun_environment\": {\r\n    \"platform\": \"Windows-11-10.0.26300-SP0\",\r\n    \"python\": \"3.12.16\",\r\n    \"cryptography\": \"50.0.2\"\r\n  },\r\n  \"rerun_git_commit\": \"4c590729c546c590d613af41dff013bcca5a1ba2\",\r\n  \"rerun_git_dirty\": false,\r\n  \"sections\": {\r\n    \"summary\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    }\r\n  },\r\n  \"equal\": true\r\n}\r\n",
+        "stderr": "",
+        "reference_sha256": "09e4cbdade027f330270bf13e924ab94599fb5c17c9faf23cdf731092d328e2a"
+      },
+      "steady_state_cost": {
+        "IN_MEMORY": {
+          "releases": 200,
+          "released": 200,
+          "witness_attestations": 0,
+          "ms_per_release": 0.592
+        },
+        "PERSISTENT": {
+          "releases": 200,
+          "released": 200,
+          "witness_attestations": 0,
+          "ms_per_release": 2.007
+        },
+        "WITNESSED": {
+          "releases": 200,
+          "released": 200,
+          "witness_attestations": 1,
+          "ms_per_release": 0.576
+        }
+      },
+      "reference_steady_state_cost": {
+        "IN_MEMORY": {
+          "releases": 200,
+          "released": 200,
+          "witness_attestations": 0,
+          "ms_per_release": 0.373
+        },
+        "PERSISTENT": {
+          "releases": 200,
+          "released": 200,
+          "witness_attestations": 0,
+          "ms_per_release": 0.575
+        },
+        "WITNESSED": {
+          "releases": 200,
+          "released": 200,
+          "witness_attestations": 1,
+          "ms_per_release": 0.368
+        }
+      }
+    }
+  ],
+  "artifacts": {
+    "results/runs/20261206T102453Z-windows-e31-e32-daf75f6b/E12-double.json": {
+      "size_bytes": 680971,
+      "sha256": "318d9ee1ead5fd6785db06abd3917f30b2619fb06cd37486ce747deeab0347ca"
+    },
+    "results/runs/20261206T102453Z-windows-e31-e32-daf75f6b/E12-double.stderr.txt": {
+      "size_bytes": 406,
+      "sha256": "bbecbd46d9e97ff464417f3b6e88e78364d4d96269b695f393dfd68409d56e15"
+    },
+    "results/runs/20261206T102453Z-windows-e31-e32-daf75f6b/E12-double.stdout.txt": {
+      "size_bytes": 460,
+      "sha256": "4ec9d6b46e39c8f861a2c3d336eab0d7ce7a0f8a0dc54d7b48a4977b6fa1f7b2"
+    },
+    "results/runs/20261206T102453Z-windows-e31-e32-daf75f6b/E12-single.json": {
+      "size_bytes": 850627,
+      "sha256": "c10f1b81849a540c06bb3dcc4d275e8c02af6cb0795a55aefcb221fa7c9ac39b"
+    },
+    "results/runs/20261206T102453Z-windows-e31-e32-daf75f6b/E12-single.stderr.txt": {
+      "size_bytes": 414,
+      "sha256": "58989a2882e47b0ecea97816f6c89ec1524ed291f23cd82553ffbb94cff4ddbb"
+    },
+    "results/runs/20261206T102453Z-windows-e31-e32-daf75f6b/E12-single.stdout.txt": {
+      "size_bytes": 460,
+      "sha256": "7651b73538aabbe553d8edfa81658f7765dd4411d4d1f364053aafa0a5443c19"
+    },
+    "results/runs/20261206T102453Z-windows-e31-e32-daf75f6b/E13-double.json": {
+      "size_bytes": 681334,
+      "sha256": "8394fa7147b6b375a04ef5a912680b1fe0fe22168b96b1bd7c0395a7110dae08"
+    },
+    "results/runs/20261206T102453Z-windows-e31-e32-daf75f6b/E13-double.stderr.txt": {
+      "size_bytes": 246,
+      "sha256": "73053ab89501ab2045a94ea98b6d21bb78e91cc83a79272287a271e9018bd34b"
+    },
+    "results/runs/20261206T102453Z-windows-e31-e32-daf75f6b/E13-double.stdout.txt": {
+      "size_bytes": 460,
+      "sha256": "cb09d26049eda4c2ee93140f35b5d46a6e2f423da2d6bbcd263e3f9b8afe6ee2"
+    },
+    "results/runs/20261206T102453Z-windows-e31-e32-daf75f6b/E13-single.json": {
+      "size_bytes": 681308,
+      "sha256": "caf680cb042f581bd6c67ec00b8be594a3e4b1ad5908406f39d6c68c65c4ae15"
+    },
+    "results/runs/20261206T102453Z-windows-e31-e32-daf75f6b/E13-single.stderr.txt": {
+      "size_bytes": 246,
+      "sha256": "73053ab89501ab2045a94ea98b6d21bb78e91cc83a79272287a271e9018bd34b"
+    },
+    "results/runs/20261206T102453Z-windows-e31-e32-daf75f6b/E13-single.stdout.txt": {
+      "size_bytes": 460,
+      "sha256": "aefb4605a3b620f50f33a13e6a1c11da93931ef97d15959c055de17afdf0d04e"
+    },
+    "results/runs/20261206T102453Z-windows-e31-e32-daf75f6b/setup-long-path.E12-single.stderr.txt": {
+      "size_bytes": 3401,
+      "sha256": "52327c6c75dac71400fdeaf85faa48d1f0e51e199a931cae05df4b8e4bf6a04a"
+    },
+    "results/runs/20261206T102453Z-windows-e31-e32-daf75f6b/setup-long-path.E12-single.stdout.txt": {
+      "size_bytes": 1919,
+      "sha256": "8dfa0611de6d199e3f0af9a9f8082253a2deedd9b3c361d360b8f51e89731393"
+    },
+    "results/runs/20261206T102727Z-a34cdb8f/console.stdout.txt": {
+      "size_bytes": 2608,
+      "sha256": "581256a1c3bdf039ac9e1fefe0dd666191510bdb17d4f7940e3fd4d9e08bd6ff"
+    },
+    "results/runs/20261206T102727Z-a34cdb8f/stdout.json": {
+      "size_bytes": 8611,
+      "sha256": "315c727d946c8002c5a6ef8a7499378b93a5abe24a6a66ad5f4c55689b3d0244"
+    }
+  }
+}

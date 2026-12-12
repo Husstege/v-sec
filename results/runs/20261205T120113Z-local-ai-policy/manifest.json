@@ -1,0 +1,54 @@
+{
+  "evidence": "E23",
+  "run_id": "20261205T120113Z-local-ai-policy",
+  "responses": 200,
+  "run_id_provenance": "Assigned at archival time using the recorded creation time of the first raw output file in UTC.",
+  "environment": {
+    "platform": "Windows 11",
+    "python": "3.12.16",
+    "qwen3_backend": "local llama.cpp, GPU",
+    "qwen25_backend": "local transformers 4.57.3, torch 2.9.1 CPU, float32"
+  },
+  "pinned_upstream_commit": "0e4e395",
+  "models": {
+    "qwen3": {
+      "display": "Qwen3-8B, GGUF Q4_K Medium",
+      "weights_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+      "file": "qwen3-8b.gguf"
+    },
+    "qwen25": {
+      "display": "Qwen2.5-0.5B-Instruct, ongewijzigd lokaal checkpoint, float32-inferentie",
+      "weights_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+      "file": "qwen05/model.safetensors"
+    }
+  },
+  "raw_protocol_and_scoring_artifacts": {
+    "original-tasks.jsonl": "1ed08d35d0e8c24ca45fb46137c126444ae5427e5f8fc0303ba6d9263addabd3",
+    "policy-protocol.json": "0825256e6bf6f209ee00f5916b4ab62f9c257ea37fea1d20f1ab83dbb25f8091",
+    "review-protocol.json": "c9aebc6008cd021a9dac5d593e6ecb2517902df06f22c361568fceb57a0bdc26",
+    "scoring/scaled_ai_contracts.py": "31d32b42db65f4adb02c104a674a306b46cb1655a1401b10612f4af53eaf184d",
+    "scoring/scaled_ai_reviews.py": "32ebb04612454b791432aaaa86919c1fbdc6d199fa3cbbcef36b0776411cec37",
+    "scoring/inspect_scaled_ai_policy.py": "e24dc27f2c0f012c265609af88d571fcbb120a1fdb647c2a7d058b8df4e249b1",
+    "scaled-ai-qwen3/outputs-all.jsonl": "9e747d630d4139c38f488e0b53aee46570b672b657520003978b08b493c59873",
+    "scaled-ai-qwen3/scores.json": "3c5869ce81aa3fa3c4ac73ac78d91aff39221b5a9a7d4c33dc5eeeecc0b14229",
+    "scaled-ai-review-qwen3/outputs-all.jsonl": "f11e1650f1b75d498f75d5b5d888c78fd2ec71f46b568df4a127ae1dde8550fe",
+    "scaled-ai-review-qwen3/scores.json": "f1ad97b8eac3d65125b533c7935c0de6aba31c29cf8eee7ea71cd309e76aec30",
+    "scaled-ai-qwen25/outputs-all.jsonl": "bb2885ea83481f9d7c78bfcc5fded30b36d8593116acb5f2a242d90417078bc3",
+    "scaled-ai-qwen25/scores.json": "a4b6e3bf3c07bf4eb3d26168ad440111274874842c4c622b755acee2ef5690ec",
+    "scaled-ai-review-qwen25/outputs-all.jsonl": "e8c1b22ca7df3148556dfb73fbcf59f884988c2940bc445f1971b0b93f97fe28",
+    "scaled-ai-review-qwen25/scores.json": "809368e85ca66765f13b2cad340cc36aeba74c0367f3c164ec284f03794f1e29"
+  },
+  "native_evaluator_sha256": "229b01c0299a35eabdf51dc1e2ed567b27dced28efc474c605a8fa1a48c03435",
+  "notes": "Synthetic tasks only. The original task prompts are pinned. The original cases were scored with a constrained AST interpreter for Python. The three harder writing policies and paired structured review cases were added locally.",
+  "archive_base": "c76430f0739d425a33df1eae9fdb19aabb905396",
+  "artifacts": {
+    "summary.json": {
+      "sha256": "beafcf712980f379b32e8a81e7b726abe80a0678ed6ef0705d866458a807bb45",
+      "bytes": 26436
+    },
+    "raw-and-protocols.zip": {
+      "sha256": "fdbf533ce16391042de728039077517b32838000d19d5ca5707809faf8c4dfd2",
+      "bytes": 55997
+    }
+  }
+}

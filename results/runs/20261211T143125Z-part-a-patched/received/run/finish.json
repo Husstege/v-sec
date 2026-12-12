@@ -1,0 +1,21 @@
+{
+ "started_utc": "2026-12-11T14:30:14.309464+00:00",
+ "git_commit": "372ba0976ab1b45a3fdfeb293b0bd2b628640d1a",
+ "git_dirty": false,
+ "stick_files_equal_listing_after": true,
+ "fingerprint_sha256": "d2b901a87f73da3213258f37bdf372a387d1e16d429f5ef1abf7a08c1d1fc9bc",
+ "stick_absent_during_observation": true,
+ "keys_removed_confirmed_by_user": true,
+ "fingerprint_file_removed": true,
+ "isolation": "Same Windows account as the operator; the stick and the keys removed during the observation (stick checked absent, no key confirmed by the user); operator data on T: and the E44 truth in the checkout reachable but not read by the observer code (protocol, Afronding, 11 December).",
+ "score_passed": true,
+ "exit_code": 0,
+ "finished_utc": "2026-12-11T14:31:25.255473+00:00",
+ "sha256": {
+  "obs/observations.json": "ce660bcfb57f4f678e3ab23715b23186e0022565de9baa5dfa7fb4289c927df4",
+  "score.json": "07eb1a85c4eaba35a969f35ad54c73223edf83aaaa4370d092710db9c841c5c7",
+  "release.json": "fbabad58c923f641328a499702d4c4f72c49a81fcd79da238ebcff4fe55e9946",
+  "listing-before.json": "4fe3001f12320309a7ad10e68961ee88aa0be2497df56f52cd798ad253bdcec0",
+  "listing-after.json": "4fe3001f12320309a7ad10e68961ee88aa0be2497df56f52cd798ad253bdcec0"
+ }
+}

@@ -1,0 +1,53 @@
+VSEC-paginaplaatsing v2 tegenover B2
+Hoofdmeting 20261205T102418Z-3d631cc6 · 5 december 2026
+Onafhankelijke miljoenenherhaling 20261205T102617Z-f57fbc19
+
+De nieuwe plaatsing bouwde 1.048.576 synthetische projecties in
+één bestand. Bij elke bouw wordt de adresplaatsing voor elk record
+gecontroleerd. De drie armen gaven identieke antwoorden, leesposities
+en blootstellingscijfers in de gedeelde schaalharness. Een tweede
+miljoenenrun met een ander bestands-ID en nieuwe sleutels slaagde
+eveneens in één bestandsbouw.
+
+Schaal         Pagina's per regio  Seedtabel     Bestandsbytes per arm
+4.096                       512          64               1.163.440
+131.072                  16.384       2.048              37.226.608
+262.144                  32.768       4.096              74.453.104
+1.048.576               131.072      16.384             297.812.080
+
+Elke groep gebruikt een eigen seed om botsingen plaatselijk op te
+lossen. De tabel wordt eenmaal bij openen gelezen en gecontroleerd
+tegen de vertrouwde digest. Bij 1.048.576 records kost dat 16.496
+bytes inclusief de header. Iedere exacte zoekactie gebruikt één
+seed van vier bytes uit geheugen en springt naar één pagina.
+
+Per treffer, in alle armen en op alle gemeten schalen
+- Eén versleutelde indexpagina van 108 bytes.
+- Eén beschermd projectieblok van 176 bytes.
+- Zeven logische Bloom-probes en vier directorybytes uit geheugen.
+- 228 bytes geauthenticeerde plaintext en 148 bytes gemeten piek.
+- Eén leesbaar gegevensrecord en maximaal vier routeringsidentificatoren.
+- 128 antwoordbytes en nul restmarkers in de gemeten buffers.
+
+De 76 queries en 24 geforceerde exacte missers per arm volgen
+dezelfde oracle. De geforceerde missers lezen geen projectieblok.
+Weigeringen en verouderde versies lezen geen index of projectie.
+Met 1.048.576 records zijn op treffers één tot drie identificatoren
+waargenomen in de hoofdmeting en één tot vier in de herhaling.
+Vier is de structurele indexgrens.
+
+Sleutelaudit bij 1.048.576 records
+Eén regionale B2-sleutel ontsleutelde daadwerkelijk 131.072
+indexpagina's, 131.072 routeringsidentificatoren en 131.072
+projecties binnen de toegestane regio. Een projectie buiten de
+regio werd geweigerd. Zowel VSEC als B2 per eenheid geven met een
+afzonderlijke sleutel hooguit één pagina óf één projectie vrij.
+
+Interpretatie
+Dit lost de waargenomen plaatsingsblokkade van v1 op. V1 kon in de
+vorige proef geen 262.144 of 1.048.576 records plaatsen. Bij 131.072
+records daalde het bestand van 79.691.848 naar 37.226.608 bytes.
+Op gelijk ingerichte B2 is geen specifiek VSEC-voordeel gemeten.
+De uitkomst geldt voor dit onveranderlijke, synthetische bestand.
+Updates, fysieke I/O, toegangspatroonlekkage en hardware vallen
+buiten de meting.

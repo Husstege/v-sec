@@ -1,0 +1,16 @@
+{
+  "artifacts": {
+    "stdout.json": "eea3ebe9fe8d1af51ad4367cc0162852f101a81c47d03458738c5bf82b158934"
+  },
+  "sources": {
+    "experiments/datalense_context/hardware.py": "0b045d99a12f829b0b8b35f9339459eae531f785c77168cd5d25109fc411b3c3",
+    "experiments/datalense_context/wrap.py": "0ca666645bee5532a90b8c1dc5e7c3485f2848dac2bd000873b1457b81ecd378",
+    "experiments/datalense_context/observer.py": "859ccf89101850de315a031e6efa431862cb1a13dc19f5951c29bdfcd0617792",
+    "experiments/datalense_context/software.py": "282b8743ab0fb283f26fcbcf43c4127df0ad98aceb47fcecc618925e9d6b0e73",
+    "experiments/datalense_copy/sealed_manifest.py": "dd70c880c41eac52307eeb323899ac6990f4349aceb3a9f20a0875abea2f25a5",
+    "experiments/datalense_copy/probe/Program.cs": "e664203468fc8f1d88cf6b33f491c234c1e8a85763128aa09584400ea80a9d0a",
+    "vsec-core-fixes/datalense-pack-binding/VsecIndexPackReader.cs": "2563f3bf3a0984aeb444229b5b6a50b90fff4c6b15a6c3b13c12c147ae80bd55",
+    "vsec-core-fixes/datalense-pack-binding/VsecIndexPackWriter.cs": "b21fa10a5dad09e5d247bc2738e49b5328ef2f0b478278b89d58b71f9ca8eca8",
+    "docs/DATALENSE_CONTEXT_PROTOCOL.md": "e2041181d1b42309c00116013a132697abf0e788a03ba3dcf92de3e4b7457fc5"
+  }
+}

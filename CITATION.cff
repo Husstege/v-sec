@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use V-SEC, please cite it as below."
+title: "V-SEC (Verified Security): Research Prototype 1.0"
+type: software
+version: "1.0-research"
+date-released: "2026-12-12"
+authors:
+  - family-names: "Husstege"
+    given-names: Emil
+license: Apache-2.0
+url: "https://v-sec.nl"
+repository-code: "https://github.com/Husstege/v-sec"
+abstract: "V-SEC releases a key only for the outcome of an authorization decision: each field of existing data is sealed in its own pack, its context is split over two independent roles, and each role releases its share only after verifying a human approval made with a physical FIDO2 key for exactly one bounded task (agent, field, recipient, expiry). A copy of the storage without the keys yields nothing. This release contains the protocols, code, raw measurements and the evidence register of the research prototype, including its limits and failed attempts."
+keywords:
+  - encryption
+  - key release
+  - FIDO2
+  - WebAuthn
+  - YubiKey
+  - AI agents
+  - access control
+  - post-quantum

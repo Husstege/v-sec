@@ -1,0 +1,243 @@
+{
+  "run_id": "20261205T170710Z-47815e3d",
+  "started_utc": "2026-12-05T17:07:10.104457+00:00",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "python": "3.13.18"
+  },
+  "git_commit": "29b1a11cf9fdbf9a6f05bed98f8694aaa9485a1b",
+  "git_dirty": false,
+  "source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cosign.py": "cf9925ef4484cdf2cee5d24ea3d00b1867bd0c940dcfbabdb4a3b71290831707",
+    "differential.py": "1ea235fe7c703b44c3262c7096e70cda785355d4494ac9ac2bd694b9ed2eb2b2",
+    "native_json.py": "a340de9ec7fa0e13d15f6ad4ce7c0b8c05ff7c5661ff03a8492bb7c243841fb2",
+    "run.py": "3e048d979ecb4c8d8003446c4f1130fe8bd0b46b431143b6776515efb6b16639",
+    "vlm_json.py": "21e4e4d200be8f7cdff93a8dda937dc706fbd1fdfc2900a55a5859da27c1bacc",
+    "vlm_subset.py": "dc1f84d4eb34132e2ad58fc9a25e3c1c48317282eb79202ef9bb2c71c50b9755"
+  },
+  "native_fixture_sha256": {
+    "evidence/vlm/native-json-v1.contract.json": "75b963fdc6655d16db62569260404791fb776503db9edf387425c79be3bd9efd",
+    "evidence/vlm/native-json-v1.cases.jsonl": "a555b896f497e2279a7103c018a10f5b5d489834bf51f1beb6b3aa25fea0347a",
+    "evidence/vlm/native-json-v1.verification.json": "c47af7396bb2902ca2380fcbb308076fcc622b335f2823f487bff237d6607355",
+    "evidence/vlm/native-json-v1.schema.json": "c22b8fe6a0b7d5e1652dd4cb096c1d3b9ee0bcf6f10255b8d8600cff9d6fbdd8"
+  },
+  "release_contract_sha256": "eae1234fa832dec7cb26809744d3c28f78e1fdff3150a37f71098037cada19f6",
+  "note": "The repository evaluator follows the format description; 9 of the 14 native checks are archived with their inputs, the other 5 contracts are reconstructed from their case names. The native VLM has not yet run the release corpus; until it does, this run shows that the JSON form of the release contract decides as the FLOW subset, not that the native VLM does.",
+  "verify": {
+    "checks": 14,
+    "agree": 14,
+    "contract_sha256": "f4759c1db6112d813e4cebfcab812bc0659add9dc8b93f05794aec8c56147283",
+    "contract_sha256_native": "f4759c1db6112d813e4cebfcab812bc0659add9dc8b93f05794aec8c56147283",
+    "contract_hash_equal": true,
+    "rows": [
+      {
+        "case_id": "allowed",
+        "origin": "archived",
+        "expected": {
+          "route": "point_lookup",
+          "action": "publish_gate",
+          "args": {
+            "region": "R003",
+            "unit": 7,
+            "version": 3
+          }
+        },
+        "got": {
+          "route": "point_lookup",
+          "action": "publish_gate",
+          "args": {
+            "region": "R003",
+            "unit": 7,
+            "version": 3
+          }
+        },
+        "agree": true
+      },
+      {
+        "case_id": "allowed_second_unit",
+        "origin": "archived",
+        "expected": {
+          "route": "point_lookup",
+          "action": "publish_gate",
+          "args": {
+            "region": "R003",
+            "unit": 11,
+            "version": 3
+          }
+        },
+        "got": {
+          "route": "point_lookup",
+          "action": "publish_gate",
+          "args": {
+            "region": "R003",
+            "unit": 11,
+            "version": 3
+          }
+        },
+        "agree": true
+      },
+      {
+        "case_id": "outside_scope",
+        "origin": "archived",
+        "expected": {
+          "error": "DEFAULT_DENY"
+        },
+        "got": {
+          "error": "DEFAULT_DENY"
+        },
+        "agree": true
+      },
+      {
+        "case_id": "stale_version",
+        "origin": "archived",
+        "expected": {
+          "error": "DEFAULT_DENY"
+        },
+        "got": {
+          "error": "DEFAULT_DENY"
+        },
+        "agree": true
+      },
+      {
+        "case_id": "release_not_ready",
+        "origin": "archived",
+        "expected": {
+          "error": "DEFAULT_DENY"
+        },
+        "got": {
+          "error": "DEFAULT_DENY"
+        },
+        "agree": true
+      },
+      {
+        "case_id": "extra_field",
+        "origin": "archived",
+        "expected": {
+          "error": "CONTEXT_FIELDS_ERROR"
+        },
+        "got": {
+          "error": "CONTEXT_FIELDS_ERROR"
+        },
+        "agree": true
+      },
+      {
+        "case_id": "missing_field",
+        "origin": "archived",
+        "expected": {
+          "error": "CONTEXT_FIELDS_ERROR"
+        },
+        "got": {
+          "error": "CONTEXT_FIELDS_ERROR"
+        },
+        "agree": true
+      },
+      {
+        "case_id": "float_unit",
+        "origin": "archived",
+        "expected": {
+          "error": "CONTEXT_TYPE_ERROR"
+        },
+        "got": {
+          "error": "CONTEXT_TYPE_ERROR"
+        },
+        "agree": true
+      },
+      {
+        "case_id": "boolean_unit",
+        "origin": "archived",
+        "expected": {
+          "error": "CONTEXT_TYPE_ERROR"
+        },
+        "got": {
+          "error": "CONTEXT_TYPE_ERROR"
+        },
+        "agree": true
+      },
+      {
+        "case_id": "action_outside_allowlist",
+        "origin": "reconstructed",
+        "expected": {
+          "error": "ACTION_DENIED"
+        },
+        "got": {
+          "error": "ACTION_DENIED"
+        },
+        "agree": true
+      },
+      {
+        "case_id": "two_routes_match",
+        "origin": "reconstructed",
+        "expected": {
+          "error": "ROUTE_CONFLICT"
+        },
+        "got": {
+          "error": "ROUTE_CONFLICT"
+        },
+        "agree": true
+      },
+      {
+        "case_id": "undeclared_argument_field",
+        "origin": "reconstructed",
+        "expected": {
+          "error": "FIELD_UNKNOWN"
+        },
+        "got": {
+          "error": "FIELD_UNKNOWN"
+        },
+        "agree": true
+      },
+      {
+        "case_id": "float_literal_in_integer_guard",
+        "origin": "reconstructed",
+        "expected": {
+          "error": "GUARD_TYPE_ERROR"
+        },
+        "got": {
+          "error": "GUARD_TYPE_ERROR"
+        },
+        "agree": true
+      },
+      {
+        "case_id": "duplicate_json_key",
+        "origin": "reconstructed",
+        "expected": {
+          "error": "DUPLICATE_KEY"
+        },
+        "got": {
+          "error": "DUPLICATE_KEY"
+        },
+        "agree": true
+      }
+    ]
+  },
+  "equivalence": {
+    "requests": 4884,
+    "allowed": 270,
+    "mismatches": 1,
+    "examples": [
+      {
+        "case_id": "edge:used_negative",
+        "request": {
+          "requester": "analyst-7",
+          "region": "R003",
+          "unit": 7,
+          "version": 4
+        },
+        "used": -1,
+        "flow": [
+          true,
+          {
+            "region": "R003",
+            "unit": 7,
+            "version": 4
+          }
+        ],
+        "json": {
+          "error": "DEFAULT_DENY"
+        }
+      }
+    ]
+  },
+  "completed_utc": "2026-12-05T17:07:10.771669+00:00"
+}

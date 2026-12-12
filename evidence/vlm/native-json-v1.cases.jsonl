@@ -1,0 +1,9 @@
+{"case_id":"allowed","context":{"region":"R003","unit":7,"version":3,"release_ready":true},"outcome":{"route":"point_lookup","action":"publish_gate","args":{"region":"R003","unit":7,"version":3}}}
+{"case_id":"allowed_second_unit","context":{"region":"R003","unit":11,"version":3,"release_ready":true},"outcome":{"route":"point_lookup","action":"publish_gate","args":{"region":"R003","unit":11,"version":3}}}
+{"case_id":"outside_scope","context":{"region":"R003","unit":8,"version":3,"release_ready":true},"error":"DEFAULT_DENY"}
+{"case_id":"stale_version","context":{"region":"R003","unit":7,"version":2,"release_ready":true},"error":"DEFAULT_DENY"}
+{"case_id":"release_not_ready","context":{"region":"R003","unit":7,"version":3,"release_ready":false},"error":"DEFAULT_DENY"}
+{"case_id":"extra_field","context":{"region":"R003","unit":7,"version":3,"release_ready":true,"purpose":"audit"},"error":"CONTEXT_FIELDS_ERROR"}
+{"case_id":"missing_field","context":{"region":"R003","version":3,"release_ready":true},"error":"CONTEXT_FIELDS_ERROR"}
+{"case_id":"float_unit","context":{"region":"R003","unit":7.0,"version":3,"release_ready":true},"error":"CONTEXT_TYPE_ERROR"}
+{"case_id":"boolean_unit","context":{"region":"R003","unit":true,"version":3,"release_ready":true},"error":"CONTEXT_TYPE_ERROR"}

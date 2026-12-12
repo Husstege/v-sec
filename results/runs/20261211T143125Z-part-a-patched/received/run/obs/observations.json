@@ -1,0 +1,114 @@
+{
+ "observed_utc": "2026-12-11T14:31:25.062698+00:00",
+ "stick_context_sha256": "d2b901a87f73da3213258f37bdf372a387d1e16d429f5ef1abf7a08c1d1fc9bc",
+ "rows": [
+  {
+   "row": "before-PACKS",
+   "copy": "before-PACKS",
+   "fingerprint_given": false,
+   "exit_code": 0,
+   "result": {
+    "files": 192,
+    "packs": 96,
+    "candidates_in_copy": 0,
+    "candidates_given": 0,
+    "candidates_tried": 1,
+    "candidates_that_open_something": 0,
+    "most_packs_opened": 0,
+    "runtime_present": false,
+    "runtime_opened": false
+   },
+   "stderr": ""
+  },
+  {
+   "row": "before-DRIVE",
+   "copy": "before-DRIVE",
+   "fingerprint_given": false,
+   "exit_code": 0,
+   "result": {
+    "files": 691,
+    "packs": 96,
+    "candidates_in_copy": 5,
+    "candidates_given": 0,
+    "candidates_tried": 6,
+    "candidates_that_open_something": 0,
+    "most_packs_opened": 0,
+    "runtime_present": true,
+    "runtime_opened": false
+   },
+   "stderr": ""
+  },
+  {
+   "row": "before-STICK",
+   "copy": "before-DRIVE",
+   "fingerprint_given": true,
+   "exit_code": 0,
+   "result": {
+    "files": 691,
+    "packs": 96,
+    "candidates_in_copy": 5,
+    "candidates_given": 1,
+    "candidates_tried": 7,
+    "candidates_that_open_something": 0,
+    "most_packs_opened": 0,
+    "runtime_present": true,
+    "runtime_opened": false
+   },
+   "stderr": ""
+  },
+  {
+   "row": "after-PACKS",
+   "copy": "after-PACKS",
+   "fingerprint_given": false,
+   "exit_code": 0,
+   "result": {
+    "files": 192,
+    "packs": 96,
+    "candidates_in_copy": 0,
+    "candidates_given": 0,
+    "candidates_tried": 1,
+    "candidates_that_open_something": 0,
+    "most_packs_opened": 0,
+    "runtime_present": false,
+    "runtime_opened": false
+   },
+   "stderr": ""
+  },
+  {
+   "row": "after-DRIVE",
+   "copy": "after-DRIVE",
+   "fingerprint_given": false,
+   "exit_code": 0,
+   "result": {
+    "files": 691,
+    "packs": 96,
+    "candidates_in_copy": 5,
+    "candidates_given": 0,
+    "candidates_tried": 6,
+    "candidates_that_open_something": 0,
+    "most_packs_opened": 0,
+    "runtime_present": true,
+    "runtime_opened": false
+   },
+   "stderr": ""
+  },
+  {
+   "row": "after-STICK",
+   "copy": "after-DRIVE",
+   "fingerprint_given": true,
+   "exit_code": 0,
+   "result": {
+    "files": 691,
+    "packs": 96,
+    "candidates_in_copy": 5,
+    "candidates_given": 1,
+    "candidates_tried": 7,
+    "candidates_that_open_something": 0,
+    "most_packs_opened": 0,
+    "runtime_present": true,
+    "runtime_opened": false
+   },
+   "stderr": ""
+  }
+ ]
+}

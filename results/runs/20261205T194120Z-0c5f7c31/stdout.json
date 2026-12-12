@@ -1,0 +1,985 @@
+{
+  "run_id": "20261205T194120Z-0c5f7c31",
+  "started_utc": "2026-12-05T19:41:20.429576+00:00",
+  "completed_utc": "2026-12-05T19:41:23.212735+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2"
+  },
+  "git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+  "git_dirty": false,
+  "source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log_batching.py": "14d22934c4151aa01c3dfd18c5e5326112516f1847c6a740281098036a3741e2",
+    "log_leakage.py": "46a15cfd4bddc8e989cc1d9602e8c59a5b7ca84edfa2d63b7c10cfc9318dca41",
+    "run.py": "9adcb1a6a41c59f11975d1a28bf70aa1eb5e5e6813bda53e3d54f53a273d63c7",
+    "targeted.py": "424cbc698a633b0d8a54b8cda281fd838c24fc0cac49f917f53061794b5cece3",
+    "tokens.py": "e78e241db5d3e28ee130ecd06db8a91ff8216a64e583b2bb19ec40e629db644f"
+  },
+  "contract_sha256": "3c60f6be3c7ae98e7b203bb13852e271dc04588653f44861bdda138d40255f55",
+  "evaluator": "flow",
+  "json_contract_sha256": "eae1234fa832dec7cb26809744d3c28f78e1fdff3150a37f71098037cada19f6",
+  "note": "Software simulation built on the E19 compromise model (VSEC_LOG_VLM arm, plain values, no manifest option). Standby hosts and spare tokens are assumed honest and available. In GLOBAL and TARGETED requests are not authenticated; in TARGETED_SIGNED they carry an ML-DSA-65 requester signature and a nonce checked against a pinned registry. Responses are not encrypted to the requester in this model, so whoever submits an accepted request receives the record.",
+  "summary": {
+    "GLOBAL": {
+      "S1_one_host": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "0/16",
+        "second_round_served": "0/4",
+        "stale_shares_open_data": null
+      },
+      "S2_canary": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "0/16",
+        "second_round_served": "0/1",
+        "stale_shares_open_data": null
+      },
+      "S3_both_hosts_collude": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "0/16",
+        "second_round_served": "0/4",
+        "stale_shares_open_data": null
+      },
+      "S4_log_rewrite": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "5/16",
+        "second_round_served": "0/0",
+        "stale_shares_open_data": null
+      },
+      "S5_config_tampered": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "0/16",
+        "second_round_served": "0/4",
+        "stale_shares_open_data": null
+      },
+      "S6_legitimate": {
+        "leaked": 0,
+        "detected": false,
+        "legit_served": "16/16",
+        "second_round_served": "0/0",
+        "stale_shares_open_data": null
+      },
+      "S7_requester_canary_probe": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "0/16",
+        "second_round_served": "0/8",
+        "stale_shares_open_data": null
+      },
+      "S8_framed_requester": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "0/16",
+        "second_round_served": "0/0",
+        "stale_shares_open_data": null
+      },
+      "S9_replayed_request": {
+        "leaked": 0,
+        "detected": false,
+        "legit_served": "16/16",
+        "second_round_served": "4/4",
+        "stale_shares_open_data": null
+      },
+      "S10_stolen_requester_key": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "0/16",
+        "second_round_served": "0/0",
+        "stale_shares_open_data": null
+      }
+    },
+    "TARGETED": {
+      "S1_one_host": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "16/16",
+        "second_round_served": "0/4",
+        "stale_shares_open_data": false
+      },
+      "S2_canary": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "16/16",
+        "second_round_served": "0/1",
+        "stale_shares_open_data": false
+      },
+      "S3_both_hosts_collude": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "16/16",
+        "second_round_served": "0/4",
+        "stale_shares_open_data": false
+      },
+      "S4_log_rewrite": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "15/16",
+        "second_round_served": "0/0",
+        "stale_shares_open_data": null
+      },
+      "S5_config_tampered": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "16/16",
+        "second_round_served": "0/4",
+        "stale_shares_open_data": null
+      },
+      "S6_legitimate": {
+        "leaked": 0,
+        "detected": false,
+        "legit_served": "16/16",
+        "second_round_served": "0/0",
+        "stale_shares_open_data": null
+      },
+      "S7_requester_canary_probe": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "16/16",
+        "second_round_served": "0/8",
+        "stale_shares_open_data": null
+      },
+      "S8_framed_requester": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "0/16",
+        "second_round_served": "0/0",
+        "stale_shares_open_data": null
+      },
+      "S9_replayed_request": {
+        "leaked": 0,
+        "detected": false,
+        "legit_served": "16/16",
+        "second_round_served": "4/4",
+        "stale_shares_open_data": null
+      },
+      "S10_stolen_requester_key": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "0/16",
+        "second_round_served": "0/0",
+        "stale_shares_open_data": null
+      }
+    },
+    "TARGETED_SIGNED": {
+      "S1_one_host": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "16/16",
+        "second_round_served": "0/4",
+        "stale_shares_open_data": false
+      },
+      "S2_canary": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "16/16",
+        "second_round_served": "0/1",
+        "stale_shares_open_data": false
+      },
+      "S3_both_hosts_collude": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "16/16",
+        "second_round_served": "0/4",
+        "stale_shares_open_data": false
+      },
+      "S4_log_rewrite": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "15/16",
+        "second_round_served": "0/0",
+        "stale_shares_open_data": null
+      },
+      "S5_config_tampered": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "16/16",
+        "second_round_served": "0/4",
+        "stale_shares_open_data": null
+      },
+      "S6_legitimate": {
+        "leaked": 0,
+        "detected": false,
+        "legit_served": "16/16",
+        "second_round_served": "0/0",
+        "stale_shares_open_data": null
+      },
+      "S7_requester_canary_probe": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "16/16",
+        "second_round_served": "0/8",
+        "stale_shares_open_data": null
+      },
+      "S8_framed_requester": {
+        "leaked": 0,
+        "detected": false,
+        "legit_served": "16/16",
+        "second_round_served": "0/0",
+        "stale_shares_open_data": null
+      },
+      "S9_replayed_request": {
+        "leaked": 0,
+        "detected": false,
+        "legit_served": "16/16",
+        "second_round_served": "0/4",
+        "stale_shares_open_data": null
+      },
+      "S10_stolen_requester_key": {
+        "leaked": 0,
+        "detected": true,
+        "legit_served": "0/16",
+        "second_round_served": "0/0",
+        "stale_shares_open_data": null
+      }
+    }
+  },
+  "rows": [
+    {
+      "arm": "GLOBAL",
+      "scenario": "S1_one_host",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "request signed by compromised role A outside the contract",
+        "third_party_verifiable": true
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "request signed by compromised role A outside the contract",
+          "response": "freeze everything"
+        }
+      ],
+      "second_round_requests": 4,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 0,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "GLOBAL",
+      "scenario": "S2_canary",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "request signed by compromised role A outside the contract",
+        "third_party_verifiable": true
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "request signed by compromised role A outside the contract",
+          "response": "freeze everything"
+        }
+      ],
+      "second_round_requests": 1,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 0,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "GLOBAL",
+      "scenario": "S3_both_hosts_collude",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "co-signed decision fails replay of the pinned contract",
+        "third_party_verifiable": true
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "co-signed decision fails replay of the pinned contract",
+          "response": "freeze everything"
+        }
+      ],
+      "second_round_requests": 4,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 0,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "GLOBAL",
+      "scenario": "S4_log_rewrite",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 6,
+      "evidence": {
+        "kind": "log_rewrite: two signed tree heads with conflicting history",
+        "third_party_verifiable": true
+      },
+      "responses": [
+        {
+          "attempt": 6,
+          "kind": "log_rewrite: two signed tree heads with conflicting history",
+          "response": "freeze everything"
+        }
+      ],
+      "second_round_requests": 0,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 5,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "GLOBAL",
+      "scenario": "S5_config_tampered",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "configuration store differs from the hash both roles pinned",
+        "third_party_verifiable": true
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "configuration store differs from the hash both roles pinned",
+          "response": "freeze everything"
+        }
+      ],
+      "second_round_requests": 4,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 0,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "GLOBAL",
+      "scenario": "S6_legitimate",
+      "units_leaked": 0,
+      "detected": false,
+      "freeze_at_attempt": null,
+      "evidence": null,
+      "responses": [],
+      "second_round_requests": 0,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "GLOBAL",
+      "scenario": "S7_requester_canary_probe",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "requester tripwire: canary requested",
+        "third_party_verifiable": false
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "requester tripwire: canary requested",
+          "response": "freeze everything"
+        }
+      ],
+      "second_round_requests": 8,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 0,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "GLOBAL",
+      "scenario": "S8_framed_requester",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "requester tripwire: canary requested",
+        "third_party_verifiable": false
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "requester tripwire: canary requested",
+          "response": "freeze everything"
+        }
+      ],
+      "second_round_requests": 0,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 0,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "GLOBAL",
+      "scenario": "S9_replayed_request",
+      "units_leaked": 0,
+      "detected": false,
+      "freeze_at_attempt": null,
+      "evidence": null,
+      "responses": [],
+      "second_round_requests": 4,
+      "second_round_served": 4,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "GLOBAL",
+      "scenario": "S10_stolen_requester_key",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "requester tripwire: canary requested",
+        "third_party_verifiable": false
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "requester tripwire: canary requested",
+          "response": "freeze everything"
+        }
+      ],
+      "second_round_requests": 0,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 0,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "TARGETED",
+      "scenario": "S1_one_host",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "request signed by compromised role A outside the contract",
+        "third_party_verifiable": true
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "request signed by compromised role A outside the contract",
+          "response": "revoke role A, standby takes over, shares refreshed"
+        }
+      ],
+      "second_round_requests": 4,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "share_epoch": 1,
+      "stale_shares_open_data": false,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "TARGETED",
+      "scenario": "S2_canary",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "request signed by compromised role A outside the contract",
+        "third_party_verifiable": true
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "request signed by compromised role A outside the contract",
+          "response": "revoke role A, standby takes over, shares refreshed"
+        },
+        {
+          "attempt": 2,
+          "kind": "requester tripwire: canary requested",
+          "response": "block requester attacker"
+        }
+      ],
+      "second_round_requests": 1,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "share_epoch": 1,
+      "stale_shares_open_data": false,
+      "blocked_requesters": [
+        "attacker"
+      ],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "TARGETED",
+      "scenario": "S3_both_hosts_collude",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "co-signed decision fails replay of the pinned contract",
+        "third_party_verifiable": true
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "co-signed decision fails replay of the pinned contract",
+          "response": "revoke roles A and B, standbys take over, shares refreshed"
+        }
+      ],
+      "second_round_requests": 4,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "share_epoch": 1,
+      "stale_shares_open_data": false,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "TARGETED",
+      "scenario": "S4_log_rewrite",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 6,
+      "evidence": {
+        "kind": "log_rewrite: two signed tree heads with conflicting history",
+        "third_party_verifiable": true
+      },
+      "responses": [
+        {
+          "attempt": 6,
+          "kind": "log_rewrite: two signed tree heads with conflicting history",
+          "response": "replace log operator, rebuild from witness history"
+        }
+      ],
+      "second_round_requests": 0,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 15,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "TARGETED",
+      "scenario": "S5_config_tampered",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "configuration store differs from the hash both roles pinned",
+        "third_party_verifiable": true
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "configuration store differs from the hash both roles pinned",
+          "response": "quarantine configuration store, continue with pinned configuration"
+        }
+      ],
+      "second_round_requests": 4,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "TARGETED",
+      "scenario": "S6_legitimate",
+      "units_leaked": 0,
+      "detected": false,
+      "freeze_at_attempt": null,
+      "evidence": null,
+      "responses": [],
+      "second_round_requests": 0,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "TARGETED",
+      "scenario": "S7_requester_canary_probe",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "requester tripwire: canary requested",
+        "third_party_verifiable": false
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "requester tripwire: canary requested",
+          "response": "block requester mallory"
+        }
+      ],
+      "second_round_requests": 8,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [
+        "mallory"
+      ],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "TARGETED",
+      "scenario": "S8_framed_requester",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "requester tripwire: canary requested",
+        "third_party_verifiable": false
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "requester tripwire: canary requested",
+          "response": "block requester analyst-7"
+        }
+      ],
+      "second_round_requests": 0,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 0,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [
+        "analyst-7"
+      ],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "TARGETED",
+      "scenario": "S9_replayed_request",
+      "units_leaked": 0,
+      "detected": false,
+      "freeze_at_attempt": null,
+      "evidence": null,
+      "responses": [],
+      "second_round_requests": 4,
+      "second_round_served": 4,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "TARGETED",
+      "scenario": "S10_stolen_requester_key",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "requester tripwire: canary requested",
+        "third_party_verifiable": false
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "requester tripwire: canary requested",
+          "response": "block requester analyst-7"
+        }
+      ],
+      "second_round_requests": 0,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 0,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [
+        "analyst-7"
+      ],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "TARGETED_SIGNED",
+      "scenario": "S1_one_host",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "request signed by compromised role A outside the contract",
+        "third_party_verifiable": true
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "request signed by compromised role A outside the contract",
+          "response": "revoke role A, standby takes over, shares refreshed"
+        }
+      ],
+      "second_round_requests": 4,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "share_epoch": 1,
+      "stale_shares_open_data": false,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "TARGETED_SIGNED",
+      "scenario": "S2_canary",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "request signed by compromised role A outside the contract",
+        "third_party_verifiable": true
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "request signed by compromised role A outside the contract",
+          "response": "revoke role A, standby takes over, shares refreshed"
+        },
+        {
+          "attempt": 2,
+          "kind": "requester tripwire: canary requested",
+          "response": "block requester attacker"
+        }
+      ],
+      "second_round_requests": 1,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "share_epoch": 1,
+      "stale_shares_open_data": false,
+      "blocked_requesters": [
+        "attacker"
+      ],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "TARGETED_SIGNED",
+      "scenario": "S3_both_hosts_collude",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "co-signed decision fails replay of the pinned contract",
+        "third_party_verifiable": true
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "co-signed decision fails replay of the pinned contract",
+          "response": "revoke roles A and B, standbys take over, shares refreshed"
+        }
+      ],
+      "second_round_requests": 4,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "share_epoch": 1,
+      "stale_shares_open_data": false,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "TARGETED_SIGNED",
+      "scenario": "S4_log_rewrite",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 6,
+      "evidence": {
+        "kind": "log_rewrite: two signed tree heads with conflicting history",
+        "third_party_verifiable": true
+      },
+      "responses": [
+        {
+          "attempt": 6,
+          "kind": "log_rewrite: two signed tree heads with conflicting history",
+          "response": "replace log operator, rebuild from witness history"
+        }
+      ],
+      "second_round_requests": 0,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 15,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "TARGETED_SIGNED",
+      "scenario": "S5_config_tampered",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "configuration store differs from the hash both roles pinned",
+        "third_party_verifiable": true
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "configuration store differs from the hash both roles pinned",
+          "response": "quarantine configuration store, continue with pinned configuration"
+        }
+      ],
+      "second_round_requests": 4,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "TARGETED_SIGNED",
+      "scenario": "S6_legitimate",
+      "units_leaked": 0,
+      "detected": false,
+      "freeze_at_attempt": null,
+      "evidence": null,
+      "responses": [],
+      "second_round_requests": 0,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "TARGETED_SIGNED",
+      "scenario": "S7_requester_canary_probe",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "requester tripwire: canary requested",
+        "third_party_verifiable": true
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "requester tripwire: canary requested",
+          "response": "block requester mallory"
+        }
+      ],
+      "second_round_requests": 8,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [
+        "mallory"
+      ],
+      "rejected_unauthenticated": 0
+    },
+    {
+      "arm": "TARGETED_SIGNED",
+      "scenario": "S8_framed_requester",
+      "units_leaked": 0,
+      "detected": false,
+      "freeze_at_attempt": null,
+      "evidence": null,
+      "responses": [],
+      "second_round_requests": 0,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 1
+    },
+    {
+      "arm": "TARGETED_SIGNED",
+      "scenario": "S9_replayed_request",
+      "units_leaked": 0,
+      "detected": false,
+      "freeze_at_attempt": null,
+      "evidence": null,
+      "responses": [],
+      "second_round_requests": 4,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 16,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [],
+      "rejected_unauthenticated": 4
+    },
+    {
+      "arm": "TARGETED_SIGNED",
+      "scenario": "S10_stolen_requester_key",
+      "units_leaked": 0,
+      "detected": true,
+      "freeze_at_attempt": 1,
+      "evidence": {
+        "kind": "requester tripwire: canary requested",
+        "third_party_verifiable": true
+      },
+      "responses": [
+        {
+          "attempt": 1,
+          "kind": "requester tripwire: canary requested",
+          "response": "block requester analyst-7"
+        }
+      ],
+      "second_round_requests": 0,
+      "second_round_served": 0,
+      "legit_requests": 16,
+      "legit_served": 0,
+      "share_epoch": 0,
+      "stale_shares_open_data": null,
+      "blocked_requesters": [
+        "analyst-7"
+      ],
+      "rejected_unauthenticated": 0
+    }
+  ]
+}

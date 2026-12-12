@@ -1,0 +1,97 @@
+{
+  "run_id": "20261210T211154Z-f045167d",
+  "mode": "windows-webauthn",
+  "phase": "complete",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "fido2": "2.2.1",
+  "cryptography": "50.0.2",
+  "protocol": "docs/DATALENSE_CONTEXT_PROTOCOL.md",
+  "keys": {
+    "A": {
+      "credential_id": "f6f516e6f588692e42fdff3373b55d3ec319d64581cca636f455b689dec8a95fa5a4f58c103a4f37b39750692c22e5ae2b8416b52cd0debb9747128714e72ce3",
+      "aaguid": "00000000000000000000000000000000",
+      "registration_flags": 197,
+      "registration_counter": 1,
+      "prf_enabled": true,
+      "prf_calls": [
+        {
+          "flags": 133,
+          "user_verified": true,
+          "counter": 8,
+          "prf_returned": true
+        },
+        {
+          "flags": 133,
+          "user_verified": true,
+          "counter": 14,
+          "prf_returned": true
+        }
+      ]
+    },
+    "B": {
+      "credential_id": "4197299dcc2d6db8fae6034b8aa0b53841f6e892fcd6c001638ba06e7f14e7e694d790d0db5c3a3e4c1a178aa24cc63f44f6c8a133cdc5f3bd32d2b3f5fa87ed",
+      "aaguid": "00000000000000000000000000000000",
+      "registration_flags": 197,
+      "registration_counter": 1,
+      "prf_enabled": true,
+      "prf_calls": [
+        {
+          "flags": 133,
+          "user_verified": true,
+          "counter": 6,
+          "prf_returned": true
+        },
+        {
+          "flags": 133,
+          "user_verified": true,
+          "counter": 8,
+          "prf_returned": true
+        }
+      ]
+    }
+  },
+  "situations": {
+    "B1": {
+      "packs_written": 96,
+      "context_found_on_carrier": false
+    },
+    "B2": {
+      "context_opened": true,
+      "values_read": 96
+    },
+    "B3": {
+      "context_opened": true,
+      "values_read": 96
+    },
+    "B4": {
+      "candidates": 0,
+      "where": [],
+      "values_read_with_candidates": 0
+    },
+    "B5": {
+      "unregistered_key_opens": false
+    },
+    "B6": {
+      "swapped_entry_opens": false
+    },
+    "B7": {
+      "context_without_verification": false,
+      "error": "ClientError: (<ERR.OTHER_ERROR: 1>, OSError(22, 'De bewerking is geannuleerd door de gebruiker', None, -2147023673, None))"
+    }
+  },
+  "passed": true,
+  "git_commit": "64d8eac154e48476a9fc872fd3818198e2c44f80",
+  "git_dirty": false,
+  "expectations_from_the_protocol": {
+    "B1 provisioned, no context on the stick": true,
+    "B2 key A reads 96 of 96": true,
+    "B3 key B reads 96 of 96": true,
+    "B4 a copy without a key: no context, 0 read": true,
+    "B5 an unregistered key opens nothing": true,
+    "B6 a swapped entry opens nothing": true,
+    "B7 no context without user verification": true
+  },
+  "expectations_met": 7,
+  "expectations_total": 7
+}

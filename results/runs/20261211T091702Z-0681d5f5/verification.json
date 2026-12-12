@@ -1,0 +1,24 @@
+{
+  "checked_with": "python -m experiments.product_key.verify_run results/runs/20261211T091702Z-0681d5f5/received/run",
+  "received_package": {
+    "name": "T1-T9-20261211T091702Z-0681d5f5.zip",
+    "sha256": "ec720538373bff8c43857b68cb5e4a089aace96d26da3fcc9c30f1408331885b",
+    "also_on_github": "branch codex/windows-t1-t9-8c65070, commit 8f05ee6, results/runs/20261211T091702Z-0681d5f5/T1-T9-20261211T091702Z-0681d5f5.zip: same SHA-256"
+  },
+  "test_commit": "8c650703589f06db8fa1747d7380b3d139a5eebd (branch codex/windows-t1-t9-8c65070: c44e3a3 plus a build fix)",
+  "first_attempt": "20261211T085118Z-ae4c42ba (results/failed)",
+  "run_id": "20261211T091702Z-0681d5f5",
+  "artifacts_checked": 22,
+  "artifacts_differing": [],
+  "sources_checked": 19,
+  "sources_differing": [],
+  "audit_lines_signed": 8,
+  "audit_lookups_equal_t7_rows": true,
+  "values_received": 1,
+  "received_value_equals_truth": [
+    true
+  ],
+  "expectations_met": 22,
+  "expectations_total": 22,
+  "ok": true
+}

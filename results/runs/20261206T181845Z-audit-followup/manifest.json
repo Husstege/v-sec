@@ -1,0 +1,343 @@
+{
+  "suite_id": "20261206T181845Z-audit-followup",
+  "commit": "7bd0d0b569ae668f4021fca8be03fc14a8366fc4",
+  "branch": "claude/audit-followup-e16-e32",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "python": "3.13.18"
+  },
+  "purpose": "Runs of the changed experiments after the audit of E16-E32: the contract decides in E16, freeze evidence is checked by a verifier with public material only, region inference in E21, raw accuracy and a rule-free check in E27, repeated timing in E32, seeded evidence detail.",
+  "status": "Run by the party that made the changes, on the same kind of machine as the registered runs. Not independently rerun.",
+  "runs": {
+    "e16-flow": "20261206T181845Z-fa88b7f8",
+    "e16-json": "20261206T181845Z-91ada02a",
+    "e19-flow": "20261206T181845Z-e54d8c29",
+    "e19-json": "20261206T181846Z-b76eb6b2",
+    "e19-json-again": "20261206T181847Z-0649777e",
+    "e21": "20261206T181848Z-e27da12f",
+    "e27": "20261206T181848Z-ee2e75f3",
+    "e32": "20261206T181849Z-9d50d0b1"
+  },
+  "comparisons_with_registered_runs": [
+    {
+      "follow_up": "20261206T181845Z-fa88b7f8",
+      "registered": "20261205T112351Z-2f25c1ff",
+      "what": "E16 follow-up (the contract decides, FLOW)",
+      "equal": true,
+      "values_compared": 197,
+      "difference_count": 0,
+      "differences": [],
+      "only_in_rerun": [
+        "evaluator",
+        "json_contract_sha256",
+        "vsec_proj_release_decider"
+      ],
+      "ignored": {
+        "note (free text)": {
+          "count": 1,
+          "example": "note"
+        }
+      }
+    },
+    {
+      "follow_up": "20261206T181845Z-91ada02a",
+      "registered": "20261205T182918Z-385a3cdb",
+      "what": "E16 follow-up (the contract decides, JSON)",
+      "equal": true,
+      "values_compared": 199,
+      "difference_count": 0,
+      "differences": [],
+      "only_in_rerun": [
+        "vsec_proj_release_decider"
+      ],
+      "ignored": {
+        "note (free text)": {
+          "count": 1,
+          "example": "note"
+        }
+      }
+    },
+    {
+      "follow_up": "20261206T181845Z-e54d8c29",
+      "registered": "20261205T130945Z-b874fae6",
+      "what": "E19 and E21 token arm follow-up (verified evidence, FLOW, seed 20261206)",
+      "equal": true,
+      "values_compared": 403,
+      "difference_count": 0,
+      "differences": [],
+      "only_in_rerun": [
+        "evaluator",
+        "json_contract_sha256",
+        "rows/VSEC_LOG_VLM_TOK|S1_one_host/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM_TOK|S1_one_host/evidence/verification",
+        "rows/VSEC_LOG_VLM_TOK|S2_canary/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM_TOK|S2_canary/evidence/verification",
+        "rows/VSEC_LOG_VLM_TOK|S3_both_hosts_collude/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM_TOK|S3_both_hosts_collude/evidence/verification",
+        "rows/VSEC_LOG_VLM_TOK|S4_log_rewrite/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM_TOK|S4_log_rewrite/evidence/verification",
+        "rows/VSEC_LOG_VLM_TOK|S5_config_tampered/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM_TOK|S5_config_tampered/evidence/verification",
+        "rows/VSEC_LOG_VLM|S1_one_host/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM|S1_one_host/evidence/verification",
+        "rows/VSEC_LOG_VLM|S2_canary/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM|S2_canary/evidence/verification",
+        "rows/VSEC_LOG_VLM|S3_both_hosts_collude/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM|S3_both_hosts_collude/evidence/verification",
+        "rows/VSEC_LOG_VLM|S4_log_rewrite/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM|S4_log_rewrite/evidence/verification",
+        "rows/VSEC_LOG_VLM|S5_config_tampered/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM|S5_config_tampered/evidence/verification",
+        "rows/VSEC_LOG|S1_one_host/evidence/third_party_verified",
+        "rows/VSEC_LOG|S1_one_host/evidence/verification",
+        "rows/VSEC_LOG|S2_canary/evidence/third_party_verified",
+        "rows/VSEC_LOG|S2_canary/evidence/verification",
+        "rows/VSEC_LOG|S4_log_rewrite/evidence/third_party_verified",
+        "rows/VSEC_LOG|S4_log_rewrite/evidence/verification",
+        "seed",
+        "summary/B2/S1_one_host/verified",
+        "summary/B2/S2_canary/verified",
+        "summary/B2/S3_both_hosts_collude/verified",
+        "summary/B2/S4_log_rewrite/verified",
+        "summary/B2/S5_config_tampered/verified",
+        "summary/B2/S6_legitimate/verified",
+        "summary/VSEC_LOG/S1_one_host/verified",
+        "summary/VSEC_LOG/S2_canary/verified",
+        "summary/VSEC_LOG/S3_both_hosts_collude/verified",
+        "summary/VSEC_LOG/S4_log_rewrite/verified",
+        "summary/VSEC_LOG/S5_config_tampered/verified",
+        "summary/VSEC_LOG/S6_legitimate/verified",
+        "summary/VSEC_LOG_VLM/S1_one_host/verified",
+        "summary/VSEC_LOG_VLM/S2_canary/verified",
+        "summary/VSEC_LOG_VLM/S3_both_hosts_collude/verified",
+        "summary/VSEC_LOG_VLM/S4_log_rewrite/verified",
+        "summary/VSEC_LOG_VLM/S5_config_tampered/verified",
+        "summary/VSEC_LOG_VLM/S6_legitimate/verified",
+        "summary/VSEC_LOG_VLM_TOK/S1_one_host/verified",
+        "summary/VSEC_LOG_VLM_TOK/S2_canary/verified",
+        "summary/VSEC_LOG_VLM_TOK/S3_both_hosts_collude/verified"
+      ],
+      "ignored": {
+        "rows/*/evidence/detail/nonce (random nonce)": {
+          "count": 8,
+          "example": "rows/VSEC_LOG_VLM_TOK|S1_one_host/evidence/detail/nonce"
+        },
+        "rows/VSEC_LOG_VLM_TOK|*/evidence/detail/config_sha256 (derived from the random token key)": {
+          "count": 3,
+          "example": "rows/VSEC_LOG_VLM_TOK|S1_one_host/evidence/detail/config_sha256"
+        },
+        "rows/VSEC_LOG_VLM_TOK|*/evidence/detail/requester (derived from the random token key)": {
+          "count": 3,
+          "example": "rows/VSEC_LOG_VLM_TOK|S1_one_host/evidence/detail/requester"
+        },
+        "rows/VSEC_LOG_VLM_TOK|*/evidence/detail/slot (derived from the random token key)": {
+          "count": 3,
+          "example": "rows/VSEC_LOG_VLM_TOK|S1_one_host/evidence/detail/slot"
+        }
+      }
+    },
+    {
+      "follow_up": "20261206T181846Z-b76eb6b2",
+      "registered": "20261205T172606Z-c27d8a7f",
+      "what": "E19 and E21 token arm follow-up (verified evidence, JSON, seed 20261206)",
+      "equal": true,
+      "values_compared": 405,
+      "difference_count": 0,
+      "differences": [],
+      "only_in_rerun": [
+        "rows/VSEC_LOG_VLM_TOK|S1_one_host/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM_TOK|S1_one_host/evidence/verification",
+        "rows/VSEC_LOG_VLM_TOK|S2_canary/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM_TOK|S2_canary/evidence/verification",
+        "rows/VSEC_LOG_VLM_TOK|S3_both_hosts_collude/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM_TOK|S3_both_hosts_collude/evidence/verification",
+        "rows/VSEC_LOG_VLM_TOK|S4_log_rewrite/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM_TOK|S4_log_rewrite/evidence/verification",
+        "rows/VSEC_LOG_VLM_TOK|S5_config_tampered/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM_TOK|S5_config_tampered/evidence/verification",
+        "rows/VSEC_LOG_VLM|S1_one_host/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM|S1_one_host/evidence/verification",
+        "rows/VSEC_LOG_VLM|S2_canary/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM|S2_canary/evidence/verification",
+        "rows/VSEC_LOG_VLM|S3_both_hosts_collude/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM|S3_both_hosts_collude/evidence/verification",
+        "rows/VSEC_LOG_VLM|S4_log_rewrite/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM|S4_log_rewrite/evidence/verification",
+        "rows/VSEC_LOG_VLM|S5_config_tampered/evidence/third_party_verified",
+        "rows/VSEC_LOG_VLM|S5_config_tampered/evidence/verification",
+        "rows/VSEC_LOG|S1_one_host/evidence/third_party_verified",
+        "rows/VSEC_LOG|S1_one_host/evidence/verification",
+        "rows/VSEC_LOG|S2_canary/evidence/third_party_verified",
+        "rows/VSEC_LOG|S2_canary/evidence/verification",
+        "rows/VSEC_LOG|S4_log_rewrite/evidence/third_party_verified",
+        "rows/VSEC_LOG|S4_log_rewrite/evidence/verification",
+        "seed",
+        "summary/B2/S1_one_host/verified",
+        "summary/B2/S2_canary/verified",
+        "summary/B2/S3_both_hosts_collude/verified",
+        "summary/B2/S4_log_rewrite/verified",
+        "summary/B2/S5_config_tampered/verified",
+        "summary/B2/S6_legitimate/verified",
+        "summary/VSEC_LOG/S1_one_host/verified",
+        "summary/VSEC_LOG/S2_canary/verified",
+        "summary/VSEC_LOG/S3_both_hosts_collude/verified",
+        "summary/VSEC_LOG/S4_log_rewrite/verified",
+        "summary/VSEC_LOG/S5_config_tampered/verified",
+        "summary/VSEC_LOG/S6_legitimate/verified",
+        "summary/VSEC_LOG_VLM/S1_one_host/verified",
+        "summary/VSEC_LOG_VLM/S2_canary/verified",
+        "summary/VSEC_LOG_VLM/S3_both_hosts_collude/verified",
+        "summary/VSEC_LOG_VLM/S4_log_rewrite/verified",
+        "summary/VSEC_LOG_VLM/S5_config_tampered/verified",
+        "summary/VSEC_LOG_VLM/S6_legitimate/verified",
+        "summary/VSEC_LOG_VLM_TOK/S1_one_host/verified",
+        "summary/VSEC_LOG_VLM_TOK/S2_canary/verified",
+        "summary/VSEC_LOG_VLM_TOK/S3_both_hosts_collude/verified",
+        "summary/VSEC_LOG_VLM_TOK/S4_log_rewrite/verified",
+        "summary/VSEC_LOG_VLM_TOK/S5_config_tampered/verified"
+      ],
+      "ignored": {
+        "rows/*/evidence/detail/nonce (random nonce)": {
+          "count": 8,
+          "example": "rows/VSEC_LOG_VLM_TOK|S1_one_host/evidence/detail/nonce"
+        },
+        "rows/VSEC_LOG_VLM_TOK|*/evidence/detail/config_sha256 (derived from the random token key)": {
+          "count": 3,
+          "example": "rows/VSEC_LOG_VLM_TOK|S1_one_host/evidence/detail/config_sha256"
+        },
+        "rows/VSEC_LOG_VLM_TOK|*/evidence/detail/contract_sha256 (derived from the random token key)": {
+          "count": 3,
+          "example": "rows/VSEC_LOG_VLM_TOK|S1_one_host/evidence/detail/contract_sha256"
+        },
+        "rows/VSEC_LOG_VLM_TOK|*/evidence/detail/requester (derived from the random token key)": {
+          "count": 3,
+          "example": "rows/VSEC_LOG_VLM_TOK|S1_one_host/evidence/detail/requester"
+        },
+        "rows/VSEC_LOG_VLM_TOK|*/evidence/detail/slot (derived from the random token key)": {
+          "count": 3,
+          "example": "rows/VSEC_LOG_VLM_TOK|S1_one_host/evidence/detail/slot"
+        }
+      }
+    },
+    {
+      "follow_up": "20261206T181848Z-e27da12f",
+      "registered": "20261205T130946Z-087b3ff3",
+      "what": "E21 follow-up (region inference)",
+      "equal": true,
+      "values_compared": 31,
+      "difference_count": 0,
+      "differences": [],
+      "only_in_rerun": [
+        "region_inference"
+      ],
+      "ignored": {}
+    },
+    {
+      "follow_up": "20261206T181848Z-ee2e75f3",
+      "registered": "20261205T154228Z-2eaad9ce",
+      "what": "E27 follow-up (raw accuracy, log independent of grants)",
+      "equal": true,
+      "values_compared": 178,
+      "difference_count": 0,
+      "differences": [],
+      "only_in_rerun": [
+        "rows/BATCH_10/grant_inference_accuracy_raw",
+        "rows/BATCH_10/log_independent_of_grants",
+        "rows/BATCH_300/grant_inference_accuracy_raw",
+        "rows/BATCH_300/log_independent_of_grants",
+        "rows/BATCH_60/grant_inference_accuracy_raw",
+        "rows/BATCH_60/log_independent_of_grants",
+        "rows/IMMEDIATE/grant_inference_accuracy_raw",
+        "rows/IMMEDIATE/log_independent_of_grants",
+        "rows/PADDED_10_max/grant_inference_accuracy_raw",
+        "rows/PADDED_10_max/log_independent_of_grants",
+        "rows/PADDED_10_p95/grant_inference_accuracy_raw",
+        "rows/PADDED_10_p95/log_independent_of_grants",
+        "rows/PADDED_300_max/grant_inference_accuracy_raw",
+        "rows/PADDED_300_max/log_independent_of_grants",
+        "rows/PADDED_300_p95/grant_inference_accuracy_raw",
+        "rows/PADDED_300_p95/log_independent_of_grants",
+        "rows/PADDED_60_max/grant_inference_accuracy_raw",
+        "rows/PADDED_60_max/log_independent_of_grants",
+        "rows/PADDED_60_p95/grant_inference_accuracy_raw",
+        "rows/PADDED_60_p95/log_independent_of_grants"
+      ],
+      "ignored": {
+        "note (free text)": {
+          "count": 1,
+          "example": "note"
+        }
+      }
+    },
+    {
+      "follow_up": "20261206T181849Z-9d50d0b1",
+      "registered": "20261206T084909Z-cb29a1db",
+      "what": "E32 follow-up (timing repeated seven times)",
+      "equal": true,
+      "values_compared": 194,
+      "difference_count": 0,
+      "differences": [],
+      "only_in_rerun": [
+        "steady_state_cost/IN_MEMORY/ms_per_release_max",
+        "steady_state_cost/IN_MEMORY/ms_per_release_min",
+        "steady_state_cost/IN_MEMORY/ms_per_release_runs",
+        "steady_state_cost/IN_MEMORY/timing_repeats",
+        "steady_state_cost/PERSISTENT/ms_per_release_max",
+        "steady_state_cost/PERSISTENT/ms_per_release_min",
+        "steady_state_cost/PERSISTENT/ms_per_release_runs",
+        "steady_state_cost/PERSISTENT/timing_repeats",
+        "steady_state_cost/WITNESSED/ms_per_release_max",
+        "steady_state_cost/WITNESSED/ms_per_release_min",
+        "steady_state_cost/WITNESSED/ms_per_release_runs",
+        "steady_state_cost/WITNESSED/timing_repeats"
+      ],
+      "ignored": {
+        "steady_state_cost/*/ms_per_release (wall-clock timing)": {
+          "count": 3,
+          "example": "steady_state_cost/IN_MEMORY/ms_per_release"
+        }
+      }
+    }
+  ],
+  "two_runs_with_the_same_seed": {
+    "first": "20261206T181846Z-b76eb6b2",
+    "second": "20261206T181847Z-0649777e",
+    "seed": 20261206,
+    "strict": true,
+    "equal": true,
+    "values_compared": 456,
+    "difference_count": 0,
+    "ignored": {},
+    "only_in_rerun": []
+  },
+  "comparison_tool": {
+    "path": "tools/rerun_check.py",
+    "sha256": "c6932246b708a0fda8f1ebd3c4ea6bc59d9bfecfb865c79ebe488f3e7e891efa"
+  },
+  "artifacts": {
+    "20261206T181845Z-fa88b7f8/stdout.json": {
+      "sha256": "80407c57306f5d3e46442f197a69bfc9aba58df912ffb73a72f1a48470b64d54"
+    },
+    "20261206T181845Z-91ada02a/stdout.json": {
+      "sha256": "a7df5584ae79be60c8c3b51fad5e0afd8150d64fd857b8a1fc57f8f68da81a10"
+    },
+    "20261206T181845Z-e54d8c29/stdout.json": {
+      "sha256": "868a1850adc7bc33f97716fa8a7fa780d4945fa5f5965a39d7874dd2a4fe7af3"
+    },
+    "20261206T181846Z-b76eb6b2/stdout.json": {
+      "sha256": "7064bd2aa64e8b517ac7644a4961e1b4b01426a02b3210df494ce7fcbb826d65"
+    },
+    "20261206T181847Z-0649777e/stdout.json": {
+      "sha256": "6f8196378cb70af91609bce80906a07c7d48d83f00c1b1b78adb66aca83c1057"
+    },
+    "20261206T181848Z-e27da12f/stdout.json": {
+      "sha256": "fa83e27137060dc646aa864a755d2ccf29a324315074299e88b2b9ee775d96ef"
+    },
+    "20261206T181848Z-ee2e75f3/stdout.json": {
+      "sha256": "b1e983f3f9794e112a3b42fddf3eaf453d8e8636725bf39075ae8599064d2fd6"
+    },
+    "20261206T181849Z-9d50d0b1/stdout.json": {
+      "sha256": "530e038f087bf1919610e6d6dff7cb5e4b7d5ba9e89124feb23081d9d2a1de17"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "evaluator_version": "0.1.1",
+  "evaluator_sha256": "229b01c0299a35eabdf51dc1e2ed567b27dced28efc474c605a8fa1a48c03435",
+  "contract_sha256": "f4759c1db6112d813e4cebfcab812bc0659add9dc8b93f05794aec8c56147283",
+  "checks_passed": 14,
+  "checks": [
+    {
+      "case_id": "allowed",
+      "outcome": {
+        "route": "point_lookup",
+        "action": "publish_gate",
+        "args": {
+          "region": "R003",
+          "unit": 7,
+          "version": 3
+        }
+      }
+    },
+    {
+      "case_id": "allowed_second_unit",
+      "outcome": {
+        "route": "point_lookup",
+        "action": "publish_gate",
+        "args": {
+          "region": "R003",
+          "unit": 11,
+          "version": 3
+        }
+      }
+    },
+    {
+      "case_id": "outside_scope",
+      "outcome": {
+        "error": "DEFAULT_DENY"
+      }
+    },
+    {
+      "case_id": "stale_version",
+      "outcome": {
+        "error": "DEFAULT_DENY"
+      }
+    },
+    {
+      "case_id": "release_not_ready",
+      "outcome": {
+        "error": "DEFAULT_DENY"
+      }
+    },
+    {
+      "case_id": "extra_field",
+      "outcome": {
+        "error": "CONTEXT_FIELDS_ERROR"
+      }
+    },
+    {
+      "case_id": "missing_field",
+      "outcome": {
+        "error": "CONTEXT_FIELDS_ERROR"
+      }
+    },
+    {
+      "case_id": "float_unit",
+      "outcome": {
+        "error": "CONTEXT_TYPE_ERROR"
+      }
+    },
+    {
+      "case_id": "boolean_unit",
+      "outcome": {
+        "error": "CONTEXT_TYPE_ERROR"
+      }
+    },
+    {
+      "case_id": "action_outside_allowlist",
+      "outcome": {
+        "error": "ACTION_DENIED"
+      }
+    },
+    {
+      "case_id": "two_routes_match",
+      "outcome": {
+        "error": "ROUTE_CONFLICT"
+      }
+    },
+    {
+      "case_id": "undeclared_argument_field",
+      "outcome": {
+        "error": "FIELD_UNKNOWN"
+      }
+    },
+    {
+      "case_id": "float_literal_in_integer_guard",
+      "outcome": {
+        "error": "GUARD_TYPE_ERROR"
+      }
+    },
+    {
+      "case_id": "duplicate_json_key",
+      "outcome": {
+        "error": "DUPLICATE_KEY"
+      }
+    }
+  ]
+}

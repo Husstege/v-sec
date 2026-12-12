@@ -1,0 +1,17 @@
+Unhandled exception. System.Text.Json.JsonException: '0xEF' is an invalid start of a value. Path: $ | LineNumber: 0 | BytePositionInLine: 0.
+ ---> System.Text.Json.JsonReaderException: '0xEF' is an invalid start of a value. LineNumber: 0 | BytePositionInLine: 0.
+   at System.Text.Json.ThrowHelper.ThrowJsonReaderException(Utf8JsonReader& json, ExceptionResource resource, Byte nextByte, ReadOnlySpan`1 bytes)
+   at System.Text.Json.Utf8JsonReader.ConsumeValue(Byte marker)
+   at System.Text.Json.Utf8JsonReader.ReadFirstToken(Byte first)
+   at System.Text.Json.Utf8JsonReader.ReadSingleSegment()
+   at System.Text.Json.Utf8JsonReader.Read()
+   at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, JsonSerializerOptions options, ReadStack& state)
+   --- End of inner exception stack trace ---
+   at System.Text.Json.ThrowHelper.ReThrowWithPath(ReadStack& state, JsonReaderException ex)
+   at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, JsonSerializerOptions options, ReadStack& state)
+   at System.Text.Json.JsonSerializer.ReadFromSpan[TValue](ReadOnlySpan`1 utf8Json, JsonTypeInfo`1 jsonTypeInfo, Nullable`1 actualByteCount)
+   at System.Text.Json.JsonSerializer.Deserialize[TValue](ReadOnlySpan`1 utf8Json, JsonSerializerOptions options)
+   at Vsec.Apps.DataLense.VsecIndexPackReader.ReadManifest(String packDir) in /home/emil/vsec-copy-427-4wFKlgxy/src/VsecIndexPackReader.cs:line 565
+   at Vsec.Apps.DataLense.VsecIndexPackReader.ReadCsv(String packDir, String hardwareContextHex, Func`2 readData) in /home/emil/vsec-copy-427-4wFKlgxy/src/VsecIndexPackReader.cs:line 329
+   at Vsec.Apps.DataLense.VsecIndexPackReader.LookupCsvKey(String packDir, String key, String hardwareContextHex) in /home/emil/vsec-copy-427-4wFKlgxy/src/VsecIndexPackReader.cs:line 35
+   at Program.<Main>$(String[] args) in /home/emil/vsec-copy-427-4wFKlgxy/src/Program.cs:line 37

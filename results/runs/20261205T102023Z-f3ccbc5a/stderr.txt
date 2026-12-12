@@ -1,0 +1,7 @@
+4,096: all three paths verified (4,096 pages per region).
+32,768: all three paths verified (32,768 pages per region).
+65,536: all three paths verified (65,536 pages per region).
+98,304: all three paths verified (65,536 pages per region).
+131,072: no four-slot layout (3 attempted file IDs).
+262,144: no four-slot layout (1 attempted file IDs).
+1,048,576: no four-slot layout (1 attempted file IDs).

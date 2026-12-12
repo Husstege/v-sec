@@ -1,0 +1,32 @@
+{
+  "registered": "20261206T181845Z-91ada02a",
+  "rerun": "20261206T183330Z-bc9c73be",
+  "rerun_environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2"
+  },
+  "rerun_git_commit": "03200aeed0ea08c6e5b2f09347fcc58e29965e37",
+  "rerun_git_dirty": false,
+  "evaluators": {
+    "registered": "json",
+    "rerun": "json"
+  },
+  "values_compared": 201,
+  "differences": [],
+  "difference_count": 0,
+  "only_in_rerun": [],
+  "only_in_rerun_count": 0,
+  "ignored": {},
+  "not_compared_run_metadata": [
+    "run_id",
+    "started_utc",
+    "completed_utc",
+    "environment",
+    "git_commit",
+    "git_dirty",
+    "source_sha256"
+  ],
+  "strict": true,
+  "equal": true
+}

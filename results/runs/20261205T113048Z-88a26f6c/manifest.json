@@ -1,0 +1,11 @@
+{
+  "run_id": "20261205T113048Z-88a26f6c",
+  "test": "fault-injection",
+  "raw_file": "stdout.json",
+  "raw_sha256": "117fa4692cdce7766606dc09e9d6d58751395e7c0fb3ee7d93df6801774a1468",
+  "executed_by": "second reviewer, cloud Linux container",
+  "command": "python -B -m experiments.fault_injection.run --out results/runs",
+  "git_commit": "62e68b6",
+  "registered": "EVIDENCE.md E17",
+  "note": "Designed and run by the same reviewer; an independent rerun by Emil Husstege is still needed."
+}

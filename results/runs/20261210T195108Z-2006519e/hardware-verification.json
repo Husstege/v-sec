@@ -1,0 +1,46 @@
+{
+  "run_id": "20261210T195108Z-2006519e",
+  "mode": "windows-webauthn",
+  "algorithm": "ES256",
+  "attestation_format": "none",
+  "aaguid": "00000000000000000000000000000000",
+  "cose_alg": -7,
+  "registration": {
+    "flags": 69,
+    "counter": 2,
+    "rp_id_hash_ok": true,
+    "challenge_matches_options": true
+  },
+  "assertion": {
+    "type": "webauthn.get",
+    "origin": "https://approve.vsec.test",
+    "flags": 5,
+    "user_present": true,
+    "user_verified": true,
+    "counter": 6,
+    "rp_id_hash_ok": true,
+    "challenge_is_sha256_of_record": true,
+    "signature_valid_under_registered_key": true,
+    "signature_bytes": 70
+  },
+  "binding_checks_refused": 2,
+  "audit_lines": 11,
+  "audit_lines_signed": 11,
+  "audit_kinds": [
+    "setup",
+    "lookup",
+    "approval",
+    "lookup",
+    "lookup",
+    "lookup",
+    "lookup",
+    "lookup",
+    "lookup",
+    "approval_revoked",
+    "lookup"
+  ],
+  "audit_lookups_equal_rows": true,
+  "rows": 8,
+  "released": 3,
+  "refused_with_zero_shares_and_bytes": 5
+}

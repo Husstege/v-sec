@@ -1,0 +1,26 @@
+diff --git a/service/kas/access/rewrap.go b/service/kas/access/rewrap.go
+index fb0d9ab..c54aff1 100644
+--- a/service/kas/access/rewrap.go
++++ b/service/kas/access/rewrap.go
+@@ -16,6 +16,7 @@ import (
+ 	"fmt"
+ 	"log/slog"
+ 	"net/http"
++	"os"
+ 	"sort"
+ 	"strings"
+ 	"time"
+@@ -495,6 +496,13 @@ func (p *Provider) extractSRTBody(ctx context.Context, headers http.Header, in *
+ 		return nil, isV1, rejectedRewrapOutcome(rewrapReasonInvalidClientPublicKey, false), err400("clientPublicKey failure")
+ 	}
+ 
++	// This dedicated KAS serves only the registered recipient.
++	fingerprint := sha256.Sum256(block.Bytes)
++	if os.Getenv("INVOICE427_ALLOWED_SPKI_SHA256") != hex.EncodeToString(fingerprint[:]) {
++		return nil, isV1, rejectedRewrapOutcome("recipient_key_not_approved", false),
++			status.Error(codes.PermissionDenied, "recipient key not approved")
++	}
++
+ 	// Pure ML-KEM client session keys are SPKI-wrapped under the NIST ML-KEM
+ 	// OIDs (FIPS 203), which x509.ParsePKIXPublicKey does not recognize.
+ 	// Hybrid SPKIs are not matched here and are rejected by the x509 fallback.

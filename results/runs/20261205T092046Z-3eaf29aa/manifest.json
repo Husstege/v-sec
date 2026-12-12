@@ -1,0 +1,12 @@
+{
+  "run_id": "20261205T092046Z-3eaf29aa",
+  "test": "dead-index",
+  "raw_file": "stdout.json",
+  "raw_sha256": "8c1d466f6bd98f3c24705c2137f38e6e628360201284f2c0669367e20c1853c5",
+  "executed_by": "Emil Husstege, local Windows machine; uploaded unchanged",
+  "environment": {"platform": "Windows-11-10.0.26300-SP0", "python": "3.12.16", "cryptography": "50.0.2", "dotnet_sdk": "8.0.428"},
+  "source_commit": "1d1d362693735ad59b5418d03bf6f18d08576423",
+  "runner": "runner sha256 e04421d0338fc8a7ca30399dfd3ac311cfdf77172fc83b8254fbf9b25c8243a8 (not in repository)",
+  "registered": "EVIDENCE.md E9",
+  "note": "Runner not yet in repository; no independent rerun. Raw output contains local Windows paths; redact only in a separate publication copy, never in this raw file."
+}

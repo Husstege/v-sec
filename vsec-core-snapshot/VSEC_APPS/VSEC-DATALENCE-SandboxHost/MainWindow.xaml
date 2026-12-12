@@ -1,0 +1,44 @@
+<Window x:Class="Vsec.Apps.DataLense.SandboxHost.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="VSEC-DataLense Sandbox Host"
+        Width="1920"
+        Height="1080"
+        MinWidth="1260"
+        MinHeight="780"
+        Background="#050B0F"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border Background="#0B1119" BorderBrush="#263344" BorderThickness="0,0,0,1" Padding="18,12">
+            <DockPanel LastChildFill="True">
+                <TextBlock DockPanel.Dock="Left"
+                           Text="World: Sandbox  App: VSEC-DataLense"
+                           Foreground="#BFD1E5"
+                           VerticalAlignment="Center"
+                           Margin="0" />
+                <StackPanel DockPanel.Dock="Right"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right">
+                    <Button x:Name="HostFullscreenButton"
+                            Content="Fullscreen"
+                            MinWidth="104"
+                            Height="34"
+                            Margin="0,0,10,0"
+                            Click="HostFullscreenButton_Click"/>
+                    <Button Content="Sluiten"
+                            MinWidth="88"
+                            Height="34"
+                            Click="CloseButton_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <ContentControl x:Name="AppSurface"
+                        Grid.Row="1"
+                        HorizontalContentAlignment="Stretch"
+                        VerticalContentAlignment="Stretch" />
+    </Grid>
+</Window>

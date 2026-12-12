@@ -1,0 +1,366 @@
+{
+  "finished_utc": "2026-12-05T14:12:21.238581+00:00",
+  "repository_ref": "a86ae07",
+  "subset_change_ref": "a08fd5c",
+  "case_count": 19,
+  "corpus_git_blob_sha1": "7701d6cfc858eb6d57e539c6858b03fd991247db",
+  "corpus_sha256": "dcc1dea26cb2dd5d20e28e0b9a65fddc96f8f1e83df47bc6ee601a976b84b73a",
+  "native_evaluator_version": "0.1.1",
+  "native_evaluator_sha256": "229b01c0299a35eabdf51dc1e2ed567b27dced28efc474c605a8fa1a48c03435",
+  "agreement": 19,
+  "native_decision_codes": {
+    "ALLOW": 2,
+    "CONTEXT_TYPE_ERROR": 13,
+    "DEFAULT_DENY": 1,
+    "CONTEXT_FIELDS_ERROR": 1,
+    "GUARD_TYPE_ERROR": 1,
+    "CONTRACT_INVALID": 1
+  },
+  "original_flow_codes": {
+    "SYNTAX_ERROR": 19
+  },
+  "repository_comparator": {
+    "cases": 19,
+    "answered": 19,
+    "missing": [],
+    "unknown_case_ids": [],
+    "mismatches": [],
+    "agreement": true
+  },
+  "declared_purpose_control_outside_corpus": {
+    "purpose_declared_as": "text",
+    "native": {
+      "allowed": true,
+      "route": "point_lookup",
+      "args": {
+        "count": 1,
+        "region": "R003",
+        "unit": 7
+      }
+    },
+    "native_code": "ALLOW"
+  },
+  "adapter_limits": "Three known FLOW forms are mapped to JSON for this fixed fixture. The adapter encodes the fixture's valid expiry and the bounded region, budget and unit predicates. Request fields and referenced host values reach the VLM without coercion or dropping them. The native JSON parser receives the float literal and unsupported operator in the two negative controls. The adapter does not read the expected decision.",
+  "rows": [
+    {
+      "case_id": "types:unit_int_control",
+      "native": {
+        "allowed": true,
+        "route": "point_lookup",
+        "args": {
+          "count": 1,
+          "region": "R003",
+          "unit": 7
+        }
+      },
+      "native_code": "ALLOW",
+      "flow_code": "SYNTAX_ERROR",
+      "subset": {
+        "allowed": true,
+        "route": "point_lookup",
+        "args": {
+          "region": "R003",
+          "unit": 7,
+          "count": 1
+        }
+      },
+      "agreement": true
+    },
+    {
+      "case_id": "types:unit_7_0",
+      "native": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "native_code": "CONTEXT_TYPE_ERROR",
+      "flow_code": "SYNTAX_ERROR",
+      "subset": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "agreement": true
+    },
+    {
+      "case_id": "types:unit_3_5",
+      "native": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "native_code": "CONTEXT_TYPE_ERROR",
+      "flow_code": "SYNTAX_ERROR",
+      "subset": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "agreement": true
+    },
+    {
+      "case_id": "types:unit_negative_zero",
+      "native": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "native_code": "CONTEXT_TYPE_ERROR",
+      "flow_code": "SYNTAX_ERROR",
+      "subset": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "agreement": true
+    },
+    {
+      "case_id": "types:unit_true",
+      "native": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "native_code": "CONTEXT_TYPE_ERROR",
+      "flow_code": "SYNTAX_ERROR",
+      "subset": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "agreement": true
+    },
+    {
+      "case_id": "types:unit_text",
+      "native": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "native_code": "CONTEXT_TYPE_ERROR",
+      "flow_code": "SYNTAX_ERROR",
+      "subset": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "agreement": true
+    },
+    {
+      "case_id": "types:unit_huge",
+      "native": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "native_code": "DEFAULT_DENY",
+      "flow_code": "SYNTAX_ERROR",
+      "subset": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "agreement": true
+    },
+    {
+      "case_id": "types:unit_last_valid",
+      "native": {
+        "allowed": true,
+        "route": "point_lookup",
+        "args": {
+          "count": 1,
+          "region": "R003",
+          "unit": 511
+        }
+      },
+      "native_code": "ALLOW",
+      "flow_code": "SYNTAX_ERROR",
+      "subset": {
+        "allowed": true,
+        "route": "point_lookup",
+        "args": {
+          "region": "R003",
+          "unit": 511,
+          "count": 1
+        }
+      },
+      "agreement": true
+    },
+    {
+      "case_id": "types:version_3_0",
+      "native": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "native_code": "CONTEXT_TYPE_ERROR",
+      "flow_code": "SYNTAX_ERROR",
+      "subset": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "agreement": true
+    },
+    {
+      "case_id": "types:version_3_5",
+      "native": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "native_code": "CONTEXT_TYPE_ERROR",
+      "flow_code": "SYNTAX_ERROR",
+      "subset": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "agreement": true
+    },
+    {
+      "case_id": "types:not_after_float",
+      "native": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "native_code": "CONTEXT_TYPE_ERROR",
+      "flow_code": "SYNTAX_ERROR",
+      "subset": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "agreement": true
+    },
+    {
+      "case_id": "types:region_number",
+      "native": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "native_code": "CONTEXT_TYPE_ERROR",
+      "flow_code": "SYNTAX_ERROR",
+      "subset": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "agreement": true
+    },
+    {
+      "case_id": "types:extra_undeclared_field",
+      "native": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "native_code": "CONTEXT_FIELDS_ERROR",
+      "flow_code": "SYNTAX_ERROR",
+      "subset": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "agreement": true
+    },
+    {
+      "case_id": "types:trusted_manifest_float",
+      "native": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "native_code": "CONTEXT_TYPE_ERROR",
+      "flow_code": "SYNTAX_ERROR",
+      "subset": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "agreement": true
+    },
+    {
+      "case_id": "types:trusted_budget_float",
+      "native": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "native_code": "CONTEXT_TYPE_ERROR",
+      "flow_code": "SYNTAX_ERROR",
+      "subset": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "agreement": true
+    },
+    {
+      "case_id": "types:trusted_used_float",
+      "native": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "native_code": "CONTEXT_TYPE_ERROR",
+      "flow_code": "SYNTAX_ERROR",
+      "subset": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "agreement": true
+    },
+    {
+      "case_id": "types:trusted_units_float",
+      "native": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "native_code": "CONTEXT_TYPE_ERROR",
+      "flow_code": "SYNTAX_ERROR",
+      "subset": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "agreement": true
+    },
+    {
+      "case_id": "types:contract_decimal_literal",
+      "native": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "native_code": "GUARD_TYPE_ERROR",
+      "flow_code": "SYNTAX_ERROR",
+      "subset": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "agreement": true
+    },
+    {
+      "case_id": "types:contract_valid_division",
+      "native": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "native_code": "CONTRACT_INVALID",
+      "flow_code": "SYNTAX_ERROR",
+      "subset": {
+        "allowed": false,
+        "route": null,
+        "args": {}
+      },
+      "agreement": true
+    }
+  ]
+}

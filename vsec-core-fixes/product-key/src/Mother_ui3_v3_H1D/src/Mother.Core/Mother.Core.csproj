@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vsec.Runtime.Core\Vsec.Runtime.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Product-key patch: registering the keys and writing start\vsec-keys.json at provisioning. -->
+  <ItemGroup>
+    <Compile Include="..\Vsec.ProductKey\VsecWebAuthn.cs" Link="ProductKey\VsecWebAuthn.cs" />
+    <Compile Include="..\Vsec.ProductKey\VsecKeyFile.cs" Link="ProductKey\VsecKeyFile.cs" />
+    <Compile Include="..\Vsec.ProductKey\ProductKeyOpener.cs" Link="ProductKey\ProductKeyOpener.cs" />
+    <Compile Include="..\Vsec.ProductKey\ProductKeyEnrollment.cs" Link="ProductKey\ProductKeyEnrollment.cs" />
+  </ItemGroup>
+
+</Project>

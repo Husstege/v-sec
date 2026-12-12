@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/vsec-research/experiments/k9b_opentdf/run.py", line 512, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/user/vsec-research/experiments/k9b_opentdf/run.py", line 472, in main
+    r, s = fn()
+           ~~^^
+  File "/home/user/vsec-research/experiments/k9b_opentdf/run.py", line 470, in <lambda>
+    for fn in (lambda: vsec_arm(work), lambda: otdf_arm("OTDF_BEARER", False, a, work),
+                                               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/vsec-research/experiments/k9b_opentdf/run.py", line 267, in otdf_arm
+    o.setup()
+    ~~~~~~~^^
+  File "/home/user/vsec-research/experiments/k9b_opentdf/run.py", line 200, in setup
+    self.must("encrypt", f"{f}.txt", "--out", f"{f}.tdf", "--attr", f"{ATTR}/value/{f}", client="encryptor")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/vsec-research/experiments/k9b_opentdf/run.py", line 177, in must
+    rc, out = self.otdfctl(*args, **kw)
+              ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/user/vsec-research/experiments/k9b_opentdf/run.py", line 166, in otdfctl
+    r = subprocess.run([str(self.args.otdfctl), "--host", self.base, "--with-client-creds", creds, *json_flag, *args],
+                       capture_output=True, timeout=60, env={**os.environ, "HOME": str(self.dir)}, cwd=self.dir)
+  File "/usr/local/lib/python3.13/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1223, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 2156, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1270, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/tmp/claude-0/s/084777398072/scratchpad/otdf-bin/otdfctl', '--host', 'http://localhost:49695', '--with-client-creds', '{"clientId": "encryptor", "clientSecret": "encryptor-secret"}', '--json', 'encrypt', 'status.txt', '--out', 'status.tdf', '--attr', 'https://vsec.test/attr/field/value/status']' timed out after 60 seconds

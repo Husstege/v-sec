@@ -1,0 +1,42 @@
+{
+ "checked_here": "archive check, software only, no run repeated: outer SHA-256 and SHA256SUMS of the 132 files; the 17 pinned checkers inspected (they read files, write their own result in a temporary folder, and verify Ed25519, ML-DSA-65 and WebAuthn signatures with explicit requirements; controle_e49.py reads git objects of this repository); controle_pakket.py rerun here with --repo: all 18 checks give output identical to the archived results",
+ "package": "results/transfers/20261212T082245Z-vsec-eindproef/nacht/VSEC-nacht-controle-20261212-045623.zip",
+ "package_sha256": "481e698e1540c68cc3977f0bc5989d1a4e8f00138ebb16c1f165b194a291fdb1",
+ "manifest_files": 132,
+ "checks_rerun": 18,
+ "checks_identical": 18,
+ "protocols_anchored_before_runs": false,
+ "protocol_file_times": "all protocol files carry the packaging time 04:56 local; the runs started 00:08 to 03:53 UTC",
+ "runs": [
+  "Sessie-20261212T000901Z",
+  "Processen-20261212T001506Z",
+  "Links-20261212T002447Z",
+  "Lengte-20261212T002659Z",
+  "Eenmalig-20261212T004047Z",
+  "Dubbel-20261212T004509Z",
+  "Volgorde-20261212T005445Z",
+  "Herstel-20261212T012342Z",
+  "Actualiteit-20261212T015319Z",
+  "Ontvangst-20261212T022459Z",
+  "Combinatie-20261212T025457Z",
+  "Wachttijd-20261212T035334Z"
+ ],
+ "failed_first_attempts_kept": [
+  "Sessie-20261212T000830Z",
+  "Links-20261212T002433Z",
+  "Dubbel-20261212T004349Z",
+  "Volgorde-20261212T005433Z",
+  "Ontvangst-20261212T022427Z"
+ ],
+ "counts": {
+  "processen_verified_role_messages": 51,
+  "processen_signed_decisions": 9,
+  "volgorde_sessions": 48,
+  "volgorde_unique_requests": 2952,
+  "eenmalig_worker_processes": 26,
+  "dubbel_worker_processes": 18,
+  "combinatie_approvals": 8
+ },
+ "e51_loose_sources_equal_zip": 12,
+ "not_read_for_this_registration": "Ochtendrapport.md"
+}

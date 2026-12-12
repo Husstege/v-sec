@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Vsec.Apps.DataLense</RootNamespace>
+    <AssemblyName>Vsec.Apps.DataLense</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Mother_ui3_v3_H1D\src\Vsec.AppBase\Vsec.AppBase.csproj" />
+    <ProjectReference Include="..\..\Mother_ui3_v3_H1D\src\Mother.Core\Mother.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\dl-logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Parquet.Net" Version="5.2.0" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,5 @@
+go: downloading github.com/stretchr/testify v1.12.1
+=== RUN   TestInvoice427RecipientComparison
+--- PASS: TestInvoice427RecipientComparison (0.59s)
+PASS
+ok  	github.com/opentdf/platform/sdk	0.612s

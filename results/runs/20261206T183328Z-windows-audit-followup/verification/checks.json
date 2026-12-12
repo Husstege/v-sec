@@ -1,0 +1,190 @@
+{
+  "cases": [
+    {
+      "case": "approval_after_manifest_veto",
+      "result": {
+        "schema_version": 2,
+        "cosigned_log_entry": "verified",
+        "policy_compliance": "not_evaluated",
+        "delivery": "unproven"
+      },
+      "exit": 0,
+      "expected": [
+        "verified",
+        "unproven",
+        0
+      ],
+      "passed": true
+    },
+    {
+      "case": "received_no_receipt",
+      "result": {
+        "schema_version": 2,
+        "cosigned_log_entry": "verified",
+        "policy_compliance": "not_evaluated",
+        "delivery": "unproven"
+      },
+      "exit": 0,
+      "expected": [
+        "verified",
+        "unproven",
+        0
+      ],
+      "passed": true
+    },
+    {
+      "case": "signed_receipt",
+      "result": {
+        "schema_version": 2,
+        "cosigned_log_entry": "verified",
+        "policy_compliance": "not_evaluated",
+        "delivery": "recipient_attested",
+        "payload_checked": true
+      },
+      "exit": 0,
+      "expected": [
+        "verified",
+        "recipient_attested",
+        0
+      ],
+      "passed": true
+    },
+    {
+      "case": "changed_decision",
+      "result": {
+        "schema_version": 2,
+        "cosigned_log_entry": "invalid",
+        "policy_compliance": "not_evaluated",
+        "delivery": "unproven",
+        "reason": "opening mismatch"
+      },
+      "exit": 1,
+      "expected": [
+        "invalid",
+        "unproven",
+        1
+      ],
+      "passed": true
+    },
+    {
+      "case": "receipt_other_request",
+      "result": {
+        "schema_version": 2,
+        "cosigned_log_entry": "verified",
+        "policy_compliance": "not_evaluated",
+        "delivery": "invalid_receipt",
+        "reason": "wrong receipt binding"
+      },
+      "exit": 1,
+      "expected": [
+        "verified",
+        "invalid_receipt",
+        1
+      ],
+      "passed": true
+    },
+    {
+      "case": "changed_receipt",
+      "result": {
+        "schema_version": 2,
+        "cosigned_log_entry": "verified",
+        "policy_compliance": "not_evaluated",
+        "delivery": "invalid_receipt",
+        "reason": "bad signature"
+      },
+      "exit": 1,
+      "expected": [
+        "verified",
+        "invalid_receipt",
+        1
+      ],
+      "passed": true
+    },
+    {
+      "case": "changed_log_order",
+      "result": {
+        "schema_version": 2,
+        "cosigned_log_entry": "invalid",
+        "policy_compliance": "not_evaluated",
+        "delivery": "unproven",
+        "reason": "log root mismatch"
+      },
+      "exit": 1,
+      "expected": [
+        "invalid",
+        "unproven",
+        1
+      ],
+      "passed": true
+    },
+    {
+      "case": "wrong_trusted_role",
+      "result": {
+        "schema_version": 2,
+        "cosigned_log_entry": "invalid",
+        "policy_compliance": "not_evaluated",
+        "delivery": "unproven",
+        "reason": "roles require distinct keys"
+      },
+      "exit": 1,
+      "expected": [
+        "invalid",
+        "unproven",
+        1
+      ],
+      "passed": true
+    },
+    {
+      "case": "wrong_recipient_key",
+      "result": {
+        "schema_version": 2,
+        "cosigned_log_entry": "verified",
+        "policy_compliance": "not_evaluated",
+        "delivery": "invalid_receipt",
+        "reason": "bad signature"
+      },
+      "exit": 1,
+      "expected": [
+        "verified",
+        "invalid_receipt",
+        1
+      ],
+      "passed": true
+    },
+    {
+      "case": "wrong_payload",
+      "result": {
+        "schema_version": 2,
+        "cosigned_log_entry": "verified",
+        "policy_compliance": "not_evaluated",
+        "delivery": "invalid_receipt",
+        "reason": "payload mismatch"
+      },
+      "exit": 1,
+      "expected": [
+        "verified",
+        "invalid_receipt",
+        1
+      ],
+      "passed": true
+    },
+    {
+      "case": "S3_policy_denies",
+      "result": {
+        "schema_version": 2,
+        "cosigned_log_entry": "verified",
+        "policy_compliance": "not_evaluated",
+        "delivery": "unproven"
+      },
+      "exit": 0,
+      "expected": [
+        "verified",
+        "unproven",
+        0
+      ],
+      "passed": true
+    }
+  ],
+  "S3_fixture_policy_allowed": false,
+  "S3_fixture_payload": null
+}

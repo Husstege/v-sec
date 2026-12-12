@@ -1,0 +1,2128 @@
+--- a/Mother_ui3_v3_H1D/src/Vsec.Bootstrapper/Program.cs
++++ b/Mother_ui3_v3_H1D/src/Vsec.Bootstrapper/Program.cs
+@@ -1,26 +1,28 @@
+ using System;
++using System.Collections.Generic;
+ using System.IO;
+ using Vsec.Bootstrapper;
++using Vsec.ProductKey;
+ 
+-// H.1D Vsec.Bootstrapper — Main-flow conform orderbon §1 bootstrapper-flow.
++// Vsec.Bootstrapper (Start.exe), product-key patch (docs/PRODUCT_KEY_PATCH_PROTOCOL.md).
+ //
+-// Stap 1:  Start.exe start vanaf VSEC
+-// Stap 2:  AppContext.BaseDirectory bepaalt eigen volume
+-// Stap 3:  Lees hardware_context_28bytes via canonical provider
+-// Stap 4:  Open runtime\runtime.blob op dezelfde carrier
+-// Stap 6:  Lees header → verifieer magic + version
+-// Stap 7:  Bereken hardware_context_28bytes lokaal (geen blob-decrypt nodig)
+-// Stap 8:  runtime_key = HKDF-Expand(hardware_context_28bytes, info="VSEC_RUNTIME_PAYLOAD_V2", L=32)
+-// Stap 9:  AES-GCM decrypt + manifest-parse + payload_zip_sha256 verificatie
+-// Stap 10: Extract runtime tijdelijk naar host %TEMP%
+-// Stap 11: Spawn tijdelijke Start.exe met vsec.blob-pad
+-// Stap 12: Exit met runtime exit-code
++// Stap 1+2: Start.exe start vanaf de stick; AppContext.BaseDirectory bepaalt het volume.
++// Stap 3:   start\vsec-keys.json lezen; één sleutelvraag (PIN en aanraking) aan een van de geregistreerde sleutels.
++//           Uit die ene prf-uitvoer worden alleen de geheimen uitgepakt die deze start nodig heeft:
++//           K_rt (32 bytes) voor runtime\runtime.blob, C_st (28 bytes) voor de DataLense-opslag.
++// Stap 4:   DataLense (als die op de stick staat en gevraagd is): als direct kindproces gestart; C_st gaat alleen via
++//           de standaardinvoer van dat kind (ContextHandoff), niet via opdrachtregel, omgevingsvariabele of bestand.
++// Stap 5:   runtime.blob ontsleutelen met K_rt (geen afleiding uit een vingerafdruk meer), K_rt wissen, runtime
++//           uitpakken naar %TEMP%\VSEC\runtime-* en starten. De runtime krijgt C_st niet.
++//
++// Aanroep:  Start.exe                          runtime en, als die op de stick staat, DataLense
++//           Start.exe --app runtime            alleen de runtime
++//           Start.exe --app datalense [-- ...] alleen DataLense; alles na "--" gaat ongewijzigd naar DataLense
++//                                              (bijvoorbeeld --headless-measure --out <pad>); de starter wacht dan
++//                                              op DataLense en geeft zijn exitcode door.
++//
++// Het log %LOCALAPPDATA%\VSEC\bootstrapper.log bevat alleen stappen, nooit een context, sleutel of prf-uitvoer.
+ 
+-// ──────────────────────────────────────────────────────────────────
+-// Diagnostiek-logging — TIJDELIJK voor H.1D bring-up.
+-// Schrijft naar %LOCALAPPDATA%\VSEC\bootstrapper.log.
+-// Verwijderen als productketen end-to-end groen is.
+-// ──────────────────────────────────────────────────────────────────
+ string logPath = Path.Combine(
+     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+     "VSEC",
+@@ -39,83 +41,122 @@
+ }
+ 
+ Log("============================================================");
+-Log($"START process_id={Environment.ProcessId} cwd={Environment.CurrentDirectory}");
+-Log("cleanup previous runtime extracts begin");
++Log($"START process_id={Environment.ProcessId}");
+ PayloadExtractor.CleanupPreviousExtracts();
+-Log("cleanup previous runtime extracts done");
++
++string app = "all";
++var forwarded = new List<string>();
++for (int i = 0; i < args.Length; i++)
++{
++    if (args[i] == "--")
++    {
++        for (int j = i + 1; j < args.Length; j++) forwarded.Add(args[j]);
++        break;
++    }
++    if (args[i] == "--app" && i + 1 < args.Length)
++        app = args[++i].ToLowerInvariant();
++    else
++    {
++        ShowError("V-Sec opstartfout", "Onbekende optie: " + args[i]);
++        Environment.Exit(64);
++    }
++}
++if (app != "all" && app != "runtime" && app != "datalense")
++{
++    ShowError("V-Sec opstartfout", "Onbekende app: " + app);
++    Environment.Exit(64);
++}
+ 
+ try
+ {
+-    // Stap 1+2: bepaal VSEC root
+     string baseDir = AppContext.BaseDirectory;
+-    Log($"baseDir={baseDir}");
++    string uxRoot = Path.GetPathRoot(baseDir)
++        ?? throw new Exception("Kan VSEC volume-root niet bepalen.");
+ 
+-    string uxRoot  = Path.GetPathRoot(baseDir)
+-        ?? throw new Exception("Kan VSEC volume-root niet bepalen.");
+-    Log($"uxRoot={uxRoot}");
++    bool dataLensePresent = File.Exists(DataLenseLauncher.AppPath(uxRoot));
++    bool wantDataLense = app == "datalense" || (app == "all" && dataLensePresent);
++    bool wantRuntime = app == "runtime" || app == "all";
++    if (app == "datalense" && !dataLensePresent)
++        throw new Exception("DataLense staat niet op deze stick.");
+ 
+-    string dataRoot = uxRoot;
+-
+-    // H1E/H1F: product-layout uses runtime\runtime.blob; root runtime.blob remains a legacy fallback.
+     string runtimeBlobPath = Path.Combine(uxRoot, "runtime", "runtime.blob");
+     if (!File.Exists(runtimeBlobPath))
+         runtimeBlobPath = Path.Combine(uxRoot, "runtime.blob");
+-    Log($"step 5: runtimeBlobPath={runtimeBlobPath}");
+-    if (!File.Exists(runtimeBlobPath))
++    if (wantRuntime && !File.Exists(runtimeBlobPath))
+         throw new Exception($"runtime.blob niet gevonden op VSEC: {runtimeBlobPath}");
+-    Log($"step 5: runtime.blob exists, size={new FileInfo(runtimeBlobPath).Length}");
+ 
+-    // Stap 6+7: hardware_context_28bytes (lokaal berekend — geen blob-decrypt nodig)
+-    Log("step 7: HardwareContextDetector.Compute28Bytes begin");
+-    byte[] hardwareContext = HardwareContextDetector.Compute28Bytes(uxRoot, dataRoot, 0);
+-    Log($"step 7: hardwareContext={Convert.ToHexString(hardwareContext)}");
++    string keyFile = Path.Combine(uxRoot, "start", VsecKeyFile.FileName);
++    if (!File.Exists(keyFile))
++        throw new ProductKeyException("Deze stick heeft geen geregistreerde sleutels (start\\vsec-keys.json ontbreekt).");
+ 
+-    // Stap 8+9: decrypteer runtime.blob, verifieer manifest + payload-hash
+-    Log("step 9: RuntimeBlobReader.Decrypt begin");
+-    var decryptResult = RuntimeBlobReader.Decrypt(runtimeBlobPath, hardwareContext);
+-    Log($"step 9: decrypt OK, zipBytes={decryptResult.ZipBytes.Length}, sha256={decryptResult.PayloadZipSha256}");
++    Log($"step 3: key request (runtime={wantRuntime}, datalense={wantDataLense})");
++    using OpenedKeys keys = ProductKeyOpener.Open(File.ReadAllText(keyFile), new WindowsPrfSource(), wantRuntime, wantDataLense);
++    Log($"step 3: key {keys.Label} answered, counter={keys.Counter}");
+ 
+-    // Stap 10: per-run extract in host %TEMP% (geen cache-hergebruik)
+-    Log("step 10: PayloadExtractor.EnsureExtracted begin");
++    System.Diagnostics.Process? dataLense = null;
++    if (wantDataLense)
++    {
++        Log("step 4: DataLense start with handoff");
++        dataLense = DataLenseLauncher.Start(uxRoot, keys.StorageContext!, forwarded);
++        System.Security.Cryptography.CryptographicOperations.ZeroMemory(keys.StorageContext!);
++    }
++
++    if (!wantRuntime)
++    {
++        dataLense!.WaitForExit();
++        Log($"step 4: DataLense exited, exitCode={dataLense.ExitCode}");
++        Environment.Exit(dataLense.ExitCode);
++    }
++
++    Log("step 5: runtime.blob decrypt");
++    var decryptResult = RuntimeBlobReader.Decrypt(runtimeBlobPath, keys.RuntimeKey!);
++    System.Security.Cryptography.CryptographicOperations.ZeroMemory(keys.RuntimeKey!);
++    Log($"step 5: decrypt OK, zipBytes={decryptResult.ZipBytes.Length}");
++
+     var extractResult = PayloadExtractor.EnsureExtracted(
+         decryptResult.Manifest,
+         decryptResult.ZipBytes,
+         decryptResult.PayloadZipSha256,
+         uxRoot);
+-    Log($"step 10: extract OK, extractDir={extractResult.ExtractDirectory}, runtimeExePath={extractResult.RuntimeExePath}");
++    Log("step 5: extract OK");
+ 
+-    // vsec.blob-pad voor de runtime
+     string vsecBlobPath = Path.Combine(uxRoot, "vsec.blob");
+-    Log($"vsecBlobPath={vsecBlobPath}");
+-
+-    // Stap 11+12: spawn runtime, wacht, propageer exit-code
+     int exitCode;
+     try
+     {
+-        Log("step 11: RuntimeLauncher.Launch begin");
+         exitCode = RuntimeLauncher.Launch(extractResult.RuntimeExePath, vsecBlobPath);
+-        Log($"step 11: runtime exited, exitCode={exitCode}");
++        Log($"step 5: runtime exited, exitCode={exitCode}");
+     }
+     finally
+     {
+-        Log($"step 12: cleanup extractDir={extractResult.ExtractDirectory}");
+         PayloadExtractor.CleanupDirectory(extractResult.ExtractDirectory);
+     }
+ 
+     Environment.Exit(exitCode);
+ }
++catch (ProductKeyException ex)
++{
++    Log($"EXCEPTION ProductKeyException: {ex.Message}");
++    ShowError("V-Sec: sleutel", ex.Message);
++    Environment.Exit(4);
++}
++catch (VsecWebAuthn.WebAuthnException ex)
++{
++    Log($"EXCEPTION WebAuthnException: {ex.Message}");
++    ShowError("V-Sec: sleutel", "De sleutelvraag is niet gelukt (geannuleerd, verkeerde PIN of geen sleutel).\n\n" + ex.Message);
++    Environment.Exit(4);
++}
+ catch (RuntimeBlobException ex)
+ {
+-    Log($"EXCEPTION RuntimeBlobException: {ex.Message}\n{ex.StackTrace}");
++    Log($"EXCEPTION RuntimeBlobException: {ex.Message}");
+     ShowError("V-Sec runtime kon niet worden geladen",
+         "De runtime op deze USB kon niet worden geverifieerd.\n\n" +
+-        "Mogelijk is de USB beschadigd of is dit niet de originele V-Sec USB.\n\n" +
+         $"Details: {ex.Message}");
+     Environment.Exit(2);
+ }
+ catch (Exception ex)
+ {
+-    Log($"EXCEPTION {ex.GetType().Name}: {ex.Message}\n{ex.StackTrace}");
++    Log($"EXCEPTION {ex.GetType().Name}: {ex.Message}");
+     ShowError("V-Sec opstartfout",
+         $"Er is een onverwachte fout opgetreden:\n\n{ex.Message}");
+     Environment.Exit(3);
+@@ -123,9 +164,6 @@
+ 
+ static void ShowError(string title, string message)
+ {
+-    // Console-output als fallback (bootstrapper is console-app)
+     Console.Error.WriteLine($"[{title}] {message}");
+-
+-    // MessageBox via Win32 voor zichtbaarheid op eindklant-PC
+     MessageBoxHelper.Show(title, message);
+ }
+--- a/Mother_ui3_v3_H1D/src/Vsec.Bootstrapper/RuntimeBlobReader.cs
++++ b/Mother_ui3_v3_H1D/src/Vsec.Bootstrapper/RuntimeBlobReader.cs
+@@ -29,7 +29,8 @@
+     //   offset 16..27 = nonce (12 bytes)
+     //   offset 28..31 = reserved
+     //
+-    // HKDF-Expand(hardware_context_28bytes, info="VSEC_RUNTIME_PAYLOAD_V2", L=32) = runtime_key
++    // Product-key patch: runtime_key is K_rt, 32 random bytes made at provisioning and unwrapped by the starter
++    // from start\vsec-keys.json with the YubiKey's prf output. It is no longer derived from the hardware fingerprint.
+     // Geen Vsec.Runtime.Core dependency — alleen System.Security.Cryptography.
+ 
+     internal static class RuntimeBlobReader
+@@ -40,15 +41,16 @@
+         internal const int NonceOffset = 16; // offset 16: na magic(8)+version(4)+reserved(4)
+         internal const int NonceSize = 12;
+         internal const int TagSize = 16;
+-        private const string HkdfInfo = "VSEC_RUNTIME_PAYLOAD_V2";
+ 
+         internal sealed record DecryptResult(
+             RuntimeManifest Manifest,
+             byte[] ZipBytes,
+             string PayloadZipSha256);
+ 
+-        internal static DecryptResult Decrypt(string blobPath, byte[] hardwareContext28)
++        internal static DecryptResult Decrypt(string blobPath, byte[] runtimeKey32)
+         {
++            if (runtimeKey32.Length != 32)
++                throw new RuntimeBlobException($"FAIL_CLOSED: runtime key moet 32 bytes zijn, got {runtimeKey32.Length}");
+             byte[] blobBytes = File.ReadAllBytes(blobPath);
+ 
+             if (blobBytes.Length < HeaderSize + TagSize)
+@@ -69,7 +71,7 @@
+             if (ciphertextWithTag.Length < TagSize)
+                 throw new RuntimeBlobException("runtime.blob: geen ruimte voor tag.");
+ 
+-            byte[] runtimeKey = DeriveRuntimeKey(hardwareContext28);
++            byte[] runtimeKey = (byte[])runtimeKey32.Clone();
+ 
+             byte[] plaintext;
+             try
+@@ -86,7 +88,7 @@
+             catch (CryptographicException ex)
+             {
+                 throw new RuntimeBlobException(
+-                    "runtime.blob: AEAD-decryptie faalde. Verkeerde hardware of gecorrumpeerde blob. " + ex.Message);
++                    "runtime.blob: AEAD-decryptie faalde. Verkeerde sleutel of gecorrumpeerde blob. " + ex.Message);
+             }
+             finally
+             {
+@@ -133,25 +135,6 @@
+ 
+             return new DecryptResult(manifest, zipBytes, actualHex);
+         }
+-
+-        private static byte[] DeriveRuntimeKey(byte[] hardwareContext28)
+-        {
+-            if (hardwareContext28.Length != 28)
+-                throw new InvalidOperationException(
+-                    $"FAIL_CLOSED: hardware_context moet 28 bytes zijn, got {hardwareContext28.Length}");
+-
+-            byte[] info = Encoding.UTF8.GetBytes(HkdfInfo);
+-
+-            return HKDF.DeriveKey(
+-                hashAlgorithmName: HashAlgorithmName.SHA256,
+-                ikm:               hardwareContext28,
+-                outputLength:      32,
+-                salt:              Array.Empty<byte>(),
+-                info:              info);
+-        }
+-
+-        internal static byte[] DeriveRuntimeKeyInternal(byte[] hardwareContext28)
+-            => DeriveRuntimeKey(hardwareContext28);
+     }
+ 
+     internal sealed class RuntimeBlobException : Exception
+--- a/Mother_ui3_v3_H1D/src/Vsec.Bootstrapper/Vsec.Bootstrapper.csproj
++++ b/Mother_ui3_v3_H1D/src/Vsec.Bootstrapper/Vsec.Bootstrapper.csproj
+@@ -30,8 +30,14 @@
+          PublishSingleFile embeds the referenced assembly into Start.exe. -->
+   </PropertyGroup>
+ 
++  <!-- Product-key patch: the starter no longer computes the hardware fingerprint (HardwareContextDetector.cs is
++       removed), so Vsec.Runtime.Core and System.Management are no longer needed. The key code is shared with the
++       provisioner and DataLense from ..\Vsec.ProductKey. -->
+   <ItemGroup>
+-    <ProjectReference Include="..\Vsec.Runtime.Core\Vsec.Runtime.Core.csproj" />
++    <Compile Include="..\Vsec.ProductKey\VsecWebAuthn.cs" Link="ProductKey\VsecWebAuthn.cs" />
++    <Compile Include="..\Vsec.ProductKey\VsecKeyFile.cs" Link="ProductKey\VsecKeyFile.cs" />
++    <Compile Include="..\Vsec.ProductKey\ContextHandoff.cs" Link="ProductKey\ContextHandoff.cs" />
++    <Compile Include="..\Vsec.ProductKey\ProductKeyOpener.cs" Link="ProductKey\ProductKeyOpener.cs" />
+   </ItemGroup>
+ 
+   <ItemGroup>
+--- /dev/null
++++ b/Mother_ui3_v3_H1D/src/Vsec.Bootstrapper/DataLenseLauncher.cs
+@@ -0,0 +1,30 @@
++using System.Collections.Generic;
++using System.Diagnostics;
++using System.IO;
++using Vsec.ProductKey;
++
++namespace Vsec.Bootstrapper
++{
++    // Starts DataLense as a direct child and hands it the storage context through its standard input (ContextHandoff).
++    // Only non-secret settings go into the child's environment; a context variable set by anyone else is removed.
++    internal static class DataLenseLauncher
++    {
++        internal static string AppPath(string uxRoot) =>
++            Path.Combine(uxRoot, "DataLens", "app", "Vsec.Apps.DataLense.SandboxHost.exe");
++
++        internal static Process Start(string uxRoot, byte[] storageContext, IReadOnlyList<string> forwardedArgs)
++        {
++            string exe = AppPath(uxRoot);
++            var psi = new ProcessStartInfo(exe)
++            {
++                WorkingDirectory = Path.GetDirectoryName(exe) ?? string.Empty,
++            };
++            foreach (string a in forwardedArgs)
++                psi.ArgumentList.Add(a);
++            psi.Environment.Remove("VSEC_DATALENSE_HARDWARE_CONTEXT_HEX");
++            psi.Environment["VSEC_DATALENSE_LAB_ROOT"] = Path.Combine(uxRoot, "DataLens", "runtime", "lab");
++            psi.Environment["VSEC_DATALENSE_REQUIRE_SEALED"] = "1";
++            return ContextHandoff.StartWithContext(psi, storageContext);
++        }
++    }
++}
+--- a/Mother_ui3_v3_H1D/src/Vsec.Bootstrapper/HardwareContextDetector.cs
++++ /dev/null
+@@ -1,49 +0,0 @@
+-using Vsec.Runtime;
+-using Vsec.Runtime.Security;
+-
+-namespace Vsec.Bootstrapper
+-{
+-    // H1E: thin wrapper around the canonical runtime-core hardware-context route.
+-    // Keeping this facade avoids churn in bootstrapper tests and call-sites.
+-    internal static class HardwareContextDetector
+-    {
+-        internal static byte[] Compute28Bytes(string uxRoot, string dataRoot, uint diskNumber)
+-        {
+-            Exception? last = null;
+-
+-            for (int attempt = 1; attempt <= 180; attempt++)
+-            {
+-                try
+-                {
+-                    return Compute28BytesOnce(uxRoot);
+-                }
+-                catch (InvalidOperationException ex) when (ex.Message.Contains("SanitizedUsbId niet beschikbaar", StringComparison.OrdinalIgnoreCase))
+-                {
+-                    last = ex;
+-                    System.Threading.Thread.Sleep(500);
+-                }
+-            }
+-
+-            throw last ?? new InvalidOperationException("FAIL_CLOSED: hardware-context niet beschikbaar");
+-        }
+-
+-        private static byte[] Compute28BytesOnce(string uxRoot)
+-        {
+-            var source = new UsbContextSourceWmi(uxRoot);
+-            return UsbContext.BuildHardwareContext(source).Serialize28Bytes();
+-        }
+-
+-        internal static byte[] Serialize28Bytes(
+-            string sanitizedUsbId,
+-            uint diskSignature,
+-            uint volSerialUx,
+-            uint volSerialData)
+-        {
+-            return new HardwareContext(
+-                sanitizedUsbId,
+-                diskSignature,
+-                volSerialUx,
+-                volSerialData).Serialize28Bytes();
+-        }
+-    }
+-}
+--- a/Mother_ui3_v3_H1D/src/Mother.Core/Services/ProvisionEngine.cs
++++ b/Mother_ui3_v3_H1D/src/Mother.Core/Services/ProvisionEngine.cs
+@@ -7,6 +7,7 @@
+ using System.Text.Json;
+ using Mother.Core.Models;
+ using Vsec.Runtime;
++using Vsec.ProductKey;
+ 
+ namespace Mother.Core.Services
+ {
+@@ -18,6 +19,11 @@
+         private const string LegacyScreenerDataRootName = "VSEC_DATABLOB_SCREENER_v0_1";
+         private const string DataLenseSourceHardwareContextHex = "E0D55EA5749C19B0E9DC0164CFBC6B0E628D4A47E4A9BE2200000000";
+         private const int DataLenseFullDatabaseChunkMb = 16;
++
++        // Product-key patch (docs/PRODUCT_KEY_PATCH_PROTOCOL.md): the keys registered on every Master carrier, and how
++        // they are asked (Windows' WebAuthn dialog; a test can put a software registrar here).
++        public static IReadOnlyList<string> ProductKeyLabels { get; set; } = new[] { "A", "B" };
++        public static IKeyRegistrar ProductKeyRegistrar { get; set; } = new WindowsKeyRegistrar();
+         private const string DataLenseFullCustomersSourcePath = @"T:\DataLense\TelNova_v03\klanten\telnova_customers.parquet";
+         private const string DataLenseFullInvoicesSourcePath = @"T:\DataLense\TelNova_v03\facturen\telnova_factuurregels.parquet";
+         private const string DataLenseIndexed8SourceRoot = @"D:\VSEC_DATALENSE_INDEXED8_WORK";
+@@ -130,7 +136,13 @@
+ 
+             if (isMasterRole)
+             {
+-                TryBuildRuntimeBlob(diskNumber, uxRoot, uxRoot, profile, repoRoot);
++                // Product-key patch: two random secrets, the runtime key K_rt and the storage context C_st, wrapped for
++                // each registered key in start\vsec-keys.json. runtime.blob is encrypted with K_rt, the DataLense packs
++                // with C_st; neither is derived from the stick or written anywhere in the clear.
++                using ProductKeyEnrollment productKeys = ProductKeyEnrollment.Enroll(ProductKeyLabels, ProductKeyRegistrar, progress);
++                WriteProductKeyFile(uxRoot, productKeys.KeyFileJson);
++
++                TryBuildRuntimeBlob(diskNumber, uxRoot, uxRoot, profile, repoRoot, productKeys.RuntimeKey);
+                 EnsureDemoProductFolders(uxRoot, profile);
+                 if (updateScreenerDataBlob)
+                 {
+@@ -142,10 +154,17 @@
+                     PackageScreenerToolingOnCarrier(uxRoot, repoRoot, progress);
+                 }
+ 
+-                TryBuildDemoDataLensePayload(uxRoot, profile, repoRoot, progress);
++                TryBuildDemoDataLensePayload(uxRoot, profile, repoRoot, progress, productKeys.StorageContext);
+                 TryBuildDemoNotaryPayload(uxRoot, profile, repoRoot, progress);
+                 TryBuildDemoVaultPayload(uxRoot, profile, request, progress);
+             }
++        }
++
++        private static void WriteProductKeyFile(string carrierRoot, string keyFileJson)
++        {
++            string startRoot = Path.Combine(carrierRoot, "start");
++            Directory.CreateDirectory(startRoot);
++            File.WriteAllText(Path.Combine(startRoot, VsecKeyFile.FileName), keyFileJson, new UTF8Encoding(false));
+         }
+ 
+         private static void EnsureDemoProductFolders(string carrierRoot, ProvisionProfile profile)
+@@ -394,7 +413,8 @@
+             string carrierRoot,
+             ProvisionProfile profile,
+             string repoRoot,
+-            Action<string>? progress)
++            Action<string>? progress,
++            byte[] storageContext)
+         {
+             if (!IsDemoOpenProfile(profile) || !ShouldWriteDemoApp(profile.BaselineApps, "VSEC-DataLens"))
+                 return;
+@@ -402,7 +422,7 @@
+             string outputRoot = GetDataLenseRoot(carrierRoot);
+             string appRoot = Path.Combine(outputRoot, "app");
+             string labRoot = Path.Combine(outputRoot, "runtime", "lab");
+-            string hardwareContextHex = Convert.ToHexString(ComputeHardwareContextForDisk(carrierRoot));
++            string hardwareContextHex = Convert.ToHexString(storageContext);
+ 
+             PrepareEmptyDataLenseOutput(carrierRoot, outputRoot, progress);
+             Directory.CreateDirectory(appRoot);
+@@ -413,7 +433,7 @@
+             RebindDataLenseVsecPacks(labRoot, repoRoot, hardwareContextHex, progress);
+             RebindDataLenseIndexed8Packs(labRoot, repoRoot, hardwareContextHex, progress);
+             CopyDataLenseDemoIndexes(outputRoot, progress);
+-            WriteDataLenseStartScript(carrierRoot, hardwareContextHex);
++            WriteDataLenseStartScript(carrierRoot);
+             progress?.Invoke("[Provision] VSEC-DataLense VSEC-only payload ready and carrier-bound.");
+         }
+ 
+@@ -515,17 +535,17 @@
+                             + " --work-dir "
+                             + Quote(restoreWorkDir));
+ 
+-                        RunProcess(
++                        RunProcessWithContextOnStdin(
+                             "dotnet",
+                             Quote(mediaToolDll)
+                             + " pack-fast-v12 "
+                             + Quote(restoredIndex)
+                             + " "
+                             + Quote(targetPack)
+-                            + " --hardware-context "
+-                            + hardwareContextHex
++                            + " --hardware-context-stdin --seal-manifest"
+                             + " --chunk-kb "
+-                            + chunkKb.ToString(System.Globalization.CultureInfo.InvariantCulture));
++                            + chunkKb.ToString(System.Globalization.CultureInfo.InvariantCulture),
++                            hardwareContextHex);
+ 
+                         rebound++;
+                     }
+@@ -646,17 +666,17 @@
+                     + " --work-dir "
+                     + Quote(restoreWorkDir));
+ 
+-                RunProcess(
++                RunProcessWithContextOnStdin(
+                     "dotnet",
+                     Quote(mediaToolDll)
+                     + " pack-fast-v12 "
+                     + Quote(restoredIndex)
+                     + " "
+                     + Quote(targetPack)
+-                    + " --hardware-context "
+-                    + hardwareContextHex
++                    + " --hardware-context-stdin --seal-manifest"
+                     + " --chunk-kb "
+-                    + chunkKb.ToString(System.Globalization.CultureInfo.InvariantCulture));
++                    + chunkKb.ToString(System.Globalization.CultureInfo.InvariantCulture),
++                    hardwareContextHex);
+             }
+             finally
+             {
+@@ -1002,7 +1022,9 @@
+             return string.Empty;
+         }
+ 
+-        private static void WriteDataLenseStartScript(string carrierRoot, string hardwareContextHex)
++        // Product-key patch: the script holds no context. Start.exe asks a registered key and hands the context to
++        // DataLense through the standard input of the process it starts.
++        private static void WriteDataLenseStartScript(string carrierRoot)
+         {
+             string startRoot = Path.Combine(carrierRoot, "start");
+             Directory.CreateDirectory(startRoot);
+@@ -1013,10 +1035,7 @@
+             builder.AppendLine("setlocal");
+             builder.AppendLine();
+             builder.AppendLine("set \"USB_ROOT=%~dp0..\"");
+-            builder.AppendLine("set \"VSEC_DATALENSE_LAB_ROOT=%USB_ROOT%\\DataLens\\runtime\\lab\"");
+-            builder.AppendLine("set \"VSEC_DATALENSE_HARDWARE_CONTEXT_HEX=" + hardwareContextHex + "\"");
+-            builder.AppendLine();
+-            builder.AppendLine("start \"VSEC DataLense VSEC-only\" \"%USB_ROOT%\\DataLens\\app\\Vsec.Apps.DataLense.SandboxHost.exe\"");
++            builder.AppendLine("start \"VSEC DataLense VSEC-only\" \"%USB_ROOT%\\Start.exe\" --app datalense");
+             File.WriteAllText(scriptPath, builder.ToString(), Encoding.ASCII);
+         }
+ 
+@@ -1389,7 +1408,7 @@
+             return candidates[0];
+         }
+ 
+-        private void TryBuildRuntimeBlob(int diskNumber, string uxRoot, string dataRoot, ProvisionProfile profile, string repoRoot)
++        private void TryBuildRuntimeBlob(int diskNumber, string uxRoot, string dataRoot, ProvisionProfile profile, string repoRoot, byte[] runtimeKey)
+         {
+             string masterUiPublishDir = Path.Combine(
+                 repoRoot, "src", "Master.UI.Wpf",
+@@ -1403,8 +1422,6 @@
+             string runtimeDir = Path.Combine(dataRoot, "runtime");
+             Directory.CreateDirectory(runtimeDir);
+             string runtimeBlobPath = Path.Combine(runtimeDir, "runtime.blob");
+-            byte[] hardwareContext = ComputeHardwareContextForDisk(uxRoot);
+-            LogRuntimeBlobHardwareContext(uxRoot, dataRoot, hardwareContext);
+ 
+             string usbId = diskNumber >= 0
+                 ? ResolveUsbIdForDisk(diskNumber)
+@@ -1413,31 +1430,7 @@
+ 
+             // Inline RuntimeBlobBuilder logica — vermijdt circulaire dependency
+             // Mother.Core → Mother.Orchestrator → Mother.Core.
+-            BuildRuntimeBlob(hardwareContext, masterUiPublishDir, runtimeBlobPath, usbId, buildLabel);
+-        }
+-
+-        private static void LogRuntimeBlobHardwareContext(string uxRoot, string dataRoot, byte[] hardwareContext)
+-        {
+-            if (!IsDebugLogEnabled())
+-                return;
+-
+-            try
+-            {
+-                string logPath = Path.Combine(
+-                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+-                    "VSEC",
+-                    "mother-runtime-blob.log");
+-
+-                Directory.CreateDirectory(Path.GetDirectoryName(logPath)!);
+-                File.AppendAllText(
+-                    logPath,
+-                    $"[{DateTime.Now:HH:mm:ss.fff}] uxRoot={uxRoot} dataRoot={dataRoot} " +
+-                    $"hardwareContext={Convert.ToHexString(hardwareContext)}{Environment.NewLine}");
+-            }
+-            catch
+-            {
+-                // Logging must not affect provisioning.
+-            }
++            BuildRuntimeBlob(runtimeKey, masterUiPublishDir, runtimeBlobPath, usbId, buildLabel);
+         }
+ 
+         public static string ComputeHardwareContextHexForCarrier(string carrierRoot)
+@@ -1461,7 +1454,7 @@
+         }
+ 
+         private static void BuildRuntimeBlob(
+-            byte[] hardwareContext28,
++            byte[] runtimeKey32,
+             string publishDir,
+             string outputBlobPath,
+             string runtimeVersion,
+@@ -1503,12 +1496,9 @@
+             // Nonce + AES-256-GCM
+             byte[] nonce      = new byte[12];
+             System.Security.Cryptography.RandomNumberGenerator.Fill(nonce);
+-            byte[] runtimeKey = System.Security.Cryptography.HKDF.DeriveKey(
+-                System.Security.Cryptography.HashAlgorithmName.SHA256,
+-                ikm:          hardwareContext28,
+-                outputLength: 32,
+-                salt:         Array.Empty<byte>(),
+-                info:         System.Text.Encoding.UTF8.GetBytes("VSEC_RUNTIME_PAYLOAD_V2"));
++            if (runtimeKey32.Length != 32)
++                throw new InvalidOperationException("The runtime key is 32 bytes.");
++            byte[] runtimeKey = (byte[])runtimeKey32.Clone();   // K_rt (product-key patch), no longer HKDF(fingerprint)
+ 
+             byte[] ciphertext = new byte[plaintext.Length];
+             byte[] tag        = new byte[16];
+@@ -2250,6 +2240,42 @@
+             }
+         }
+ 
++        // Product-key patch: the storage context goes to the media tool on its standard input (with
++        // --hardware-context-stdin), not on its command line, which other processes can read and which RunProcess
++        // repeats in its error message. Output and errors are passed on with the context removed. The DataLense packs
++        // get a sealed manifest (--seal-manifest), as the repaired writer of E39 to E42 writes them.
++        private static void RunProcessWithContextOnStdin(string fileName, string arguments, string contextHex)
++        {
++            ProcessStartInfo psi = new ProcessStartInfo
++            {
++                FileName = fileName,
++                Arguments = arguments,
++                UseShellExecute = false,
++                RedirectStandardInput = true,
++                RedirectStandardOutput = true,
++                RedirectStandardError = true,
++                CreateNoWindow = true
++            };
++
++            using Process process = new Process();
++            process.StartInfo = psi;
++            process.Start();
++            var stdoutTask = process.StandardOutput.ReadToEndAsync();
++            var stderrTask = process.StandardError.ReadToEndAsync();
++            process.StandardInput.WriteLine(contextHex);
++            process.StandardInput.Close();
++            process.WaitForExit();
++
++            if (process.ExitCode != 0)
++            {
++                string message =
++                    "Process failed: " + fileName + " " + arguments + Environment.NewLine +
++                    stdoutTask.Result + Environment.NewLine +
++                    stderrTask.Result;
++                throw new InvalidOperationException(message.Replace(contextHex, "[context]", StringComparison.OrdinalIgnoreCase).Trim());
++            }
++        }
++
+         private static string Quote(string value)
+         {
+             return "\"" + (value ?? string.Empty) + "\"";
+--- a/Mother_ui3_v3_H1D/src/Mother.Core/Mother.Core.csproj
++++ b/Mother_ui3_v3_H1D/src/Mother.Core/Mother.Core.csproj
+@@ -17,4 +17,12 @@
+     <ProjectReference Include="..\Vsec.Runtime.Core\Vsec.Runtime.Core.csproj" />
+   </ItemGroup>
+ 
++  <!-- Product-key patch: registering the keys and writing start\vsec-keys.json at provisioning. -->
++  <ItemGroup>
++    <Compile Include="..\Vsec.ProductKey\VsecWebAuthn.cs" Link="ProductKey\VsecWebAuthn.cs" />
++    <Compile Include="..\Vsec.ProductKey\VsecKeyFile.cs" Link="ProductKey\VsecKeyFile.cs" />
++    <Compile Include="..\Vsec.ProductKey\ProductKeyOpener.cs" Link="ProductKey\ProductKeyOpener.cs" />
++    <Compile Include="..\Vsec.ProductKey\ProductKeyEnrollment.cs" Link="ProductKey\ProductKeyEnrollment.cs" />
++  </ItemGroup>
++
+ </Project>
+\ No newline at end of file
+--- a/Mother_ui3_v3_H1D/tools_src/Vsec.MediaChunkPack/Program.cs
++++ b/Mother_ui3_v3_H1D/tools_src/Vsec.MediaChunkPack/Program.cs
+@@ -181,18 +181,34 @@
+     private static int PackFastV12(string[] args)
+     {
+         if (args.Length < 4)
+-            return UsageError("pack-fast-v12 expects <source_file> <output_pack_dir> --hardware-context <HEX56>.");
++            return UsageError("pack-fast-v12 expects <source_file> <output_pack_dir> --hardware-context <HEX56> | --hardware-context-stdin [--seal-manifest].");
+ 
+         string sourcePath = Path.GetFullPath(args[1]);
+         string packDir = Path.GetFullPath(args[2]);
+         string? hardwareContext = null;
+         long chunkBytes = DefaultChunkMb * 1024L * 1024L;
++        bool sealManifest = false;
+ 
+         for (int i = 3; i < args.Length; i++)
+         {
+             if (args[i] == "--hardware-context")
+             {
+                 hardwareContext = RequireValue(args, ref i);
++                continue;
++            }
++
++            // Product-key patch: the context on standard input (one hex line), not on the command line.
++            if (args[i] == "--hardware-context-stdin")
++            {
++                hardwareContext = Console.In.ReadLine()?.Trim();
++                continue;
++            }
++
++            // Product-key patch: the manifest sealed and padded, bound to its folder, as the repaired writer of E39 to
++            // E42 does; no readable manifest with source name, exact length and digests of the clear content.
++            if (args[i] == "--seal-manifest")
++            {
++                sealManifest = true;
+                 continue;
+             }
+ 
+@@ -231,7 +247,8 @@
+         var chunks = new List<MediaChunkInfo>(chunkCount);
+         var chunkFileNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+ 
+-        Console.WriteLine("packing_source: " + sourcePath);
++        if (!sealManifest)
++            Console.WriteLine("packing_source: " + sourcePath);
+         Console.WriteLine("source_bytes: " + sourceInfo.Length.ToString(CultureInfo.InvariantCulture));
+         Console.WriteLine("chunk_bytes: " + chunkBytes.ToString(CultureInfo.InvariantCulture));
+         Console.WriteLine("chunk_count: " + chunkCount.ToString(CultureInfo.InvariantCulture));
+@@ -273,7 +290,8 @@
+         }
+ 
+         string sourceSha = ToLowerHex(sourceHasher.GetHashAndReset());
+-        Console.WriteLine("source_sha256: " + sourceSha);
++        if (!sealManifest)
++            Console.WriteLine("source_sha256: " + sourceSha);
+ 
+         var manifest = new MediaPackManifest
+         {
+@@ -290,6 +308,16 @@
+             ObjectBlob = null,
+             Chunks = chunks
+         };
++
++        if (sealManifest)
++        {
++            manifest.PackId = Path.GetFileName(packDir.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
++            manifest.HardwareContextSha256 = null;
++            WriteSealedManifest(packDir, manifest, hardwareContextBytes);
++            CryptographicOperations.ZeroMemory(hardwareContextBytes);
++            Console.WriteLine("OK: fast vsec media chunk-pack created (sealed manifest)");
++            return 0;
++        }
+ 
+         WriteManifest(packDir, manifest);
+         Console.WriteLine("OK: fast vsec media chunk-pack created");
+@@ -1332,6 +1360,26 @@
+         return fields.ToArray();
+     }
+ 
++    // Product-key patch: vsecmedia-manifest.blob in the same V12 container as the chunks, holding the manifest JSON
++    // padded with spaces to a multiple of 2,048 bytes; the patched VsecIndexPackReader reads it with the same context.
++    private static void WriteSealedManifest(string packDir, MediaPackManifest manifest, byte[] hardwareContext)
++    {
++        byte[] json = JsonSerializer.SerializeToUtf8Bytes(manifest, JsonOptions);
++        int length = Math.Max(2048, (json.Length + 2047) / 2048 * 2048);
++        byte[] padded = new byte[length];
++        Buffer.BlockCopy(json, 0, padded, 0, json.Length);
++        padded.AsSpan(json.Length).Fill((byte)' ');
++        CryptographicOperations.ZeroMemory(json);
++        try
++        {
++            File.WriteAllBytes(Path.Combine(packDir, "vsecmedia-manifest.blob"), FastV12Container.BuildSinglePayload(padded, hardwareContext));
++        }
++        finally
++        {
++            CryptographicOperations.ZeroMemory(padded);
++        }
++    }
++
+     private static void WriteManifest(string packDir, MediaPackManifest manifest)
+     {
+         string manifestPath = Path.Combine(packDir, "vsecmedia-manifest.json");
+@@ -1366,7 +1414,10 @@
+     public string CreatedUtc { get; set; } = "";
+ 
+     [JsonPropertyName("hardware_context_sha256")]
+-    public string HardwareContextSha256 { get; set; } = "";
++    public string? HardwareContextSha256 { get; set; } = "";
++
++    [JsonPropertyName("pack_id")]
++    public string? PackId { get; set; }
+ 
+     [JsonPropertyName("restore_mode")]
+     public string RestoreMode { get; set; } = "";
+--- /dev/null
++++ b/Mother_ui3_v3_H1D/src/Vsec.ProductKey/VsecWebAuthn.cs
+@@ -0,0 +1,573 @@
++using System;
++using System.Collections.Generic;
++using System.Runtime.InteropServices;
++using System.Security.Cryptography;
++using System.Text;
++
++namespace Vsec.ProductKey;
++
++// WebAuthn through Windows' webauthn.dll, only what the product key needs: registering a key with the prf extension
++// (the provisioner) and asking a registered key for one prf output (the starter and the provisioner).
++//
++// The structures mirror python-fido2 2.2.1 (fido2/client/win_api.py, which follows Microsoft's webauthn.h), the code
++// path that worked on the user's Windows pc in E43. Field names are kept identical so that
++// experiments/product_key/winapi_layout.py can compare every offset with that file.
++//
++// The prf extension is WebAuthn's form of CTAP2 hmac-secret: Windows hashes each salt as
++// SHA-256("WebAuthn PRF" || 0x00 || salt) before it reaches the key (flag WEBAUTHN_AUTHENTICATOR_HMAC_SECRET_VALUES_FLAG
++// is NOT set, as in python-fido2's prf path). The output is 32 bytes and never leaves this process except as the input
++// of the key-encryption keys in VsecKeyFile.
++public static class VsecWebAuthn
++{
++    // A name under .test (RFC 2606) is reserved: no website can claim it, so no web page can ask a key for this prf.
++    // A program on the same pc can, with the user's PIN and touch; that is in the limits of the protocol.
++    public const string RpId = "keys.vsec.test";
++    public const string Origin = "https://" + RpId;
++
++    public const byte FlagUserPresent = 0x01;
++    public const byte FlagUserVerified = 0x04;
++
++    /// <summary>
++    /// A registration and the three signals for prf, recorded separately (first hardware attempt 20261211T085118Z-ae4c42ba):
++    /// Windows' bPrfEnabled (attestation version 5 or later, else null), the "hmac-secret" output in the key's own
++    /// authenticator data (null when the key sent no extensions), and the length of a prf result Windows returned at
++    /// registration for the eval salt (null when none). None of them is decisive alone; the prf request after the
++    /// registration is.
++    /// </summary>
++    public sealed record Registration(byte[] CredentialId, byte Flags, uint Counter, bool? WindowsPrfEnabled,
++                                      bool? HmacSecretExtension, int? RegistrationPrfBytes, int StructVersion)
++    {
++        public bool AnyPrfSignal => WindowsPrfEnabled == true || HmacSecretExtension == true || RegistrationPrfBytes == 32;
++    }
++    public sealed record PrfResult(byte[] CredentialId, byte[] Output, byte Flags, uint Counter);
++
++    public static int ApiVersion() => Native.WebAuthNGetApiVersionNumber();
++
++    // Registration needs bEnablePrf (MakeCredentialOptions version 6, API version 6); the prf result needs
++    // pHmacSecretSaltValues (GetAssertionOptions version 6) and pHmacSecret (Assertion version 3).
++    public const int MinimumApiVersion = 6;
++
++    public static Registration Register(string label, IReadOnlyList<byte[]> exclude, IntPtr window, uint timeoutMs = 120_000)
++    {
++        int api = RequireApi();
++        var mem = new Arena();
++        try
++        {
++            var rp = new WEBAUTHN_RP_ENTITY_INFORMATION
++            {
++                dwVersion = (uint)StructVersion(api, "WebAuthNRpEntityInformation"),
++                pwszId = mem.Str(RpId),
++                pwszName = mem.Str("V-SEC"),
++            };
++            byte[] userId = RandomNumberGenerator.GetBytes(16);
++            var user = new WEBAUTHN_USER_ENTITY_INFORMATION
++            {
++                dwVersion = (uint)StructVersion(api, "WebAuthNUserEntityInformation"),
++                cbId = (uint)userId.Length,
++                pbId = mem.Bytes(userId),
++                pwszName = mem.Str("vsec-key-" + label),
++                pwszDisplayName = mem.Str("V-SEC key " + label),
++            };
++            var algs = new[] { -7, -8, -257 };   // ES256, EdDSA, RS256: the key picks; the starter does not verify the signature
++            var cose = new WEBAUTHN_COSE_CREDENTIAL_PARAMETER[algs.Length];
++            for (int i = 0; i < algs.Length; i++)
++                cose[i] = new WEBAUTHN_COSE_CREDENTIAL_PARAMETER
++                {
++                    dwVersion = (uint)StructVersion(api, "WebAuthNCoseCredentialParameter"),
++                    pwszCredentialType = mem.Str("public-key"),
++                    lAlg = algs[i],
++                };
++            var coseParams = new WEBAUTHN_COSE_CREDENTIAL_PARAMETERS
++            {
++                cCredentialParameters = (uint)cose.Length,
++                pCredentialParameters = mem.Array(cose),
++            };
++            var clientData = ClientData(mem, api, "webauthn.create");
++
++            var hmacOn = mem.Struct(1);   // BOOL TRUE for the "hmac-secret" extension, as python-fido2 sends with prf
++            int optionsVersion = StructVersion(api, "WebAuthNMakeCredentialOptions");
++            // As in E43 (python-fido2 with an eval salt at registration, the route that worked on this pc): an eval
++            // salt goes along, through pPRFGlobalEval (options version 8 or later). Its result is not used.
++            var evalSalt = new WEBAUTHN_HMAC_SECRET_SALT { cbFirst = 32, pbFirst = mem.Bytes(RandomNumberGenerator.GetBytes(32)) };
++            var ext = new WEBAUTHN_EXTENSION { pwszExtensionIdentifier = mem.Str("hmac-secret"), cbExtension = 4, pvExtension = hmacOn };
++            var options = new WEBAUTHN_AUTHENTICATOR_MAKE_CREDENTIAL_OPTIONS
++            {
++                dwVersion = (uint)optionsVersion,
++                dwTimeoutMilliseconds = timeoutMs,
++                Extensions = new WEBAUTHN_EXTENSIONS { cExtensions = 1, pExtensions = mem.Array(new[] { ext }) },
++                dwAuthenticatorAttachment = 2,            // cross-platform: an external security key
++                bRequireResidentKey = 0,
++                dwUserVerificationRequirement = 1,        // required: PIN
++                dwAttestationConveyancePreference = 1,    // none
++                pExcludeCredentialList = mem.Struct(CredentialList(mem, api, exclude)),
++                bEnablePrf = 1,
++                pPRFGlobalEval = optionsVersion >= 8 ? mem.Struct(evalSalt) : IntPtr.Zero,
++            };
++
++            IntPtr result = IntPtr.Zero;
++            int hr = Native.WebAuthNAuthenticatorMakeCredential(
++                window, mem.Struct(rp), mem.Struct(user), mem.Struct(coseParams), mem.Struct(clientData), mem.Struct(options), out result);
++            if (hr != 0 || result == IntPtr.Zero)
++                throw new WebAuthnException("registration", hr);
++            try
++            {
++                int version = Marshal.ReadInt32(result, Off<WEBAUTHN_CREDENTIAL_ATTESTATION>("dwVersion"));
++                byte[] credentialId = ReadBytes(result, Off<WEBAUTHN_CREDENTIAL_ATTESTATION>("cbCredentialId"), Off<WEBAUTHN_CREDENTIAL_ATTESTATION>("pbCredentialId"));
++                byte[] authData = ReadBytes(result, Off<WEBAUTHN_CREDENTIAL_ATTESTATION>("cbAuthenticatorData"), Off<WEBAUTHN_CREDENTIAL_ATTESTATION>("pbAuthenticatorData"));
++                bool? windowsPrf = version >= 5 ? Marshal.ReadInt32(result, Off<WEBAUTHN_CREDENTIAL_ATTESTATION>("bPrfEnabled")) != 0 : null;
++                int? registrationPrfBytes = null;
++                if (version >= 7)
++                {
++                    IntPtr secret = Marshal.ReadIntPtr(result, Off<WEBAUTHN_CREDENTIAL_ATTESTATION>("pHmacSecret"));
++                    if (secret != IntPtr.Zero)
++                        registrationPrfBytes = Marshal.ReadInt32(secret, Off<WEBAUTHN_HMAC_SECRET_SALT>("cbFirst"));
++                }
++                (byte flags, uint counter) = FlagsAndCounter(authData);
++                return new Registration(credentialId, flags, counter, windowsPrf, AuthDataHmacSecret(authData),
++                                        registrationPrfBytes, version);
++            }
++            finally
++            {
++                Native.WebAuthNFreeCredentialAttestation(result);
++            }
++        }
++        finally
++        {
++            mem.Dispose();
++        }
++    }
++
++    // One prompt: Windows asks for any of the allowed keys; each has its own salt (evalByCredential). The answer says
++    // which key it was, and carries that key's prf output.
++    public static PrfResult Prf(IReadOnlyList<(byte[] CredentialId, byte[] Salt)> allowed, IntPtr window, uint timeoutMs = 120_000)
++    {
++        if (allowed.Count == 0)
++            throw new ArgumentException("No registered key.", nameof(allowed));
++        int api = RequireApi();
++        var mem = new Arena();
++        try
++        {
++            var clientData = ClientData(mem, api, "webauthn.get");
++            var perCredential = new WEBAUTHN_CRED_WITH_HMAC_SECRET_SALT[allowed.Count];
++            for (int i = 0; i < allowed.Count; i++)
++            {
++                if (allowed[i].Salt.Length != 32)
++                    throw new ArgumentException("A prf salt is 32 bytes.");
++                var salt = new WEBAUTHN_HMAC_SECRET_SALT { cbFirst = 32, pbFirst = mem.Bytes(allowed[i].Salt) };
++                perCredential[i] = new WEBAUTHN_CRED_WITH_HMAC_SECRET_SALT
++                {
++                    cbCredID = (uint)allowed[i].CredentialId.Length,
++                    pbCredID = mem.Bytes(allowed[i].CredentialId),
++                    pHmacSecretSalt = mem.Struct(salt),
++                };
++            }
++            var saltValues = new WEBAUTHN_HMAC_SECRET_SALT_VALUES
++            {
++                pGlobalHmacSalt = IntPtr.Zero,
++                cCredWithHmacSecretSaltList = (uint)perCredential.Length,
++                pCredWithHmacSecretSaltList = mem.Array(perCredential),
++            };
++            var ids = new List<byte[]>();
++            foreach (var a in allowed) ids.Add(a.CredentialId);
++            var options = new WEBAUTHN_AUTHENTICATOR_GET_ASSERTION_OPTIONS
++            {
++                dwVersion = (uint)StructVersion(api, "WebAuthNGetAssertionOptions"),
++                dwTimeoutMilliseconds = timeoutMs,
++                dwAuthenticatorAttachment = 2,
++                dwUserVerificationRequirement = 1,
++                dwFlags = 0,                                  // prf, not raw hmac-secret: Windows hashes the salts
++                pAllowCredentialList = mem.Struct(CredentialList(mem, api, ids)),
++                pHmacSecretSaltValues = mem.Struct(saltValues),
++            };
++
++            IntPtr result = IntPtr.Zero;
++            int hr = Native.WebAuthNAuthenticatorGetAssertion(window, RpId, mem.Struct(clientData), mem.Struct(options), out result);
++            if (hr != 0 || result == IntPtr.Zero)
++                throw new WebAuthnException("key request", hr);
++            try
++            {
++                int version = Marshal.ReadInt32(result, Off<WEBAUTHN_ASSERTION>("dwVersion"));
++                byte[] authData = ReadBytes(result, Off<WEBAUTHN_ASSERTION>("cbAuthenticatorData"), Off<WEBAUTHN_ASSERTION>("pbAuthenticatorData"));
++                int credential = Off<WEBAUTHN_ASSERTION>("Credential");
++                byte[] credentialId = ReadBytes(result, credential + Off<WEBAUTHN_CREDENTIAL>("cbId"), credential + Off<WEBAUTHN_CREDENTIAL>("pbId"));
++                if (version < 3)
++                    throw new WebAuthnException("this Windows version returns no prf result", 0);
++                IntPtr secret = Marshal.ReadIntPtr(result, Off<WEBAUTHN_ASSERTION>("pHmacSecret"));
++                if (secret == IntPtr.Zero)
++                    throw new WebAuthnException("the key returned no prf result", 0);
++                byte[] output = ReadBytes(secret, Off<WEBAUTHN_HMAC_SECRET_SALT>("cbFirst"), Off<WEBAUTHN_HMAC_SECRET_SALT>("pbFirst"));
++                (byte flags, uint counter) = FlagsAndCounter(authData);
++                return new PrfResult(credentialId, output, flags, counter);
++            }
++            finally
++            {
++                // webauthn.dll owns this memory; it frees the prf output with the assertion.
++                Native.WebAuthNFreeAssertion(result);
++            }
++        }
++        finally
++        {
++            mem.Dispose();
++        }
++    }
++
++    public static IntPtr ForegroundWindow() => Native.GetForegroundWindow();
++
++    private static int RequireApi()
++    {
++        int api = Native.WebAuthNGetApiVersionNumber();
++        if (api < MinimumApiVersion)
++            throw new WebAuthnException($"Windows WebAuthn API version {api}; prf needs version {MinimumApiVersion} or later", 0);
++        return api;
++    }
++
++    private static WEBAUTHN_CLIENT_DATA ClientData(Arena mem, int api, string type)
++    {
++        string challenge = Convert.ToBase64String(RandomNumberGenerator.GetBytes(32)).TrimEnd('=').Replace('+', '-').Replace('/', '_');
++        byte[] json = Encoding.UTF8.GetBytes(
++            "{\"type\":\"" + type + "\",\"challenge\":\"" + challenge + "\",\"origin\":\"" + Origin + "\",\"crossOrigin\":false}");
++        return new WEBAUTHN_CLIENT_DATA
++        {
++            dwVersion = (uint)StructVersion(api, "WebAuthNClientData"),
++            cbClientDataJSON = (uint)json.Length,
++            pbClientDataJSON = mem.Bytes(json),
++            pwszHashAlgId = mem.Str("SHA-256"),
++        };
++    }
++
++    private static WEBAUTHN_CREDENTIAL_LIST CredentialList(Arena mem, int api, IReadOnlyList<byte[]> ids)
++    {
++        var pointers = new IntPtr[ids.Count];
++        for (int i = 0; i < ids.Count; i++)
++            pointers[i] = mem.Struct(new WEBAUTHN_CREDENTIAL_EX
++            {
++                dwVersion = (uint)StructVersion(api, "WebAuthNCredentialEx"),
++                cbId = (uint)ids[i].Length,
++                pbId = mem.Bytes(ids[i]),
++                pwszCredentialType = mem.Str("public-key"),
++                dwTransports = 0,
++            });
++        return new WEBAUTHN_CREDENTIAL_LIST { cCredentials = (uint)ids.Count, ppCredentials = ids.Count == 0 ? IntPtr.Zero : mem.Pointers(pointers) };
++    }
++
++    /// <summary>
++    /// The "hmac-secret" output of a registration in the key's own authenticator data, as python-fido2 reads it:
++    /// rpIdHash (32) | flags (1) | signCount (4) | [AAGUID (16) | length (2) | credential id | COSE key (CBOR)] if AT |
++    /// [extensions (CBOR map)] if ED. Returns true or false when the map holds "hmac-secret", null otherwise.
++    /// </summary>
++    public static bool? AuthDataHmacSecret(byte[] authData)
++    {
++        if (authData.Length < 37 || (authData[32] & 0x80) == 0)
++            return null;
++        int pos = 37;
++        if ((authData[32] & 0x40) != 0)
++        {
++            pos += 16;
++            int idLength = authData[pos] << 8 | authData[pos + 1];
++            pos += 2 + idLength;
++            pos = Cbor.Skip(authData, pos);
++        }
++        return Cbor.MapBool(authData, pos, "hmac-secret");
++    }
++
++    // A minimal CBOR reader for authenticator data (definite lengths only).
++    internal static class Cbor
++    {
++        private static (int Major, ulong Arg, int Pos) Head(byte[] b, int pos)
++        {
++            int major = b[pos] >> 5, info = b[pos] & 0x1f;
++            pos++;
++            if (info < 24) return (major, (ulong)info, pos);
++            int n = info switch { 24 => 1, 25 => 2, 26 => 4, 27 => 8, _ => throw new FormatException("indefinite CBOR length") };
++            ulong arg = 0;
++            for (int i = 0; i < n; i++) arg = arg << 8 | b[pos + i];
++            return (major, arg, pos + n);
++        }
++
++        public static int Skip(byte[] b, int pos)
++        {
++            var (major, arg, p) = Head(b, pos);
++            switch (major)
++            {
++                case 2: case 3: return checked(p + (int)arg);
++                case 4: for (ulong i = 0; i < arg; i++) p = Skip(b, p); return p;
++                case 5: for (ulong i = 0; i < 2 * arg; i++) p = Skip(b, p); return p;
++                case 6: return Skip(b, p);
++                default: return p;                         // integers, simple values and floats
++            }
++        }
++
++        public static bool? MapBool(byte[] b, int pos, string key)
++        {
++            var (major, count, p) = Head(b, pos);
++            if (major != 5) return null;
++            for (ulong i = 0; i < count; i++)
++            {
++                var (km, klen, kp) = Head(b, p);
++                string? name = km == 3 ? Encoding.UTF8.GetString(b, kp, (int)klen) : null;
++                p = Skip(b, p);
++                if (name == key && (b[p] == 0xf5 || b[p] == 0xf4))
++                    return b[p] == 0xf5;
++                p = Skip(b, p);
++            }
++            return null;
++        }
++    }
++
++    // authenticatorData: rpIdHash (32) | flags (1) | signCount (4, big-endian) | ...
++    private static (byte Flags, uint Counter) FlagsAndCounter(byte[] authData)
++    {
++        if (authData.Length < 37)
++            throw new WebAuthnException("authenticator data too short", 0);
++        byte[] expected = SHA256.HashData(Encoding.UTF8.GetBytes(RpId));
++        if (!CryptographicOperations.FixedTimeEquals(expected, authData.AsSpan(0, 32)))
++            throw new WebAuthnException("authenticator data for another relying party", 0);
++        return (authData[32], (uint)(authData[33] << 24 | authData[34] << 16 | authData[35] << 8 | authData[36]));
++    }
++
++    private static byte[] ReadBytes(IntPtr baseAddress, int countOffset, int pointerOffset)
++    {
++        int count = Marshal.ReadInt32(baseAddress, countOffset);
++        IntPtr data = Marshal.ReadIntPtr(baseAddress, pointerOffset);
++        if (count < 0 || count > 1 << 20 || (count > 0 && data == IntPtr.Zero))
++            throw new WebAuthnException("malformed result from webauthn.dll", 0);
++        var bytes = new byte[count];
++        if (count > 0) Marshal.Copy(data, bytes, 0, count);
++        return bytes;
++    }
++
++    private static int Off<T>(string field) => (int)Marshal.OffsetOf<T>(field);
++
++    // python-fido2's WEBAUTHN_STRUCT_VERSIONS: the struct version that goes with each API version.
++    private static readonly (int Api, string Name, int Version)[] VersionTable =
++    {
++        (1, "WebAuthNRpEntityInformation", 1), (1, "WebAuthNUserEntityInformation", 1), (1, "WebAuthNClientData", 1),
++        (1, "WebAuthNCoseCredentialParameter", 1), (1, "WebAuthNCredential", 1), (1, "WebAuthNCredentialEx", 1),
++        (1, "WebAuthNMakeCredentialOptions", 3), (1, "WebAuthNGetAssertionOptions", 4), (1, "WebAuthNCredentialAttestation", 3),
++        (1, "WebAuthNAssertion", 1),
++        (3, "WebAuthNMakeCredentialOptions", 4), (3, "WebAuthNGetAssertionOptions", 5), (3, "WebAuthNCredentialAttestation", 4),
++        (3, "WebAuthNAssertion", 2),
++        (4, "WebAuthNMakeCredentialOptions", 5), (4, "WebAuthNGetAssertionOptions", 6), (4, "WebAuthNAssertion", 3),
++        (6, "WebAuthNMakeCredentialOptions", 6), (6, "WebAuthNCredentialAttestation", 5), (6, "WebAuthNAssertion", 4),
++        (7, "WebAuthNMakeCredentialOptions", 7), (7, "WebAuthNGetAssertionOptions", 7), (7, "WebAuthNCredentialAttestation", 6),
++        (7, "WebAuthNAssertion", 5),
++        (8, "WebAuthNMakeCredentialOptions", 8), (8, "WebAuthNCredentialAttestation", 7), (8, "WebAuthNGetAssertionOptions", 8),
++        (9, "WebAuthNMakeCredentialOptions", 9), (9, "WebAuthNGetAssertionOptions", 9), (9, "WebAuthNAssertion", 6),
++        (9, "WebAuthNCredentialAttestation", 8),
++    };
++
++    public static int StructVersion(int api, string name)
++    {
++        for (int v = api; v > 0; v--)
++            foreach (var row in VersionTable)
++                if (row.Api == v && row.Name == name)
++                    return row.Version;
++        throw new ArgumentException("Unknown structure " + name);
++    }
++
++    // Unmanaged memory for one call; everything is freed afterwards. Salts and credential IDs are zeroed first.
++    private sealed class Arena : IDisposable
++    {
++        private readonly List<(IntPtr Ptr, int Size)> _blocks = new();
++
++        private IntPtr Alloc(int size)
++        {
++            IntPtr p = Marshal.AllocHGlobal(Math.Max(size, 1));
++            _blocks.Add((p, size));
++            return p;
++        }
++
++        public IntPtr Bytes(byte[] data)
++        {
++            IntPtr p = Alloc(data.Length);
++            Marshal.Copy(data, 0, p, data.Length);
++            return p;
++        }
++
++        public IntPtr Str(string s) => Bytes(Encoding.Unicode.GetBytes(s + "\0"));
++
++        public IntPtr Struct<T>(T value) where T : struct
++        {
++            IntPtr p = Alloc(Marshal.SizeOf<T>());
++            Marshal.StructureToPtr(value, p, false);
++            return p;
++        }
++
++        public IntPtr Array<T>(T[] values) where T : struct
++        {
++            int size = Marshal.SizeOf<T>();
++            IntPtr p = Alloc(size * values.Length);
++            for (int i = 0; i < values.Length; i++)
++                Marshal.StructureToPtr(values[i], p + i * size, false);
++            return p;
++        }
++
++        public IntPtr Pointers(IntPtr[] values)
++        {
++            IntPtr p = Alloc(IntPtr.Size * values.Length);
++            Marshal.Copy(values, 0, p, values.Length);
++            return p;
++        }
++
++        public void Dispose()
++        {
++            foreach (var (ptr, size) in _blocks)
++            {
++                for (int i = 0; i < size; i++) Marshal.WriteByte(ptr, i, 0);
++                Marshal.FreeHGlobal(ptr);
++            }
++            _blocks.Clear();
++        }
++    }
++
++    private static class Native
++    {
++        [DllImport("webauthn.dll", ExactSpelling = true)]
++        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
++        public static extern int WebAuthNGetApiVersionNumber();
++
++        [DllImport("webauthn.dll", ExactSpelling = true)]
++        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
++        public static extern int WebAuthNAuthenticatorMakeCredential(
++            IntPtr hWnd, IntPtr pRpInformation, IntPtr pUserInformation, IntPtr pPubKeyCredParams,
++            IntPtr pWebAuthNClientData, IntPtr pWebAuthNMakeCredentialOptions, out IntPtr ppWebAuthNCredentialAttestation);
++
++        [DllImport("webauthn.dll", ExactSpelling = true, CharSet = CharSet.Unicode)]
++        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
++        public static extern int WebAuthNAuthenticatorGetAssertion(
++            IntPtr hWnd, string pwszRpId, IntPtr pWebAuthNClientData, IntPtr pWebAuthNGetAssertionOptions,
++            out IntPtr ppWebAuthNAssertion);
++
++        [DllImport("webauthn.dll", ExactSpelling = true)]
++        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
++        public static extern void WebAuthNFreeCredentialAttestation(IntPtr pWebAuthNCredentialAttestation);
++
++        [DllImport("webauthn.dll", ExactSpelling = true)]
++        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
++        public static extern void WebAuthNFreeAssertion(IntPtr pWebAuthNAssertion);
++
++        [DllImport("webauthn.dll", ExactSpelling = true, CharSet = CharSet.Unicode)]
++        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
++        public static extern IntPtr WebAuthNGetErrorName(int hr);
++
++        [DllImport("user32.dll")]
++        public static extern IntPtr GetForegroundWindow();
++    }
++
++    public sealed class WebAuthnException : Exception
++    {
++        public int HResult32 { get; }
++
++        public WebAuthnException(string what, int hr) : base(Describe(what, hr)) => HResult32 = hr;
++
++        private static string Describe(string what, int hr)
++        {
++            if (hr == 0) return what;
++            string name = "";
++            try { name = Marshal.PtrToStringUni(Native.WebAuthNGetErrorName(hr)) ?? ""; } catch { }
++            return $"{what} failed: 0x{hr:X8} {name}".TrimEnd();
++        }
++    }
++
++    // --- Structures (names as in python-fido2's win_api.py; all fields up to the newest version it knows) ---
++#pragma warning disable CS0649, IDE1006
++    [StructLayout(LayoutKind.Sequential)] internal struct WEBAUTHN_COSE_CREDENTIAL_PARAMETER { public uint dwVersion; public IntPtr pwszCredentialType; public int lAlg; }
++    [StructLayout(LayoutKind.Sequential)] internal struct WEBAUTHN_COSE_CREDENTIAL_PARAMETERS { public uint cCredentialParameters; public IntPtr pCredentialParameters; }
++    [StructLayout(LayoutKind.Sequential)] internal struct WEBAUTHN_CLIENT_DATA { public uint dwVersion; public uint cbClientDataJSON; public IntPtr pbClientDataJSON; public IntPtr pwszHashAlgId; }
++    [StructLayout(LayoutKind.Sequential)] internal struct WEBAUTHN_RP_ENTITY_INFORMATION { public uint dwVersion; public IntPtr pwszId; public IntPtr pwszName; public IntPtr pwszIcon; }
++    [StructLayout(LayoutKind.Sequential)] internal struct WEBAUTHN_USER_ENTITY_INFORMATION { public uint dwVersion; public uint cbId; public IntPtr pbId; public IntPtr pwszName; public IntPtr pwszIcon; public IntPtr pwszDisplayName; }
++    [StructLayout(LayoutKind.Sequential)] internal struct WEBAUTHN_CREDENTIAL_EX { public uint dwVersion; public uint cbId; public IntPtr pbId; public IntPtr pwszCredentialType; public uint dwTransports; }
++    [StructLayout(LayoutKind.Sequential)] internal struct WEBAUTHN_CREDENTIAL_LIST { public uint cCredentials; public IntPtr ppCredentials; }
++    [StructLayout(LayoutKind.Sequential)] internal struct WEBAUTHN_HMAC_SECRET_SALT { public uint cbFirst; public IntPtr pbFirst; public uint cbSecond; public IntPtr pbSecond; }
++    [StructLayout(LayoutKind.Sequential)] internal struct WEBAUTHN_CRED_WITH_HMAC_SECRET_SALT { public uint cbCredID; public IntPtr pbCredID; public IntPtr pHmacSecretSalt; }
++    [StructLayout(LayoutKind.Sequential)] internal struct WEBAUTHN_HMAC_SECRET_SALT_VALUES { public IntPtr pGlobalHmacSalt; public uint cCredWithHmacSecretSaltList; public IntPtr pCredWithHmacSecretSaltList; }
++    [StructLayout(LayoutKind.Sequential)] internal struct WEBAUTHN_EXTENSION { public IntPtr pwszExtensionIdentifier; public uint cbExtension; public IntPtr pvExtension; }
++    [StructLayout(LayoutKind.Sequential)] internal struct WEBAUTHN_EXTENSIONS { public uint cExtensions; public IntPtr pExtensions; }
++    [StructLayout(LayoutKind.Sequential)] internal struct WEBAUTHN_CREDENTIAL { public uint dwVersion; public uint cbId; public IntPtr pbId; public IntPtr pwszCredentialType; }
++    [StructLayout(LayoutKind.Sequential)] internal struct WEBAUTHN_CREDENTIALS { public uint cCredentials; public IntPtr pCredentials; }
++
++    [StructLayout(LayoutKind.Sequential)]
++    internal struct WEBAUTHN_AUTHENTICATOR_GET_ASSERTION_OPTIONS
++    {
++        public uint dwVersion; public uint dwTimeoutMilliseconds; public WEBAUTHN_CREDENTIALS CredentialList; public WEBAUTHN_EXTENSIONS Extensions;
++        public uint dwAuthenticatorAttachment; public uint dwUserVerificationRequirement; public uint dwFlags;
++        public IntPtr pwszU2fAppId; public IntPtr pbU2fAppId;                                   // 2
++        public IntPtr pCancellationId;                                                          // 3
++        public IntPtr pAllowCredentialList;                                                     // 4
++        public uint dwCredLargeBlobOperation; public uint cbCredLargeBlob; public IntPtr pbCredLargeBlob; // 5
++        public IntPtr pHmacSecretSaltValues; public int bBrowserInPrivateMode;                 // 6
++        public IntPtr pLinkedDevice; public int bAutoFill; public uint cbJsonExt; public IntPtr pbJsonExt; // 7
++        public uint cCredentialHints; public IntPtr ppwszCredentialHints;                       // 8
++        public IntPtr pwszRemoteWebOrigin; public uint cbPublicKeyCredentialRequestOptionsJSON; // 9
++        public IntPtr pbPublicKeyCredentialRequestOptionsJSON; public uint cbAuthenticatorId; public IntPtr pbAuthenticatorId;
++    }
++
++    [StructLayout(LayoutKind.Sequential)]
++    internal struct WEBAUTHN_ASSERTION
++    {
++        public uint dwVersion; public uint cbAuthenticatorData; public IntPtr pbAuthenticatorData; public uint cbSignature; public IntPtr pbSignature;
++        public WEBAUTHN_CREDENTIAL Credential; public uint cbUserId; public IntPtr pbUserId;
++        public WEBAUTHN_EXTENSIONS Extensions; public uint cbCredLargeBlob; public IntPtr pbCredLargeBlob; public uint dwCredLargeBlobStatus; // 2
++        public IntPtr pHmacSecret;                                                              // 3
++        public uint dwUsedTransports;                                                           // 4
++        public uint cbUnsignedExtensionOutputs; public IntPtr pbUnsignedExtensionOutputs;       // 5
++        public uint cbClientDataJSON; public IntPtr pbClientDataJSON; public uint cbAuthenticationResponseJSON; public IntPtr pbAuthenticationResponseJSON; // 6
++    }
++
++    [StructLayout(LayoutKind.Sequential)]
++    internal struct WEBAUTHN_AUTHENTICATOR_MAKE_CREDENTIAL_OPTIONS
++    {
++        public uint dwVersion; public uint dwTimeoutMilliseconds; public WEBAUTHN_CREDENTIALS CredentialList; public WEBAUTHN_EXTENSIONS Extensions;
++        public uint dwAuthenticatorAttachment; public int bRequireResidentKey; public uint dwUserVerificationRequirement;
++        public uint dwAttestationConveyancePreference; public uint dwFlags;
++        public IntPtr pCancellationId;                                                          // 2
++        public IntPtr pExcludeCredentialList;                                                   // 3
++        public uint dwEnterpriseAttestation; public uint dwLargeBlobSupport; public int bPreferResidentKey; // 4
++        public int bBrowserInPrivateMode;                                                       // 5
++        public int bEnablePrf;                                                                  // 6
++        public IntPtr pLinkedDevice; public uint cbJsonExt; public IntPtr pbJsonExt;            // 7
++        public IntPtr pPRFGlobalEval; public uint cCredentialHints; public IntPtr ppwszCredentialHints; public int bThirdPartyPayment; // 8
++        public IntPtr pwszRemoteWebOrigin; public uint cbPublicKeyCredentialCreationOptionsJSON; public IntPtr pbPublicKeyCredentialCreationOptionsJSON; // 9
++        public uint cbAuthenticatorId; public IntPtr pbAuthenticatorId;
++    }
++
++    [StructLayout(LayoutKind.Sequential)]
++    internal struct WEBAUTHN_CREDENTIAL_ATTESTATION
++    {
++        public uint dwVersion; public IntPtr pwszFormatType; public uint cbAuthenticatorData; public IntPtr pbAuthenticatorData;
++        public uint cbAttestation; public IntPtr pbAttestation; public uint dwAttestationDecodeType; public IntPtr pvAttestationDecode;
++        public uint cbAttestationObject; public IntPtr pbAttestationObject; public uint cbCredentialId; public IntPtr pbCredentialId;
++        public WEBAUTHN_EXTENSIONS Extensions;                                                  // 2
++        public uint dwUsedTransport;                                                            // 3
++        public int bEpAtt; public int bLargeBlobSupported; public int bResidentKey;             // 4
++        public int bPrfEnabled;                                                                 // 5
++        public uint cbUnsignedExtensionOutputs; public IntPtr pbUnsignedExtensionOutputs;       // 6
++        public IntPtr pHmacSecret; public int bThirdPartyPayment;                               // 7
++        public uint dwTransports; public uint cbClientDataJSON; public IntPtr pbClientDataJSON; // 8
++        public uint cbRegistrationResponseJSON; public IntPtr pbRegistrationResponseJSON;
++    }
++#pragma warning restore CS0649, IDE1006
++
++    // For the layout check (experiments/product_key/winapi_layout.py): every structure with python-fido2's class name.
++    public static IEnumerable<(string Python, Type Type)> LayoutTypes() => new (string, Type)[]
++    {
++        ("WebAuthNCoseCredentialParameter", typeof(WEBAUTHN_COSE_CREDENTIAL_PARAMETER)),
++        ("WebAuthNCoseCredentialParameters", typeof(WEBAUTHN_COSE_CREDENTIAL_PARAMETERS)),
++        ("WebAuthNClientData", typeof(WEBAUTHN_CLIENT_DATA)),
++        ("WebAuthNRpEntityInformation", typeof(WEBAUTHN_RP_ENTITY_INFORMATION)),
++        ("WebAuthNUserEntityInformation", typeof(WEBAUTHN_USER_ENTITY_INFORMATION)),
++        ("WebAuthNCredentialEx", typeof(WEBAUTHN_CREDENTIAL_EX)),
++        ("WebAuthNCredentialList", typeof(WEBAUTHN_CREDENTIAL_LIST)),
++        ("WebAuthNHmacSecretSalt", typeof(WEBAUTHN_HMAC_SECRET_SALT)),
++        ("WebAuthNCredWithHmacSecretSalt", typeof(WEBAUTHN_CRED_WITH_HMAC_SECRET_SALT)),
++        ("WebAuthNHmacSecretSaltValues", typeof(WEBAUTHN_HMAC_SECRET_SALT_VALUES)),
++        ("WebAuthNExtension", typeof(WEBAUTHN_EXTENSION)),
++        ("WebAuthNExtensions", typeof(WEBAUTHN_EXTENSIONS)),
++        ("WebAuthNCredential", typeof(WEBAUTHN_CREDENTIAL)),
++        ("WebAuthNCredentials", typeof(WEBAUTHN_CREDENTIALS)),
++        ("WebAuthNGetAssertionOptions", typeof(WEBAUTHN_AUTHENTICATOR_GET_ASSERTION_OPTIONS)),
++        ("WebAuthNAssertion", typeof(WEBAUTHN_ASSERTION)),
++        ("WebAuthNMakeCredentialOptions", typeof(WEBAUTHN_AUTHENTICATOR_MAKE_CREDENTIAL_OPTIONS)),
++        ("WebAuthNCredentialAttestation", typeof(WEBAUTHN_CREDENTIAL_ATTESTATION)),
++    };
++}
+--- /dev/null
++++ b/Mother_ui3_v3_H1D/src/Vsec.ProductKey/VsecKeyFile.cs
+@@ -0,0 +1,149 @@
++using System.Security.Cryptography;
++using System.Text;
++using System.Text.Json;
++
++namespace Vsec.ProductKey;
++
++/// <summary>
++/// start\vsec-keys.json (docs/PRODUCT_KEY_PATCH_PROTOCOL.md): a runtime key (32 bytes) and a storage context (28 bytes),
++/// each wrapped per registered FIDO2 key under its own key-encryption key, both derived from ONE prf output of that key.
++/// The same format as experiments/product_key/keys.py.
++/// </summary>
++public static class VsecKeyFile
++{
++    public const string Version = "vsec-keys/v1";
++    public const string FileName = "vsec-keys.json";
++
++    public enum Purpose { Runtime, Storage }
++
++    public sealed record Entry(string Label, byte[] CredentialId, byte[] Salt);
++
++    public sealed class Document
++    {
++        public required byte[] StoreId { get; init; }
++        public required IReadOnlyList<(Entry Entry, JsonElement Json)> Keys { get; init; }
++    }
++
++    public static Document Parse(string json)
++    {
++        using JsonDocument doc = JsonDocument.Parse(json);
++        JsonElement root = doc.RootElement;
++        if (root.GetProperty("version").GetString() != Version)
++            throw new InvalidDataException("vsec-keys.json: unknown version");
++        var keys = new List<(Entry, JsonElement)>();
++        foreach (JsonElement k in root.GetProperty("keys").EnumerateArray())
++        {
++            keys.Add((new Entry(k.GetProperty("label").GetString() ?? "", Convert.FromHexString(k.GetProperty("credential_id").GetString()!),
++                                Convert.FromHexString(k.GetProperty("salt").GetString()!)), k.Clone()));
++        }
++        return new Document { StoreId = Convert.FromHexString(root.GetProperty("store_id").GetString()!), Keys = keys };
++    }
++
++    public static byte[] Kek(byte[] prfOutput, byte[] storeId, Purpose purpose)
++    {
++        if (prfOutput.Length != 32)
++            throw new CryptographicException("prf output must be 32 bytes");
++        byte[] info = Encoding.ASCII.GetBytes(purpose == Purpose.Runtime ? "vsec-runtime-kek/v1" : "vsec-datalense-context-kek/v1");
++        return HKDF.DeriveKey(HashAlgorithmName.SHA256, prfOutput, 32, storeId, info);
++    }
++
++    /// <summary>The secret for this purpose, or null when the credential is not registered or the prf output is wrong.</summary>
++    public static byte[]? Unwrap(Document doc, byte[] credentialId, byte[] prfOutput, Purpose purpose)
++    {
++        foreach (var (entry, json) in doc.Keys)
++        {
++            if (!CryptographicOperations.FixedTimeEquals(entry.CredentialId, credentialId))
++                continue;
++            JsonElement slot = json.GetProperty(purpose == Purpose.Runtime ? "runtime" : "storage");
++            byte[] nonce = Convert.FromHexString(slot.GetProperty("nonce").GetString()!);
++            byte[] wrapped = Convert.FromHexString(slot.GetProperty("wrapped").GetString()!);
++            if (wrapped.Length < 16)
++                return null;
++            int expected = purpose == Purpose.Runtime ? 32 : 28;
++            byte[] plain = new byte[wrapped.Length - 16];
++            byte[] kek = Kek(prfOutput, doc.StoreId, purpose);
++            try
++            {
++                using var aes = new AesGcm(kek, 16);
++                aes.Decrypt(nonce, wrapped[..^16], wrapped[^16..], plain, Concat(doc.StoreId, credentialId));
++            }
++            catch (CryptographicException)
++            {
++                CryptographicOperations.ZeroMemory(plain);
++                return null;
++            }
++            finally
++            {
++                CryptographicOperations.ZeroMemory(kek);
++            }
++            if (plain.Length != expected)
++            {
++                CryptographicOperations.ZeroMemory(plain);
++                return null;
++            }
++            return plain;
++        }
++        return null;
++    }
++
++    /// <summary>One registered key, with the prf output for its salt, asked while that key was plugged in.</summary>
++    public sealed record Enrolled(string Label, byte[] CredentialId, byte[] Salt, byte[] PrfOutput);
++
++    /// <summary>The key file for these secrets and keys (the provisioner). The prf outputs are not written.</summary>
++    public static string Write(byte[] runtimeKey, byte[] storageContext, IReadOnlyList<Enrolled> keys, byte[]? storeId = null)
++    {
++        if (runtimeKey.Length != 32 || storageContext.Length != 28)
++            throw new ArgumentException("runtime key 32 bytes, storage context 28 bytes");
++        if (keys.Count == 0)
++            throw new ArgumentException("at least one key");
++        storeId ??= RandomNumberGenerator.GetBytes(16);
++        var buffer = new MemoryStream();
++        using (var w = new Utf8JsonWriter(buffer, new JsonWriterOptions { Indented = true }))
++        {
++            w.WriteStartObject();
++            w.WriteString("version", Version);
++            w.WriteString("store_id", Hex(storeId));
++            w.WriteStartArray("keys");
++            foreach (Enrolled k in keys)
++            {
++                w.WriteStartObject();
++                w.WriteString("label", k.Label);
++                w.WriteString("credential_id", Hex(k.CredentialId));
++                w.WriteString("salt", Hex(k.Salt));
++                foreach (var (purpose, secret) in new[] { (Purpose.Runtime, runtimeKey), (Purpose.Storage, storageContext) })
++                {
++                    byte[] nonce = RandomNumberGenerator.GetBytes(12);
++                    byte[] wrapped = new byte[secret.Length + 16];
++                    byte[] kek = Kek(k.PrfOutput, storeId, purpose);
++                    try
++                    {
++                        using var aes = new AesGcm(kek, 16);
++                        aes.Encrypt(nonce, secret, wrapped.AsSpan(0, secret.Length), wrapped.AsSpan(secret.Length), Concat(storeId, k.CredentialId));
++                    }
++                    finally
++                    {
++                        CryptographicOperations.ZeroMemory(kek);
++                    }
++                    w.WriteStartObject(purpose == Purpose.Runtime ? "runtime" : "storage");
++                    w.WriteString("nonce", Hex(nonce));
++                    w.WriteString("wrapped", Hex(wrapped));
++                    w.WriteEndObject();
++                }
++                w.WriteEndObject();
++            }
++            w.WriteEndArray();
++            w.WriteEndObject();
++        }
++        return Encoding.UTF8.GetString(buffer.ToArray()) + "\n";
++    }
++
++    private static string Hex(byte[] b) => Convert.ToHexString(b).ToLowerInvariant();
++
++    private static byte[] Concat(byte[] a, byte[] b)
++    {
++        byte[] r = new byte[a.Length + b.Length];
++        Buffer.BlockCopy(a, 0, r, 0, a.Length);
++        Buffer.BlockCopy(b, 0, r, a.Length, b.Length);
++        return r;
++    }
++}
+--- /dev/null
++++ b/Mother_ui3_v3_H1D/src/Vsec.ProductKey/ContextHandoff.cs
+@@ -0,0 +1,99 @@
++using System.IO;
++using System.Diagnostics;
++using System.Runtime.InteropServices;
++using System.Security.Cryptography;
++
++namespace Vsec.ProductKey;
++
++/// <summary>
++/// Hands the storage context from the starter to the one process that opens the storage (docs/PRODUCT_KEY_PATCH_PROTOCOL.md).
++/// The starter starts that process itself with a redirected standard input and writes the context into that pipe, then
++/// closes it. Only that child can read it: nothing goes on the command line, in an environment variable or in a file.
++/// Format: the 8 ASCII bytes "VSECCTX1", then the 28-byte context. The child accepts exactly that and nothing else;
++/// without a valid handoff it must stop.
++/// </summary>
++public static class ContextHandoff
++{
++    private static readonly byte[] Magic = "VSECCTX1"u8.ToArray();
++    public const int ContextBytes = 28;
++
++    /// <summary>Starts `startInfo` as a child and gives it `context` on its standard input. Returns the child.</summary>
++    public static Process StartWithContext(ProcessStartInfo startInfo, byte[] context)
++    {
++        if (context.Length != ContextBytes)
++            throw new ArgumentException("context must be 28 bytes", nameof(context));
++        startInfo.UseShellExecute = false;
++        startInfo.RedirectStandardInput = true;
++        Process child = Process.Start(startInfo) ?? throw new InvalidOperationException("child process did not start");
++        using (Stream input = child.StandardInput.BaseStream)
++        {
++            input.Write(Magic);
++            input.Write(context);
++            input.Flush();
++        }
++        return child;
++    }
++
++    /// <summary>
++    /// True when standard input is a pipe, as the starter creates it. On Windows a console, a file redirected with
++    /// "&lt; file" or no handle at all is not a pipe, so a context in a file is refused before it is read.
++    /// </summary>
++    public static bool StandardInputIsPipe()
++    {
++        if (!OperatingSystem.IsWindows())
++            return Console.IsInputRedirected;
++        IntPtr handle = GetStdHandle(-10);                // STD_INPUT_HANDLE
++        if (handle == IntPtr.Zero || handle == new IntPtr(-1))
++            return false;
++        return GetFileType(handle) == 3;                   // FILE_TYPE_PIPE
++    }
++
++    /// <summary>Reads the context from this process's standard input, or returns null (the caller must then stop).</summary>
++    public static byte[]? Receive(TimeSpan timeout)
++    {
++        try
++        {
++            return ReceiveCore(timeout);
++        }
++        catch (Exception)
++        {
++            return null;                                   // any failure to read is no handoff
++        }
++    }
++
++    private static byte[]? ReceiveCore(TimeSpan timeout)
++    {
++        if (!StandardInputIsPipe())
++            return null;                                   // a console, a file or nothing: no handoff
++        byte[] buffer = new byte[Magic.Length + ContextBytes + 1];
++        int read = 0;
++        using Stream input = Console.OpenStandardInput();
++        var task = Task.Run(() =>
++        {
++            while (read < buffer.Length)
++            {
++                int n = input.Read(buffer, read, buffer.Length - read);
++                if (n == 0) break;
++                read += n;
++            }
++        });
++        if (!task.Wait(timeout))
++            return null;
++        try
++        {
++            if (read != Magic.Length + ContextBytes || !buffer.AsSpan(0, Magic.Length).SequenceEqual(Magic))
++                return null;                               // too short, too long, or not our format
++            return buffer.AsSpan(Magic.Length, ContextBytes).ToArray();
++        }
++        finally
++        {
++            CryptographicOperations.ZeroMemory(buffer);
++        }
++    }
++
++    [DllImport("kernel32.dll")]
++    private static extern IntPtr GetStdHandle(int nStdHandle);
++
++    [DllImport("kernel32.dll")]
++    private static extern uint GetFileType(IntPtr hFile);
++}
+--- /dev/null
++++ b/Mother_ui3_v3_H1D/src/Vsec.ProductKey/ProductKeyOpener.cs
+@@ -0,0 +1,83 @@
++using System.Security.Cryptography;
++
++namespace Vsec.ProductKey;
++
++/// <summary>Asks a registered key once (any of them) for its prf output.</summary>
++public interface IPrfSource
++{
++    VsecWebAuthn.PrfResult Evaluate(IReadOnlyList<(byte[] CredentialId, byte[] Salt)> allowed);
++}
++
++/// <summary>The real key, through Windows' WebAuthn dialog (PIN and touch).</summary>
++public sealed class WindowsPrfSource : IPrfSource
++{
++    public VsecWebAuthn.PrfResult Evaluate(IReadOnlyList<(byte[] CredentialId, byte[] Salt)> allowed) =>
++        VsecWebAuthn.Prf(allowed, VsecWebAuthn.ForegroundWindow());
++}
++
++public sealed class ProductKeyException : Exception
++{
++    public ProductKeyException(string message) : base(message) { }
++}
++
++/// <summary>What one key request opened. Dispose wipes the secrets.</summary>
++public sealed class OpenedKeys : IDisposable
++{
++    public byte[]? RuntimeKey { get; internal set; }
++    public byte[]? StorageContext { get; internal set; }
++    public string Label { get; internal set; } = "";
++    public byte Flags { get; internal set; }
++    public uint Counter { get; internal set; }
++
++    public void Dispose()
++    {
++        if (RuntimeKey is not null) CryptographicOperations.ZeroMemory(RuntimeKey);
++        if (StorageContext is not null) CryptographicOperations.ZeroMemory(StorageContext);
++        RuntimeKey = null;
++        StorageContext = null;
++    }
++}
++
++/// <summary>
++/// The starter's key step (docs/PRODUCT_KEY_PATCH_PROTOCOL.md, design 2 and 3): one prf request to any registered key,
++/// then only the secrets this start needs are unwrapped. Nothing here writes a secret anywhere.
++/// </summary>
++public static class ProductKeyOpener
++{
++    public static OpenedKeys Open(string keyFileJson, IPrfSource source, bool runtime, bool storage)
++    {
++        if (!runtime && !storage)
++            throw new ArgumentException("nothing to open");
++        VsecKeyFile.Document doc = VsecKeyFile.Parse(keyFileJson);
++        var allowed = doc.Keys.Select(k => (k.Entry.CredentialId, k.Entry.Salt)).ToList();
++        VsecWebAuthn.PrfResult result = source.Evaluate(allowed);
++        var opened = new OpenedKeys();
++        try
++        {
++            if ((result.Flags & VsecWebAuthn.FlagUserPresent) == 0 || (result.Flags & VsecWebAuthn.FlagUserVerified) == 0)
++                throw new ProductKeyException("De sleutel bevestigde geen PIN en aanraking.");
++            var match = doc.Keys.FirstOrDefault(k => CryptographicOperations.FixedTimeEquals(k.Entry.CredentialId, result.CredentialId));
++            if (match.Entry is null)
++                throw new ProductKeyException("Deze sleutel is niet voor deze stick geregistreerd.");
++            opened.Label = match.Entry.Label;
++            opened.Flags = result.Flags;
++            opened.Counter = result.Counter;
++            if (runtime)
++                opened.RuntimeKey = VsecKeyFile.Unwrap(doc, result.CredentialId, result.Output, VsecKeyFile.Purpose.Runtime)
++                    ?? throw new ProductKeyException("De runtimesleutel opent niet met deze sleutel.");
++            if (storage)
++                opened.StorageContext = VsecKeyFile.Unwrap(doc, result.CredentialId, result.Output, VsecKeyFile.Purpose.Storage)
++                    ?? throw new ProductKeyException("De opslag opent niet met deze sleutel.");
++            return opened;
++        }
++        catch
++        {
++            opened.Dispose();
++            throw;
++        }
++        finally
++        {
++            CryptographicOperations.ZeroMemory(result.Output);
++        }
++    }
++}
+--- /dev/null
++++ b/Mother_ui3_v3_H1D/src/Vsec.ProductKey/ProductKeyEnrollment.cs
+@@ -0,0 +1,78 @@
++using System.Security.Cryptography;
++
++namespace Vsec.ProductKey;
++
++/// <summary>Registers a key and asks it for one prf output (the provisioner).</summary>
++public interface IKeyRegistrar
++{
++    VsecWebAuthn.Registration Register(string label, IReadOnlyList<byte[]> exclude);
++    VsecWebAuthn.PrfResult Prf(byte[] credentialId, byte[] salt);
++}
++
++public sealed class WindowsKeyRegistrar : IKeyRegistrar
++{
++    public VsecWebAuthn.Registration Register(string label, IReadOnlyList<byte[]> exclude) =>
++        VsecWebAuthn.Register(label, exclude, VsecWebAuthn.ForegroundWindow());
++
++    public VsecWebAuthn.PrfResult Prf(byte[] credentialId, byte[] salt) =>
++        VsecWebAuthn.Prf(new[] { (credentialId, salt) }, VsecWebAuthn.ForegroundWindow());
++}
++
++/// <summary>
++/// Provisioning (docs/PRODUCT_KEY_PATCH_PROTOCOL.md, design 1 and 2): two independent random secrets, the runtime key
++/// (32 bytes) and the storage context (28 bytes); each key is registered and asked for its prf output while it is
++/// plugged in (registering a later key excludes the earlier ones, so the same key cannot be registered twice).
++/// The caller uses the secrets to write runtime.blob and the packs, writes KeyFileJson to start\vsec-keys.json,
++/// and disposes the result.
++/// </summary>
++public sealed class ProductKeyEnrollment : IDisposable
++{
++    public byte[] RuntimeKey { get; } = RandomNumberGenerator.GetBytes(32);
++    public byte[] StorageContext { get; } = RandomNumberGenerator.GetBytes(28);
++    public string KeyFileJson { get; private set; } = "";
++    public List<(string Label, VsecWebAuthn.Registration Registration, byte Flags, uint Counter)> Keys { get; } = new();
++
++    public static ProductKeyEnrollment Enroll(IReadOnlyList<string> labels, IKeyRegistrar registrar, Action<string>? progress)
++    {
++        if (labels.Count == 0)
++            throw new ArgumentException("at least one key");
++        var result = new ProductKeyEnrollment();
++        var enrolled = new List<VsecKeyFile.Enrolled>();
++        try
++        {
++            foreach (string label in labels)
++            {
++                progress?.Invoke($"[Keys] Steek sleutel {label} in (de andere eruit). Windows vraagt om PIN en aanraking.");
++                var registration = registrar.Register(label, enrolled.Select(e => e.CredentialId).ToList());
++                // The registration signals are recorded, not decisive: the prf request below must return 32 bytes
++                // (first hardware attempt 20261211T085118Z-ae4c42ba stopped here on bPrfEnabled alone).
++                byte[] salt = RandomNumberGenerator.GetBytes(32);
++                progress?.Invoke($"[Keys] Sleutel {label}: nog één keer PIN en aanraking, voor het geheim van deze sleutel.");
++                var prf = registrar.Prf(registration.CredentialId, salt);
++                if (!CryptographicOperations.FixedTimeEquals(prf.CredentialId, registration.CredentialId))
++                    throw new ProductKeyException($"Sleutel {label}: het antwoord kwam van een andere sleutel.");
++                if ((prf.Flags & VsecWebAuthn.FlagUserVerified) == 0 || prf.Output.Length != 32)
++                    throw new ProductKeyException($"Sleutel {label}: geen geldig prf-antwoord met PIN.");
++                enrolled.Add(new VsecKeyFile.Enrolled(label, registration.CredentialId, salt, prf.Output));
++                result.Keys.Add((label, registration, prf.Flags, prf.Counter));
++            }
++            result.KeyFileJson = VsecKeyFile.Write(result.RuntimeKey, result.StorageContext, enrolled);
++            return result;
++        }
++        catch
++        {
++            result.Dispose();
++            throw;
++        }
++        finally
++        {
++            foreach (var e in enrolled) CryptographicOperations.ZeroMemory(e.PrfOutput);
++        }
++    }
++
++    public void Dispose()
++    {
++        CryptographicOperations.ZeroMemory(RuntimeKey);
++        CryptographicOperations.ZeroMemory(StorageContext);
++    }
++}
+--- a/VSEC_APPS/VSEC-DATALENCE/DataLenseLabPacks.cs
++++ b/VSEC_APPS/VSEC-DATALENCE/DataLenseLabPacks.cs
+@@ -2,15 +2,14 @@
+ using System.IO;
+ using System.Security.Cryptography;
+ using System.Text.Json;
+-using Mother.Core.Services;
+ 
+ namespace Vsec.Apps.DataLense;
+ 
+ internal static class DataLenseLabPacks
+ {
+-    private const string DefaultLabHardwareContextHex = "E0D55EA5749C19B0E9DC0164CFBC6B0E628D4A47E4A9BE2200000000";
+-
+-    public static string LabHardwareContextHex => ResolveLabHardwareContextHex();
++    // Product-key patch: the context comes only from the starter's handoff (DataLenseStorageContext). The environment
++    // variable VSEC_DATALENSE_HARDWARE_CONTEXT_HEX, the fingerprint of the stick and the fixed lab value are gone.
++    public static string LabHardwareContextHex => DataLenseStorageContext.Hex();
+ 
+     public static readonly string CustomersByCity256Kb =
+         PackPath("vsec_customers_by_city_256kb");
+@@ -170,7 +169,7 @@
+         if (!File.Exists(catalogPath))
+             return new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+ 
+-        byte[] hardwareContext = VsecChunkCrypto.ParseHardwareContextV2(ResolveLabHardwareContextHex());
++        byte[] hardwareContext = VsecChunkCrypto.ParseHardwareContextV2(LabHardwareContextHex);
+         try
+         {
+             byte[] payload = VsecChunkCrypto.DecryptSinglePayload(File.ReadAllBytes(catalogPath), hardwareContext);
+@@ -208,11 +207,9 @@
+             ? string.Empty
+             : @"C:\Users\husst\ai_toolkit\.venv\Lib\site-packages");
+ 
+-    public static bool DynamicIndexBuilderEnabled =>
+-        string.Equals(
+-            Environment.GetEnvironmentVariable("VSEC_DATALENSE_ENABLE_DYNAMIC_BUILDER"),
+-            "1",
+-            StringComparison.Ordinal);
++    // Product-key patch: the dynamic index builder (MicroLlemIndexBuilder) passes the context to a Python process on
++    // its command line. With a context that only exists in this process's memory, that route stays closed.
++    public static bool DynamicIndexBuilderEnabled => false;
+ 
+     internal static bool IsExplicitCarrierRuntime
+     {
+@@ -222,22 +219,6 @@
+             return !string.IsNullOrWhiteSpace(labRoot)
+                 && !labRoot.StartsWith(@"C:\vsec5\", StringComparison.OrdinalIgnoreCase);
+         }
+-    }
+-
+-    private static string ResolveLabHardwareContextHex()
+-    {
+-        string? explicitContext = Environment.GetEnvironmentVariable("VSEC_DATALENSE_HARDWARE_CONTEXT_HEX");
+-        if (!string.IsNullOrWhiteSpace(explicitContext))
+-            return explicitContext;
+-
+-        string? carrierContext = TryComputeCarrierHardwareContextHex();
+-        if (!string.IsNullOrWhiteSpace(carrierContext))
+-            return carrierContext;
+-
+-        if (IsExplicitCarrierRuntime)
+-            throw new InvalidOperationException("Cannot resolve VSEC DataLense hardware context from this carrier.");
+-
+-        return DefaultLabHardwareContextHex;
+     }
+ 
+     private static string ResolveDefaultIndexRoot()
+@@ -256,42 +237,4 @@
+ 
+         return Path.Combine(labRoot, "indexes");
+     }
+-
+-    private static string? TryComputeCarrierHardwareContextHex()
+-    {
+-        string? labRoot = Environment.GetEnvironmentVariable("VSEC_DATALENSE_LAB_ROOT");
+-        if (string.IsNullOrWhiteSpace(labRoot))
+-            return null;
+-
+-        string? carrierRoot = TryResolveCarrierRootFromLabRoot(labRoot);
+-        if (string.IsNullOrWhiteSpace(carrierRoot))
+-            return null;
+-
+-        try
+-        {
+-            return ProvisionEngine.ComputeHardwareContextHexForCarrier(carrierRoot);
+-        }
+-        catch
+-        {
+-            return null;
+-        }
+-    }
+-
+-    private static string? TryResolveCarrierRootFromLabRoot(string labRoot)
+-    {
+-        DirectoryInfo? current = new DirectoryInfo(Path.GetFullPath(labRoot));
+-
+-        while (current is not null)
+-        {
+-            if (File.Exists(Path.Combine(current.FullName, "vsec.blob"))
+-                || File.Exists(Path.Combine(current.FullName, "Start.exe")))
+-            {
+-                return current.FullName;
+-            }
+-
+-            current = current.Parent;
+-        }
+-
+-        return null;
+-    }
+ }
+--- /dev/null
++++ b/VSEC_APPS/VSEC-DATALENCE/DataLenseStorageContext.cs
+@@ -0,0 +1,54 @@
++using System;
++using System.Security.Cryptography;
++
++namespace Vsec.Apps.DataLense;
++
++/// <summary>
++/// Product-key patch (docs/PRODUCT_KEY_PATCH_PROTOCOL.md, design 5): the storage context C_st, held only in memory.
++/// The SandboxHost sets it once at start from the starter's handoff, before anything touches DataLenseLabPacks (whose
++/// static fields already read the pack catalog). Nothing else can set it: no environment variable, no file, no
++/// fingerprint of the stick and no fixed lab value.
++/// </summary>
++public static class DataLenseStorageContext
++{
++    private static byte[]? _context;
++    private static readonly object Gate = new();
++
++    public static bool IsSet
++    {
++        get { lock (Gate) return _context is not null; }
++    }
++
++    public static void Set(byte[] context28)
++    {
++        if (context28.Length != 28)
++            throw new ArgumentException("The storage context is 28 bytes.", nameof(context28));
++        lock (Gate)
++        {
++            if (_context is not null)
++                throw new InvalidOperationException("The storage context is set once per process.");
++            _context = (byte[])context28.Clone();
++        }
++    }
++
++    /// <summary>The context as the hex string the existing DataLense code expects.</summary>
++    internal static string Hex()
++    {
++        lock (Gate)
++        {
++            if (_context is null)
++                throw new InvalidOperationException(
++                    "No storage context: DataLense must be started by Start.exe after a registered key answered.");
++            return Convert.ToHexString(_context);
++        }
++    }
++
++    public static void Clear()
++    {
++        lock (Gate)
++        {
++            if (_context is not null) CryptographicOperations.ZeroMemory(_context);
++            _context = null;
++        }
++    }
++}
+--- a/VSEC_APPS/VSEC-DATALENCE/VsecIndexPackReader.cs
++++ b/VSEC_APPS/VSEC-DATALENCE/VsecIndexPackReader.cs
+@@ -289,7 +289,7 @@
+     public VsecPayloadLookup ReadSingleChunkPayload(string packDir, string hardwareContextHex)
+     {
+         var sw = Stopwatch.StartNew();
+-        MediaPackManifest manifest = ReadManifest(packDir);
++        MediaPackManifest manifest = ReadManifest(packDir, hardwareContextHex);
+         if (manifest.ChunkCount != 1)
+             throw new InvalidOperationException("DataLense v0.1 pack reader expects exactly one chunk.");
+ 
+@@ -326,7 +326,7 @@
+         Func<string, IReadOnlyDictionary<string, string>> readData)
+     {
+         var sw = Stopwatch.StartNew();
+-        MediaPackManifest manifest = ReadManifest(packDir);
++        MediaPackManifest manifest = ReadManifest(packDir, hardwareContextHex);
+         if (manifest.ChunkCount != 1)
+             throw new InvalidOperationException("DataLense v0.1 aggregate index expects exactly one chunk.");
+ 
+@@ -369,7 +369,7 @@
+         Func<string, IReadOnlyList<IReadOnlyDictionary<string, string>>> readData)
+     {
+         var sw = Stopwatch.StartNew();
+-        MediaPackManifest manifest = ReadManifest(packDir);
++        MediaPackManifest manifest = ReadManifest(packDir, hardwareContextHex);
+         if (manifest.ChunkCount != 1)
+             throw new InvalidOperationException("DataLense v0.1 aggregate index expects exactly one chunk.");
+ 
+@@ -531,7 +531,7 @@
+             : 0m;
+     }
+ 
+-    private static MediaPackManifest ReadManifest(string packDir)
++    private static MediaPackManifest ReadManifest(string packDir, string hardwareContextHex)
+     {
+         string manifestPath = Path.Combine(packDir, "vsecmedia-manifest.json");
+         string manifestBlobPath = Path.Combine(packDir, "vsecmedia-manifest.blob");
+@@ -553,7 +553,8 @@
+         }
+         else if (sealedManifest)
+         {
+-            string hardwareContextHex = ResolveHardwareContextHex();
++            // Product-key patch: the sealed manifest opens with the caller's context, the same one the chunks need,
++            // and no longer with VSEC_DATALENSE_HARDWARE_CONTEXT_HEX or <root>\VSEC\hardware_context.hex.
+             byte[] hardwareContext = VsecChunkCrypto.ParseHardwareContextV2(hardwareContextHex);
+             try
+             {
+@@ -607,23 +608,6 @@
+     {
+         return File.Exists(Path.Combine(packDir, "vsecmedia-manifest.json"))
+             || File.Exists(Path.Combine(packDir, "vsecmedia-manifest.blob"));
+-    }
+-
+-    private static string ResolveHardwareContextHex()
+-    {
+-        string? configured = Environment.GetEnvironmentVariable("VSEC_DATALENSE_HARDWARE_CONTEXT_HEX");
+-        if (!string.IsNullOrWhiteSpace(configured))
+-            return configured;
+-
+-        string? root = Path.GetPathRoot(AppContext.BaseDirectory);
+-        if (!string.IsNullOrWhiteSpace(root))
+-        {
+-            string contextPath = Path.Combine(root, "VSEC", "hardware_context.hex");
+-            if (File.Exists(contextPath))
+-                return File.ReadAllText(contextPath).Trim();
+-        }
+-
+-        throw new InvalidOperationException("VSEC hardware context not available for sealed DataLense manifest.");
+     }
+ 
+     private static string[] SplitCsvLine(string line)
+--- a/VSEC_APPS/VSEC-DATALENCE-SandboxHost/App.xaml.cs
++++ b/VSEC_APPS/VSEC-DATALENCE-SandboxHost/App.xaml.cs
+@@ -3,6 +3,7 @@
+ using System.Windows;
+ using System.Windows.Threading;
+ using Vsec.Apps.DataLense;
++using Vsec.ProductKey;
+ 
+ namespace Vsec.Apps.DataLense.SandboxHost;
+ 
+@@ -12,6 +13,32 @@
+     {
+         base.OnStartup(e);
+         DispatcherUnhandledException += App_DispatcherUnhandledException;
++
++        // Product-key patch (docs/PRODUCT_KEY_PATCH_PROTOCOL.md, design 5 and T6): before either start path, the storage
++        // context must arrive from Start.exe on this process's standard input. Without it both paths stop here, before
++        // any DataLense code reads the storage, whatever context variable or stick fingerprint is around.
++        bool pipe = ContextHandoff.StandardInputIsPipe();
++        byte[]? context = ContextHandoff.Receive(TimeSpan.FromSeconds(10));
++        if (context is null)
++        {
++            const string Message = "VSEC-DataLense start alleen via Start.exe op de stick, na PIN en aanraking van een geregistreerde sleutel.";
++            if (IsHeadless(e.Args))
++                WriteHeadlessRefusal(e.Args, "no storage context handoff");
++            else if (!pipe)
++                MessageBox.Show(Message, "VSEC-DataLense", MessageBoxButton.OK, MessageBoxImage.Warning);
++            Console.Error.WriteLine("NO_HANDOFF");
++            Shutdown(3);
++            return;
++        }
++        try
++        {
++            DataLenseStorageContext.Set(context);
++        }
++        finally
++        {
++            System.Security.Cryptography.CryptographicOperations.ZeroMemory(context);
++        }
++        Exit += (_, _) => DataLenseStorageContext.Clear();
+ 
+         try
+         {
+@@ -73,12 +100,36 @@
+         }
+     }
+ 
++    private static bool IsHeadless(string[] args) =>
++        args.Any(arg => string.Equals(arg, "--headless-measure", StringComparison.OrdinalIgnoreCase))
++        || string.Equals(Environment.GetEnvironmentVariable("VSEC_DATALENSE_HEADLESS_MEASURE"), "1", StringComparison.Ordinal);
++
++    private static void WriteHeadlessRefusal(string[] args, string reason)
++    {
++        string json = JsonSerializer.Serialize(new { Allowed = false, Error = reason }, new JsonSerializerOptions { WriteIndented = true });
++        string? outputPath = ReadArg(args, "--out") ?? Environment.GetEnvironmentVariable("VSEC_DATALENSE_HEADLESS_OUT");
++        try
++        {
++            if (string.IsNullOrWhiteSpace(outputPath))
++            {
++                Console.WriteLine(json);
++                return;
++            }
++            string? outputDir = Path.GetDirectoryName(outputPath);
++            if (!string.IsNullOrWhiteSpace(outputDir))
++                Directory.CreateDirectory(outputDir);
++            File.WriteAllText(outputPath, json);
++        }
++        catch
++        {
++            // The refusal itself is the exit code; the file is only a convenience for the measurement.
++        }
++    }
++
+     private static bool TryRunHeadlessMeasurement(string[] args, out string? error)
+     {
+         error = null;
+-        bool headlessFromArgs = args.Any(arg => string.Equals(arg, "--headless-measure", StringComparison.OrdinalIgnoreCase));
+-        bool headlessFromEnv = string.Equals(Environment.GetEnvironmentVariable("VSEC_DATALENSE_HEADLESS_MEASURE"), "1", StringComparison.Ordinal);
+-        if (!headlessFromArgs && !headlessFromEnv)
++        if (!IsHeadless(args))
+             return false;
+ 
+         string role = ReadArg(args, "--role") ?? Environment.GetEnvironmentVariable("VSEC_DATALENSE_HEADLESS_ROLE") ?? "Marketing-analist";
+--- a/VSEC_APPS/VSEC-DATALENCE-SandboxHost/Vsec.Apps.DataLense.SandboxHost.csproj
++++ b/VSEC_APPS/VSEC-DATALENCE-SandboxHost/Vsec.Apps.DataLense.SandboxHost.csproj
+@@ -11,6 +11,11 @@
+     <EnableUnsafeBinaryFormatterSerialization>false</EnableUnsafeBinaryFormatterSerialization>
+   </PropertyGroup>
+ 
++  <!-- Product-key patch: the handoff from Start.exe (only this file of the shared key code). -->
++  <ItemGroup>
++    <Compile Include="..\..\Mother_ui3_v3_H1D\src\Vsec.ProductKey\ContextHandoff.cs" Link="ProductKey\ContextHandoff.cs" />
++  </ItemGroup>
++
+   <ItemGroup>
+     <ProjectReference Include="..\VSEC-DATALENCE\Vsec.Apps.DataLense.csproj" />
+     <ProjectReference Include="..\..\Mother_ui3_v3_H1D\src\Vsec.AppBase\Vsec.AppBase.csproj" />

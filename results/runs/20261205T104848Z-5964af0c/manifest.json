@@ -1,0 +1,16 @@
+{
+  "run_id": "20261205T104848Z-5964af0c",
+  "test": "page-placement-v2-scale",
+  "raw_file": "stdout.json",
+  "raw_sha256": "47f893f048c046f005573b9bbf0d3ae198ea5397600b2a4d1f2cc9ec5cf6a075",
+  "executed_by": "second reviewer, cloud Linux container",
+  "environment": {
+    "platform": "Ubuntu 24.04.5 LTS (Linux 6.18.44)",
+    "python": "3.13.18",
+    "dotnet_sdk": "8.0.134",
+    "runtime": "8.0.34"
+  },
+  "runner": "run_jumper_v2.py 648349b6... in evidence/repro/vsec-paginaplaatsing-v2-reproductie.zip",
+  "registered": "EVIDENCE.md E13",
+  "note": "Independent rerun of 20261205T102418Z-3d631cc6 with python -B run_jumper_v2.py."
+}

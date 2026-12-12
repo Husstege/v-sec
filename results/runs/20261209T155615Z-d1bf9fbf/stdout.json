@@ -1,0 +1,194 @@
+{
+  "run_id": "20261209T155615Z-d1bf9fbf",
+  "started_utc": "2026-12-09T15:56:15.930347+00:00",
+  "completed_utc": "2026-12-09T15:56:37.147364+00:00",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "dotnet_sdk": "8.0.134"
+  },
+  "git_commit": "d51fd64002cd87e6ec0d1d05a78e90034ff8a0e3",
+  "git_dirty": false,
+  "protocol": "docs/DATALENSE_MUTABLE_STORE_PROTOCOL.md",
+  "deviations": [],
+  "source_sha256": {
+    "vsec-core-snapshot/VSEC-DATALENCE/VsecIndexPackReader.cs": "e55c6248e2ea06ba443ed47aa226b65c8c1e9dd02641d35ab7165322eef7f910",
+    "vsec-core-snapshot/VSEC-DATALENCE/VsecMutableTextStore.cs": "70d02995e43dbf78157139b56cc6cd134a2a93598924e80c7fd2acda55c97a17",
+    "vsec-core-fixes/datalense-mutable-store/step1-sealed/VsecMutableTextStore.cs": "8b16c13bd3d3c5152f1fbc53db0e97567757870e629dd43d065265a3e5f061ff",
+    "vsec-core-fixes/datalense-mutable-store/step2-fixed-length/VsecMutableTextStore.cs": "7f16b52efcf3a1e30f27678ffaf32765f6bd854886e317c894761226935f8833",
+    "experiments/datalense_copy/mutable_probe/Program.cs": "164ad2e8ceb76343555e37d16534d459902f4c73cad5472462eb973ccdfeca8d",
+    "experiments/datalense_copy/mutable_probe/LabPacks.cs": "565d66be7f90b87567d67ca57c86ed8db1eab84a4c2f66abf62947e69ede0fc3",
+    "experiments/datalense_copy/mutable_store.py": "d1a1c50c45740f2e35bf173c693ae8ceca44539d6806794fea953247fe3067d3"
+  },
+  "arms": {
+    "ORIGINAL": {
+      "arm": "ORIGINAL",
+      "store_source_sha256": "70d02995e43dbf78157139b56cc6cd134a2a93598924e80c7fd2acda55c97a17",
+      "readable_manifests": [
+        3,
+        3
+      ],
+      "names_from_files": [
+        3,
+        3
+      ],
+      "exact_lengths_readable": [
+        3,
+        3
+      ],
+      "growth_readable": 3,
+      "change_status_determinable": 3,
+      "changed_stores_whose_sizes_differ": 1,
+      "unchanged_stores_whose_sizes_differ": 0,
+      "confirmations": 3,
+      "read_back_correct": 6,
+      "read_backs": 6,
+      "manifests_with_bom": 3,
+      "sealed_manifests": 0,
+      "manifest_bytes": {
+        "copy1": {
+          "customer_access_budget": 846,
+          "customer_mutable_layer": 846,
+          "microllem_audit": 839
+        },
+        "copy2": {
+          "customer_access_budget": 846,
+          "customer_mutable_layer": 846,
+          "microllem_audit": 840
+        }
+      },
+      "blob_bytes": [
+        262399
+      ],
+      "lines": {
+        "first": {
+          "customer_access_budget": 35,
+          "customer_mutable_layer": 12,
+          "microllem_audit": 24
+        },
+        "second": {
+          "customer_access_budget": 19,
+          "customer_mutable_layer": 0,
+          "microllem_audit": 14
+        }
+      }
+    },
+    "SEALED": {
+      "arm": "SEALED",
+      "store_source_sha256": "8b16c13bd3d3c5152f1fbc53db0e97567757870e629dd43d065265a3e5f061ff",
+      "readable_manifests": [
+        0,
+        0
+      ],
+      "names_from_files": [
+        0,
+        0
+      ],
+      "exact_lengths_readable": [
+        0,
+        0
+      ],
+      "growth_readable": 0,
+      "change_status_determinable": 0,
+      "changed_stores_whose_sizes_differ": 1,
+      "unchanged_stores_whose_sizes_differ": 0,
+      "confirmations": 0,
+      "read_back_correct": 6,
+      "read_backs": 6,
+      "manifests_with_bom": 0,
+      "sealed_manifests": 3,
+      "manifest_bytes": {
+        "copy1": {
+          "customer_access_budget": 1098,
+          "customer_mutable_layer": 1098,
+          "microllem_audit": 1091
+        },
+        "copy2": {
+          "customer_access_budget": 1098,
+          "customer_mutable_layer": 1098,
+          "microllem_audit": 1092
+        }
+      },
+      "blob_bytes": [
+        262399
+      ],
+      "lines": {
+        "first": {
+          "customer_access_budget": 35,
+          "customer_mutable_layer": 12,
+          "microllem_audit": 24
+        },
+        "second": {
+          "customer_access_budget": 19,
+          "customer_mutable_layer": 0,
+          "microllem_audit": 14
+        }
+      }
+    },
+    "PADDED": {
+      "arm": "PADDED",
+      "store_source_sha256": "7f16b52efcf3a1e30f27678ffaf32765f6bd854886e317c894761226935f8833",
+      "readable_manifests": [
+        0,
+        0
+      ],
+      "names_from_files": [
+        0,
+        0
+      ],
+      "exact_lengths_readable": [
+        0,
+        0
+      ],
+      "growth_readable": 0,
+      "change_status_determinable": 0,
+      "changed_stores_whose_sizes_differ": 0,
+      "unchanged_stores_whose_sizes_differ": 0,
+      "confirmations": 0,
+      "read_back_correct": 6,
+      "read_backs": 6,
+      "manifests_with_bom": 0,
+      "sealed_manifests": 3,
+      "manifest_bytes": {
+        "copy1": {
+          "customer_access_budget": 2303,
+          "customer_mutable_layer": 2303,
+          "microllem_audit": 2303
+        },
+        "copy2": {
+          "customer_access_budget": 2303,
+          "customer_mutable_layer": 2303,
+          "microllem_audit": 2303
+        }
+      },
+      "blob_bytes": [
+        262399
+      ],
+      "lines": {
+        "first": {
+          "customer_access_budget": 35,
+          "customer_mutable_layer": 12,
+          "microllem_audit": 24
+        },
+        "second": {
+          "customer_access_budget": 19,
+          "customer_mutable_layer": 0,
+          "microllem_audit": 14
+        }
+      }
+    }
+  },
+  "expectations_from_the_protocol": {
+    "ORIGINAL 3 readable manifests and 3 names per copy": true,
+    "ORIGINAL 3 exact lengths per copy, growth of all 3 readable": true,
+    "ORIGINAL change status of all 3 determinable": true,
+    "ORIGINAL confirmation right for 3 of 3": true,
+    "ORIGINAL reads back correctly": true,
+    "SEALED nothing readable, reads back correctly, no BOM": true,
+    "PADDED as SEALED": true,
+    "PADDED one manifest size for all stores in both copies": true,
+    "every arm one blob size": true
+  },
+  "expectations_met": 9,
+  "expectations_total": 9
+}

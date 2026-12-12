@@ -1,0 +1,17 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261206T180953Z-849b9acf",
+  "registered": "EVIDENCE.md E21 (equivalence and witness) (second Windows rerun)",
+  "command": "python -B -m experiments.compromise.tokens --out <folder>",
+  "raw_file": "stdout.json",
+  "raw_sha256": "e5a815cd1b4f808432c455db96d6b41c24fd879b4f6e1665060012df5271727b",
+  "git_commit": "80979963efb790dbf69600aefa14047a90d11f3b",
+  "git_dirty": false,
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2"
+  },
+  "started_utc": "2026-12-06T18:09:53.640498+00:00",
+  "manifest_provenance": "Run on Windows by the independent check of 6 December 2026 and taken unchanged from its package (results/runs/20261206T181201Z-windows-evidence-check/package.zip); this manifest was written at archival."
+}

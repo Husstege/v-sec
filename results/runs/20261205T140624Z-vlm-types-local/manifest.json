@@ -1,0 +1,43 @@
+{
+  "run_id": "20261205T140624Z-vlm-types-local",
+  "evidence": "E22 follow-up on numeric and context-field handling",
+  "run_id_provenance": "Assigned at archive time from the recorded completion time of the original local decision run.",
+  "original_native_run_finished_utc": "2026-12-05T14:06:24.682326+00:00",
+  "repeat_finished_utc": "2026-12-05T14:12:21.238581+00:00",
+  "repeat_output_byte_identical": true,
+  "environment": {
+    "platform": "Windows 11",
+    "python": "3.12.16",
+    "native_vlm_version": "0.1.1"
+  },
+  "native_evaluator_sha256": "229b01c0299a35eabdf51dc1e2ed567b27dced28efc474c605a8fa1a48c03435",
+  "original_corpus_ref": "8962995",
+  "compared_corpus_ref": "a86ae0721a3cd744f404c7202a7b686e13704518",
+  "corpus_path": "evidence/vlm/differential-corpus-types.jsonl",
+  "corpus_sha256": "dcc1dea26cb2dd5d20e28e0b9a65fddc96f8f1e83df47bc6ee601a976b84b73a",
+  "corpus_git_blob_sha1": "7701d6cfc858eb6d57e539c6858b03fd991247db",
+  "comparison_command": "python -B -m experiments.vlm_gate.differential compare evidence/vlm/differential-corpus-types.jsonl results/runs/20261205T140624Z-vlm-types-local/vlm-typecorpus-uitvoer.jsonl",
+  "original_comparison": {
+    "agreement": 18,
+    "case_count": 19
+  },
+  "updated_comparison": {
+    "cases": 19,
+    "answered": 19,
+    "missing": [],
+    "unknown_case_ids": [],
+    "mismatches": [],
+    "agreement": true
+  },
+  "adapter_limits": "Three known FLOW forms are mapped to JSON for this fixed fixture. The adapter encodes the fixture's valid expiry and the bounded region, budget and unit predicates. Request fields and referenced host values reach the VLM without coercion or dropping them. The native JSON parser receives the float literal and unsupported operator in the two negative controls. The adapter does not read the expected decision.",
+  "artifacts": {
+    "vlm-typecorpus-uitvoer.jsonl": {
+      "sha256": "f94cbe6cc7f1515bb64e37a437f87f62f4c379f006fd34342bd60f592e74ccb8",
+      "bytes": 1661
+    },
+    "summary.json": {
+      "sha256": "2215760a72ceb5628e1931297d232125f541c2b8f4f3cb147eb63c177dc34ac4",
+      "bytes": 8506
+    }
+  }
+}

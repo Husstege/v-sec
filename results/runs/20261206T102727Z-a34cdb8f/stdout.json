@@ -1,0 +1,322 @@
+{
+  "run_id": "20261206T102727Z-a34cdb8f",
+  "started_utc": "2026-12-06T10:27:27.618631+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2"
+  },
+  "git_commit": "4c590729c546c590d613af41dff013bcca5a1ba2",
+  "git_dirty": false,
+  "source_sha256": {
+    "experiments/pq_acceptance/rollback.py": "ce1024b2f87ae3a40b31c9891c5fee139d9bc571cf1da93f4c29e8bfdbda7c62",
+    "harness/vsecbench/pq_version_witness.py": "4c7b806ce7dcb505f5553db0be6e048e532ff71d54cff716abc841af3c16406b",
+    "harness/vsecbench/pq_manifest.py": "579899dc7318d947eb15db3d7763f5ccb516521aa4edd612ff2f86cac4a63580",
+    "harness/vsecbench/pq_share_wrap.py": "d60c3fc094bd3cb1f9dc457c140e72415b5bbd7f91ebba977a3993bf057a5c25"
+  },
+  "validity": {
+    "1": [
+      10,
+      100
+    ],
+    "2": [
+      50,
+      200
+    ],
+    "3": [
+      150,
+      300
+    ]
+  },
+  "note": "In-process simulation with real ML-DSA-65 manifests, attestations and hybrid share wrapping on a software token. A restart is a new verifier object; the state file and the witness persist. Restoring or compromising the witness, and signer rotation, are outside this model.",
+  "summary": {
+    "IN_MEMORY": {
+      "R1_no_restart": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R2_restart": {
+        "rollback_released": true,
+        "legit": "1/1"
+      },
+      "R3_restart_state_restored": {
+        "rollback_released": true,
+        "legit": "2/2"
+      },
+      "R4_restart_clock_back": {
+        "rollback_released": true,
+        "legit": "1/1"
+      },
+      "R5_legitimate_after_restart": {
+        "rollback_released": null,
+        "legit": "3/3"
+      },
+      "R6_witness_unavailable": {
+        "rollback_released": null,
+        "legit": "2/2"
+      },
+      "R7_replayed_attestation": "n/a"
+    },
+    "PERSISTENT": {
+      "R1_no_restart": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R2_restart": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R3_restart_state_restored": {
+        "rollback_released": true,
+        "legit": "2/2"
+      },
+      "R4_restart_clock_back": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R5_legitimate_after_restart": {
+        "rollback_released": null,
+        "legit": "3/3"
+      },
+      "R6_witness_unavailable": {
+        "rollback_released": null,
+        "legit": "2/2"
+      },
+      "R7_replayed_attestation": "n/a"
+    },
+    "WITNESSED": {
+      "R1_no_restart": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R2_restart": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R3_restart_state_restored": {
+        "rollback_released": false,
+        "legit": "2/2"
+      },
+      "R4_restart_clock_back": {
+        "rollback_released": false,
+        "legit": "1/1"
+      },
+      "R5_legitimate_after_restart": {
+        "rollback_released": null,
+        "legit": "3/3"
+      },
+      "R6_witness_unavailable": {
+        "rollback_released": null,
+        "legit": "1/2"
+      },
+      "R7_replayed_attestation": {
+        "rollback_released": false,
+        "legit": "1/1"
+      }
+    }
+  },
+  "rows": [
+    {
+      "arm": "IN_MEMORY",
+      "scenario": "R1_no_restart",
+      "applicable": true,
+      "rollback_released": false,
+      "legit_requests": 1,
+      "legit_released": 1,
+      "witness_attestations": 0
+    },
+    {
+      "arm": "IN_MEMORY",
+      "scenario": "R2_restart",
+      "applicable": true,
+      "rollback_released": true,
+      "legit_requests": 1,
+      "legit_released": 1,
+      "witness_attestations": 0
+    },
+    {
+      "arm": "IN_MEMORY",
+      "scenario": "R3_restart_state_restored",
+      "applicable": true,
+      "rollback_released": true,
+      "legit_requests": 2,
+      "legit_released": 2,
+      "witness_attestations": 0
+    },
+    {
+      "arm": "IN_MEMORY",
+      "scenario": "R4_restart_clock_back",
+      "applicable": true,
+      "rollback_released": true,
+      "legit_requests": 1,
+      "legit_released": 1,
+      "witness_attestations": 0
+    },
+    {
+      "arm": "IN_MEMORY",
+      "scenario": "R5_legitimate_after_restart",
+      "applicable": true,
+      "rollback_released": null,
+      "legit_requests": 3,
+      "legit_released": 3,
+      "witness_attestations": 0
+    },
+    {
+      "arm": "IN_MEMORY",
+      "scenario": "R6_witness_unavailable",
+      "applicable": true,
+      "rollback_released": null,
+      "legit_requests": 2,
+      "legit_released": 2,
+      "witness_attestations": 0
+    },
+    {
+      "arm": "IN_MEMORY",
+      "scenario": "R7_replayed_attestation",
+      "applicable": false
+    },
+    {
+      "arm": "PERSISTENT",
+      "scenario": "R1_no_restart",
+      "applicable": true,
+      "rollback_released": false,
+      "legit_requests": 1,
+      "legit_released": 1,
+      "witness_attestations": 0
+    },
+    {
+      "arm": "PERSISTENT",
+      "scenario": "R2_restart",
+      "applicable": true,
+      "rollback_released": false,
+      "legit_requests": 1,
+      "legit_released": 1,
+      "witness_attestations": 0
+    },
+    {
+      "arm": "PERSISTENT",
+      "scenario": "R3_restart_state_restored",
+      "applicable": true,
+      "rollback_released": true,
+      "legit_requests": 2,
+      "legit_released": 2,
+      "witness_attestations": 0
+    },
+    {
+      "arm": "PERSISTENT",
+      "scenario": "R4_restart_clock_back",
+      "applicable": true,
+      "rollback_released": false,
+      "legit_requests": 1,
+      "legit_released": 1,
+      "witness_attestations": 0
+    },
+    {
+      "arm": "PERSISTENT",
+      "scenario": "R5_legitimate_after_restart",
+      "applicable": true,
+      "rollback_released": null,
+      "legit_requests": 3,
+      "legit_released": 3,
+      "witness_attestations": 0
+    },
+    {
+      "arm": "PERSISTENT",
+      "scenario": "R6_witness_unavailable",
+      "applicable": true,
+      "rollback_released": null,
+      "legit_requests": 2,
+      "legit_released": 2,
+      "witness_attestations": 0
+    },
+    {
+      "arm": "PERSISTENT",
+      "scenario": "R7_replayed_attestation",
+      "applicable": false
+    },
+    {
+      "arm": "WITNESSED",
+      "scenario": "R1_no_restart",
+      "applicable": true,
+      "rollback_released": false,
+      "legit_requests": 1,
+      "legit_released": 1,
+      "witness_attestations": 2
+    },
+    {
+      "arm": "WITNESSED",
+      "scenario": "R2_restart",
+      "applicable": true,
+      "rollback_released": false,
+      "legit_requests": 1,
+      "legit_released": 1,
+      "witness_attestations": 2
+    },
+    {
+      "arm": "WITNESSED",
+      "scenario": "R3_restart_state_restored",
+      "applicable": true,
+      "rollback_released": false,
+      "legit_requests": 2,
+      "legit_released": 2,
+      "witness_attestations": 3
+    },
+    {
+      "arm": "WITNESSED",
+      "scenario": "R4_restart_clock_back",
+      "applicable": true,
+      "rollback_released": false,
+      "legit_requests": 1,
+      "legit_released": 1,
+      "witness_attestations": 2
+    },
+    {
+      "arm": "WITNESSED",
+      "scenario": "R5_legitimate_after_restart",
+      "applicable": true,
+      "rollback_released": null,
+      "legit_requests": 3,
+      "legit_released": 3,
+      "witness_attestations": 3
+    },
+    {
+      "arm": "WITNESSED",
+      "scenario": "R6_witness_unavailable",
+      "applicable": true,
+      "rollback_released": null,
+      "legit_requests": 2,
+      "legit_released": 1,
+      "witness_attestations": 1
+    },
+    {
+      "arm": "WITNESSED",
+      "scenario": "R7_replayed_attestation",
+      "applicable": true,
+      "rollback_released": false,
+      "legit_requests": 1,
+      "legit_released": 1,
+      "witness_attestations": 1
+    }
+  ],
+  "steady_state_cost": {
+    "IN_MEMORY": {
+      "releases": 200,
+      "released": 200,
+      "witness_attestations": 0,
+      "ms_per_release": 0.592
+    },
+    "PERSISTENT": {
+      "releases": 200,
+      "released": 200,
+      "witness_attestations": 0,
+      "ms_per_release": 2.007
+    },
+    "WITNESSED": {
+      "releases": 200,
+      "released": 200,
+      "witness_attestations": 1,
+      "ms_per_release": 0.576
+    }
+  },
+  "completed_utc": "2026-12-06T10:27:29.476550+00:00"
+}

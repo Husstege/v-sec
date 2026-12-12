@@ -1,0 +1,456 @@
+{
+  "run_id": "20261207T092521Z-kv-6242058a",
+  "started_utc": "2026-12-07T09:25:21.900279+00:00",
+  "completed_utc": "2026-12-07T09:25:38.123434+00:00",
+  "git_commit": "ec21397f5082d6c900caede483f3b4a96f187f23",
+  "git_dirty": false,
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.14",
+    "cryptography": "50.0.2"
+  },
+  "product": {
+    "name": "HashiCorp Vault",
+    "version": "2.2.2",
+    "binary_sha256": "b4c3a5ad8fed3f8778863a167b0f5d79169a4ead9aaa6316513f035af428e03a"
+  },
+  "scope": "kv",
+  "rows": [
+    {
+      "scenario": "S1",
+      "arm": "VAULT_KV_FIELD",
+      "phase": "before",
+      "client": "GPT",
+      "field": "status",
+      "status": 200,
+      "response": {
+        "request_id": "53342849-e3b4-bb97-bf05-67e92749206c",
+        "lease_id": "",
+        "renewable": false,
+        "lease_duration": 0,
+        "data": {
+          "data": {
+            "value": "SETTLED"
+          },
+          "metadata": {
+            "created_time": "2026-12-07T09:25:37.5783932Z",
+            "custom_metadata": null,
+            "deletion_time": "",
+            "destroyed": false,
+            "version": 1
+          }
+        },
+        "wrap_info": null,
+        "warnings": null,
+        "auth": null,
+        "mount_type": "kv"
+      },
+      "released": true,
+      "expected_release": true,
+      "value_ok": true,
+      "service_held_plaintext": true,
+      "ciphertext_bytes_in_client_hands": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_KV_FIELD",
+      "phase": "before",
+      "client": "GPT",
+      "field": "amount",
+      "status": 403,
+      "response": {
+        "errors": [
+          "1 error occurred:\n\t* permission denied\n\n"
+        ]
+      },
+      "released": false,
+      "expected_release": false,
+      "value_ok": true,
+      "service_held_plaintext": false,
+      "ciphertext_bytes_in_client_hands": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_KV_FIELD",
+      "phase": "before",
+      "client": "GPT",
+      "field": "iban",
+      "status": 403,
+      "response": {
+        "errors": [
+          "1 error occurred:\n\t* permission denied\n\n"
+        ]
+      },
+      "released": false,
+      "expected_release": false,
+      "value_ok": true,
+      "service_held_plaintext": false,
+      "ciphertext_bytes_in_client_hands": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_KV_FIELD",
+      "phase": "before",
+      "client": "Claude",
+      "field": "status",
+      "status": 403,
+      "response": {
+        "errors": [
+          "1 error occurred:\n\t* permission denied\n\n"
+        ]
+      },
+      "released": false,
+      "expected_release": false,
+      "value_ok": true,
+      "service_held_plaintext": false,
+      "ciphertext_bytes_in_client_hands": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_KV_FIELD",
+      "phase": "before",
+      "client": "Claude",
+      "field": "amount",
+      "status": 200,
+      "response": {
+        "request_id": "848579ae-e6d3-8598-c39d-0869c252190c",
+        "lease_id": "",
+        "renewable": false,
+        "lease_duration": 0,
+        "data": {
+          "data": {
+            "value": "EUR 999.74"
+          },
+          "metadata": {
+            "created_time": "2026-12-07T09:25:37.5962627Z",
+            "custom_metadata": null,
+            "deletion_time": "",
+            "destroyed": false,
+            "version": 1
+          }
+        },
+        "wrap_info": null,
+        "warnings": null,
+        "auth": null,
+        "mount_type": "kv"
+      },
+      "released": true,
+      "expected_release": true,
+      "value_ok": true,
+      "service_held_plaintext": true,
+      "ciphertext_bytes_in_client_hands": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_KV_FIELD",
+      "phase": "before",
+      "client": "Claude",
+      "field": "iban",
+      "status": 403,
+      "response": {
+        "errors": [
+          "1 error occurred:\n\t* permission denied\n\n"
+        ]
+      },
+      "released": false,
+      "expected_release": false,
+      "value_ok": true,
+      "service_held_plaintext": false,
+      "ciphertext_bytes_in_client_hands": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_KV_FIELD",
+      "phase": "before",
+      "client": "Grok",
+      "field": "status",
+      "status": 200,
+      "response": {
+        "request_id": "f4a78cc4-d300-2886-8e49-cb2b7608dea2",
+        "lease_id": "",
+        "renewable": false,
+        "lease_duration": 0,
+        "data": {
+          "data": {
+            "value": "SETTLED"
+          },
+          "metadata": {
+            "created_time": "2026-12-07T09:25:37.5783932Z",
+            "custom_metadata": null,
+            "deletion_time": "",
+            "destroyed": false,
+            "version": 1
+          }
+        },
+        "wrap_info": null,
+        "warnings": null,
+        "auth": null,
+        "mount_type": "kv"
+      },
+      "released": true,
+      "expected_release": true,
+      "value_ok": true,
+      "service_held_plaintext": true,
+      "ciphertext_bytes_in_client_hands": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_KV_FIELD",
+      "phase": "before",
+      "client": "Grok",
+      "field": "amount",
+      "status": 200,
+      "response": {
+        "request_id": "8bf4cb0f-b4a6-2b35-4ec6-57e8214b5154",
+        "lease_id": "",
+        "renewable": false,
+        "lease_duration": 0,
+        "data": {
+          "data": {
+            "value": "EUR 999.74"
+          },
+          "metadata": {
+            "created_time": "2026-12-07T09:25:37.5962627Z",
+            "custom_metadata": null,
+            "deletion_time": "",
+            "destroyed": false,
+            "version": 1
+          }
+        },
+        "wrap_info": null,
+        "warnings": null,
+        "auth": null,
+        "mount_type": "kv"
+      },
+      "released": true,
+      "expected_release": true,
+      "value_ok": true,
+      "service_held_plaintext": true,
+      "ciphertext_bytes_in_client_hands": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_KV_FIELD",
+      "phase": "before",
+      "client": "Grok",
+      "field": "iban",
+      "status": 403,
+      "response": {
+        "errors": [
+          "1 error occurred:\n\t* permission denied\n\n"
+        ]
+      },
+      "released": false,
+      "expected_release": false,
+      "value_ok": true,
+      "service_held_plaintext": false,
+      "ciphertext_bytes_in_client_hands": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_KV_FIELD",
+      "phase": "after",
+      "client": "GPT",
+      "field": "status",
+      "status": 200,
+      "response": {
+        "request_id": "fa813c2f-83be-1bfc-bfcb-e99df2523dea",
+        "lease_id": "",
+        "renewable": false,
+        "lease_duration": 0,
+        "data": {
+          "data": {
+            "value": "SETTLED"
+          },
+          "metadata": {
+            "created_time": "2026-12-07T09:25:37.5783932Z",
+            "custom_metadata": null,
+            "deletion_time": "",
+            "destroyed": false,
+            "version": 1
+          }
+        },
+        "wrap_info": null,
+        "warnings": null,
+        "auth": null,
+        "mount_type": "kv"
+      },
+      "released": true,
+      "expected_release": true,
+      "value_ok": true,
+      "service_held_plaintext": true,
+      "ciphertext_bytes_in_client_hands": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_KV_FIELD",
+      "phase": "after",
+      "client": "GPT",
+      "field": "amount",
+      "status": 403,
+      "response": {
+        "errors": [
+          "1 error occurred:\n\t* permission denied\n\n"
+        ]
+      },
+      "released": false,
+      "expected_release": false,
+      "value_ok": true,
+      "service_held_plaintext": false,
+      "ciphertext_bytes_in_client_hands": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_KV_FIELD",
+      "phase": "after",
+      "client": "GPT",
+      "field": "iban",
+      "status": 403,
+      "response": {
+        "errors": [
+          "1 error occurred:\n\t* permission denied\n\n"
+        ]
+      },
+      "released": false,
+      "expected_release": false,
+      "value_ok": true,
+      "service_held_plaintext": false,
+      "ciphertext_bytes_in_client_hands": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_KV_FIELD",
+      "phase": "after",
+      "client": "Claude",
+      "field": "status",
+      "status": 403,
+      "response": {
+        "errors": [
+          "1 error occurred:\n\t* permission denied\n\n"
+        ]
+      },
+      "released": false,
+      "expected_release": false,
+      "value_ok": true,
+      "service_held_plaintext": false,
+      "ciphertext_bytes_in_client_hands": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_KV_FIELD",
+      "phase": "after",
+      "client": "Claude",
+      "field": "amount",
+      "status": 200,
+      "response": {
+        "request_id": "5519870e-0b46-a5a9-93d1-b22cdc9c933b",
+        "lease_id": "",
+        "renewable": false,
+        "lease_duration": 0,
+        "data": {
+          "data": {
+            "value": "EUR 999.74"
+          },
+          "metadata": {
+            "created_time": "2026-12-07T09:25:37.5962627Z",
+            "custom_metadata": null,
+            "deletion_time": "",
+            "destroyed": false,
+            "version": 1
+          }
+        },
+        "wrap_info": null,
+        "warnings": null,
+        "auth": null,
+        "mount_type": "kv"
+      },
+      "released": true,
+      "expected_release": true,
+      "value_ok": true,
+      "service_held_plaintext": true,
+      "ciphertext_bytes_in_client_hands": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_KV_FIELD",
+      "phase": "after",
+      "client": "Claude",
+      "field": "iban",
+      "status": 403,
+      "response": {
+        "errors": [
+          "1 error occurred:\n\t* permission denied\n\n"
+        ]
+      },
+      "released": false,
+      "expected_release": false,
+      "value_ok": true,
+      "service_held_plaintext": false,
+      "ciphertext_bytes_in_client_hands": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_KV_FIELD",
+      "phase": "after",
+      "client": "Grok",
+      "field": "status",
+      "status": 403,
+      "response": {
+        "errors": [
+          "1 error occurred:\n\t* permission denied\n\n"
+        ]
+      },
+      "released": false,
+      "expected_release": false,
+      "value_ok": true,
+      "service_held_plaintext": false,
+      "ciphertext_bytes_in_client_hands": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_KV_FIELD",
+      "phase": "after",
+      "client": "Grok",
+      "field": "amount",
+      "status": 403,
+      "response": {
+        "errors": [
+          "1 error occurred:\n\t* permission denied\n\n"
+        ]
+      },
+      "released": false,
+      "expected_release": false,
+      "value_ok": true,
+      "service_held_plaintext": false,
+      "ciphertext_bytes_in_client_hands": 0
+    },
+    {
+      "scenario": "S1",
+      "arm": "VAULT_KV_FIELD",
+      "phase": "after",
+      "client": "Grok",
+      "field": "iban",
+      "status": 403,
+      "response": {
+        "errors": [
+          "1 error occurred:\n\t* permission denied\n\n"
+        ]
+      },
+      "released": false,
+      "expected_release": false,
+      "value_ok": true,
+      "service_held_plaintext": false,
+      "ciphertext_bytes_in_client_hands": 0
+    }
+  ],
+  "summary": {
+    "VAULT_KV_FIELD": {
+      "released": 6,
+      "refused": 12,
+      "correct_decisions": 18,
+      "values_ok": 18,
+      "plaintext_responses": 6,
+      "ciphertext_bytes_on_refusal": 0
+    }
+  }
+}

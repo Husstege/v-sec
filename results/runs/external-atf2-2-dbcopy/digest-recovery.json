@@ -1,0 +1,29 @@
+{
+  "analysis": "digest recovery from the clear copy, after the fact",
+  "clear_manifests": 96,
+  "distinct_plaintext_digests": 68,
+  "sealed_manifests_readable": 0,
+  "candidates": {
+    "status": 20,
+    "amount": 1000000
+  },
+  "seconds": 0.66,
+  "by_field": {
+    "status": {
+      "objects": 32,
+      "recovered": 32,
+      "correct": 32
+    },
+    "amount": {
+      "objects": 32,
+      "recovered": 32,
+      "correct": 32
+    },
+    "iban": {
+      "objects": 32,
+      "recovered": 0,
+      "correct": 0
+    }
+  },
+  "recovered_total": 64
+}

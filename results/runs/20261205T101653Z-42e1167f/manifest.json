@@ -1,0 +1,16 @@
+{
+  "run_id": "20261205T101653Z-42e1167f",
+  "test": "jumper-scale",
+  "raw_file": "stdout.json",
+  "raw_sha256": "d291fa7478e676edc073fc739027eb74a340956a66da690f78c7ba7c5a6b8070",
+  "executed_by": "Emil Husstege, local Windows machine; uploaded unchanged",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2",
+    "dotnet_sdk": "8.0.428"
+  },
+  "runner": "run_jumper_scale.py 140560df... in evidence/repro/vsec-schaalvergelijking-reproductie.zip",
+  "registered": "EVIDENCE.md E12",
+  "note": "Raw output stored as uploaded; summary text in resultaat.txt."
+}

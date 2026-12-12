@@ -1,0 +1,17 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261207T092948Z-kv-76f267bb",
+  "registered": "EVIDENCE.md E33 (Linux rerun of the VAULT_KV_FIELD arm of the Windows review)",
+  "command": "python -B run_selected.py <vault 2.2.2> kv   (from a clean worktree at ec21397; run_selected.py from suite 20261207T092521Z-windows-k9-review)",
+  "raw_file": "stdout.json",
+  "raw_sha256": "70a33040d1c683f3c69c24a4f72619f3e67d5263a9ae4e2a236cfbecca873b44",
+  "git_commit": "ec21397f5082d6c900caede483f3b4a96f187f23",
+  "git_dirty": false,
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cryptography": "50.0.1"
+  },
+  "started_utc": "2026-12-07T09:29:48.080307+00:00",
+  "note": "run_selected.py SHA-256 89730954336d61f8c5e86192c4a174f90fb59595e77fdadc0e578647f515cf92; Vault 2.2.2 linux_amd64, binary SHA-256 f3f8b5129b96afc950049acb78a650c340ccbc5212201e2ec69b072f270843a6."
+}

@@ -1,0 +1,38 @@
+{
+ "ingest": "key A answered, counter 22\npacks 96, rows 96, refused 0",
+ "approval": {
+  "accepted": true,
+  "reason": "ok",
+  "agent_label": "Grok",
+  "fields": [
+   "status"
+  ],
+  "invoice": 427,
+  "destination_sha256": "71523e5ba13011d5a74a295480cf98c2ac28178ba530f4be65853c3a46d2140e"
+ },
+ "registered_recipient_A_sha256": "71523e5ba13011d5a74a295480cf98c2ac28178ba530f4be65853c3a46d2140e",
+ "release": {
+  "client": "Grok",
+  "field": "status",
+  "invoice": 427,
+  "result": "released",
+  "shares": 2,
+  "ciphertext_bytes": 35
+ },
+ "value": "SETTLED",
+ "audit_lookups": [
+  {
+   "client": "Grok",
+   "field": "status",
+   "invoice": 427,
+   "result": "released",
+   "shares": 2
+  }
+ ],
+ "broker_dir": "T:\\partA-patched\\broker-20261211T101010Z",
+ "counter": {
+  "registration": 1,
+  "assertion": 5,
+  "status": "increased"
+ }
+}

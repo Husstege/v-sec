@@ -1,0 +1,19 @@
+{"allowed": true, "args": {"count": 1, "region": "R003", "unit": 7}, "case_id": "types:unit_int_control", "route": "point_lookup"}
+{"allowed": false, "args": {}, "case_id": "types:unit_7_0", "route": null}
+{"allowed": false, "args": {}, "case_id": "types:unit_3_5", "route": null}
+{"allowed": false, "args": {}, "case_id": "types:unit_negative_zero", "route": null}
+{"allowed": false, "args": {}, "case_id": "types:unit_true", "route": null}
+{"allowed": false, "args": {}, "case_id": "types:unit_text", "route": null}
+{"allowed": false, "args": {}, "case_id": "types:unit_huge", "route": null}
+{"allowed": true, "args": {"count": 1, "region": "R003", "unit": 511}, "case_id": "types:unit_last_valid", "route": "point_lookup"}
+{"allowed": false, "args": {}, "case_id": "types:version_3_0", "route": null}
+{"allowed": false, "args": {}, "case_id": "types:version_3_5", "route": null}
+{"allowed": false, "args": {}, "case_id": "types:not_after_float", "route": null}
+{"allowed": false, "args": {}, "case_id": "types:region_number", "route": null}
+{"allowed": false, "args": {}, "case_id": "types:extra_undeclared_field", "route": null}
+{"allowed": false, "args": {}, "case_id": "types:trusted_manifest_float", "route": null}
+{"allowed": false, "args": {}, "case_id": "types:trusted_budget_float", "route": null}
+{"allowed": false, "args": {}, "case_id": "types:trusted_used_float", "route": null}
+{"allowed": false, "args": {}, "case_id": "types:trusted_units_float", "route": null}
+{"allowed": false, "args": {}, "case_id": "types:contract_decimal_literal", "route": null}
+{"allowed": false, "args": {}, "case_id": "types:contract_valid_division", "route": null}

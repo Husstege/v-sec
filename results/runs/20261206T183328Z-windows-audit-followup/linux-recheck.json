@@ -1,0 +1,305 @@
+{
+  "suite": "20261206T183328Z-windows-audit-followup",
+  "what": "Checks made on Linux when the Windows package was archived. This file is not part of the package and is not listed in its manifest.",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "python": "3.13.18"
+  },
+  "uploaded_archive": {
+    "name": "vsec-audit-followup-windows.zip",
+    "sha256": "728062e3292506471b1daa221d5db1195dc1355c8490a44a452738ba273d8be8",
+    "entries": 57
+  },
+  "package_hashes": {
+    "listed": 56,
+    "mismatches": []
+  },
+  "follow_up_runs_against_the_linux_runs": {
+    "e16-flow": {
+      "windows_run": "20261206T183328Z-aa63e211",
+      "linux_run": "20261206T181845Z-fa88b7f8",
+      "strict": true,
+      "equal": true,
+      "values_compared": 201,
+      "difference_count": 0,
+      "ignored": {},
+      "git_commit": "03200aeed0ea08c6e5b2f09347fcc58e29965e37",
+      "git_dirty": false,
+      "stdout_sha256": "6b5e6976e9d8fddb6b7a762d6dd34d9e662305a0b066f3635c6b4114ea0fe40c"
+    },
+    "e16-json": {
+      "windows_run": "20261206T183330Z-bc9c73be",
+      "linux_run": "20261206T181845Z-91ada02a",
+      "strict": true,
+      "equal": true,
+      "values_compared": 201,
+      "difference_count": 0,
+      "ignored": {},
+      "git_commit": "03200aeed0ea08c6e5b2f09347fcc58e29965e37",
+      "git_dirty": false,
+      "stdout_sha256": "b9ab487dffa6f4f7d74225256015c0d7954c50245effb607959c20f2bc65f976"
+    },
+    "e19-flow": {
+      "windows_run": "20261206T183332Z-e05bb0a9",
+      "linux_run": "20261206T181845Z-e54d8c29",
+      "strict": true,
+      "equal": true,
+      "values_compared": 456,
+      "difference_count": 0,
+      "ignored": {},
+      "git_commit": "03200aeed0ea08c6e5b2f09347fcc58e29965e37",
+      "git_dirty": false,
+      "stdout_sha256": "9b291dbf90b509c156783f5bb81eb7df1111394c0026e39f6708e88967530c3e"
+    },
+    "e19-json": {
+      "windows_run": "20261206T183335Z-93d726d3",
+      "linux_run": "20261206T181846Z-b76eb6b2",
+      "strict": true,
+      "equal": true,
+      "values_compared": 456,
+      "difference_count": 0,
+      "ignored": {},
+      "git_commit": "03200aeed0ea08c6e5b2f09347fcc58e29965e37",
+      "git_dirty": false,
+      "stdout_sha256": "0b2b49c701d8395613155e1ca46efd46232b7ec4139e29983a8a4b1bb7530681"
+    },
+    "e19-json-again": {
+      "windows_run": "20261206T183337Z-e8e07e19",
+      "linux_run": "20261206T181847Z-0649777e",
+      "strict": true,
+      "equal": true,
+      "values_compared": 456,
+      "difference_count": 0,
+      "ignored": {},
+      "git_commit": "03200aeed0ea08c6e5b2f09347fcc58e29965e37",
+      "git_dirty": false,
+      "stdout_sha256": "497789f2e5ffef39d7eafe2bf93628c1b9c934a5fcba5c3d8292e304fcdb30f0"
+    },
+    "e21": {
+      "windows_run": "20261206T183340Z-4b6b8b58",
+      "linux_run": "20261206T181848Z-e27da12f",
+      "strict": true,
+      "equal": true,
+      "values_compared": 106,
+      "difference_count": 0,
+      "ignored": {},
+      "git_commit": "03200aeed0ea08c6e5b2f09347fcc58e29965e37",
+      "git_dirty": false,
+      "stdout_sha256": "a8cddd9eeb85a03e8b1a464d1bd68b2d67e8d8415d90f932b7fe2d9234637ce2"
+    },
+    "e27": {
+      "windows_run": "20261206T183342Z-e28a2ba6",
+      "linux_run": "20261206T181848Z-ee2e75f3",
+      "strict": true,
+      "equal": true,
+      "values_compared": 198,
+      "difference_count": 0,
+      "ignored": {},
+      "git_commit": "03200aeed0ea08c6e5b2f09347fcc58e29965e37",
+      "git_dirty": false,
+      "stdout_sha256": "37ba1d1e245ef67ade5e68304597c74d95c50c4ff850af68f939424c93237070"
+    },
+    "e32": {
+      "windows_run": "20261206T183344Z-dfa20db4",
+      "linux_run": "20261206T181849Z-9d50d0b1",
+      "strict": true,
+      "equal": true,
+      "values_compared": 197,
+      "difference_count": 0,
+      "ignored": {
+        "steady_state_cost/*/ms_per_release (wall-clock timing)": {
+          "count": 3,
+          "example": "steady_state_cost/IN_MEMORY/ms_per_release"
+        },
+        "steady_state_cost/*/ms_per_release_max (wall-clock timing)": {
+          "count": 3,
+          "example": "steady_state_cost/IN_MEMORY/ms_per_release_max"
+        },
+        "steady_state_cost/*/ms_per_release_min (wall-clock timing)": {
+          "count": 3,
+          "example": "steady_state_cost/IN_MEMORY/ms_per_release_min"
+        },
+        "steady_state_cost/*/ms_per_release_runs (wall-clock timing)": {
+          "count": 3,
+          "example": "steady_state_cost/IN_MEMORY/ms_per_release_runs"
+        }
+      },
+      "git_commit": "03200aeed0ea08c6e5b2f09347fcc58e29965e37",
+      "git_dirty": false,
+      "stdout_sha256": "0453b1f16a4e44a43861b53ca25952ae803654e786070b33ed534fc3af7624f9"
+    }
+  },
+  "two_windows_runs_with_the_same_seed": {
+    "strict": true,
+    "equal": true,
+    "values_compared": 456,
+    "ignored": {}
+  },
+  "linux_run_against_windows_run_with_the_same_seed": {
+    "linux": "20261206T181846Z-b76eb6b2",
+    "windows": "20261206T183337Z-e8e07e19",
+    "strict": true,
+    "equal": true,
+    "values_compared": 456,
+    "ignored": {}
+  },
+  "native_reports_against_the_registered_e31_reports": {
+    "E12-single": {
+      "windows_run": "20261206T183416Z-55a82e88",
+      "registered_run": "20261206T084935Z-3025d714",
+      "equal": true,
+      "values_compared": 712,
+      "scales_equal": {
+        "4096": true,
+        "32768": true,
+        "65536": true,
+        "98304": true
+      },
+      "registered_scales_not_measured_in_rerun": [],
+      "scales_measured_only_in_rerun": [],
+      "status": {
+        "4096": "measured",
+        "32768": "measured",
+        "65536": "measured",
+        "98304": "measured",
+        "131072": "layout_rejected",
+        "262144": "layout_rejected",
+        "1048576": "layout_rejected"
+      },
+      "git_commit": "03200aeed0ea08c6e5b2f09347fcc58e29965e37",
+      "git_dirty": false,
+      "dotnet_sdk": "8.0.428",
+      "runtime": "8.0.34",
+      "script_hashes_equal_this_checkout": true
+    },
+    "E12-double": {
+      "windows_run": "20261206T183443Z-e44c5161",
+      "registered_run": "20261206T085006Z-2a5c264a",
+      "equal": true,
+      "values_compared": 712,
+      "scales_equal": {
+        "4096": true,
+        "32768": true,
+        "65536": true,
+        "98304": true
+      },
+      "registered_scales_not_measured_in_rerun": [],
+      "scales_measured_only_in_rerun": [],
+      "status": {
+        "4096": "measured",
+        "32768": "measured",
+        "65536": "measured",
+        "98304": "measured",
+        "131072": "layout_rejected",
+        "262144": "layout_rejected",
+        "1048576": "layout_rejected"
+      },
+      "git_commit": "03200aeed0ea08c6e5b2f09347fcc58e29965e37",
+      "git_dirty": false,
+      "dotnet_sdk": "8.0.428",
+      "runtime": "8.0.34",
+      "script_hashes_equal_this_checkout": true
+    },
+    "E13-single": {
+      "windows_run": "20261206T183532Z-c94589d8",
+      "registered_run": "20261206T084739Z-106a1aad",
+      "equal": true,
+      "values_compared": 712,
+      "scales_equal": {
+        "4096": true,
+        "131072": true,
+        "262144": true,
+        "1048576": true
+      },
+      "registered_scales_not_measured_in_rerun": [],
+      "scales_measured_only_in_rerun": [],
+      "status": {
+        "4096": "measured",
+        "131072": "measured",
+        "262144": "measured",
+        "1048576": "measured"
+      },
+      "git_commit": "03200aeed0ea08c6e5b2f09347fcc58e29965e37",
+      "git_dirty": false,
+      "dotnet_sdk": "8.0.428",
+      "runtime": "8.0.34",
+      "script_hashes_equal_this_checkout": true
+    },
+    "E13-double": {
+      "windows_run": "20261206T183616Z-78274fb0",
+      "registered_run": "20261206T084837Z-d9ad37b6",
+      "equal": true,
+      "values_compared": 712,
+      "scales_equal": {
+        "4096": true,
+        "131072": true,
+        "262144": true,
+        "1048576": true
+      },
+      "registered_scales_not_measured_in_rerun": [],
+      "scales_measured_only_in_rerun": [],
+      "status": {
+        "4096": "measured",
+        "131072": "measured",
+        "262144": "measured",
+        "1048576": "measured"
+      },
+      "git_commit": "03200aeed0ea08c6e5b2f09347fcc58e29965e37",
+      "git_dirty": false,
+      "dotnet_sdk": "8.0.428",
+      "runtime": "8.0.34",
+      "script_hashes_equal_this_checkout": true
+    }
+  },
+  "verifier_v2": {
+    "path": "tools/evidence_verify.py",
+    "sha256": "38849696e6e9ab440d1de48b3287c941329e75f38af1f79ce3482084c6e62042",
+    "identical_to": "verification/evidence_verify_v2.py",
+    "change_from_v1": "Output fields only: cosigned_log_entry, policy_compliance (always not_evaluated) and delivery, with schema_version 2. The checks are unchanged.",
+    "cases_in_checks_json": 11,
+    "same_result_and_exit_code_here": 11,
+    "s3_fixture": {
+      "result": {
+        "schema_version": 2,
+        "cosigned_log_entry": "verified",
+        "policy_compliance": "not_evaluated",
+        "delivery": "unproven"
+      },
+      "exit": 0
+    }
+  },
+  "counts_recomputed_here": {
+    "E6": {
+      "manifest_field": "stdout_sha256",
+      "matches_stdout_json": true
+    },
+    "E28_add_region_one_pin_omitted": {
+      "point_queries_broken": 126,
+      "export_requests_broken": 6,
+      "export_units_missing": 42,
+      "units_total": 168,
+      "requests_total": 132
+    },
+    "E29": {
+      "corpus_cases": 4893,
+      "release_cases": 4879,
+      "release_allowed": 270,
+      "fixture_allowed": 2,
+      "requests_in_equivalence_run": 4884
+    }
+  },
+  "patch": {
+    "file": "documentation-and-manifest.patch",
+    "applied": "with git apply, without changes",
+    "touches": [
+      "harness/README.md",
+      "EVIDENCE.md",
+      "tools/run_manifest.py"
+    ]
+  },
+  "not_checked": [
+    "That the package was produced on a separate Windows machine; the files say so and are consistent.",
+    "The native .NET runs were not repeated here; this environment has no .NET."
+  ],
+  "open": "Execution by an external research party (point 8) remains open."
+}

@@ -1,0 +1,69 @@
+{
+  "run_id": "20261205T194107Z-47c837a4",
+  "runner_command": [
+    "python",
+    "-B",
+    "-m",
+    "experiments.deployment.k7",
+    "--out",
+    "results/runs"
+  ],
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2"
+  },
+  "checkout": {
+    "git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+    "git_status_porcelain": "",
+    "strategy": "Verified sparse checkout of the exact signed Git commit; required code and reference blobs checked against the Git tree."
+  },
+  "runner_provenance": {
+    "git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+    "git_dirty": false,
+    "source_sha256": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "k7.py": "c1a89c105e0978eedfbc6d61006f874fecbf925d4bc1575a5f142e8459194273"
+    }
+  },
+  "compare_tool_sha256": "e916c46a572c69ca2ea4ba3e6e34e3644bf6dbbdebc6313d066a5b646cb22bf6",
+  "references": [
+    {
+      "evidence": "E28",
+      "reference": "20261205T154237Z-209268a4",
+      "command": [
+        "python",
+        "-B",
+        "tools/rerun_check.py",
+        "results/runs/20261205T154237Z-209268a4",
+        "results/runs/20261205T194107Z-47c837a4"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "registered": "20261205T154237Z-209268a4",
+        "rerun": "20261205T194107Z-47c837a4",
+        "rerun_environment": {
+          "platform": "Windows-11-10.0.26300-SP0",
+          "python": "3.12.16"
+        },
+        "rerun_git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+        "rerun_git_dirty": false,
+        "sections": {
+          "summary": {
+            "equal": true,
+            "differences": []
+          }
+        },
+        "equal": true
+      },
+      "stdout_text": "{\r\n  \"registered\": \"20261205T154237Z-209268a4\",\r\n  \"rerun\": \"20261205T194107Z-47c837a4\",\r\n  \"rerun_environment\": {\r\n    \"platform\": \"Windows-11-10.0.26300-SP0\",\r\n    \"python\": \"3.12.16\"\r\n  },\r\n  \"rerun_git_commit\": \"af2387b0ac013db13eaa628dee8ec12bf4a240a5\",\r\n  \"rerun_git_dirty\": false,\r\n  \"sections\": {\r\n    \"summary\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    }\r\n  },\r\n  \"equal\": true\r\n}\r\n",
+      "reference_stdout_sha256": "ba39c64e4a865dd7496d62226974e61ee771ff303bf95dcb787920e20fdd9f5d"
+    }
+  ],
+  "artifacts": {
+    "stdout.json": {
+      "bytes": 19312,
+      "sha256": "1295a9facf75dd51959efd4188d0667d6cc190e79c55097b538e65c89ebba239"
+    }
+  }
+}

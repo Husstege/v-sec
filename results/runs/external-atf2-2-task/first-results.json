@@ -1,0 +1,94 @@
+{
+  "phase": "first",
+  "rows": [
+    {
+      "error": "reader.WriteTo failed: splitKey.unable to reconstruct split key: map[{http://localhost:8080/kas }:tdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: unknown: rpc error: code = PermissionDenied desc = task_signature_invalid]\ntdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: unknown: rpc error: code = PermissionDenied desc = task_signature_invalid",
+      "field": "status",
+      "grant": "missing",
+      "plaintext_bytes": 0,
+      "recipient": "B",
+      "recipient_sha256_pem": "f14679c270b8adf319d7233f8bc054cfdb9eb7364ff307a27e5e655fe2c590e8",
+      "status_matches": false,
+      "tdf_sha256": "0230a2f19175749af833d96fa1ca0c62684eabc00bb6fe683fe80333b70d0460"
+    },
+    {
+      "field": "status",
+      "grant": "A",
+      "plaintext_bytes": 7,
+      "recipient": "A",
+      "recipient_sha256_pem": "91751242c93b65646d57065bd0535702cd53e8312fabecf16c319a95cfccfcc3",
+      "status_matches": true,
+      "tdf_sha256": "0230a2f19175749af833d96fa1ca0c62684eabc00bb6fe683fe80333b70d0460"
+    },
+    {
+      "error": "reader.WriteTo failed: splitKey.unable to reconstruct split key: map[{http://localhost:8080/kas }:tdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: unknown: rpc error: code = PermissionDenied desc = task_recipient_mismatch]\ntdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: unknown: rpc error: code = PermissionDenied desc = task_recipient_mismatch",
+      "field": "status",
+      "grant": "A",
+      "plaintext_bytes": 0,
+      "recipient": "B",
+      "recipient_sha256_pem": "f14679c270b8adf319d7233f8bc054cfdb9eb7364ff307a27e5e655fe2c590e8",
+      "status_matches": false,
+      "tdf_sha256": "0230a2f19175749af833d96fa1ca0c62684eabc00bb6fe683fe80333b70d0460"
+    },
+    {
+      "error": "reader.WriteTo failed: splitKey.unable to reconstruct split key: map[{http://localhost:8080/kas }:tdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: unknown: rpc error: code = PermissionDenied desc = task_invalid]\ntdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: unknown: rpc error: code = PermissionDenied desc = task_invalid",
+      "field": "status",
+      "grant": "wrong-task",
+      "plaintext_bytes": 0,
+      "recipient": "A",
+      "recipient_sha256_pem": "91751242c93b65646d57065bd0535702cd53e8312fabecf16c319a95cfccfcc3",
+      "status_matches": false,
+      "tdf_sha256": "0230a2f19175749af833d96fa1ca0c62684eabc00bb6fe683fe80333b70d0460"
+    },
+    {
+      "error": "reader.WriteTo failed: splitKey.unable to reconstruct split key: map[{http://localhost:8080/kas }:tdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: unknown: rpc error: code = PermissionDenied desc = task_signature_invalid]\ntdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: unknown: rpc error: code = PermissionDenied desc = task_signature_invalid",
+      "field": "status",
+      "grant": "altered",
+      "plaintext_bytes": 0,
+      "recipient": "B",
+      "recipient_sha256_pem": "f14679c270b8adf319d7233f8bc054cfdb9eb7364ff307a27e5e655fe2c590e8",
+      "status_matches": false,
+      "tdf_sha256": "0230a2f19175749af833d96fa1ca0c62684eabc00bb6fe683fe80333b70d0460"
+    },
+    {
+      "error": "reader.WriteTo failed: splitKey.unable to reconstruct split key: map[{http://localhost:8080/kas }:tdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: unknown: rpc error: code = PermissionDenied desc = task_expired]\ntdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: unknown: rpc error: code = PermissionDenied desc = task_expired",
+      "field": "status",
+      "grant": "expired",
+      "plaintext_bytes": 0,
+      "recipient": "A",
+      "recipient_sha256_pem": "91751242c93b65646d57065bd0535702cd53e8312fabecf16c319a95cfccfcc3",
+      "status_matches": false,
+      "tdf_sha256": "0230a2f19175749af833d96fa1ca0c62684eabc00bb6fe683fe80333b70d0460"
+    },
+    {
+      "error": "reader.WriteTo failed: splitKey.unable to reconstruct split key: map[{http://localhost:8080/kas }:tdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: unknown: rpc error: code = PermissionDenied desc = task_agent_mismatch]\ntdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: unknown: rpc error: code = PermissionDenied desc = task_agent_mismatch",
+      "field": "status",
+      "grant": "other-agent",
+      "plaintext_bytes": 0,
+      "recipient": "A",
+      "recipient_sha256_pem": "91751242c93b65646d57065bd0535702cd53e8312fabecf16c319a95cfccfcc3",
+      "status_matches": false,
+      "tdf_sha256": "0230a2f19175749af833d96fa1ca0c62684eabc00bb6fe683fe80333b70d0460"
+    },
+    {
+      "error": "reader.WriteTo failed: splitKey.unable to reconstruct split key: map[{http://localhost:8080/kas }:tdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: unknown: rpc error: code = PermissionDenied desc = task_object_mismatch]\ntdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: unknown: rpc error: code = PermissionDenied desc = task_object_mismatch",
+      "field": "amount",
+      "grant": "A",
+      "plaintext_bytes": 0,
+      "recipient": "A",
+      "recipient_sha256_pem": "91751242c93b65646d57065bd0535702cd53e8312fabecf16c319a95cfccfcc3",
+      "status_matches": false,
+      "tdf_sha256": "533d2644b28dd8b664ed8e99e1899566aad50f145c660c530ce7cef44e4a8a1e"
+    },
+    {
+      "error": "reader.WriteTo failed: splitKey.unable to reconstruct split key: map[{http://localhost:8080/kas }:tdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden]\ntdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "field": "amount",
+      "grant": "amount",
+      "plaintext_bytes": 0,
+      "recipient": "A",
+      "recipient_sha256_pem": "91751242c93b65646d57065bd0535702cd53e8312fabecf16c319a95cfccfcc3",
+      "status_matches": false,
+      "tdf_sha256": "533d2644b28dd8b664ed8e99e1899566aad50f145c660c530ce7cef44e4a8a1e"
+    }
+  ]
+}

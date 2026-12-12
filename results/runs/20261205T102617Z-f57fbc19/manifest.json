@@ -1,0 +1,15 @@
+{
+  "run_id": "20261205T102617Z-f57fbc19",
+  "test": "page-placement-v2-scale",
+  "raw_file": "stdout.json",
+  "raw_sha256": "2633d056bbacb881b5a22c4996e58f0235e18ac3aa49c0ce3fb1768cf1fbef90",
+  "executed_by": "Emil Husstege, local Windows machine; uploaded unchanged",
+  "environment": {
+    "platform": "Microsoft Windows 10.0.26300",
+    "dotnet_sdk": "8.0.428",
+    "runtime": "8.0.34"
+  },
+  "runner": "run_jumper_v2.py 648349b6... in evidence/repro/vsec-paginaplaatsing-v2-reproductie.zip",
+  "registered": "EVIDENCE.md E13",
+  "note": "Second 1,048,576-record build with a new file ID and keys."
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261211T091702Z-0681d5f5",
+  "registered": "EVIDENCE.md E44",
+  "command": "python -B -m experiments.product_key.acceptance --carrier J:\\ --start-dir <patched Start.exe> --datalense-app <patched DataLense app> --out T:\\product-key-metingen   (Windows 11, WebAuthn API 9, Python 3.12.14, .NET 8, through Start-Productproef.cmd)",
+  "raw_file": "stdout.json",
+  "raw_sha256": "db6a0d66ba15496113619487d89db504d37f4ad9ba1102e2ff3e89a63d54be82",
+  "git_commit": "8c650703589f06db8fa1747d7380b3d139a5eebd",
+  "git_dirty": false,
+  "environment": null,
+  "started_utc": null,
+  "manifest_provenance": "Run on the user's Windows PC from a clean checkout of 8c65070 (branch codex/windows-t1-t9-8c65070); received as a zip (SHA-256 ec720538...885b) kept unchanged in received/ and unpacked in received/run/; stdout.json here is a copy of received/run/stdout.json."
+}

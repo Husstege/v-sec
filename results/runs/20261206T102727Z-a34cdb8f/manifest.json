@@ -1,0 +1,18 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261206T102727Z-a34cdb8f",
+  "registered": "EVIDENCE.md E32 (Windows rerun)",
+  "command": "python -B -m experiments.pq_acceptance.rollback --out results/runs",
+  "raw_file": "stdout.json",
+  "raw_sha256": "315c727d946c8002c5a6ef8a7499378b93a5abe24a6a66ad5f4c55689b3d0244",
+  "git_commit": "4c590729c546c590d613af41dff013bcca5a1ba2",
+  "git_dirty": false,
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2"
+  },
+  "started_utc": "2026-12-06T10:27:27.618631+00:00",
+  "manifest_provenance": "Written on 2026-12-06 from the run's own stdout.json, after the run; the raw output is unchanged. The command is the documented one for this module at the recorded commit, not a capture.",
+  "note": "Also listed with its hashes in the suite manifest 20261206T102453Z-windows-e31-e32-daf75f6b."
+}

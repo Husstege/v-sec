@@ -1,0 +1,40 @@
+diff --git a/sdk/kas_client.go b/sdk/kas_client.go
+index 3aaf6dc..42ad82a 100644
+--- a/sdk/kas_client.go
++++ b/sdk/kas_client.go
+@@ -10,6 +10,7 @@ import (
+ 	"net"
+ 	"net/http"
+ 	"net/url"
++	"os"
+ 	"sync"
+ 	"time"
+ 
+@@ -93,6 +94,12 @@ func (k *KASClient) makeRewrapRequest(ctx context.Context, requests []*kas.Unsig
+ 	if err != nil {
+ 		return nil, fmt.Errorf("error creating rewrap request: %w", err)
+ 	}
++	// Sequential test client transports the selected task envelope.
++	for _, name := range []string{"X-Task-ID", "X-Task-Grant", "X-Task-Signature"} {
++		if value := os.Getenv(name); value != "" {
++			rewrapReq.Header().Set(name, value)
++		}
++	}
+ 	response, err := serviceClient.Rewrap(ctx, rewrapReq)
+ 	if err != nil {
+ 		return upgradeRewrapErrorV1(err, requests)
+diff --git a/service/kas/access/rewrap.go b/service/kas/access/rewrap.go
+index fb0d9ab..cdbf8b7 100644
+--- a/service/kas/access/rewrap.go
++++ b/service/kas/access/rewrap.go
+@@ -757,6 +757,10 @@ func (p *Provider) Rewrap(ctx context.Context, req *kaspb.RewrapRequest) (*kaspb
+ 		return nil, err
+ 	}
+ 
++	if reason := p.taskDecision(ctx, header, body, entityInfo.EntityID); reason != "" {
++		p.recordRewrapAuditEvent(ctx, audit.ActionResultFailure, audit.RewrapAuditEventParams{FailureReason: reason, TDFFormat: kTDF3Format})
++		return nil, status.Error(codes.PermissionDenied, reason)
++	}
+ 	resp := &kaspb.RewrapResponse{}
+ 
+ 	var tdf3Reqs []*kaspb.UnsignedRewrapRequest_WithPolicyRequest

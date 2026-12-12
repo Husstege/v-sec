@@ -1,0 +1,405 @@
+{
+  "run_id": "20261205T142948Z-phase2-manifest-acceptance",
+  "base_commit": "b12bada73cc0068e2e9af20a22d3e4cd3b97a124",
+  "unit_tests_passed": 26,
+  "per_native_hit": {
+    "index_bytes": 115,
+    "reader_projection_bytes": 176,
+    "manifest_extra_ciphertext_bytes": 176,
+    "projection_ciphertext_bytes_total": 352,
+    "peak_plaintext_bytes": 148,
+    "returned_bytes": 128,
+    "simulated_token_operations": 2
+  },
+  "runs": {
+    "E11": "20261205T142949Z-7f3cf56b",
+    "E12": "20261205T143012Z-cfabc002",
+    "E12-retry": "20261205T143155Z-fb2000d9",
+    "E13": "20261205T143012Z-72e14522",
+    "E14": "20261205T142948Z-f8af8285",
+    "E15": "20261205T142948Z-09dca432",
+    "E16": "20261205T142948Z-e7a1f6e6",
+    "E17": "20261205T142949Z-5021bb17",
+    "E18": "20261205T142949Z-3f7c583e",
+    "E19-and-E21-token-arm": "20261205T142949Z-39936060",
+    "E20": "20261205T142344Z-175ae9e9",
+    "E21-token-equivalence": "20261205T142343Z-c1a77ed9"
+  },
+  "experiments": {
+    "E11": {
+      "cases": 76,
+      "forced_exact_miss_cases": 24,
+      "manifest_release": {
+        "manifests": 1,
+        "envelopes": 4096,
+        "releases": 32,
+        "denied": 0,
+        "token_operations": 64
+      }
+    },
+    "E12": {
+      "4096": {
+        "status": "measured",
+        "manifest_workload": {
+          "manifests": 1,
+          "envelopes": 40,
+          "releases": 32,
+          "denied": 0,
+          "token_operations": 64,
+          "manifest_ingest_bytes": 7040,
+          "manifest_ciphertext_read_bytes": 5632
+        }
+      },
+      "32768": {
+        "status": "measured",
+        "manifest_workload": {
+          "manifests": 1,
+          "envelopes": 40,
+          "releases": 32,
+          "denied": 0,
+          "token_operations": 64,
+          "manifest_ingest_bytes": 7040,
+          "manifest_ciphertext_read_bytes": 5632
+        }
+      },
+      "65536": {
+        "status": "measured",
+        "manifest_workload": {
+          "manifests": 1,
+          "envelopes": 40,
+          "releases": 32,
+          "denied": 0,
+          "token_operations": 64,
+          "manifest_ingest_bytes": 7040,
+          "manifest_ciphertext_read_bytes": 5632
+        }
+      },
+      "98304": {
+        "status": "measured",
+        "manifest_workload": {
+          "manifests": 1,
+          "envelopes": 40,
+          "releases": 32,
+          "denied": 0,
+          "token_operations": 64,
+          "manifest_ingest_bytes": 7040,
+          "manifest_ciphertext_read_bytes": 5632
+        }
+      },
+      "131072": {
+        "status": "layout_rejected"
+      },
+      "262144": {
+        "status": "layout_rejected"
+      },
+      "1048576": {
+        "status": "layout_rejected"
+      }
+    },
+    "E12-retry": {
+      "131072": {
+        "status": "layout_rejected"
+      }
+    },
+    "E13": {
+      "4096": {
+        "status": "measured",
+        "manifest_workload": {
+          "manifests": 1,
+          "envelopes": 40,
+          "releases": 32,
+          "denied": 0,
+          "token_operations": 64,
+          "manifest_ingest_bytes": 7040,
+          "manifest_ciphertext_read_bytes": 5632
+        }
+      },
+      "131072": {
+        "status": "measured",
+        "manifest_workload": {
+          "manifests": 1,
+          "envelopes": 40,
+          "releases": 32,
+          "denied": 0,
+          "token_operations": 64,
+          "manifest_ingest_bytes": 7040,
+          "manifest_ciphertext_read_bytes": 5632
+        }
+      },
+      "262144": {
+        "status": "measured",
+        "manifest_workload": {
+          "manifests": 1,
+          "envelopes": 40,
+          "releases": 32,
+          "denied": 0,
+          "token_operations": 64,
+          "manifest_ingest_bytes": 7040,
+          "manifest_ciphertext_read_bytes": 5632
+        }
+      },
+      "1048576": {
+        "status": "measured",
+        "manifest_workload": {
+          "manifests": 1,
+          "envelopes": 40,
+          "releases": 32,
+          "denied": 0,
+          "token_operations": 64,
+          "manifest_ingest_bytes": 7040,
+          "manifest_ciphertext_read_bytes": 5632
+        }
+      }
+    },
+    "E14": {
+      "identical_rows": 24,
+      "rows": 24,
+      "changed_rows": [],
+      "manifest_release": {
+        "manifests": 8,
+        "envelopes": 65536,
+        "releases": 114,
+        "denied": 0,
+        "token_operations": 228
+      }
+    },
+    "E15": {
+      "identical_rows": 40,
+      "rows": 40,
+      "changed_rows": [],
+      "manifest_release": {
+        "manifests": 10,
+        "envelopes": 81920,
+        "releases": 84,
+        "denied": 0,
+        "token_operations": 168
+      }
+    },
+    "E16": {
+      "identical_rows": 15,
+      "rows": 15,
+      "changed_rows": [],
+      "manifest_release": {
+        "manifests": 1,
+        "envelopes": 416,
+        "releases": 64,
+        "denied": 0,
+        "token_operations": 128
+      }
+    },
+    "E17": {
+      "identical_rows": 54,
+      "rows": 54,
+      "changed_rows": [],
+      "manifest_release": {
+        "manifests": 1,
+        "envelopes": 416,
+        "releases": 144,
+        "denied": 0,
+        "token_operations": 288
+      }
+    },
+    "E18": {
+      "identical_rows": 23,
+      "rows": 24,
+      "changed_rows": [
+        {
+          "reference": {
+            "arm": "VSEC",
+            "fault": "C7_version_binding_omitted",
+            "legit_queries": 16,
+            "legit_answered": 16,
+            "legit_correct": 16,
+            "attack_requests": 4,
+            "attack_served": 4,
+            "records_leaked": 4,
+            "audit_mismatches": 0
+          },
+          "manifest": {
+            "arm": "VSEC",
+            "fault": "C7_version_binding_omitted",
+            "legit_queries": 16,
+            "legit_answered": 0,
+            "legit_correct": 0,
+            "attack_requests": 4,
+            "attack_served": 0,
+            "records_leaked": 0,
+            "audit_mismatches": 0
+          }
+        }
+      ],
+      "manifest_release": {
+        "manifests": 8,
+        "envelopes": 768,
+        "releases": 104,
+        "denied": 56,
+        "token_operations": 208
+      }
+    },
+    "E19-and-E21-token-arm": {
+      "identical_rows_without_random_fields": 24,
+      "ignored_random_evidence_fields": [
+        "nonce",
+        "token-arm requester",
+        "token-arm slot",
+        "token-arm config_sha256"
+      ],
+      "manifest_release": {
+        "manifests": 36,
+        "envelopes": 3456,
+        "releases": 333,
+        "denied": 0,
+        "token_operations": 666
+      }
+    },
+    "E20": {
+      "log_only": true,
+      "formats": {
+        "L_PLAIN": {
+          "entries": 24,
+          "recovered_exact": 24,
+          "recovery_rate": 1.0,
+          "recovered_region_histogram": {
+            "R009": 11,
+            "R003": 13
+          },
+          "visible_to_observer": {
+            "entry_count": true,
+            "order": true,
+            "signing_roles": [
+              "A",
+              "B"
+            ],
+            "public_fields": [
+              "decision",
+              "sigs"
+            ]
+          }
+        },
+        "L_HASH": {
+          "entries": 24,
+          "recovered_exact": 24,
+          "recovery_rate": 1.0,
+          "recovered_region_histogram": {
+            "R009": 11,
+            "R003": 13
+          },
+          "visible_to_observer": {
+            "entry_count": true,
+            "order": true,
+            "signing_roles": [
+              "A",
+              "B"
+            ],
+            "public_fields": [
+              "h",
+              "nonce",
+              "sigs"
+            ]
+          }
+        },
+        "L_COMMIT_SIG": {
+          "entries": 24,
+          "recovered_exact": 24,
+          "recovery_rate": 1.0,
+          "recovered_region_histogram": {
+            "R009": 11,
+            "R003": 13
+          },
+          "visible_to_observer": {
+            "entry_count": true,
+            "order": true,
+            "signing_roles": [
+              "A",
+              "B"
+            ],
+            "public_fields": [
+              "c",
+              "nonce",
+              "sigs"
+            ]
+          }
+        },
+        "L_COMMIT": {
+          "entries": 24,
+          "recovered_exact": 0,
+          "recovery_rate": 0.0,
+          "recovered_region_histogram": {},
+          "visible_to_observer": {
+            "entry_count": true,
+            "order": true,
+            "signing_roles": [
+              "A",
+              "B"
+            ],
+            "public_fields": [
+              "c",
+              "sigs"
+            ]
+          }
+        }
+      }
+    },
+    "E21-token-equivalence": {
+      "equivalence": {
+        "requests": 1296,
+        "allowed_by_readable": 180,
+        "mismatches": 0,
+        "examples": []
+      },
+      "witness": {
+        "plain": {
+          "recovered_exact": 24,
+          "entries": 24,
+          "fields_seen": [
+            "region",
+            "requester",
+            "unit",
+            "version"
+          ],
+          "pair_patterns": {
+            "same_requester": {
+              "true_pairs": 85,
+              "recognised": 85
+            },
+            "same_slot": {
+              "true_pairs": 34,
+              "recognised": 34
+            },
+            "same_region_different_unit": {
+              "true_pairs": 242,
+              "recognised": 242
+            }
+          }
+        },
+        "tokens": {
+          "recovered_exact": 0,
+          "entries": 24,
+          "fields_seen": [
+            "requester",
+            "slot",
+            "version"
+          ],
+          "pair_patterns": {
+            "same_requester": {
+              "true_pairs": 85,
+              "recognised": 85
+            },
+            "same_slot": {
+              "true_pairs": 34,
+              "recognised": 34
+            },
+            "same_region_different_unit": {
+              "true_pairs": 242,
+              "recognised": 0
+            }
+          },
+          "table_sizes_seen": {
+            "scope_slots": 32,
+            "canary_slots": 4
+          }
+        }
+      }
+    }
+  }
+}

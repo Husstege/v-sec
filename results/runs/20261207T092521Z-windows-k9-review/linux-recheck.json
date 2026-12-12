@@ -1,0 +1,85 @@
+{
+  "suite": "20261207T092521Z-windows-k9-review",
+  "what": "Checks made on Linux when the Windows review package was archived. Not part of the package and not listed in its manifest.",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+    "python": "3.13.18"
+  },
+  "uploaded_archive": {
+    "name": "k9-vault-review.zip",
+    "sha256": "1f7663e7e5120a1ca2e355aa429c44ab33fde3dddf133943df9197a2b8661e4f",
+    "entries": 28
+  },
+  "package_hashes": {
+    "listed": 27,
+    "mismatches": []
+  },
+  "pinned_harness_equals_run_py_at_ec21397": true,
+  "reference_stdout_sha256_equal": true,
+  "vault_windows_zip_in_official_SHA256SUMS": true,
+  "partial_rerun_rows_identical": {
+    "S1": {
+      "reference": 54,
+      "windows": 54,
+      "identical": true
+    },
+    "S4": {
+      "reference": 3,
+      "windows": 3,
+      "identical": true
+    },
+    "S5": {
+      "reference": 13,
+      "windows": 13,
+      "identical": true
+    }
+  },
+  "not_rerun_on_windows": [
+    "S2",
+    "S3",
+    "S6a",
+    "S6b",
+    "S7"
+  ],
+  "kv_arm": {
+    "windows_run": "20261207T092521Z-kv-6242058a",
+    "linux_run": "20261207T092948Z-kv-76f267bb",
+    "summary_windows": {
+      "VAULT_KV_FIELD": {
+        "released": 6,
+        "refused": 12,
+        "correct_decisions": 18,
+        "values_ok": 18,
+        "plaintext_responses": 6,
+        "ciphertext_bytes_on_refusal": 0
+      }
+    },
+    "summary_linux": {
+      "VAULT_KV_FIELD": {
+        "released": 6,
+        "refused": 12,
+        "correct_decisions": 18,
+        "values_ok": 18,
+        "plaintext_responses": 6,
+        "ciphertext_bytes_on_refusal": 0
+      }
+    },
+    "rows_equal_apart_from_generated_values": true,
+    "linux_audit_refusals_linked_by_request_id": {
+      "field_reads": 18,
+      "refused": 12,
+      "with_request_line": 12,
+      "with_role": 12
+    }
+  },
+  "follow_up_after_fixes": {
+    "run": "20261207T093108Z-5f192a6d",
+    "commit": "962e51b",
+    "strict_equal_to_registered": true,
+    "values_compared": 883,
+    "ignored": {
+      "artifacts/* (hash of a log written with fresh keys, nonces and times)": 2,
+      "deviations (free text, listed in the run itself)": 1
+    }
+  }
+}

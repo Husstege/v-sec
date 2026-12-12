@@ -1,0 +1,17 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261205T130946Z-087b3ff3",
+  "registered": "EVIDENCE.md E21 (equivalence and witness)",
+  "command": "python -B -m experiments.compromise.tokens --out results/runs",
+  "raw_file": "stdout.json",
+  "raw_sha256": "eecabce9cf0f26ea5af5929558c373ac64804086336081dc86371cb8b478f515",
+  "git_commit": "04dfe13313d79f6eae929a1e2441527dac11519e",
+  "git_dirty": false,
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cryptography": "50.0.1"
+  },
+  "started_utc": "2026-12-05T13:09:46.565565+00:00",
+  "manifest_provenance": "Written on 2026-12-06 from the run's own stdout.json, after the run; the raw output is unchanged. The command is the documented one for this module at the recorded commit, not a capture."
+}

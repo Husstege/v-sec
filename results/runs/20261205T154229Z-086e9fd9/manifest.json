@@ -1,0 +1,16 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261205T154229Z-086e9fd9",
+  "registered": "EVIDENCE.md E28 (earlier run, git_dirty true)",
+  "command": "python -B -m experiments.deployment.k7 --out results/runs",
+  "raw_file": "stdout.json",
+  "raw_sha256": "ea0190f36c4ad5c7da198c2dfa5a991bb39945c6e9d75075c7e636ba7af89965",
+  "git_commit": "1779d72ad18401c98ea5ef46b121696e383b3f92",
+  "git_dirty": true,
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "python": "3.13.18"
+  },
+  "started_utc": "2026-12-05T15:42:29.732635+00:00",
+  "manifest_provenance": "Written on 2026-12-06 from the run's own stdout.json, after the run; the raw output is unchanged. The command is the documented one for this module at the recorded commit, not a capture."
+}

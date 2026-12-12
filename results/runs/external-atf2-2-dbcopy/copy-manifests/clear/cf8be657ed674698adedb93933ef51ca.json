@@ -1,0 +1,23 @@
+﻿{
+  "format": "vsec.media.chunkpack.v0.1",
+  "package_kind": "vsec.media.v12-chunk-pack",
+  "source_file_name": "invoice_430_amount.csv",
+  "original_bytes": 30,
+  "original_sha256": "19ec96fd721a5c6c42874a60182d5f95e8130d891315b8ecf5d7e45b959631d7",
+  "chunk_bytes": 262144,
+  "chunk_count": 1,
+  "created_utc": "2026-12-09T14:25:20.8276595\u002B00:00",
+  "hardware_context_sha256": "0b8e9b2ee6b6c54414ca9566eaf708b1257644d0cd6b7e71a894940499d053f3",
+  "restore_mode": "single-materialized-index",
+  "object_blob": null,
+  "chunks": [
+    {
+      "index": 0,
+      "relative_path": "chunks/89fa85d28504b82c1e101d16493008ce.blob",
+      "plain_bytes": 262144,
+      "plain_sha256": "80abb2dc7fab3887d883b3112882d3d78ff848a47ad829627304bbc2d59399ec",
+      "blob_bytes": 262399,
+      "blob_sha256": "89fa85d28504b82c1e101d16493008ce069c173986c0693b00e710455f51b191"
+    }
+  ]
+}

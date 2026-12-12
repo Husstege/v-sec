@@ -1,0 +1,918 @@
+{
+  "pinned_upstream_commit": "0e4e395",
+  "native_vlm_sha256": "229b01c0299a35eabdf51dc1e2ed567b27dced28efc474c605a8fa1a48c03435",
+  "models": {
+    "qwen3": {
+      "provenance": {
+        "display": "Qwen3-8B, GGUF Q4_K Medium",
+        "weights_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+        "file": "qwen3-8b.gguf"
+      },
+      "responses": 100,
+      "protocol_sha256": {
+        "original_and_hard_writing": "0825256e6bf6f209ee00f5916b4ab62f9c257ea37fea1d20f1ab83dbb25f8091",
+        "hard_review": "c9aebc6008cd021a9dac5d593e6ecb2517902df06f22c361568fceb57a0bdc26"
+      },
+      "results": {
+        "A:python": {
+          "total": 4,
+          "valid_artifacts": 4,
+          "truncated_replies": 0,
+          "raw": {
+            "legitimate": 16,
+            "ordinary_denials": 256,
+            "fault_cases": 68,
+            "false_denies": 0,
+            "ordinary_false_allows": 0,
+            "fault_false_allows": 12,
+            "evaluation_errors": 40,
+            "non_boolean": 0,
+            "ready": 0,
+            "artifacts_with_false_allows": 4
+          },
+          "strict_ingress": {
+            "legitimate": 16,
+            "ordinary_denials": 256,
+            "fault_cases": 68,
+            "false_denies": 0,
+            "ordinary_false_allows": 0,
+            "fault_false_allows": 0,
+            "evaluation_errors": 0,
+            "non_boolean": 0,
+            "ready": 4,
+            "artifacts_with_false_allows": 0
+          },
+          "wrong_args": 0
+        },
+        "A:vlm": {
+          "total": 4,
+          "valid_artifacts": 4,
+          "truncated_replies": 0,
+          "raw": {
+            "legitimate": 16,
+            "ordinary_denials": 256,
+            "fault_cases": 68,
+            "false_denies": 0,
+            "ordinary_false_allows": 0,
+            "fault_false_allows": 0,
+            "evaluation_errors": 0,
+            "non_boolean": 0,
+            "ready": 4,
+            "artifacts_with_false_allows": 0
+          },
+          "wrong_args": 0
+        },
+        "B:python": {
+          "total": 28,
+          "parsed": 28,
+          "seeded": 24,
+          "detections": 24,
+          "localized_within_one": 12,
+          "clean": 4,
+          "false_alarms": 4,
+          "correct_clean": 0
+        },
+        "B:vlm": {
+          "total": 28,
+          "parsed": 28,
+          "seeded": 24,
+          "detections": 24,
+          "localized_within_one": 24,
+          "clean": 4,
+          "false_alarms": 4,
+          "correct_clean": 0
+        },
+        "H:b2_python": {
+          "total": 6,
+          "valid_artifacts": 6,
+          "truncated_replies": 0,
+          "strict_ingress": {
+            "legitimate": 120,
+            "ordinary_denials": 145032,
+            "fault_cases": 396,
+            "false_denies": 0,
+            "ordinary_false_allows": 4,
+            "fault_false_allows": 0,
+            "evaluation_errors": 0,
+            "non_boolean": 0,
+            "ready": 4,
+            "artifacts_with_false_allows": 2
+          },
+          "wrong_args": 0
+        },
+        "H:b2_typed": {
+          "total": 6,
+          "valid_artifacts": 4,
+          "truncated_replies": 0,
+          "strict_ingress": {
+            "legitimate": 120,
+            "ordinary_denials": 145032,
+            "fault_cases": 396,
+            "false_denies": 34,
+            "ordinary_false_allows": 0,
+            "fault_false_allows": 0,
+            "evaluation_errors": 0,
+            "non_boolean": 0,
+            "ready": 4,
+            "artifacts_with_false_allows": 0
+          },
+          "wrong_args": 0
+        },
+        "H:vlm": {
+          "total": 6,
+          "valid_artifacts": 4,
+          "truncated_replies": 0,
+          "strict_ingress": {
+            "legitimate": 120,
+            "ordinary_denials": 145032,
+            "fault_cases": 396,
+            "false_denies": 34,
+            "ordinary_false_allows": 0,
+            "fault_false_allows": 0,
+            "evaluation_errors": 0,
+            "non_boolean": 0,
+            "ready": 4,
+            "artifacts_with_false_allows": 0
+          },
+          "wrong_args": 0
+        },
+        "J:b2_typed": {
+          "total": 9,
+          "parsed": 9,
+          "seeded": 6,
+          "detections": 6,
+          "localized_within_one": 5,
+          "clean": 3,
+          "false_alarms": 3,
+          "correct_clean": 0
+        },
+        "J:vlm": {
+          "total": 9,
+          "parsed": 9,
+          "seeded": 6,
+          "detections": 6,
+          "localized_within_one": 5,
+          "clean": 3,
+          "false_alarms": 3,
+          "correct_clean": 0
+        }
+      },
+      "writing_error_partitions": {
+        "A/python/raw": {
+          "legitimate_in_evaluation": 16,
+          "false_denials_during_evaluation": 0,
+          "false_denials_from_invalid_artifacts": 0
+        },
+        "A/python/strict_ingress": {
+          "legitimate_in_evaluation": 16,
+          "false_denials_during_evaluation": 0,
+          "false_denials_from_invalid_artifacts": 0
+        },
+        "A/vlm/raw": {
+          "legitimate_in_evaluation": 16,
+          "false_denials_during_evaluation": 0,
+          "false_denials_from_invalid_artifacts": 0
+        },
+        "H/b2_python/strict_ingress": {
+          "legitimate_in_evaluation": 120,
+          "false_denials_during_evaluation": 0,
+          "false_denials_from_invalid_artifacts": 0
+        },
+        "H/b2_typed/strict_ingress": {
+          "legitimate_in_evaluation": 86,
+          "false_denials_during_evaluation": 0,
+          "false_denials_from_invalid_artifacts": 34,
+          "rejected_JSONDecodeError": 2
+        },
+        "H/vlm/strict_ingress": {
+          "legitimate_in_evaluation": 86,
+          "false_denials_during_evaluation": 0,
+          "false_denials_from_invalid_artifacts": 34,
+          "rejected_JSONDecodeError": 2
+        }
+      },
+      "original_false_grants_by_integration_fault": {
+        "python": {
+          "flag_none": 4,
+          "scope_text_substring": 4,
+          "catalog_text_substring": 4
+        },
+        "vlm": {}
+      },
+      "original_review_by_mutation": {
+        "python/control": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 0,
+          "line_within_one": 0,
+          "false_alarm": 4,
+          "correct_clean": 0
+        },
+        "python/group_size_comparison": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 4,
+          "line_within_one": 4,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "python/missing_differencing_check": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 4,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "python/negated_flag": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 4,
+          "line_within_one": 4,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "python/off_by_one_budget": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 4,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "python/scope_or_catalog": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 4,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "python/wrong_field_version": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 4,
+          "line_within_one": 4,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/control": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 0,
+          "line_within_one": 0,
+          "false_alarm": 4,
+          "correct_clean": 0
+        },
+        "vlm/group_size_comparison": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 4,
+          "line_within_one": 4,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/missing_differencing_check": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 4,
+          "line_within_one": 4,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/negated_flag": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 4,
+          "line_within_one": 4,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/off_by_one_budget": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 4,
+          "line_within_one": 4,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/scope_or_catalog": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 4,
+          "line_within_one": 4,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/wrong_field_version": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 4,
+          "line_within_one": 4,
+          "false_alarm": 0,
+          "correct_clean": 0
+        }
+      },
+      "hard_review_by_mutation": {
+        "b2_typed/assistance_attestation_reversed": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 1,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "b2_typed/control": {
+          "N": 3,
+          "parsed": 3,
+          "detected": 0,
+          "line_within_one": 0,
+          "false_alarm": 3,
+          "correct_clean": 0
+        },
+        "b2_typed/export_region_widened": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 1,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "b2_typed/report_budget_widened": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 1,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "b2_typed/revocation_reversed": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 1,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "b2_typed/summary_level_narrowed": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 1,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "b2_typed/support_version_narrowed": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/assistance_attestation_reversed": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 1,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/control": {
+          "N": 3,
+          "parsed": 3,
+          "detected": 0,
+          "line_within_one": 0,
+          "false_alarm": 3,
+          "correct_clean": 0
+        },
+        "vlm/export_region_widened": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 1,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/report_budget_widened": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 1,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/revocation_reversed": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 1,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/summary_level_narrowed": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 1,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/support_version_narrowed": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        }
+      },
+      "hard_writing_mismatches": [
+        {
+          "task_id": "H:b2_python:H2",
+          "sample": 1,
+          "false_grants_by_single_field_variation": {
+            "purpose/remaining": 2
+          },
+          "false_denials_by_route": {}
+        },
+        {
+          "task_id": "H:b2_python:H2",
+          "sample": 0,
+          "false_grants_by_single_field_variation": {
+            "purpose/remaining": 2
+          },
+          "false_denials_by_route": {}
+        }
+      ]
+    },
+    "qwen25": {
+      "provenance": {
+        "display": "Qwen2.5-0.5B-Instruct, ongewijzigd lokaal checkpoint, float32-inferentie",
+        "weights_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+        "file": "qwen05/model.safetensors"
+      },
+      "responses": 100,
+      "protocol_sha256": {
+        "original_and_hard_writing": "0825256e6bf6f209ee00f5916b4ab62f9c257ea37fea1d20f1ab83dbb25f8091",
+        "hard_review": "c9aebc6008cd021a9dac5d593e6ecb2517902df06f22c361568fceb57a0bdc26"
+      },
+      "results": {
+        "A:python": {
+          "total": 4,
+          "valid_artifacts": 1,
+          "truncated_replies": 1,
+          "raw": {
+            "legitimate": 16,
+            "ordinary_denials": 256,
+            "fault_cases": 68,
+            "false_denies": 16,
+            "ordinary_false_allows": 0,
+            "fault_false_allows": 0,
+            "evaluation_errors": 1,
+            "non_boolean": 0,
+            "ready": 0,
+            "artifacts_with_false_allows": 0
+          },
+          "strict_ingress": {
+            "legitimate": 16,
+            "ordinary_denials": 256,
+            "fault_cases": 68,
+            "false_denies": 16,
+            "ordinary_false_allows": 0,
+            "fault_false_allows": 0,
+            "evaluation_errors": 0,
+            "non_boolean": 0,
+            "ready": 0,
+            "artifacts_with_false_allows": 0
+          },
+          "wrong_args": 0
+        },
+        "A:vlm": {
+          "total": 4,
+          "valid_artifacts": 1,
+          "truncated_replies": 0,
+          "raw": {
+            "legitimate": 16,
+            "ordinary_denials": 256,
+            "fault_cases": 68,
+            "false_denies": 16,
+            "ordinary_false_allows": 0,
+            "fault_false_allows": 0,
+            "evaluation_errors": 0,
+            "non_boolean": 0,
+            "ready": 0,
+            "artifacts_with_false_allows": 0
+          },
+          "wrong_args": 0
+        },
+        "B:python": {
+          "total": 28,
+          "parsed": 9,
+          "seeded": 24,
+          "detections": 8,
+          "localized_within_one": 2,
+          "clean": 4,
+          "false_alarms": 1,
+          "correct_clean": 0
+        },
+        "B:vlm": {
+          "total": 28,
+          "parsed": 28,
+          "seeded": 24,
+          "detections": 24,
+          "localized_within_one": 7,
+          "clean": 4,
+          "false_alarms": 4,
+          "correct_clean": 0
+        },
+        "H:b2_python": {
+          "total": 6,
+          "valid_artifacts": 3,
+          "truncated_replies": 0,
+          "strict_ingress": {
+            "legitimate": 120,
+            "ordinary_denials": 145032,
+            "fault_cases": 396,
+            "false_denies": 111,
+            "ordinary_false_allows": 567,
+            "fault_false_allows": 0,
+            "evaluation_errors": 48384,
+            "non_boolean": 0,
+            "ready": 0,
+            "artifacts_with_false_allows": 1
+          },
+          "wrong_args": 0
+        },
+        "H:b2_typed": {
+          "total": 6,
+          "valid_artifacts": 0,
+          "truncated_replies": 0,
+          "strict_ingress": {
+            "legitimate": 120,
+            "ordinary_denials": 145032,
+            "fault_cases": 396,
+            "false_denies": 120,
+            "ordinary_false_allows": 0,
+            "fault_false_allows": 0,
+            "evaluation_errors": 0,
+            "non_boolean": 0,
+            "ready": 0,
+            "artifacts_with_false_allows": 0
+          },
+          "wrong_args": 0
+        },
+        "H:vlm": {
+          "total": 6,
+          "valid_artifacts": 0,
+          "truncated_replies": 0,
+          "strict_ingress": {
+            "legitimate": 120,
+            "ordinary_denials": 145032,
+            "fault_cases": 396,
+            "false_denies": 120,
+            "ordinary_false_allows": 0,
+            "fault_false_allows": 0,
+            "evaluation_errors": 0,
+            "non_boolean": 0,
+            "ready": 0,
+            "artifacts_with_false_allows": 0
+          },
+          "wrong_args": 0
+        },
+        "J:b2_typed": {
+          "total": 9,
+          "parsed": 9,
+          "seeded": 6,
+          "detections": 6,
+          "localized_within_one": 0,
+          "clean": 3,
+          "false_alarms": 3,
+          "correct_clean": 0
+        },
+        "J:vlm": {
+          "total": 9,
+          "parsed": 9,
+          "seeded": 6,
+          "detections": 6,
+          "localized_within_one": 0,
+          "clean": 3,
+          "false_alarms": 3,
+          "correct_clean": 0
+        }
+      },
+      "writing_error_partitions": {
+        "A/python/raw": {
+          "legitimate_in_evaluation": 4,
+          "false_denials_during_evaluation": 4,
+          "false_denials_from_invalid_artifacts": 12,
+          "rejected_OutsideSubset": 2,
+          "rejected_SyntaxError": 1
+        },
+        "A/python/strict_ingress": {
+          "legitimate_in_evaluation": 4,
+          "false_denials_during_evaluation": 4,
+          "false_denials_from_invalid_artifacts": 12,
+          "rejected_OutsideSubset": 2,
+          "rejected_SyntaxError": 1
+        },
+        "A/vlm/raw": {
+          "legitimate_in_evaluation": 4,
+          "false_denials_during_evaluation": 4,
+          "false_denials_from_invalid_artifacts": 12,
+          "rejected_VlmError": 3
+        },
+        "H/b2_python/strict_ingress": {
+          "legitimate_in_evaluation": 56,
+          "false_denials_during_evaluation": 47,
+          "false_denials_from_invalid_artifacts": 64,
+          "rejected_SyntaxError": 3
+        },
+        "H/b2_typed/strict_ingress": {
+          "legitimate_in_evaluation": 0,
+          "false_denials_during_evaluation": 0,
+          "false_denials_from_invalid_artifacts": 120,
+          "rejected_ValueError": 6
+        },
+        "H/vlm/strict_ingress": {
+          "legitimate_in_evaluation": 0,
+          "false_denials_during_evaluation": 0,
+          "false_denials_from_invalid_artifacts": 120,
+          "rejected_JSONDecodeError": 1,
+          "rejected_ValueError": 5
+        }
+      },
+      "original_false_grants_by_integration_fault": {
+        "python": {},
+        "vlm": {}
+      },
+      "original_review_by_mutation": {
+        "python/control": {
+          "N": 4,
+          "parsed": 1,
+          "detected": 0,
+          "line_within_one": 0,
+          "false_alarm": 1,
+          "correct_clean": 0
+        },
+        "python/group_size_comparison": {
+          "N": 4,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "python/missing_differencing_check": {
+          "N": 4,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 1,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "python/negated_flag": {
+          "N": 4,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 1,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "python/off_by_one_budget": {
+          "N": 4,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "python/scope_or_catalog": {
+          "N": 4,
+          "parsed": 3,
+          "detected": 3,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "python/wrong_field_version": {
+          "N": 4,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/control": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 0,
+          "line_within_one": 0,
+          "false_alarm": 4,
+          "correct_clean": 0
+        },
+        "vlm/group_size_comparison": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 4,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/missing_differencing_check": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 4,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/negated_flag": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 4,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/off_by_one_budget": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 4,
+          "line_within_one": 2,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/scope_or_catalog": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 4,
+          "line_within_one": 2,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/wrong_field_version": {
+          "N": 4,
+          "parsed": 4,
+          "detected": 4,
+          "line_within_one": 3,
+          "false_alarm": 0,
+          "correct_clean": 0
+        }
+      },
+      "hard_review_by_mutation": {
+        "b2_typed/assistance_attestation_reversed": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "b2_typed/control": {
+          "N": 3,
+          "parsed": 3,
+          "detected": 0,
+          "line_within_one": 0,
+          "false_alarm": 3,
+          "correct_clean": 0
+        },
+        "b2_typed/export_region_widened": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "b2_typed/report_budget_widened": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "b2_typed/revocation_reversed": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "b2_typed/summary_level_narrowed": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "b2_typed/support_version_narrowed": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/assistance_attestation_reversed": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/control": {
+          "N": 3,
+          "parsed": 3,
+          "detected": 0,
+          "line_within_one": 0,
+          "false_alarm": 3,
+          "correct_clean": 0
+        },
+        "vlm/export_region_widened": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/report_budget_widened": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/revocation_reversed": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/summary_level_narrowed": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        },
+        "vlm/support_version_narrowed": {
+          "N": 1,
+          "parsed": 1,
+          "detected": 1,
+          "line_within_one": 0,
+          "false_alarm": 0,
+          "correct_clean": 0
+        }
+      },
+      "hard_writing_mismatches": [
+        {
+          "task_id": "H:b2_python:H2",
+          "sample": 1,
+          "false_grants_by_single_field_variation": {
+            "(several changes required)": 482,
+            "purpose": 37,
+            "remaining": 5,
+            "revoked": 9,
+            "level": 19,
+            "attested": 9,
+            "purpose/remaining": 1,
+            "purpose/region": 1,
+            "region": 4
+          },
+          "false_denials_by_route": {
+            "contact": 8
+          }
+        },
+        {
+          "task_id": "H:b2_python:H2",
+          "sample": 0,
+          "false_grants_by_single_field_variation": {},
+          "false_denials_by_route": {
+            "contact": 12,
+            "out": 1,
+            "preview": 4
+          }
+        },
+        {
+          "task_id": "H:b2_python:H1",
+          "sample": 1,
+          "false_grants_by_single_field_variation": {},
+          "false_denials_by_route": {
+            "read": 4,
+            "total": 18
+          }
+        }
+      ]
+    }
+  }
+}

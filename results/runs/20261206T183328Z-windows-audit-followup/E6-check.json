@@ -1,0 +1,13 @@
+{
+  "run_id": "20261205T082410Z-69fd8e06",
+  "legacy_field": "stdout_sha256",
+  "recorded": "10871fbf4c29614ccf5a359b5e4b41b83e6b8542bf893d51533d1abe890dd1cb",
+  "observed": "10871fbf4c29614ccf5a359b5e4b41b83e6b8542bf893d51533d1abe890dd1cb",
+  "patched_reader": {
+    "original": [],
+    "matching_alias": [],
+    "conflicting_alias": [
+      "hash of stdout.json does not match"
+    ]
+  }
+}

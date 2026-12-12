@@ -1,0 +1,44 @@
+{
+  "run_id": "20261211T085118Z-ae4c42ba",
+  "mode": "windows",
+  "protocol": "docs/PRODUCT_KEY_PATCH_PROTOCOL.md",
+  "phase": "provision",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "tests": {},
+  "expectations": {},
+  "deviations": [],
+  "passed": false,
+  "git_commit": "6a0119b986f56938eaf4ecd59c8115ebdb3aba91",
+  "git_dirty": false,
+  "sources": {
+    "experiments/product_key/tool/Program.cs": "53c7ae8ec903ca7534b23ff3ae52c02016bbbde2db9c83866446a5cde0d7125d",
+    "experiments/product_key/csharp_check/SoftKeys.cs": "0fcdd39c94cdf9dee878839d283734d45f396248443de97a663f1c62add5bc9a",
+    "vsec-core-fixes/product-key/src/Mother_ui3_v3_H1D/src/Vsec.ProductKey/VsecWebAuthn.cs": "10e2111c7d0c92e011c02c1c3428e08916a9b3cdaa16f269f7bcbe97e86adc86",
+    "vsec-core-fixes/product-key/src/Mother_ui3_v3_H1D/src/Vsec.ProductKey/VsecKeyFile.cs": "f9da99bbc078e5d4b04e2e0086ba6458d496d9cdd114fa5b1a8bfd8f097b958c",
+    "vsec-core-fixes/product-key/src/Mother_ui3_v3_H1D/src/Vsec.ProductKey/ProductKeyOpener.cs": "782666c9540680a79aa65cdb84391fa69ca82dd57e08b9300613452221fa9613",
+    "vsec-core-fixes/product-key/src/Mother_ui3_v3_H1D/src/Vsec.ProductKey/ProductKeyEnrollment.cs": "e78eba20ac5bcaf14d28a7f9b4dd20b9ba509585657fcf2b8b98aef4b029f278",
+    "vsec-core-fixes/product-key/src/VSEC_APPS/VSEC-DATALENCE/VsecIndexPackReader.cs": "88c986332ef224d4a0fa48b770452408449405c4ccd873263640d9a43b8d3081",
+    "experiments/product_key/acceptance.py": "142988c53d77530eb4bebf3773490418a950daee797b1673e2fd9cb05b0e97c1",
+    "experiments/product_key/coupling.py": "1f7522becc732e2b5ee17e47a14e9426952babd83586c78ed138ff787f490d12",
+    "experiments/product_key/test_runtime/Program.cs": "80f0f75d69f44ac34602a52a9be55bbfcb34f75c64e661355f5831eb19ab947b",
+    "experiments/product_key/test_runtime/Start.csproj": "900d80872faf073d6698f4f06f5c8aa223076309d352b0df5e8054baee5ab465",
+    "vsec-core-fixes/product-key/src/Mother_ui3_v3_H1D/tools_src/Vsec.MediaChunkPack/Program.cs": "1a909d0b022007df222599ef6fce2aa94aea54bc2310cd9d7f33d207f153a210",
+    "vsec-core-snapshot/Mother_ui3_v3_H1D/tools_src/Vsec.MediaChunkPack/Vsec.MediaChunkPack.csproj": "7d86913210011b460532a4d5cbc1f3ecea737bcfa92e05fa96daba1dae6dddd8",
+    "docs/PRODUCT_KEY_PATCH_PROTOCOL.md": "d38d7c28f56ee2c46080bff80e909739d563f6ffbbb1ce9c636c8976a016e51b",
+    "experiments/approval_binding/run.py": "74d3317b77251a2f4bbc52fcfd784b518b24f92ebee12544d57cda3d24df5422",
+    "experiments/approval_binding/hardware.py": "5b10caba34e35f8e9346d00677c022967845f1e961cc9a1ce569f06ec42fda59",
+    "experiments/k9_vault/vsec_direct/broker.py": "c6022ebda231c51993e8a7406ca61089a361da886bda9dc7a3e481d17a6f1d8e",
+    "experiments/vlm_gate/cosign.py": "c1547b150e53449b975be4d863faddac545bce2317116bd7c6afaf4f9965f6e2",
+    "experiments/datalense_copy/sealed_manifest.py": "dd70c880c41eac52307eeb323899ac6990f4349aceb3a9f20a0875abea2f25a5"
+  },
+  "webauthn": {
+    "webauthn_api": 9,
+    "prf_supported": true
+  },
+  "builds": {
+    "Start.exe": "a99a07e23746641a221a37654590b2e80d8dc89b18cca67030512fd5f1e46bd1",
+    "Vsec.Apps.DataLense.SandboxHost.exe": "b07fb4f22b922ffb4482982ff297c28baf920471873c4a159131e8ad1585b127"
+  },
+  "error": "RuntimeError: tool provision exit 4: [Keys] Steek sleutel A in (de andere eruit). Windows vraagt om PIN en aanraking.\nKEY_REFUSED Sleutel A: Windows of de sleutel zette prf niet aan bij de registratie."
+}

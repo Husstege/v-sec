@@ -1,0 +1,49 @@
+{
+  "registered": "20261206T181849Z-9d50d0b1",
+  "rerun": "20261206T183344Z-dfa20db4",
+  "rerun_environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2"
+  },
+  "rerun_git_commit": "03200aeed0ea08c6e5b2f09347fcc58e29965e37",
+  "rerun_git_dirty": false,
+  "evaluators": {
+    "registered": "flow",
+    "rerun": "flow"
+  },
+  "values_compared": 197,
+  "differences": [],
+  "difference_count": 0,
+  "only_in_rerun": [],
+  "only_in_rerun_count": 0,
+  "ignored": {
+    "steady_state_cost/*/ms_per_release (wall-clock timing)": {
+      "count": 3,
+      "example": "steady_state_cost/IN_MEMORY/ms_per_release"
+    },
+    "steady_state_cost/*/ms_per_release_max (wall-clock timing)": {
+      "count": 3,
+      "example": "steady_state_cost/IN_MEMORY/ms_per_release_max"
+    },
+    "steady_state_cost/*/ms_per_release_min (wall-clock timing)": {
+      "count": 3,
+      "example": "steady_state_cost/IN_MEMORY/ms_per_release_min"
+    },
+    "steady_state_cost/*/ms_per_release_runs (wall-clock timing)": {
+      "count": 3,
+      "example": "steady_state_cost/IN_MEMORY/ms_per_release_runs"
+    }
+  },
+  "not_compared_run_metadata": [
+    "run_id",
+    "started_utc",
+    "completed_utc",
+    "environment",
+    "git_commit",
+    "git_dirty",
+    "source_sha256"
+  ],
+  "strict": true,
+  "equal": true
+}

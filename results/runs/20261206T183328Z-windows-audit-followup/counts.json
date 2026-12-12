@@ -1,0 +1,46 @@
+{
+  "E28": {
+    "pinned_config": {
+      "missed_export_requests": 6,
+      "missing_export_units": 42,
+      "missed_point_requests": 126
+    },
+    "pin_A": {
+      "missed_export_requests": 6,
+      "missing_export_units": 42,
+      "missed_point_requests": 126
+    },
+    "pin_B": {
+      "missed_export_requests": 6,
+      "missing_export_units": 42,
+      "missed_point_requests": 126
+    },
+    "pin_W": {
+      "missed_export_requests": 6,
+      "missing_export_units": 42,
+      "missed_point_requests": 126
+    }
+  },
+  "E29": {
+    "requests": 4884,
+    "caller_refused": [
+      "edge:extra_field",
+      "edge:shadow_used",
+      "edge:shadow_scope",
+      "edge:missing_unit",
+      "edge:empty"
+    ],
+    "counts": {
+      "release/denied": 4609,
+      "release/allowed": 270,
+      "fixture/allowed": 2,
+      "fixture/denied": 12
+    },
+    "fixture_allows": [
+      "fixture:allowed",
+      "fixture:allowed_second_unit"
+    ],
+    "corpus_sha256": "7c61b37ccd98d8930e2a656c4cb840217b7e003a1041fb5e3655b20ca22a769e",
+    "native_output_sha256": "739ceade98a7cd5bb135ca5c61cbc0581d6bf3506e5c9ffe0dfc2bc6db26a9de"
+  }
+}

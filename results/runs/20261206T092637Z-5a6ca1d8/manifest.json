@@ -1,0 +1,79 @@
+{
+  "run_id": "20261206T092637Z-5a6ca1d8",
+  "commit": "80979963efb790dbf69600aefa14047a90d11f3b",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "python": "3.12.16",
+    "cryptography": "50.0.2",
+    "git": "git version 2.56.0.windows.4",
+    "reported_by_run": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.16",
+      "cryptography": "50.0.2"
+    }
+  },
+  "git_status_before": "",
+  "git_status_after_archiving": "",
+  "git_dirty_reported_by_run": false,
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "experiments.aggregate.run",
+    "--evaluator",
+    "flow",
+    "--out",
+    "results/runs"
+  ],
+  "runner_exit_code": 0,
+  "comparison_tool": {
+    "size_bytes": 3242,
+    "sha256": "51400bdbc130e49a92e1eaf33b7bad46860ab0bcd51849c4e1d49213b7c5ff3b"
+  },
+  "comparisons": [
+    {
+      "evidence": "E16",
+      "reference_run_id": "20261205T112351Z-2f25c1ff",
+      "rerun_id": "20261206T092637Z-5a6ca1d8",
+      "reference_stdout": {
+        "size_bytes": 7268,
+        "sha256": "b1fbacfa5e95fc7ca725d049f5087fe380aad58639b0403ae96fccc9fc7c96f5"
+      },
+      "command": [
+        "python",
+        "-B",
+        "tools/rerun_check.py",
+        "results/runs/20261205T112351Z-2f25c1ff",
+        "results/runs/20261206T092637Z-5a6ca1d8"
+      ],
+      "exit_code": 0,
+      "stdout": "{\r\n  \"registered\": \"20261205T112351Z-2f25c1ff\",\r\n  \"rerun\": \"20261206T092637Z-5a6ca1d8\",\r\n  \"rerun_environment\": {\r\n    \"platform\": \"Windows-11-10.0.26300-SP0\",\r\n    \"python\": \"3.12.16\",\r\n    \"cryptography\": \"50.0.2\"\r\n  },\r\n  \"rerun_git_commit\": \"80979963efb790dbf69600aefa14047a90d11f3b\",\r\n  \"rerun_git_dirty\": false,\r\n  \"sections\": {\r\n    \"rows\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    }\r\n  },\r\n  \"equal\": true\r\n}\r\n",
+      "stderr": "",
+      "result": {
+        "registered": "20261205T112351Z-2f25c1ff",
+        "rerun": "20261206T092637Z-5a6ca1d8",
+        "rerun_environment": {
+          "platform": "Windows-11-10.0.26300-SP0",
+          "python": "3.12.16",
+          "cryptography": "50.0.2"
+        },
+        "rerun_git_commit": "80979963efb790dbf69600aefa14047a90d11f3b",
+        "rerun_git_dirty": false,
+        "sections": {
+          "rows": {
+            "equal": true,
+            "differences": []
+          }
+        },
+        "equal": true
+      }
+    }
+  ],
+  "artifacts": {
+    "stdout.json": {
+      "size_bytes": 7645,
+      "sha256": "2a5b794c4a065121994408039272f5215155e2d1c1017b5633f77055de04115f"
+    }
+  }
+}

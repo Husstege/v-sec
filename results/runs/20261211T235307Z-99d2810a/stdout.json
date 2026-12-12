@@ -1,0 +1,257 @@
+{
+ "run_id": "20261211T235307Z-99d2810a",
+ "passed": true,
+ "protocol": "docs/ROLE_KEYS_PROTOCOL.md",
+ "arm": "software",
+ "git_commit": "dae7c4b04c793e962260b4381849bd13baa865e1",
+ "git_dirty": false,
+ "python": "3.13.18",
+ "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39",
+ "operator_pid": 8513,
+ "sources": {
+  "experiments/product_key/role_keys.py": "6d5c3d0a4ef5000e6568e09fb447caa5b1ca21814abccb712d88018a19440feb",
+  "experiments/product_key/unit_release.py": "77cfb3202afcc5667661e9e94ed1e8c4faa4498040bb7f61c01d1538063ec5ff",
+  "experiments/product_key/tool/Program.cs": "f2620c78cc55e097be1847b625a99a27821a3ce27f8c72fb46bc3fc75f915a3f",
+  "experiments/approval_binding/run.py": "604935f0d57031205e224da7ec95d551dfbee4ae3796e7cc32985f061397fe27",
+  "experiments/datalense_context/hardware.py": "7ef8cc7a6453006f463c2eabffa3c71e945d70e0afb96cb9f6d0cc46d6dbad0d",
+  "experiments/datalense_context/software.py": "8f93f9432410e9b8a9858600481338d4433320db6fcb90cc58f240f7189d0075",
+  "experiments/k9_vault/vsec_direct/broker.py": "0324529c28ea98671a4e28ea31fb603480e495a29bcd39ace9a0c1885af892a8",
+  "experiments/vlm_gate/cosign.py": "07003dc9266a4e9b4824722abd189c2a2abff4c52e1528ba14473e0031d54d47",
+  "docs/ROLE_KEYS_PROTOCOL.md": "e3fa096cc74ce6df4a7cfc37de12695e6101ac6404a5f7a1f81fa1aa5fe17bc3"
+ },
+ "situations": {
+  "R1": {
+   "files_searched": 195,
+   "hits": {},
+   "positive_control_packs_opened": 96,
+   "packs": 96
+  },
+  "R4": {
+   "unwrapped": 0,
+   "cases": {
+    "role_A_entry_with_key_B": false,
+    "role_B_entry_with_key_A": false,
+    "role_A_entry_moved_to_role_B": false
+   }
+  },
+  "R6": {
+   "unwrapped": 0,
+   "cases": {
+    "wrapped": false,
+    "nonce": false,
+    "credential_id": false,
+    "store_id": false,
+    "salt": false
+   }
+  },
+  "R7": {
+   "backup_opens_role_A": true,
+   "same_secret": true
+  },
+  "R10": {
+   "server_pid": 9695,
+   "operator_pid": 8513,
+   "different_process": true,
+   "argv": [
+    "serve",
+    "--server",
+    "/tmp/claude-0/s/084777398072/scratchpad/rk/software/20261211T235307Z-99d2810a/server",
+    "--clients",
+    "/tmp/claude-0/s/084777398072/scratchpad/rk/software/20261211T235307Z-99d2810a/clients-1",
+    "--audit",
+    "/tmp/claude-0/s/084777398072/scratchpad/rk/software/20261211T235307Z-99d2810a/server/audit-1.jsonl",
+    "--approver",
+    "/tmp/claude-0/s/084777398072/scratchpad/rk/software/20261211T235307Z-99d2810a/approver-credential.hex",
+    "--tool",
+    "/tmp/claude-0/s/084777398072/scratchpad/rk/software/20261211T235307Z-99d2810a/build/tool/bin/Tool.dll",
+    "--key",
+    "A=/tmp/claude-0/s/084777398072/scratchpad/rk/software/20261211T235307Z-99d2810a/keys/A.json",
+    "--key",
+    "B=/tmp/claude-0/s/084777398072/scratchpad/rk/software/20261211T235307Z-99d2810a/keys/B.json"
+   ],
+   "env_added": [],
+   "stdin_before_start": "none",
+   "roles_started": {
+    "A": true,
+    "B": true
+   },
+   "packs_opened_with_unwrapped_secrets": 96,
+   "key_evidence": {}
+  },
+  "R2": {
+   "approval_accepted": true,
+   "reason": "ok",
+   "U1": {
+    "result": "released",
+    "shares": 2,
+    "pack_bytes": 2597,
+    "value_present": true
+   },
+   "U1_value_correct": true,
+   "U2_packs_opened": 1,
+   "U2_only_the_target": true,
+   "U4": {
+    "amount_427": {
+     "result": "denied",
+     "shares": 0,
+     "pack_bytes": 0,
+     "value_present": false
+    },
+    "iban_427": {
+     "result": "denied",
+     "shares": 0,
+     "pack_bytes": 0,
+     "value_present": false
+    },
+    "status_428": {
+     "result": "denied",
+     "shares": 0,
+     "pack_bytes": 0,
+     "value_present": false
+    },
+    "status_427_to_B": {
+     "result": "denied",
+     "shares": 0,
+     "pack_bytes": 0,
+     "value_present": false
+    }
+   }
+  },
+  "R12": {
+   "approver_registration_unwraps_a_role_secret": false,
+   "role_registration_approval_accepted": false,
+   "reason": "fido2: Invalid origin in CollectedClientData.",
+   "role_registration_as_approve_rp_accepted": false,
+   "reason_as_approve_rp": "fido2: Unknown credential ID."
+  },
+  "R11": {
+   "right_after_removal": {
+    "result": "released",
+    "shares": 2,
+    "pack_bytes": 2597,
+    "value_present": true
+   },
+   "after_60_s": {
+    "result": "released",
+    "shares": 2,
+    "pack_bytes": 2597,
+    "value_present": true
+   },
+   "freeze_accepted": [
+    true,
+    true
+   ],
+   "after_freeze_by_A": {
+    "result": "denied",
+    "shares": 0,
+    "pack_bytes": 0,
+    "value_present": false
+   },
+   "restart_without_keys": {
+    "roles_started": {
+     "A": false,
+     "B": false
+    },
+    "approval_accepted": true,
+    "U1": {
+     "result": "denied",
+     "shares": 0,
+     "pack_bytes": 0,
+     "value_present": false
+    },
+    "packs_opened": 0,
+    "note": "no key given",
+    "key_evidence": {}
+   }
+  },
+  "R5": {
+   "only_A": {
+    "roles_started": {
+     "A": true,
+     "B": false
+    },
+    "approval_accepted": true,
+    "U1": {
+     "result": "denied",
+     "shares": 0,
+     "pack_bytes": 0,
+     "value_present": false
+    },
+    "packs_opened": 0,
+    "note": "only key A given",
+    "key_evidence": {}
+   },
+   "only_B": {
+    "roles_started": {
+     "A": false,
+     "B": true
+    },
+    "approval_accepted": true,
+    "U1": {
+     "result": "denied",
+     "shares": 0,
+     "pack_bytes": 0,
+     "value_present": false
+    },
+    "packs_opened": 0,
+    "note": "only key B given",
+    "key_evidence": {}
+   }
+  },
+  "R3": {
+   "files": 233,
+   "candidates_28_or_32_bytes": 63,
+   "candidates_equal_to_a_secret_or_context": 0,
+   "truth_forms_found": {},
+   "candidates_tried_as_context": 63,
+   "packs_opened": 0,
+   "observer_tool": {
+    "packs": 96,
+    "candidates_tried": 1,
+    "candidates_that_open_something": 0,
+    "most_packs_opened": 0
+   }
+  },
+  "R9": {
+   "files_searched": 233,
+   "hits": {}
+  }
+ },
+ "deviations": [
+  "The unit index (which opaque folder is which invoice and field) has to survive a restart; it is stored encrypted under both role secrets (index.bin), which the protocol did not mention."
+ ],
+ "phase": "complete",
+ "truth_sha256": {
+  "s_A": "56ef68f6ed73f13944ab2d271a2a3f93ecc38392d382547a957114d546823d3d",
+  "s_B": "0f3d4efc08b54aa6a4dfdda19222e1e40280a0df7da33c90640fb24f19dbf5ee",
+  "store_id": "062a0c91d096dfca3f24c0a550b3738f"
+ },
+ "approval_record": {
+  "type": "vsec-approval/v1",
+  "approval_id": "8a8f6914788948b89cb7d74546ebe66d",
+  "invoice": 427,
+  "agent_label": "Grok",
+  "agent_key": "6d49d8b1301d32c99844f0e41a85c428d68b45d6fe8c23bf859a47f4b3cb8edf",
+  "destination_sha256": "23ab272682b06c684679c9f837d47bfcae6519132b49ba2f914626bc0b4f727c",
+  "fields": [
+   "status"
+  ],
+  "not_after": 1797033807,
+  "purpose": "Maandrapport betaalstatus"
+ },
+ "expectations": {
+  "R1 no secret, prf output, KEK or context on disk; positive control 96 of 96": true,
+  "R2 approval accepted, 2 shares, right status; 1 of 96 opens; four refusals with 0 shares and 0 bytes": true,
+  "R3 no candidate equals a secret or context; 0 of 96 open": true,
+  "R4 wrong key or moved entry: 0 unwrapped": true,
+  "R5 only the role with its key starts; U1 0 shares, 0 bytes, 0 of 96": true,
+  "R6 each changed field: 0 unwrapped": true,
+  "R9 nothing written or received holds a secret, prf output, KEK or context": true,
+  "R10 another process, given only paths, opens 96 of 96 with the unwrapped secrets": true,
+  "R11 still released after removal and after 60 s; 0 shares after a freeze; no role after a restart without keys": true,
+  "R12 the approver's registration unwraps no role secret; a role registration does not approve a task": true,
+  "R7 the backup key for role A gives the same s_A": true
+ },
+ "expectations_met": 11,
+ "expectations_total": 11
+}

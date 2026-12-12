@@ -1,0 +1,16 @@
+{
+  "run_id": "20261205T102020Z-e1c7d4c5",
+  "test": "block-jumper-rerun",
+  "raw_file": "stdout.json",
+  "raw_sha256": "b8483260c21d9193526ca0efe867c4629d135ae438f6e65c7e3fc0d22a01752a",
+  "executed_by": "second reviewer, cloud Linux container",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cryptography": "50.0.1",
+    "dotnet_sdk": "8.0.134"
+  },
+  "runner": "same package, python -B test_compact_jumper.py",
+  "registered": "EVIDENCE.md E11",
+  "note": "Independent rerun of 20261205T095132Z-7bb95de0."
+}

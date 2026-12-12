@@ -1,0 +1,128 @@
+{
+  "run_id": "20261211T145018Z-c3aced97",
+  "mode": "windows-key-A",
+  "protocol": "docs/E45_HARDWARE_A.md",
+  "passed": true,
+  "commit": "a1d4d60f7612b978d5af2cb79e5c4a8121cbfcba",
+  "git_dirty": false,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "fido2": "2.2.1",
+  "cryptography": "50.0.2",
+  "positive_controls": 96,
+  "target_pack": "vsec_4800b66398daa919",
+  "webauthn": {
+    "counter": {
+      "registration": 1,
+      "assertion": 9,
+      "status": "increased"
+    },
+    "registration_options": {
+      "rp": {
+        "name": "VSEC E34",
+        "id": "approve.vsec.test"
+      },
+      "user": {
+        "name": "VSEC-testbeheerder",
+        "id": "ihJGIogZRq6TzHbescLsfQ"
+      },
+      "challenge": "Mw-pTINUgerUn7Rg3kJICuCGKlDmax_xY9kSAEKzXws",
+      "pubKeyCredParams": [
+        {
+          "type": "public-key",
+          "alg": -7
+        }
+      ],
+      "timeout": 90000,
+      "authenticatorSelection": {
+        "authenticatorAttachment": "cross-platform",
+        "residentKey": "discouraged",
+        "userVerification": "required",
+        "requireResidentKey": false
+      },
+      "hints": [
+        "security-key"
+      ]
+    },
+    "registration_response": {
+      "id": "8gpjUNs2wxVE2mAeK365ds2zRrrILPdh9p5K6JWiFY__niziq-pyy7dFhwQgTczicoQoV--eZW9BNeBGhH_EgQ",
+      "rawId": "8gpjUNs2wxVE2mAeK365ds2zRrrILPdh9p5K6JWiFY__niziq-pyy7dFhwQgTczicoQoV--eZW9BNeBGhH_EgQ",
+      "response": {
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiTXctcFRJTlVnZXJVbjdSZzNrSklDdUNHS2xEbWF4X3hZOWtTQUVLelh3cyIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwcm92ZS52c2VjLnRlc3QiLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVjEmt0sFgVDBAzttnbK0MFLMnL2_A44izdMg_pvXIf0IRFFAAAAAQAAAAAAAAAAAAAAAAAAAAAAQPIKY1DbNsMVRNpgHit-uXbNs0a6yCz3YfaeSuiVohWP_54s4qvqcsu3RYcEIE3M4nKEKFfvnmVvQTXgRoR_xIGlAQIDJiABIVggKmahhV0fxOf6pcblzCAqjZs8dvEKnB64J2i_g1G4DLQiWCDfGx_Cxgp3uBWUtuq_dIyh8g32SfPgTY6wInKUoiDCgQ"
+      },
+      "authenticatorAttachment": "cross-platform",
+      "clientExtensionResults": {},
+      "type": "public-key"
+    }
+  },
+  "credential_public": "000000000000000000000000000000000040f20a6350db36c31544da601e2b7eb976cdb346bac82cf761f69e4ae895a2158fff9e2ce2abea72cbb7458704204dcce272842857ef9e656f4135e046847fc481a50102032620012158202a66a1855d1fc4e7faa5c6e5cc202a8d9b3c76f10a9c1eb82768bf8351b80cb4225820df1b1fc2c60a77b81594b6eabf748ca1f20df649f3e04d8eb0227294a220c281",
+  "recipient_A_sha256": "ae88df37554aa28baea1b365f250535b94daa4130d3cae060e056315b411d514",
+  "broker_public": "a91d9dfe43034d1b1e9150533eb3d4fe9dd99a44c23a5994cae0e02f0f8c6ff2",
+  "approval_record": {
+    "type": "vsec-approval/v1",
+    "approval_id": "c004b59a738b4a6dabd67226376bfb84",
+    "invoice": 427,
+    "agent_label": "Grok",
+    "agent_key": "40f7a91bfe93cc103af680d4fba852cab540ba27b399673df77ed9f88762d88e",
+    "destination_sha256": "ae88df37554aa28baea1b365f250535b94daa4130d3cae060e056315b411d514",
+    "fields": [
+      "status"
+    ],
+    "not_after": 1797001358,
+    "purpose": "Maandrapport betaalstatus"
+  },
+  "assertion_public": {
+    "id": "8gpjUNs2wxVE2mAeK365ds2zRrrILPdh9p5K6JWiFY__niziq-pyy7dFhwQgTczicoQoV--eZW9BNeBGhH_EgQ",
+    "rawId": "8gpjUNs2wxVE2mAeK365ds2zRrrILPdh9p5K6JWiFY__niziq-pyy7dFhwQgTczicoQoV--eZW9BNeBGhH_EgQ",
+    "response": {
+      "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiM2RyalFzemszTklmQmdJM0JoVkNoVE90V01CX2xVNlFpb094Q0U3RG1KVSIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwcm92ZS52c2VjLnRlc3QiLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+      "authenticatorData": "mt0sFgVDBAzttnbK0MFLMnL2_A44izdMg_pvXIf0IREFAAAACQ",
+      "signature": "MEUCIQDjzExmFyiSov8CNvS1pKTR5Hl6fEJ5Uj2u4THCNmNwUAIgH2K4VhzWMw4NDo6f__y63oQEPtapTOUyg9L1ko3LIn4"
+    },
+    "authenticatorAttachment": "cross-platform",
+    "clientExtensionResults": {},
+    "type": "public-key"
+  },
+  "U1": {
+    "shares": 2,
+    "pack_bytes": 2599,
+    "value": "SETTLED",
+    "correct_status": true,
+    "received_pack": "vsec_4800b66398daa919"
+  },
+  "U2": {
+    "packs_tested": 96,
+    "opened": [
+      "vsec_4800b66398daa919"
+    ],
+    "closed": 95
+  },
+  "U4": {
+    "A_amount": {
+      "result": "denied",
+      "shares": 0,
+      "pack_bytes": 0,
+      "payload_present": false
+    },
+    "A_iban": {
+      "result": "denied",
+      "shares": 0,
+      "pack_bytes": 0,
+      "payload_present": false
+    },
+    "A_other_invoice": {
+      "result": "denied",
+      "shares": 0,
+      "pack_bytes": 0,
+      "payload_present": false
+    },
+    "B_status": {
+      "result": "denied",
+      "shares": 0,
+      "pack_bytes": 0,
+      "payload_present": false
+    }
+  },
+  "recipient_B_sha256": "07a72c496f53b7ba9266b640e5be1ebf4c9231df6b55fbae6c9efec0a2b3ce16"
+}

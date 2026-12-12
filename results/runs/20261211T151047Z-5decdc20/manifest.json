@@ -1,0 +1,13 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261211T151047Z-5decdc20",
+  "registered": "EVIDENCE.md E48",
+  "command": "Start-Vault-factuur.ps1 (python -B -m experiments.vault_invoice.run --out <outside the checkout> --consumer-ui <private consumer-ui>); Windows 11, WebAuthn through python-fido2 2.2.1, key A; drag and Sync by the operator",
+  "raw_file": "stdout.json",
+  "raw_sha256": "f140032bb07eb2f6c4ec498d439495085c465d5cce85c9354e01b5da3b9f2f19",
+  "git_commit": null,
+  "git_dirty": false,
+  "environment": null,
+  "started_utc": null,
+  "manifest_provenance": "Run by Codex on the user's Windows PC from a clean checkout of 6744b16 (commits 9eeb142 and 6744b16 on 9986e5d, delivered as a git bundle and taken over on this branch); received as a zip (SHA-256 974f14d4...94b1). Stored here: run/ (241 files, unchanged), nacontrole.json, LEESMIJ.txt, SHA256SUMS.txt and verify.py; left out: the private consumer-ui sources, the built assemblies and the private repeat set, whose hashes are in received/SHA256SUMS.txt. stdout.json is a copy of run/stdout.json; verification.json is the check made here."
+}

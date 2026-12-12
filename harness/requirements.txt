@@ -1,0 +1,2 @@
+# Pinned for reproducible runs. ML-KEM requires cryptography >= 48.
+cryptography==50.0.1

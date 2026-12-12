@@ -1,0 +1,23 @@
+﻿{
+  "format": "vsec.media.chunkpack.v0.1",
+  "package_kind": "vsec.media.v12-chunk-pack",
+  "source_file_name": "invoice_455_iban.csv",
+  "original_bytes": 47,
+  "original_sha256": "64ecab6f7ba6a4a8fe2c6e474f5964c30e111f4c09ade1c3e5bcd306061a018d",
+  "chunk_bytes": 262144,
+  "chunk_count": 1,
+  "created_utc": "2026-12-09T14:25:20.7879665\u002B00:00",
+  "hardware_context_sha256": "0b8e9b2ee6b6c54414ca9566eaf708b1257644d0cd6b7e71a894940499d053f3",
+  "restore_mode": "single-materialized-index",
+  "object_blob": null,
+  "chunks": [
+    {
+      "index": 0,
+      "relative_path": "chunks/9e78ab340b46a2cdfb91967e8ae11035.blob",
+      "plain_bytes": 262144,
+      "plain_sha256": "4b8b63c3a778f21116130e2d88b16a716d3a77ed79e69f5e39355947f217e36b",
+      "blob_bytes": 262399,
+      "blob_sha256": "9e78ab340b46a2cdfb91967e8ae1103583e5d5e1c2979c16f48728cccaa21353"
+    }
+  ]
+}

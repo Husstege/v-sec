@@ -1,0 +1,14 @@
+{
+  "status": "onvolledig",
+  "broncommit": "7f70b7d1e9fe0433384b36665e2d2bc48ddf1c70",
+  "waarnemer_uitgevoerd": false,
+  "score_uitgevoerd": false,
+  "afscherming_waarnemer": null,
+  "kopiehashes_nagerekend": {
+    "before-DRIVE": 691,
+    "before-PACKS": 192,
+    "after-DRIVE": 691,
+    "after-PACKS": 192
+  },
+  "packsprefix": "DataLens/runtime/lab/"
+}

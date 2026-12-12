@@ -1,0 +1,29 @@
+{
+  "run_id": "20261205T171621Z-d36c44bf",
+  "evidence": "E29 native JSON comparison",
+  "started_utc": "2026-12-05T17:16:21.616507+00:00",
+  "completed_utc": "2026-12-05T17:16:22.037431+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "native_vlm_version": "0.1.1"
+  },
+  "native_evaluator_sha256": "229b01c0299a35eabdf51dc1e2ed567b27dced28efc474c605a8fa1a48c03435",
+  "repository_ref": "5f7954c20e98d9b9967c6e26a30973dca2066061",
+  "corpus_git_blob_sha1": "29c6e9c077e88335be278bf585cbffab4901c044",
+  "corpus_sha256": "7c61b37ccd98d8930e2a656c4cb840217b7e003a1041fb5e3655b20ca22a769e",
+  "point_release_contract_git_blob_sha1": "53717698cc1e1ccc1c3d33fd73d5f3554e659b36",
+  "point_release_contract_sha256": "3c107f74b36320c0bd9432b0e68cd9ef129cc5edea7a2e70d9fde98d6e4ab239",
+  "driver": "Original JSON text was parsed by the local evaluator. Context values and allowed actions were passed to it directly. The driver recorded route, action and args or the native LabError code. Expected outcomes were read only after the output file was written.",
+  "upstream_compare_command": "python -B -m experiments.vlm_gate.native_json compare evidence/vlm/native-json-corpus.jsonl results/runs/20261205T171621Z-d36c44bf/vlm-native-json-uitvoer.jsonl",
+  "artifacts": {
+    "vlm-native-json-uitvoer.jsonl": {
+      "bytes": 429324,
+      "sha256": "739ceade98a7cd5bb135ca5c61cbc0581d6bf3506e5c9ffe0dfc2bc6db26a9de"
+    },
+    "summary.json": {
+      "bytes": 910,
+      "sha256": "5a039bf27e079134e86f10e40d3843fad783182a81d6b3dafb3020aa7ae4395f"
+    }
+  }
+}

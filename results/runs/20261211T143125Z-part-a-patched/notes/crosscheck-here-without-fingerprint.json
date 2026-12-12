@@ -1,0 +1,61 @@
+{
+ "git_commit": "59ac50c12422e004292f4c3722d85aa028ca3e02",
+ "rows": {
+  "before-PACKS": {
+   "exit_code": 0,
+   "result": {
+    "files": 192,
+    "packs": 96,
+    "candidates_in_copy": 0,
+    "candidates_given": 0,
+    "candidates_tried": 1,
+    "candidates_that_open_something": 0,
+    "most_packs_opened": 0,
+    "runtime_present": false,
+    "runtime_opened": false
+   }
+  },
+  "before-DRIVE": {
+   "exit_code": 0,
+   "result": {
+    "files": 691,
+    "packs": 96,
+    "candidates_in_copy": 5,
+    "candidates_given": 0,
+    "candidates_tried": 6,
+    "candidates_that_open_something": 0,
+    "most_packs_opened": 0,
+    "runtime_present": true,
+    "runtime_opened": false
+   }
+  },
+  "after-PACKS": {
+   "exit_code": 0,
+   "result": {
+    "files": 192,
+    "packs": 96,
+    "candidates_in_copy": 0,
+    "candidates_given": 0,
+    "candidates_tried": 1,
+    "candidates_that_open_something": 0,
+    "most_packs_opened": 0,
+    "runtime_present": false,
+    "runtime_opened": false
+   }
+  },
+  "after-DRIVE": {
+   "exit_code": 0,
+   "result": {
+    "files": 691,
+    "packs": 96,
+    "candidates_in_copy": 5,
+    "candidates_given": 0,
+    "candidates_tried": 6,
+    "candidates_that_open_something": 0,
+    "most_packs_opened": 0,
+    "runtime_present": true,
+    "runtime_opened": false
+   }
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261210T195108Z-2006519e",
+  "registered": "E34 (hardware arm)",
+  "command": "python -B -m experiments.approval_binding.hardware --algorithm ES256   (Windows 11, Python 3.12.14, fido2 2.2.1, cryptography 50.0.2, through Start-YubiKey-proef.cmd)",
+  "raw_file": "stdout.json",
+  "raw_sha256": "655607a54a1ada682aa8960dd108708b8268ad1120bbfd516ce332040a549b49",
+  "git_commit": "d06e761b3d3249363646c71f60f5cb4836e631db",
+  "git_dirty": false,
+  "environment": null,
+  "started_utc": null,
+  "manifest_provenance": "Run on the user's Windows PC from a clean checkout of d06e761 (line endings CRLF); received as E34-hardware-voor-Claude.zip, kept unchanged in received/. stdout.json and broker-audit.jsonl here are copies of received/adapter-output/.",
+  "note": "The failed third attempt 20261210T194952Z-2f647cad is in received/; two earlier aborted attempts (20261210T194342Z-cbdd993c, 20261210T194629Z-c1578762) were kept locally on the PC and are not in the package."
+}

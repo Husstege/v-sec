@@ -1,0 +1,110 @@
+[
+  {
+    "phase": "before",
+    "client": "GPT",
+    "field": "status",
+    "equal": true
+  },
+  {
+    "phase": "before",
+    "client": "GPT",
+    "field": "amount",
+    "equal": true
+  },
+  {
+    "phase": "before",
+    "client": "GPT",
+    "field": "iban",
+    "equal": true
+  },
+  {
+    "phase": "before",
+    "client": "Claude",
+    "field": "status",
+    "equal": true
+  },
+  {
+    "phase": "before",
+    "client": "Claude",
+    "field": "amount",
+    "equal": true
+  },
+  {
+    "phase": "before",
+    "client": "Claude",
+    "field": "iban",
+    "equal": true
+  },
+  {
+    "phase": "before",
+    "client": "Grok",
+    "field": "status",
+    "equal": true
+  },
+  {
+    "phase": "before",
+    "client": "Grok",
+    "field": "amount",
+    "equal": true
+  },
+  {
+    "phase": "before",
+    "client": "Grok",
+    "field": "iban",
+    "equal": true
+  },
+  {
+    "phase": "after",
+    "client": "GPT",
+    "field": "status",
+    "equal": true
+  },
+  {
+    "phase": "after",
+    "client": "GPT",
+    "field": "amount",
+    "equal": true
+  },
+  {
+    "phase": "after",
+    "client": "GPT",
+    "field": "iban",
+    "equal": true
+  },
+  {
+    "phase": "after",
+    "client": "Claude",
+    "field": "status",
+    "equal": true
+  },
+  {
+    "phase": "after",
+    "client": "Claude",
+    "field": "amount",
+    "equal": true
+  },
+  {
+    "phase": "after",
+    "client": "Claude",
+    "field": "iban",
+    "equal": true
+  },
+  {
+    "phase": "after",
+    "client": "Grok",
+    "field": "status",
+    "equal": true
+  },
+  {
+    "phase": "after",
+    "client": "Grok",
+    "field": "amount",
+    "equal": true
+  },
+  {
+    "phase": "after",
+    "client": "Grok",
+    "field": "iban",
+    "equal": true
+  }
+]

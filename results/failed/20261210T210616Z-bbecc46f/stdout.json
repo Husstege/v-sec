@@ -1,0 +1,24 @@
+{
+  "run_id": "20261210T210616Z-bbecc46f",
+  "mode": "windows-webauthn",
+  "phase": "registration",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.14",
+  "fido2": "2.2.1",
+  "cryptography": "50.0.2",
+  "protocol": "docs/DATALENSE_CONTEXT_PROTOCOL.md",
+  "keys": {
+    "A": {
+      "credential_id": "fee20b5f5c890916d8e3b8b7a9e5b68c7968fd70f9ecfd51133e489b4288a78271bc530a2f738ed04591981114a070fc4cc2f3050dfb2e98ae22930a1f75d5c8",
+      "aaguid": "00000000000000000000000000000000",
+      "registration_flags": 69,
+      "registration_counter": 4,
+      "prf_enabled": null
+    }
+  },
+  "situations": {},
+  "passed": false,
+  "git_commit": "cf4e23296dab2545fe1dd0089a592b2692740689",
+  "git_dirty": false,
+  "error": "RuntimeError: key A: the prf extension was not enabled at registration (Windows or key does not pass hmac-secret); stopped as the protocol requires"
+}

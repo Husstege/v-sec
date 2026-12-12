@@ -1,0 +1,49 @@
+{
+  "approval": "{\"client\":\"grok-427\",\"field\":\"status\",\"invoice\":427,\"recipient_sha256_pem\":\"ff84dd939118d38f93bcfd77a1d7a2cfb09103ac4d21ee5be0bbd9ff5f024189\"}",
+  "approval_public_key_hex": "3ba6342d29582221b7fe1cc707c6ed46099c5db1acb5bfa8e592f584274375a8",
+  "approval_signature_hex": "8a96826fbc49b0ee677025c2bc8ad466552de682fcab1351a3160851725e9e27bd9a15f90dc3880c3cbfa1db3f523698738e31b5d5cc2ac8a134a24f790b2b03",
+  "rows": [
+    {
+      "field": "status",
+      "plaintext_bytes": 7,
+      "recipient": "A",
+      "recipient_sha256_pem": "ff84dd939118d38f93bcfd77a1d7a2cfb09103ac4d21ee5be0bbd9ff5f024189",
+      "status_matches": true,
+      "tdf_sha256": "0230a2f19175749af833d96fa1ca0c62684eabc00bb6fe683fe80333b70d0460"
+    },
+    {
+      "field": "status",
+      "plaintext_bytes": 7,
+      "recipient": "B",
+      "recipient_sha256_pem": "dd376ba74e9e7798f00fd543dd6529bd39146845dfbcbc3fb2ae60bc69d7275c",
+      "status_matches": true,
+      "tdf_sha256": "0230a2f19175749af833d96fa1ca0c62684eabc00bb6fe683fe80333b70d0460"
+    },
+    {
+      "field": "status",
+      "plaintext_bytes": 7,
+      "recipient": "A",
+      "recipient_sha256_pem": "ff84dd939118d38f93bcfd77a1d7a2cfb09103ac4d21ee5be0bbd9ff5f024189",
+      "status_matches": true,
+      "tdf_sha256": "0230a2f19175749af833d96fa1ca0c62684eabc00bb6fe683fe80333b70d0460"
+    },
+    {
+      "error": "reader.WriteTo failed: splitKey.unable to reconstruct split key: map[{http://localhost:8080/kas }:tdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden]\ntdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "field": "amount",
+      "plaintext_bytes": 0,
+      "recipient": "A",
+      "recipient_sha256_pem": "ff84dd939118d38f93bcfd77a1d7a2cfb09103ac4d21ee5be0bbd9ff5f024189",
+      "status_matches": false,
+      "tdf_sha256": "533d2644b28dd8b664ed8e99e1899566aad50f145c660c530ce7cef44e4a8a1e"
+    },
+    {
+      "error": "reader.WriteTo failed: splitKey.unable to reconstruct split key: map[{http://localhost:8080/kas }:tdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden]\ntdf: rewrap request 403\nkao unwrap failed for split {http://localhost:8080/kas }: permission_denied: request error\nrpc error: code = PermissionDenied desc = forbidden",
+      "field": "iban",
+      "plaintext_bytes": 0,
+      "recipient": "A",
+      "recipient_sha256_pem": "ff84dd939118d38f93bcfd77a1d7a2cfb09103ac4d21ee5be0bbd9ff5f024189",
+      "status_matches": false,
+      "tdf_sha256": "47a35c50f3b03a50a0f19ecc678a42064b273059c1cc94ec79012c81af3f79c5"
+    }
+  ]
+}

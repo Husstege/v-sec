@@ -1,0 +1,13 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261211T150922Z-05e585bf",
+  "registered": "EVIDENCE.md E48 (software preflight)",
+  "command": "Start-Vault-factuur.ps1 -SoftwarePreflight (drag, Sync click and key simulated)",
+  "raw_file": "stdout.json",
+  "raw_sha256": "f9866ad17cf24315374415171a2482b9d68b23094c2a53b1b567cc8c75467c8f",
+  "git_commit": null,
+  "git_dirty": false,
+  "environment": null,
+  "started_utc": null,
+  "manifest_provenance": "Software preflight by Codex at 6744b16, from the private repeat set zip (SHA-256 5a5ca42a...69ce). Stored here: voorproef/ (241 files, unchanged), LEESMIJ.txt and SHA256SUMS.txt; left out: the private consumer-ui sources, Vsec.Runtime.Core.dll and the git bundle (its commits are on this branch). verification.json is the check made here."
+}

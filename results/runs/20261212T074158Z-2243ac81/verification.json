@@ -1,0 +1,17 @@
+{
+ "checked_here": "zip SHA-256 and SHA256SUMS; stdout.json read row by row; Ed25519 signatures of all audit lines and responses against the broker key in each audit's setup line; each response bound to its logged request by hash",
+ "received_package_sha256": "a906011826816d4defa86098554cca1abca936026e95eaca563a2af20fca160c",
+ "audit_lines_signed": 23,
+ "responses_signed": 12,
+ "responses_bound_to_requests": 12,
+ "released_lookups": 3,
+ "denied_lookups": 9,
+ "denied_with_a_share_or_bytes": 0,
+ "approvals_logged": 6,
+ "approvals_refused": 1,
+ "refused_approval_reason": "fido2: Invalid origin in CollectedClientData.",
+ "approver_credential_returned_a_prf_output_in_R12": true,
+ "commit": "d976a96",
+ "protocol_commits": "9b7ac3c, cfb86f0",
+ "not_in_package": "client private keys, the role key file, index.bin, server config and the approver credential file (kept on the user's PC); the assertions over the approval records are therefore not rechecked here"
+}

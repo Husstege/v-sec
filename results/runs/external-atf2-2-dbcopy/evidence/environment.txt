@@ -1,0 +1,1 @@
+atf2-2 / Linux x86_64 / .NET SDK 8.0.419 / DataLense v0.1 single-chunk CSV projections / filesystem copy, no process dump

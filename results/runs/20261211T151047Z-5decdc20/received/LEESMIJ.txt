@@ -1,0 +1,7 @@
+Windows-hardwareproef Vault-sleepmap, run 20261211T151047Z-5decdc20
+Meetcommit 6744b1650a11d6841a092338e5c437f1b73e987b. De map run bevat de 241 originele gemanifesteerde bestanden en het ongewijzigde runmanifest.
+Na uitpakken: python -B verify.py run
+Benodigd: Python 3.12 met fido2 2.2.1 en cryptography 50.0.2. Voor deze nacontrole zijn de USB-stick, de YubiKey en de rolgeheimen overbodig.
+Vergelijk de status in run/operator/factuur-427.json met U1 en de map R001/0427 met het geleverde pack. De verifier controleert ook de hashes van de 32 inputs, de WebAuthn-registratie en assertion, drie gewijzigde taken, de auditregels en de verzoek-antwoordbinding. Meetwaarde U2 (1/96) kan uit het rapport gecontroleerd worden. Zelf de reader opnieuw proberen vereist een nieuwe fysieke run omdat de ontvangercontext niet werd opgeslagen.
+De vier geweigerde verzoeken waren bedrag en IBAN van 427, status van 428 en status van 427 naar ontvanger B. De toewijzing B volgt uit de wijziging van de ontvangerregistratie in de testcode. Grok was een lokale testclient. Beide rollen draaiden in software. De operatormap bevat de synthetische waarden en behoort uitsluitend tot het meetbewijs.
+build bevat de drie gemeten uitvoerassemblies en de Vault-buildinputs. source bevat de private herhaalset met protocol, draaiboek en de Git-bundel ten opzichte van de E47-basis. De softwarevoorproef in die herhaalset heeft een eigen run-ID. Registratie in het bewijsregister is aan de reviewer.

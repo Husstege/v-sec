@@ -1,0 +1,89 @@
+{
+ "run_id": "20261211T094806Z-851e765a",
+ "protocol": "docs/UNIT_RELEASE_PROTOCOL.md",
+ "git_commit": "c7b8cb2bb3578ec65288650ae15f76700ff44294",
+ "git_dirty": false,
+ "python": "3.13.18",
+ "sources": {
+  "experiments/product_key/unit_release.py": "77cfb3202afcc5667661e9e94ed1e8c4faa4498040bb7f61c01d1538063ec5ff",
+  "experiments/product_key/tool/Program.cs": "8bc3c4db7ce8ebb6d943735013466f06500d099040008cbff4065b4d78ea8103",
+  "experiments/product_key/coupling.py": "1d32915383f29990ea231884c5e92cc5e4f50513288398abca6468bcb81c34d6",
+  "experiments/approval_binding/run.py": "604935f0d57031205e224da7ec95d551dfbee4ae3796e7cc32985f061397fe27",
+  "experiments/k9_vault/vsec_direct/broker.py": "0324529c28ea98671a4e28ea31fb603480e495a29bcd39ace9a0c1885af892a8",
+  "experiments/vlm_gate/cosign.py": "07003dc9266a4e9b4824722abd189c2a2abff4c52e1528ba14473e0031d54d47",
+  "docs/UNIT_RELEASE_PROTOCOL.md": "ed4ec70a0f0d74460aa787c8eb7539ab8d504a2fc8adf325a8c8a4923368267e",
+  "vsec-core-fixes/product-key/src/VSEC_APPS/VSEC-DATALENCE/VsecIndexPackReader.cs": "07bbc7fe871037060905210eff3e0aefe77d0172e7a4a97aea0406d93aa13ae4",
+  "vsec-core-fixes/product-key/src/Mother_ui3_v3_H1D/tools_src/Vsec.MediaChunkPack/Program.cs": "790227bbeeb3a8f0d8aa1c7fb43611346d51f1aca4854f227777853d9aea2462"
+ },
+ "situations": {
+  "U1": {
+   "approval_accepted": true,
+   "reason": "ok",
+   "shares": 2,
+   "pack_bytes": 2597,
+   "value_correct": true,
+   "pack_files": 2
+  },
+  "U2": {
+   "packs_opened": 1,
+   "only_the_target": true
+  },
+  "U3": {
+   "contexts_tried": 4,
+   "packs_opened": 0
+  },
+  "U4": {
+   "amount_427": {
+    "shares": 0,
+    "pack_bytes": 0,
+    "value": null
+   },
+   "iban_427": {
+    "shares": 0,
+    "pack_bytes": 0,
+    "value": null
+   },
+   "status_428": {
+    "shares": 0,
+    "pack_bytes": 0,
+    "value": null
+   },
+   "status_427_to_B": {
+    "shares": 0,
+    "pack_bytes": 0,
+    "value": null
+   }
+  },
+  "U5": {
+   "packs": 96,
+   "candidates_in_copy": 0,
+   "candidates_tried": 1,
+   "candidates_that_open_something": 0,
+   "most_packs_opened": 0
+  },
+  "U6": {
+   "role_A_only": 0,
+   "role_B_only": 0,
+   "both_roles_control": 96
+  },
+  "U7": {
+   "files_searched": 8,
+   "hits": {}
+  }
+ },
+ "deviations": [
+  "The broker also sends the folder name of the pack: the sealed manifest is bound to it (E42, A6), so the recipient stores the pack under that opaque name."
+ ],
+ "expectations": {
+  "U1 approval accepted, 2 shares, A reads the right status": true,
+  "U2 exactly 1 of 96 packs opens, the status of 427": true,
+  "U3 each single share: 0 of 96": true,
+  "U4 amount, iban, invoice 428, recipient B: 0 shares, 0 bytes, no pack": true,
+  "U5 copy of the packs: nothing opens, 0 of 96": true,
+  "U6 one role secret: 0 of 96; both (control): 96 of 96": true,
+  "U7 no context in anything exchanged": true
+ },
+ "expectations_met": 7,
+ "expectations_total": 7,
+ "passed": true
+}

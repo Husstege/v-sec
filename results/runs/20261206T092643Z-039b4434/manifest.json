@@ -1,0 +1,116 @@
+{
+  "run_id": "20261206T092643Z-039b4434",
+  "commit": "80979963efb790dbf69600aefa14047a90d11f3b",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "python": "3.12.16",
+    "cryptography": "50.0.2",
+    "git": "git version 2.56.0.windows.4",
+    "reported_by_run": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.16",
+      "cryptography": "50.0.2"
+    }
+  },
+  "git_status_before": "",
+  "git_status_after_archiving": "",
+  "git_dirty_reported_by_run": false,
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "experiments.compromise.run",
+    "--evaluator",
+    "flow",
+    "--out",
+    "results/runs"
+  ],
+  "runner_exit_code": 0,
+  "comparison_tool": {
+    "size_bytes": 3242,
+    "sha256": "51400bdbc130e49a92e1eaf33b7bad46860ab0bcd51849c4e1d49213b7c5ff3b"
+  },
+  "comparisons": [
+    {
+      "evidence": "E19",
+      "reference_run_id": "20261205T122555Z-4d1e421d",
+      "rerun_id": "20261206T092643Z-039b4434",
+      "reference_stdout": {
+        "size_bytes": 11997,
+        "sha256": "d0c78e9a706c1014ea58a89c4284f9ecfab01a5f412c45fd06ecc881c4948df4"
+      },
+      "command": [
+        "python",
+        "-B",
+        "tools/rerun_check.py",
+        "results/runs/20261205T122555Z-4d1e421d",
+        "results/runs/20261206T092643Z-039b4434"
+      ],
+      "exit_code": 0,
+      "stdout": "{\r\n  \"registered\": \"20261205T122555Z-4d1e421d\",\r\n  \"rerun\": \"20261206T092643Z-039b4434\",\r\n  \"rerun_environment\": {\r\n    \"platform\": \"Windows-11-10.0.26300-SP0\",\r\n    \"python\": \"3.12.16\",\r\n    \"cryptography\": \"50.0.2\"\r\n  },\r\n  \"rerun_git_commit\": \"80979963efb790dbf69600aefa14047a90d11f3b\",\r\n  \"rerun_git_dirty\": false,\r\n  \"sections\": {\r\n    \"summary\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    }\r\n  },\r\n  \"equal\": true\r\n}\r\n",
+      "stderr": "",
+      "result": {
+        "registered": "20261205T122555Z-4d1e421d",
+        "rerun": "20261206T092643Z-039b4434",
+        "rerun_environment": {
+          "platform": "Windows-11-10.0.26300-SP0",
+          "python": "3.12.16",
+          "cryptography": "50.0.2"
+        },
+        "rerun_git_commit": "80979963efb790dbf69600aefa14047a90d11f3b",
+        "rerun_git_dirty": false,
+        "sections": {
+          "summary": {
+            "equal": true,
+            "differences": []
+          }
+        },
+        "equal": true
+      }
+    },
+    {
+      "evidence": "E21-tokenarm",
+      "reference_run_id": "20261205T130945Z-b874fae6",
+      "rerun_id": "20261206T092643Z-039b4434",
+      "reference_stdout": {
+        "size_bytes": 16994,
+        "sha256": "32a117bc4997d55a61caae412e9e46fd7c96b47bd0fd4dea84b07740a4bd9903"
+      },
+      "command": [
+        "python",
+        "-B",
+        "tools/rerun_check.py",
+        "results/runs/20261205T130945Z-b874fae6",
+        "results/runs/20261206T092643Z-039b4434"
+      ],
+      "exit_code": 0,
+      "stdout": "{\r\n  \"registered\": \"20261205T130945Z-b874fae6\",\r\n  \"rerun\": \"20261206T092643Z-039b4434\",\r\n  \"rerun_environment\": {\r\n    \"platform\": \"Windows-11-10.0.26300-SP0\",\r\n    \"python\": \"3.12.16\",\r\n    \"cryptography\": \"50.0.2\"\r\n  },\r\n  \"rerun_git_commit\": \"80979963efb790dbf69600aefa14047a90d11f3b\",\r\n  \"rerun_git_dirty\": false,\r\n  \"sections\": {\r\n    \"summary\": {\r\n      \"equal\": true,\r\n      \"differences\": []\r\n    }\r\n  },\r\n  \"equal\": true\r\n}\r\n",
+      "stderr": "",
+      "result": {
+        "registered": "20261205T130945Z-b874fae6",
+        "rerun": "20261206T092643Z-039b4434",
+        "rerun_environment": {
+          "platform": "Windows-11-10.0.26300-SP0",
+          "python": "3.12.16",
+          "cryptography": "50.0.2"
+        },
+        "rerun_git_commit": "80979963efb790dbf69600aefa14047a90d11f3b",
+        "rerun_git_dirty": false,
+        "sections": {
+          "summary": {
+            "equal": true,
+            "differences": []
+          }
+        },
+        "equal": true
+      }
+    }
+  ],
+  "artifacts": {
+    "stdout.json": {
+      "size_bytes": 17888,
+      "sha256": "e931ec13ee82fac50922ce84316f76b70dd5890a5b6b45273ccdd51f1df921f5"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261206T181849Z-9d50d0b1",
+  "registered": "EVIDENCE.md E32 follow-up (timing repeated seven times)",
+  "command": "python -B -m experiments.pq_acceptance.rollback --out <folder>",
+  "raw_file": "stdout.json",
+  "raw_sha256": "530e038f087bf1919610e6d6dff7cb5e4b7d5ba9e89124feb23081d9d2a1de17",
+  "git_commit": "7bd0d0b569ae668f4021fca8be03fc14a8366fc4",
+  "git_dirty": false,
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cryptography": "50.0.1"
+  },
+  "started_utc": "2026-12-06T18:18:49.264066+00:00",
+  "note": "Run from a clean tree with the output written outside the checkout and copied in afterwards."
+}

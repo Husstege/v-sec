@@ -1,0 +1,5 @@
+# Aanvulling vóór de uitvoering
+
+Vastgelegd 2026-12-07 09:23 UTC op basis van ec21397. De nieuwe arm VAULT_KV_FIELD krijgt een eigen Vault 2.2.2-instantie, een KV-v2-pad per veld en een eigen AppRole per client. Een operator schrijft de drie synthetische waarden. Het clientpad doet uitsluitend een geauthenticeerde GET van het gevraagde veld. Er is geen voorafgaande uitlevering uit een tweede datastore. Na negen aanvragen maakt de operator alleen de Grok-veldpolicy leeg. Clients behouden hun eigen tokens.
+
+Meet vooraf/achteraf elk van de drie velden voor elke client. Verwacht zes correcte waarden en twaalf HTTP 403-antwoorden, waarvan twee nieuwe weigeringen door intrekking. Vergelijk met de oorspronkelijke S1-rijen. Tel voor S8 apart (1) ontvangen versleutelde veldpayload bij een weigering en (2) herstelbare veldwaarden in een succesvolle serverrespons. Verwacht 0 en 6. Bewaar HTTP-status en responsebody per veldverzoek; de metriek betreft applicatiedata, HTTP-foutteksten tellen niet als versleutelde veldpayload. S2–S7 en geheugenblootstelling vallen buiten deze extra arm. Geen wijziging aan de bestaande meetrijen.

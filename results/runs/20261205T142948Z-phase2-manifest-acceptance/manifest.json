@@ -1,0 +1,22 @@
+{
+  "run_id": "20261205T142948Z-phase2-manifest-acceptance",
+  "tested_base_revision": "b12bada73cc0068e2e9af20a22d3e4cd3b97a124",
+  "environment": "Windows 11; .NET 8.0.428; Python 3.12.16; cryptography 50.0.2",
+  "source_sha256": {
+    "harness/vsecbench/pq_manifest.py": "579899dc7318d947eb15db3d7763f5ccb516521aa4edd612ff2f86cac4a63580",
+    "harness/vsecbench/pq_share_wrap.py": "d60c3fc094bd3cb1f9dc457c140e72415b5bbd7f91ebba977a3993bf057a5c25",
+    "experiments/pq_acceptance/shares.py": "d40237a492b5c326f44f19ac377efcc35885ded5b746c61c9e982c182dcbc84f",
+    "experiments/pq_acceptance/native_relay.py": "bcab035170c708feb248fa6faa94fabfdbcaa4626db880d2e283e95155256400",
+    "experiments/pq_acceptance/native_scale.py": "e069c52e6af877276301bad4209c1648f53617e62cb66996b6f516c727d86601",
+    "experiments/pq_acceptance/NativeManifestRelay.cs": "023d6d2a1fcaf4c55992f54178cfcdb0223d2d8f38e7f5ef657a8a92534210cd",
+    "experiments/vlm_gate/run.py": "3e048d979ecb4c8d8003446c4f1130fe8bd0b46b431143b6776515efb6b16639",
+    "experiments/vlm_gate/cosign.py": "cf9925ef4484cdf2cee5d24ea3d00b1867bd0c940dcfbabdb4a3b71290831707",
+    "experiments/aggregate/run.py": "87d3f28ca7b51922491dd7bf8a2e8e01bded723890d7fba5ff8ad5334131c41b",
+    "experiments/fault_injection/run.py": "31db2349faaeb9d685ce07d199d04fda16a3fd2bd577499e01d3e1d6153a3a71",
+    "experiments/composition/run.py": "6387401cf29188294d86aca46a7b5934aa2e615c43bb9ba2e85bf058c2c7e571",
+    "experiments/compromise/run.py": "a7bef9c024c05a605646e78b6df4e1bd33064064b9f4c1e7de9ba830d57af40a",
+    "tests/test_pq_manifest.py": "3b50b2d5578c205b77f9f58c5080ced34d68a2253c6420946e154b74a385f1f5"
+  },
+  "raw_archive_sha256": "fad5f8742c0544a3ccda4f798a0cfef6ac074f2a8cf326f8fe8a194673310839",
+  "summary_sha256": "c6f7dcb36babfb2a31e63ac2a6eeb63af5b3b30c60909d070da22b61e490367a"
+}

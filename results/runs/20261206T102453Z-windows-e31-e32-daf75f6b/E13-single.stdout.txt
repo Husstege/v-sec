@@ -1,0 +1,8 @@
+Failed to add 'C:\Users\Emil\Documents\Codex\2026-12-05\referenced-chatgpt-conversation-this-is-an\work\n-daf75f6b\native-pq-0jpih0t1\dotnet-home\.dotnet\tools' to the PATH environment variable. Add this directory to your PATH to use tools installed with 'dotnet tool install'.
+An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.04

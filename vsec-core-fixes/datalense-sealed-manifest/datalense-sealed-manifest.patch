@@ -1,0 +1,72 @@
+--- a/VsecIndexPackWriter.cs	2026-12-06 17:54:55.275744461 +0000
++++ b/VsecIndexPackWriter.cs	2026-12-09 14:54:17.197358887 +0000
+@@ -18,12 +18,12 @@
+     {
+         if (string.IsNullOrWhiteSpace(packDir))
+             throw new InvalidOperationException("Target VSEC index pack path is empty.");
+-        if (File.Exists(Path.Combine(packDir, "vsecmedia-manifest.json")))
++        if (PackExists(packDir))
+             return;
+ 
+         lock (Gate)
+         {
+-            if (File.Exists(Path.Combine(packDir, "vsecmedia-manifest.json")))
++            if (PackExists(packDir))
+                 return;
+ 
+             string parent = Path.GetDirectoryName(Path.GetFullPath(packDir))
+@@ -57,6 +57,7 @@
+         byte[] payload = BuildPaddedIndexPayload(csvText);
+         byte[] hardwareContext = VsecChunkCrypto.ParseHardwareContextV2(hardwareContextHex);
+         byte[]? container = null;
++        byte[]? manifestBytes = null;
+         try
+         {
+             string plainSha = Sha256Hex(payload);
+@@ -93,10 +94,14 @@
+                 ]
+             };
+ 
+-            File.WriteAllText(
+-                Path.Combine(packDir, "vsecmedia-manifest.json"),
+-                JsonSerializer.Serialize(manifest, JsonOptions),
+-                Encoding.UTF8);
++            // The manifest names the source and holds SHA-256 digests of the clear payload. In a readable file those
++            // digests give away low-entropy fields to anyone with a copy of the store (EVIDENCE.md E38), so it is
++            // written sealed under the pack's hardware context, as UTF-8 without a byte-order mark. The reader already
++            // reads vsecmedia-manifest.blob.
++            manifestBytes = JsonSerializer.SerializeToUtf8Bytes(manifest, JsonOptions);
++            File.WriteAllBytes(
++                Path.Combine(packDir, "vsecmedia-manifest.blob"),
++                VsecChunkCrypto.EncryptSinglePayload(manifestBytes, hardwareContext));
+         }
+         finally
+         {
+@@ -104,9 +109,16 @@
+             CryptographicOperations.ZeroMemory(hardwareContext);
+             if (container is not null)
+                 CryptographicOperations.ZeroMemory(container);
++            if (manifestBytes is not null)
++                CryptographicOperations.ZeroMemory(manifestBytes);
+         }
+     }
+ 
++    /// <summary>A pack exists with a sealed manifest, or with a readable one written by an earlier version.</summary>
++    internal static bool PackExists(string packDir) =>
++        File.Exists(Path.Combine(packDir, "vsecmedia-manifest.blob")) ||
++        File.Exists(Path.Combine(packDir, "vsecmedia-manifest.json"));
++
+     private static byte[] BuildPaddedIndexPayload(string csvText)
+     {
+         byte[] data = Encoding.UTF8.GetBytes(csvText);
+--- a/VsecInvoiceDetailMaterializer.cs	2026-12-06 17:54:55.275744461 +0000
++++ b/VsecInvoiceDetailMaterializer.cs	2026-12-09 14:54:17.197613207 +0000
+@@ -51,7 +51,7 @@
+         string detailKey = MicroLlemIndexBuilder.InvoiceDetailKey(normalizedCustomer, normalizedInvoice);
+         string exactPackDir = DataLenseLabPacks.InvoiceDetail256Kb(normalizedCustomer, detailKey);
+ 
+-        if (File.Exists(Path.Combine(exactPackDir, "vsecmedia-manifest.json")))
++        if (VsecIndexPackWriter.PackExists(exactPackDir))
+         {
+             sw.Stop();
+             result = new VsecInvoiceDetailMaterializeResult(

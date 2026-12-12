@@ -1,0 +1,210 @@
+{
+  "run_id": "20261206T181848Z-e27da12f",
+  "started_utc": "2026-12-06T18:18:48.359293+00:00",
+  "completed_utc": "2026-12-06T18:18:48.385474+00:00",
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cryptography": "50.0.1"
+  },
+  "git_commit": "7bd0d0b569ae668f4021fca8be03fc14a8366fc4",
+  "git_dirty": false,
+  "source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log_batching.py": "c6394954203f6434042bdd77e3be31b826f8d1d762e477e11d64960b726c0d46",
+    "log_leakage.py": "46a15cfd4bddc8e989cc1d9602e8c59a5b7ca84edfa2d63b7c10cfc9318dca41",
+    "run.py": "6ceaed4091d09909fb344fb5d47673c3f793812f4aa087c69906ab3147d4af95",
+    "targeted.py": "424cbc698a633b0d8a54b8cda281fd838c24fc0cac49f917f53061794b5cece3",
+    "tokens.py": "3409de485c956abf9d1999b264201b1f1fc51e4d7215a42c551447fb19714690"
+  },
+  "contract_sha256": "3c60f6be3c7ae98e7b203bb13852e271dc04588653f44861bdda138d40255f55",
+  "token_contract_sha256": "5ed081970029ef34da031bf4842e75c7f3e44cb7f159140d3eb8b8c65ac81649",
+  "seed": 20261205,
+  "note": "Tokens are deterministic HMAC values under a key held only by the role hosts, so equality and membership still work and repeated values remain linkable. The token key and the compilation of the readable configuration into token tables are trusted to the role hosts; a third party can replay the token contract but cannot check the compilation without the key.",
+  "equivalence": {
+    "requests": 1296,
+    "allowed_by_readable": 180,
+    "mismatches": 0,
+    "examples": []
+  },
+  "witness": {
+    "plain": {
+      "recovered_exact": 24,
+      "entries": 24,
+      "fields_seen": [
+        "region",
+        "requester",
+        "unit",
+        "version"
+      ],
+      "pair_patterns": {
+        "same_requester": {
+          "true_pairs": 85,
+          "recognised": 85
+        },
+        "same_slot": {
+          "true_pairs": 34,
+          "recognised": 34
+        },
+        "same_region_different_unit": {
+          "true_pairs": 242,
+          "recognised": 242
+        }
+      }
+    },
+    "tokens": {
+      "recovered_exact": 0,
+      "entries": 24,
+      "fields_seen": [
+        "requester",
+        "slot",
+        "version"
+      ],
+      "pair_patterns": {
+        "same_requester": {
+          "true_pairs": 85,
+          "recognised": 85
+        },
+        "same_slot": {
+          "true_pairs": 34,
+          "recognised": 34
+        },
+        "same_region_different_unit": {
+          "true_pairs": 242,
+          "recognised": 0
+        }
+      },
+      "table_sizes_seen": {
+        "scope_slots": 32,
+        "canary_slots": 4
+      }
+    }
+  },
+  "region_inference": {
+    "single_region_scope": {
+      "regions_in_scope": 1,
+      "scope_table_size": 32,
+      "pairs_with_different_slots": 234,
+      "same_region_pairs": 234,
+      "majority_baseline": 1.0,
+      "witness": {
+        "table_size": {
+          "same_region_recognised": 234,
+          "false_same_region": 0,
+          "accuracy": 1.0
+        },
+        "same_requester": {
+          "same_region_recognised": 234,
+          "false_same_region": 0,
+          "accuracy": 1.0
+        },
+        "earlier_table": {
+          "same_region_recognised": 234,
+          "false_same_region": 0,
+          "accuracy": 1.0
+        }
+      },
+      "best_accuracy_minus_baseline": 0.0
+    },
+    "two_region_scope_mixed": {
+      "regions_in_scope": 2,
+      "scope_table_size": 64,
+      "pairs_with_different_slots": 261,
+      "same_region_pairs": 121,
+      "majority_baseline": 0.5364,
+      "witness": {
+        "table_size": {
+          "same_region_recognised": 0,
+          "false_same_region": 0,
+          "accuracy": 0.5364
+        },
+        "same_requester": {
+          "same_region_recognised": 40,
+          "false_same_region": 40,
+          "accuracy": 0.5364
+        },
+        "earlier_table": {
+          "same_region_recognised": 0,
+          "false_same_region": 0,
+          "accuracy": 0.5364
+        }
+      },
+      "best_accuracy_minus_baseline": 0.0
+    },
+    "two_region_scope_requesters_keep_to_a_region": {
+      "regions_in_scope": 2,
+      "scope_table_size": 64,
+      "pairs_with_different_slots": 253,
+      "same_region_pairs": 134,
+      "majority_baseline": 0.5296,
+      "witness": {
+        "table_size": {
+          "same_region_recognised": 0,
+          "false_same_region": 0,
+          "accuracy": 0.4704
+        },
+        "same_requester": {
+          "same_region_recognised": 68,
+          "false_same_region": 10,
+          "accuracy": 0.6996
+        },
+        "earlier_table": {
+          "same_region_recognised": 0,
+          "false_same_region": 0,
+          "accuracy": 0.4704
+        }
+      },
+      "best_accuracy_minus_baseline": 0.17
+    },
+    "two_region_scope_earlier_one_region_table_same_key": {
+      "regions_in_scope": 2,
+      "scope_table_size": 64,
+      "pairs_with_different_slots": 262,
+      "same_region_pairs": 118,
+      "majority_baseline": 0.5496,
+      "witness": {
+        "table_size": {
+          "same_region_recognised": 0,
+          "false_same_region": 0,
+          "accuracy": 0.5496
+        },
+        "same_requester": {
+          "same_region_recognised": 40,
+          "false_same_region": 42,
+          "accuracy": 0.542
+        },
+        "earlier_table": {
+          "same_region_recognised": 118,
+          "false_same_region": 0,
+          "accuracy": 1.0
+        }
+      },
+      "best_accuracy_minus_baseline": 0.4504
+    },
+    "two_region_scope_earlier_one_region_table_other_key": {
+      "regions_in_scope": 2,
+      "scope_table_size": 64,
+      "pairs_with_different_slots": 263,
+      "same_region_pairs": 128,
+      "majority_baseline": 0.5133,
+      "witness": {
+        "table_size": {
+          "same_region_recognised": 0,
+          "false_same_region": 0,
+          "accuracy": 0.5133
+        },
+        "same_requester": {
+          "same_region_recognised": 43,
+          "false_same_region": 44,
+          "accuracy": 0.5095
+        },
+        "earlier_table": {
+          "same_region_recognised": 128,
+          "false_same_region": 135,
+          "accuracy": 0.4867
+        }
+      },
+      "best_accuracy_minus_baseline": 0.0
+    }
+  }
+}

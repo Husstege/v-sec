@@ -1,0 +1,59 @@
+{
+  "id": "83a2db91-0e57-4cff-ba64-a15ead859c55",
+  "attribute_value": {
+    "id": "76e50597-d7d8-43b9-871c-a5ccf499f453",
+    "value": "status",
+    "fqn": "https://invoice427.test/attr/field/value/status",
+    "active": {
+      "value": true
+    }
+  },
+  "subject_condition_set": {
+    "id": "839969d7-6535-4294-95dc-75e6857f8f8d",
+    "subject_sets": [
+      {
+        "condition_groups": [
+          {
+            "conditions": [
+              {
+                "subject_external_selector_value": ".clientId",
+                "operator": 1,
+                "subject_external_values": [
+                  "grok-427"
+                ]
+              }
+            ],
+            "boolean_operator": 2
+          }
+        ]
+      }
+    ],
+    "metadata": {
+      "created_at": {
+        "seconds": 1796823940,
+        "nanos": 871950000
+      },
+      "updated_at": {
+        "seconds": 1796823940,
+        "nanos": 871950000
+      }
+    }
+  },
+  "actions": [
+    {
+      "id": "044132af-6847-4689-8cd6-0f3e0ef1059b",
+      "Value": null,
+      "name": "read"
+    }
+  ],
+  "metadata": {
+    "created_at": {
+      "seconds": 1796823940,
+      "nanos": 871950000
+    },
+    "updated_at": {
+      "seconds": 1796823940,
+      "nanos": 871950000
+    }
+  }
+}

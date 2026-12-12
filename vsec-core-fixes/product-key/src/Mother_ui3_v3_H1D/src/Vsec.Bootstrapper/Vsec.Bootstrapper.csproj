@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- net8.0-windows — System.Management is Windows-only.
+         WMI-pivot voor byte-identieke hardware-context met Vsec.Runtime.Core.
+
+         OutputType=WinExe: bootstrapper is een launcher voor eindklant-USB,
+         hoort geen consolevenster te tonen. Master.UI.Wpf is de echte UI.
+         Console.Out/Console.Error gaan verloren bij WinExe — diagnose loopt
+         via filelogging naar %LOCALAPPDATA%\VSEC\bootstrapper.log. -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>Vsec.Bootstrapper</RootNamespace>
+    <AssemblyName>Start</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <!-- Self-contained single-file publish voor VSEC.
+         PublishTrimmed=false: System.Management gebruikt reflection, niet trim-safe.
+         IncludeNativeLibrariesForSelfExtract=true: native deps embedden in exe. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+
+    <!-- H1E: use Vsec.Runtime.Core as the canonical hardware-context provider.
+         PublishSingleFile embeds the referenced assembly into Start.exe. -->
+  </PropertyGroup>
+
+  <!-- Product-key patch: the starter no longer computes the hardware fingerprint (HardwareContextDetector.cs is
+       removed), so Vsec.Runtime.Core and System.Management are no longer needed. The key code is shared with the
+       provisioner and DataLense from ..\Vsec.ProductKey. -->
+  <ItemGroup>
+    <Compile Include="..\Vsec.ProductKey\VsecWebAuthn.cs" Link="ProductKey\VsecWebAuthn.cs" />
+    <Compile Include="..\Vsec.ProductKey\VsecKeyFile.cs" Link="ProductKey\VsecKeyFile.cs" />
+    <Compile Include="..\Vsec.ProductKey\ContextHandoff.cs" Link="ProductKey\ContextHandoff.cs" />
+    <Compile Include="..\Vsec.ProductKey\ProductKeyOpener.cs" Link="ProductKey\ProductKeyOpener.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Vsec.Bootstrapper.Tests mag internal types aanroepen voor unit-tests.
+         Productie-code heeft geen InternalsVisibleTo nodig. -->
+    <InternalsVisibleTo Include="Vsec.Bootstrapper.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,4 @@
+# Dependencies for the synthetic experiment harness. The byte-statistics tests need none.
+cryptography>=50
+wasmtime==51.0.0
+fido2==2.2.1

@@ -1,0 +1,18 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261207T101927Z-4266b752",
+  "registered": "EVIDENCE.md E34 (first run, uncommitted code; B4 second case refused by the registry check)",
+  "command": "python -B -m experiments.approval_binding.run --out <folder>   (fido2==2.2.1, cryptography==50.0.1)",
+  "raw_file": "stdout.json",
+  "raw_sha256": "4ba40ea894010d53eaffce292f5f39554802fc4a093d9905c1af7eb7662948f2",
+  "git_commit": "60075ac57d88c08b7519951c7ee68950afd4357a",
+  "git_dirty": true,
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cryptography": "50.0.1",
+    "fido2": "2.2.1"
+  },
+  "started_utc": "2026-12-07T10:19:27.388527+00:00",
+  "note": "Kept as run. Differs from the registered run in the B4 second case and in the summary of approvals."
+}

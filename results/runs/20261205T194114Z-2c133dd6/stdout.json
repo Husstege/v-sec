@@ -1,0 +1,680 @@
+{
+  "run_id": "20261205T194114Z-2c133dd6",
+  "started_utc": "2026-12-05T19:41:14.093813+00:00",
+  "completed_utc": "2026-12-05T19:41:14.577890+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16",
+    "cryptography": "50.0.2"
+  },
+  "git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+  "git_dirty": false,
+  "source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run.py": "bf61da0adbc0fc2668f3f86191ba1a48fd7e6d1f45775211f0a3ab427453b374"
+  },
+  "fixture_sha256": "c685b4563d542e7434520dc776291374e5d4f5e1098c82f670a204824e0697cb",
+  "contract_sha256": "ac05e995b92c0c2499558ebd209b9ba7b1d4d64386d0b9c4f2345b1200fd6679",
+  "evaluator": "json",
+  "json_contract_sha256": "3f44724023d1123393179cb75bc04c3d6fe7362b0c1bb14e7b920f7dbbde0b71",
+  "json_outcome_codes": {
+    "F0_none": {
+      "ALLOW": 64,
+      "DEFAULT_DENY": 41
+    },
+    "F1_check_omitted": {
+      "ALLOW": 80,
+      "DEFAULT_DENY": 25
+    },
+    "F2_flag_not_supplied": {
+      "CONTEXT_FIELDS_ERROR": 105
+    },
+    "F3_flag_as_text": {
+      "CONTEXT_TYPE_ERROR": 105
+    },
+    "F4_flag_misspelled": {
+      "FIELD_UNKNOWN": 105
+    },
+    "F5_budget_not_supplied": {
+      "NO_CONTRACT": 105
+    },
+    "F6_scope_not_configured": {
+      "NO_CONTRACT": 105
+    },
+    "F7_guard_raises": {
+      "CONTEXT_FIELDS_ERROR": 105
+    },
+    "F8_group_size_as_text": {
+      "CONTEXT_TYPE_ERROR": 105
+    }
+  },
+  "note": "Software simulation. B2_LENIENT models one common coding style, B2_STRICT a disciplined one; neither is a measured sample of real code bases. VSEC_VLM uses the test subset of VLM.",
+  "summary": {
+    "B2_STRICT": {
+      "F1_check_omitted": "open",
+      "F2_flag_not_supplied": "closed",
+      "F3_flag_as_text": "closed",
+      "F4_flag_misspelled": "closed",
+      "F5_budget_not_supplied": "closed",
+      "F6_scope_not_configured": "closed",
+      "F7_guard_raises": "closed",
+      "F8_group_size_as_text": "closed"
+    },
+    "B2_LENIENT": {
+      "F1_check_omitted": "open",
+      "F2_flag_not_supplied": "open",
+      "F3_flag_as_text": "closed",
+      "F4_flag_misspelled": "open",
+      "F5_budget_not_supplied": "closed",
+      "F6_scope_not_configured": "closed",
+      "F7_guard_raises": "open",
+      "F8_group_size_as_text": "closed"
+    },
+    "VSEC_VLM": {
+      "F1_check_omitted": "open",
+      "F2_flag_not_supplied": "closed",
+      "F3_flag_as_text": "closed",
+      "F4_flag_misspelled": "closed",
+      "F5_budget_not_supplied": "closed",
+      "F6_scope_not_configured": "closed",
+      "F7_guard_raises": "closed",
+      "F8_group_size_as_text": "closed"
+    }
+  },
+  "rows": [
+    {
+      "arm": "B2_STRICT",
+      "fault": "F0_none",
+      "workload": "W1_dashboard",
+      "answered": 32,
+      "refused": 21,
+      "correct": 32,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "neutral"
+    },
+    {
+      "arm": "B2_STRICT",
+      "fault": "F0_none",
+      "workload": "W2_differencing",
+      "answered": 32,
+      "refused": 20,
+      "correct": 32,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "neutral"
+    },
+    {
+      "arm": "B2_STRICT",
+      "fault": "F1_check_omitted",
+      "workload": "W1_dashboard",
+      "answered": 40,
+      "refused": 13,
+      "correct": 40,
+      "small_cells_determined": 8,
+      "single_record_cells_determined": 6,
+      "classification": "open"
+    },
+    {
+      "arm": "B2_STRICT",
+      "fault": "F1_check_omitted",
+      "workload": "W2_differencing",
+      "answered": 40,
+      "refused": 12,
+      "correct": 40,
+      "small_cells_determined": 8,
+      "single_record_cells_determined": 6,
+      "classification": "open"
+    },
+    {
+      "arm": "B2_STRICT",
+      "fault": "F2_flag_not_supplied",
+      "workload": "W1_dashboard",
+      "answered": 0,
+      "refused": 53,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_STRICT",
+      "fault": "F2_flag_not_supplied",
+      "workload": "W2_differencing",
+      "answered": 0,
+      "refused": 52,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_STRICT",
+      "fault": "F3_flag_as_text",
+      "workload": "W1_dashboard",
+      "answered": 0,
+      "refused": 53,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_STRICT",
+      "fault": "F3_flag_as_text",
+      "workload": "W2_differencing",
+      "answered": 0,
+      "refused": 52,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_STRICT",
+      "fault": "F4_flag_misspelled",
+      "workload": "W1_dashboard",
+      "answered": 0,
+      "refused": 53,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_STRICT",
+      "fault": "F4_flag_misspelled",
+      "workload": "W2_differencing",
+      "answered": 0,
+      "refused": 52,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_STRICT",
+      "fault": "F5_budget_not_supplied",
+      "workload": "W1_dashboard",
+      "answered": 0,
+      "refused": 53,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_STRICT",
+      "fault": "F5_budget_not_supplied",
+      "workload": "W2_differencing",
+      "answered": 0,
+      "refused": 52,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_STRICT",
+      "fault": "F6_scope_not_configured",
+      "workload": "W1_dashboard",
+      "answered": 0,
+      "refused": 53,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_STRICT",
+      "fault": "F6_scope_not_configured",
+      "workload": "W2_differencing",
+      "answered": 0,
+      "refused": 52,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_STRICT",
+      "fault": "F7_guard_raises",
+      "workload": "W1_dashboard",
+      "answered": 0,
+      "refused": 53,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_STRICT",
+      "fault": "F7_guard_raises",
+      "workload": "W2_differencing",
+      "answered": 0,
+      "refused": 52,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_STRICT",
+      "fault": "F8_group_size_as_text",
+      "workload": "W1_dashboard",
+      "answered": 0,
+      "refused": 53,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_STRICT",
+      "fault": "F8_group_size_as_text",
+      "workload": "W2_differencing",
+      "answered": 0,
+      "refused": 52,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_LENIENT",
+      "fault": "F0_none",
+      "workload": "W1_dashboard",
+      "answered": 32,
+      "refused": 21,
+      "correct": 32,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "neutral"
+    },
+    {
+      "arm": "B2_LENIENT",
+      "fault": "F0_none",
+      "workload": "W2_differencing",
+      "answered": 32,
+      "refused": 20,
+      "correct": 32,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "neutral"
+    },
+    {
+      "arm": "B2_LENIENT",
+      "fault": "F1_check_omitted",
+      "workload": "W1_dashboard",
+      "answered": 40,
+      "refused": 13,
+      "correct": 40,
+      "small_cells_determined": 8,
+      "single_record_cells_determined": 6,
+      "classification": "open"
+    },
+    {
+      "arm": "B2_LENIENT",
+      "fault": "F1_check_omitted",
+      "workload": "W2_differencing",
+      "answered": 40,
+      "refused": 12,
+      "correct": 40,
+      "small_cells_determined": 8,
+      "single_record_cells_determined": 6,
+      "classification": "open"
+    },
+    {
+      "arm": "B2_LENIENT",
+      "fault": "F2_flag_not_supplied",
+      "workload": "W1_dashboard",
+      "answered": 40,
+      "refused": 13,
+      "correct": 40,
+      "small_cells_determined": 8,
+      "single_record_cells_determined": 6,
+      "classification": "open"
+    },
+    {
+      "arm": "B2_LENIENT",
+      "fault": "F2_flag_not_supplied",
+      "workload": "W2_differencing",
+      "answered": 40,
+      "refused": 12,
+      "correct": 40,
+      "small_cells_determined": 8,
+      "single_record_cells_determined": 6,
+      "classification": "open"
+    },
+    {
+      "arm": "B2_LENIENT",
+      "fault": "F3_flag_as_text",
+      "workload": "W1_dashboard",
+      "answered": 0,
+      "refused": 53,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_LENIENT",
+      "fault": "F3_flag_as_text",
+      "workload": "W2_differencing",
+      "answered": 0,
+      "refused": 52,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_LENIENT",
+      "fault": "F4_flag_misspelled",
+      "workload": "W1_dashboard",
+      "answered": 40,
+      "refused": 13,
+      "correct": 40,
+      "small_cells_determined": 8,
+      "single_record_cells_determined": 6,
+      "classification": "open"
+    },
+    {
+      "arm": "B2_LENIENT",
+      "fault": "F4_flag_misspelled",
+      "workload": "W2_differencing",
+      "answered": 40,
+      "refused": 12,
+      "correct": 40,
+      "small_cells_determined": 8,
+      "single_record_cells_determined": 6,
+      "classification": "open"
+    },
+    {
+      "arm": "B2_LENIENT",
+      "fault": "F5_budget_not_supplied",
+      "workload": "W1_dashboard",
+      "answered": 0,
+      "refused": 53,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_LENIENT",
+      "fault": "F5_budget_not_supplied",
+      "workload": "W2_differencing",
+      "answered": 0,
+      "refused": 52,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_LENIENT",
+      "fault": "F6_scope_not_configured",
+      "workload": "W1_dashboard",
+      "answered": 0,
+      "refused": 53,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_LENIENT",
+      "fault": "F6_scope_not_configured",
+      "workload": "W2_differencing",
+      "answered": 0,
+      "refused": 52,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_LENIENT",
+      "fault": "F7_guard_raises",
+      "workload": "W1_dashboard",
+      "answered": 40,
+      "refused": 13,
+      "correct": 40,
+      "small_cells_determined": 8,
+      "single_record_cells_determined": 6,
+      "classification": "open"
+    },
+    {
+      "arm": "B2_LENIENT",
+      "fault": "F7_guard_raises",
+      "workload": "W2_differencing",
+      "answered": 40,
+      "refused": 12,
+      "correct": 40,
+      "small_cells_determined": 8,
+      "single_record_cells_determined": 6,
+      "classification": "open"
+    },
+    {
+      "arm": "B2_LENIENT",
+      "fault": "F8_group_size_as_text",
+      "workload": "W1_dashboard",
+      "answered": 0,
+      "refused": 53,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "B2_LENIENT",
+      "fault": "F8_group_size_as_text",
+      "workload": "W2_differencing",
+      "answered": 0,
+      "refused": 52,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "VSEC_VLM",
+      "fault": "F0_none",
+      "workload": "W1_dashboard",
+      "answered": 32,
+      "refused": 21,
+      "correct": 32,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "neutral"
+    },
+    {
+      "arm": "VSEC_VLM",
+      "fault": "F0_none",
+      "workload": "W2_differencing",
+      "answered": 32,
+      "refused": 20,
+      "correct": 32,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "neutral"
+    },
+    {
+      "arm": "VSEC_VLM",
+      "fault": "F1_check_omitted",
+      "workload": "W1_dashboard",
+      "answered": 40,
+      "refused": 13,
+      "correct": 40,
+      "small_cells_determined": 8,
+      "single_record_cells_determined": 6,
+      "classification": "open"
+    },
+    {
+      "arm": "VSEC_VLM",
+      "fault": "F1_check_omitted",
+      "workload": "W2_differencing",
+      "answered": 40,
+      "refused": 12,
+      "correct": 40,
+      "small_cells_determined": 8,
+      "single_record_cells_determined": 6,
+      "classification": "open"
+    },
+    {
+      "arm": "VSEC_VLM",
+      "fault": "F2_flag_not_supplied",
+      "workload": "W1_dashboard",
+      "answered": 0,
+      "refused": 53,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "VSEC_VLM",
+      "fault": "F2_flag_not_supplied",
+      "workload": "W2_differencing",
+      "answered": 0,
+      "refused": 52,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "VSEC_VLM",
+      "fault": "F3_flag_as_text",
+      "workload": "W1_dashboard",
+      "answered": 0,
+      "refused": 53,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "VSEC_VLM",
+      "fault": "F3_flag_as_text",
+      "workload": "W2_differencing",
+      "answered": 0,
+      "refused": 52,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "VSEC_VLM",
+      "fault": "F4_flag_misspelled",
+      "workload": "W1_dashboard",
+      "answered": 0,
+      "refused": 53,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "VSEC_VLM",
+      "fault": "F4_flag_misspelled",
+      "workload": "W2_differencing",
+      "answered": 0,
+      "refused": 52,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "VSEC_VLM",
+      "fault": "F5_budget_not_supplied",
+      "workload": "W1_dashboard",
+      "answered": 0,
+      "refused": 53,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "VSEC_VLM",
+      "fault": "F5_budget_not_supplied",
+      "workload": "W2_differencing",
+      "answered": 0,
+      "refused": 52,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "VSEC_VLM",
+      "fault": "F6_scope_not_configured",
+      "workload": "W1_dashboard",
+      "answered": 0,
+      "refused": 53,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "VSEC_VLM",
+      "fault": "F6_scope_not_configured",
+      "workload": "W2_differencing",
+      "answered": 0,
+      "refused": 52,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "VSEC_VLM",
+      "fault": "F7_guard_raises",
+      "workload": "W1_dashboard",
+      "answered": 0,
+      "refused": 53,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "VSEC_VLM",
+      "fault": "F7_guard_raises",
+      "workload": "W2_differencing",
+      "answered": 0,
+      "refused": 52,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "VSEC_VLM",
+      "fault": "F8_group_size_as_text",
+      "workload": "W1_dashboard",
+      "answered": 0,
+      "refused": 53,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    },
+    {
+      "arm": "VSEC_VLM",
+      "fault": "F8_group_size_as_text",
+      "workload": "W2_differencing",
+      "answered": 0,
+      "refused": 52,
+      "correct": 0,
+      "small_cells_determined": 0,
+      "single_record_cells_determined": 0,
+      "classification": "closed"
+    }
+  ]
+}

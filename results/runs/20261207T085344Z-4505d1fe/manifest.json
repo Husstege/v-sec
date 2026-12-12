@@ -1,0 +1,17 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261207T085344Z-4505d1fe",
+  "registered": "EVIDENCE.md E33",
+  "command": "python -B -m experiments.k9_vault.run --vault <vault 2.2.2 binary> --out <folder>",
+  "raw_file": "stdout.json",
+  "raw_sha256": "2655845751023a8c56e5d6780b517881957fd3e9ece968eb4dd8a8d4e4da9336",
+  "git_commit": "84889e416dd3a1852579e113e0d15a909733dccc",
+  "git_dirty": false,
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cryptography": "50.0.1"
+  },
+  "started_utc": "2026-12-07T08:53:44.641220+00:00",
+  "note": "Run from a clean tree with the output written outside the checkout and copied in afterwards. Vault 2.2.2 linux_amd64 from releases.hashicorp.com; release zip SHA-256 5700edf139113609962fe371af7d2a53de8ecb720d545dc39b43de204515d3c4 (equal to the published SHA256SUMS), binary SHA-256 f3f8b5129b96afc950049acb78a650c340ccbc5212201e2ec69b072f270843a6. Other artifacts: {\"vault-audit.log\": \"8695615eb2e22de40c4aa4b848a4240120b108d413542888d178b5cc48384d81\", \"vsec-audit.jsonl\": \"bb64c3e4247dbd05c4b1c807f3c951432801d3293b9e30589640c14248840818\"}"
+}

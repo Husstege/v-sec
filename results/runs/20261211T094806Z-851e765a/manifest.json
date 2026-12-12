@@ -1,0 +1,12 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261211T094806Z-851e765a",
+  "registered": "EVIDENCE.md E45",
+  "command": "python -B -m experiments.product_key.unit_release --out <folder outside the checkout>",
+  "raw_file": "stdout.json",
+  "raw_sha256": "f5ae0afa19d37ddfaa666b4b5d2f6ec4ca3b45516874e3319b53a1ae2a28238f",
+  "git_commit": "c7b8cb2bb3578ec65288650ae15f76700ff44294",
+  "git_dirty": false,
+  "environment": null,
+  "started_utc": null
+}

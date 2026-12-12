@@ -1,0 +1,13 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261211T145018Z-c3aced97",
+  "registered": "EVIDENCE.md E47",
+  "command": "python -B -m experiments.product_key.unit_hardware_a --out <folder outside the checkout>   (Windows 11, WebAuthn through python-fido2 2.2.1, key A)",
+  "raw_file": "stdout.json",
+  "raw_sha256": "20ae4b3c5732302ed6684e88f79779d4dafb1da248d1506671bea0bcbe09da0c",
+  "git_commit": null,
+  "git_dirty": false,
+  "environment": null,
+  "started_utc": null,
+  "manifest_provenance": "Run by Codex on the user's Windows PC from a clean checkout of a1d4d60 (commits 9622181 and a1d4d60 on top of 3d54e47, delivered as a git bundle and taken over on this branch); received as a zip (SHA-256 2e5aeaf6...f138) kept unchanged in received/; stdout.json here is a copy of run/stdout.json from that zip; verification.json is the check made here."
+}

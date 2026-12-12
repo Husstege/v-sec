@@ -1,0 +1,448 @@
+{
+ "run_id": "20261212T074158Z-2243ac81",
+ "passed": true,
+ "protocol": "docs/ROLE_KEYS_PROTOCOL.md",
+ "arm": "hardware",
+ "git_commit": "d976a9660a28a3882519207e187001c425700750",
+ "git_dirty": false,
+ "python": "3.12.14",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "operator_pid": 42568,
+ "sources": {
+  "experiments/product_key/role_keys.py": "4d90a7477fbe6016c6bcbefd0c28a0392a79fb3b8d48e32aa9d4bafb951cb947",
+  "experiments/product_key/unit_release.py": "0e179359e7ab391926c97269e0eb437d13d1232bc1c6b0918b3aa178764b459d",
+  "experiments/product_key/tool/Program.cs": "efc7cd87b9c9fdf52eb4be967e0c58fdabcf59ea26de1170e1f6ccaa59756e1c",
+  "experiments/approval_binding/run.py": "74d3317b77251a2f4bbc52fcfd784b518b24f92ebee12544d57cda3d24df5422",
+  "experiments/datalense_context/hardware.py": "966ede6febf491effed9a4671078a51cd64a3682c74fb22799d74de8712bc943",
+  "experiments/datalense_context/software.py": "282b8743ab0fb283f26fcbcf43c4127df0ad98aceb47fcecc618925e9d6b0e73",
+  "experiments/k9_vault/vsec_direct/broker.py": "c6022ebda231c51993e8a7406ca61089a361da886bda9dc7a3e481d17a6f1d8e",
+  "experiments/vlm_gate/cosign.py": "c1547b150e53449b975be4d863faddac545bce2317116bd7c6afaf4f9965f6e2",
+  "docs/ROLE_KEYS_PROTOCOL.md": "458006d8e562acd5bd68c143924769ea88e7385b4e42cd82f91d681e0e9b1225"
+ },
+ "situations": {
+  "R1": {
+   "files_searched": 195,
+   "hits": {},
+   "positive_control_packs_opened": 96,
+   "packs": 96
+  },
+  "R4": {
+   "unwrapped": 0,
+   "cases": {
+    "role_A_entry_with_key_B": false,
+    "role_B_entry_with_key_A": false,
+    "role_A_entry_moved_to_role_B": false
+   }
+  },
+  "R6": {
+   "unwrapped": 0,
+   "cases": {
+    "wrapped": false,
+    "nonce": false,
+    "credential_id": false,
+    "store_id": false,
+    "salt": false
+   }
+  },
+  "R10": {
+   "server_pid": 6060,
+   "operator_pid": 42568,
+   "different_process": true,
+   "argv": [
+    "serve",
+    "--server",
+    "C:\\VSEC-test\\rolsleutel-metingen\\hardware\\20261212T074158Z-2243ac81\\server",
+    "--clients",
+    "C:\\VSEC-test\\rolsleutel-metingen\\hardware\\20261212T074158Z-2243ac81\\clients-1",
+    "--audit",
+    "C:\\VSEC-test\\rolsleutel-metingen\\hardware\\20261212T074158Z-2243ac81\\server\\audit-1.jsonl",
+    "--approver",
+    "C:\\VSEC-test\\rolsleutel-metingen\\hardware\\20261212T074158Z-2243ac81\\approver-credential.hex",
+    "--tool",
+    "C:\\VSEC-test\\rolsleutel-metingen\\hardware\\20261212T074158Z-2243ac81\\build\\tool\\bin\\Tool.dll",
+    "--key",
+    "A=hardware",
+    "--key",
+    "B=hardware"
+   ],
+   "env_added": [],
+   "stdin_before_start": "none",
+   "roles_started": {
+    "A": true,
+    "B": true
+   },
+   "packs_opened_with_unwrapped_secrets": 96,
+   "key_evidence": {
+    "keys": {
+     "A": {
+      "prf_calls": [
+       {
+        "flags": 133,
+        "user_verified": true,
+        "counter": 23,
+        "prf_returned": true
+       }
+      ]
+     },
+     "B": {
+      "prf_calls": [
+       {
+        "flags": 133,
+        "user_verified": true,
+        "counter": 22,
+        "prf_returned": true
+       }
+      ]
+     }
+    }
+   }
+  },
+  "R2": {
+   "approval_accepted": true,
+   "reason": "ok",
+   "U1": {
+    "result": "released",
+    "shares": 2,
+    "pack_bytes": 2599,
+    "value_present": true
+   },
+   "U1_value_correct": true,
+   "U2_packs_opened": 1,
+   "U2_only_the_target": true,
+   "U4": {
+    "amount_427": {
+     "result": "denied",
+     "shares": 0,
+     "pack_bytes": 0,
+     "value_present": false
+    },
+    "iban_427": {
+     "result": "denied",
+     "shares": 0,
+     "pack_bytes": 0,
+     "value_present": false
+    },
+    "status_428": {
+     "result": "denied",
+     "shares": 0,
+     "pack_bytes": 0,
+     "value_present": false
+    },
+    "status_427_to_B": {
+     "result": "denied",
+     "shares": 0,
+     "pack_bytes": 0,
+     "value_present": false
+    }
+   }
+  },
+  "R12": {
+   "approver_registration_unwraps_a_role_secret": false,
+   "role_registration_approval_accepted": false,
+   "reason": "fido2: Invalid origin in CollectedClientData."
+  },
+  "R11": {
+   "right_after_removal": {
+    "result": "released",
+    "shares": 2,
+    "pack_bytes": 2599,
+    "value_present": true
+   },
+   "after_60_s": {
+    "result": "released",
+    "shares": 2,
+    "pack_bytes": 2599,
+    "value_present": true
+   },
+   "freeze_accepted": [
+    true,
+    true
+   ],
+   "after_freeze_by_A": {
+    "result": "denied",
+    "shares": 0,
+    "pack_bytes": 0,
+    "value_present": false
+   },
+   "restart_without_keys": {
+    "roles_started": {
+     "A": false,
+     "B": false
+    },
+    "approval_accepted": true,
+    "U1": {
+     "result": "denied",
+     "shares": 0,
+     "pack_bytes": 0,
+     "value_present": false
+    },
+    "packs_opened": 0,
+    "note": "Annuleer in Windows de vraag naar de sleutel (er zit geen sleutel in).",
+    "key_evidence": {
+     "keys": {
+      "A": {},
+      "B": {}
+     }
+    }
+   }
+  },
+  "R5": {
+   "only_A": {
+    "roles_started": {
+     "A": true,
+     "B": false
+    },
+    "approval_accepted": true,
+    "U1": {
+     "result": "denied",
+     "shares": 0,
+     "pack_bytes": 0,
+     "value_present": false
+    },
+    "packs_opened": 0,
+    "note": "key B absent, prompt cancelled",
+    "key_evidence": {
+     "keys": {
+      "A": {
+       "prf_calls": [
+        {
+         "flags": 133,
+         "user_verified": true,
+         "counter": 49,
+         "prf_returned": true
+        }
+       ]
+      },
+      "B": {}
+     }
+    }
+   },
+   "only_B": {
+    "roles_started": {
+     "A": false,
+     "B": true
+    },
+    "approval_accepted": true,
+    "U1": {
+     "result": "denied",
+     "shares": 0,
+     "pack_bytes": 0,
+     "value_present": false
+    },
+    "packs_opened": 0,
+    "note": "key A absent, prompt cancelled",
+    "key_evidence": {
+     "keys": {
+      "A": {},
+      "B": {
+       "prf_calls": [
+        {
+         "flags": 133,
+         "user_verified": true,
+         "counter": 28,
+         "prf_returned": true
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "R8": {
+   "roles_started": {
+    "A": true,
+    "B": false
+   },
+   "approval_accepted": true,
+   "U1": {
+    "result": "denied",
+    "shares": 0,
+    "pack_bytes": 0,
+    "value_present": false
+   },
+   "packs_opened": 0,
+   "note": "key B present, prompt cancelled on purpose",
+   "key_evidence": {
+    "keys": {
+     "A": {
+      "prf_calls": [
+       {
+        "flags": 133,
+        "user_verified": true,
+        "counter": 67,
+        "prf_returned": true
+       }
+      ]
+     },
+     "B": {}
+    }
+   }
+  },
+  "R3": {
+   "files": 239,
+   "candidates_28_or_32_bytes": 70,
+   "candidates_equal_to_a_secret_or_context": 0,
+   "truth_forms_found": {},
+   "candidates_tried_as_context": 70,
+   "packs_opened": 0,
+   "observer_tool": {
+    "packs": 96,
+    "candidates_tried": 1,
+    "candidates_that_open_something": 0,
+    "most_packs_opened": 0
+   }
+  },
+  "R9": {
+   "files_searched": 239,
+   "hits": {}
+  }
+ },
+ "deviations": [
+  "The unit index (which opaque folder is which invoice and field) has to survive a restart; it is stored encrypted under both role secrets (index.bin), which the protocol did not mention."
+ ],
+ "phase": "complete",
+ "webauthn_roles": {
+  "keys": {
+   "A": {
+    "credential_id": "daeafe231436573a53763bece6d15a88e1518695e252ca9aeeae15bea6c081eccf9e3e2032c6084847130131408a6ac9ddbda26c31c8330349a09b5b13f9ddf5",
+    "aaguid": "00000000000000000000000000000000",
+    "registration_flags": 197,
+    "registration_counter": 3,
+    "prf_enabled": true,
+    "prf_calls": [
+     {
+      "flags": 133,
+      "user_verified": true,
+      "counter": 8,
+      "prf_returned": true
+     },
+     {
+      "flags": 133,
+      "user_verified": true,
+      "counter": 14,
+      "prf_returned": true
+     },
+     {
+      "flags": 133,
+      "user_verified": true,
+      "counter": 16,
+      "prf_returned": true
+     }
+    ]
+   },
+   "B": {
+    "credential_id": "c0a7c6f5bd85c6dec3c7bb8c1e21c02a76a8f7fa3426c9909bb0a6bc8113825d8d0d74dd51d2cf84ad6548167f5ac25e4898925fecc2426d8f3e2764086ba983",
+    "aaguid": "00000000000000000000000000000000",
+    "registration_flags": 197,
+    "registration_counter": 4,
+    "prf_enabled": true,
+    "prf_calls": [
+     {
+      "flags": 133,
+      "user_verified": true,
+      "counter": 12,
+      "prf_returned": true
+     },
+     {
+      "flags": 133,
+      "user_verified": true,
+      "counter": 16,
+      "prf_returned": true
+     }
+    ]
+   }
+  }
+ },
+ "truth_sha256": {
+  "s_A": "db1c52bf14b34f6f89c6628d2c451a62bcd8b24b1fc5c6ebd8bb147305a6ca52",
+  "s_B": "4c2f324bd77b30220bcd1332320a2c0d90a766f5ba054ff5b19852f56e16e6ce",
+  "store_id": "5a6a36b41818da94d8ff34f647013684"
+ },
+ "webauthn_approver": {
+  "counter": {
+   "registration": 1,
+   "assertion": 55,
+   "status": "increased"
+  },
+  "registration_options": {
+   "rp": {
+    "name": "VSEC E34",
+    "id": "approve.vsec.test"
+   },
+   "user": {
+    "name": "VSEC-testbeheerder",
+    "id": "TonN9HqDQseyUfBCb3rTaQ"
+   },
+   "challenge": "PRQmb7HOh5kMkUL_f45fY3sqPLlCFIrfOZdyAQLMMjg",
+   "pubKeyCredParams": [
+    {
+     "type": "public-key",
+     "alg": -7
+    }
+   ],
+   "timeout": 90000,
+   "authenticatorSelection": {
+    "authenticatorAttachment": "cross-platform",
+    "residentKey": "discouraged",
+    "userVerification": "required",
+    "requireResidentKey": false
+   },
+   "hints": [
+    "security-key"
+   ]
+  },
+  "registration_response": {
+   "id": "wCmaTNbPtRA_TYDMzHrPW7zoPydu5hu36TCGXqAKcIS9ta5ixoItaBF-FmcDaxSEIEhThJIcydD5Nn9FYCGWqw",
+   "rawId": "wCmaTNbPtRA_TYDMzHrPW7zoPydu5hu36TCGXqAKcIS9ta5ixoItaBF-FmcDaxSEIEhThJIcydD5Nn9FYCGWqw",
+   "response": {
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiUFJRbWI3SE9oNWtNa1VMX2Y0NWZZM3NxUExsQ0ZJcmZPWmR5QVFMTU1qZyIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwcm92ZS52c2VjLnRlc3QiLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+    "attestationObject": "o2NmbXRkbm9uZWdhdHRTdG10oGhhdXRoRGF0YVjEmt0sFgVDBAzttnbK0MFLMnL2_A44izdMg_pvXIf0IRFFAAAAAQAAAAAAAAAAAAAAAAAAAAAAQMApmkzWz7UQP02AzMx6z1u86D8nbuYbt-kwhl6gCnCEvbWuYsaCLWgRfhZnA2sUhCBIU4SSHMnQ-TZ_RWAhlqulAQIDJiABIVggHZ-ZHmxQj3JMe7XNLqrfWm1p0IKk1EloueRAcoHF-wkiWCB7-oqTcwF_lkUOFvKgPlpwdKeu3K5XxBQw3wOrudDbAw"
+   },
+   "authenticatorAttachment": "cross-platform",
+   "clientExtensionResults": {},
+   "type": "public-key"
+  }
+ },
+ "approval_record": {
+  "type": "vsec-approval/v1",
+  "approval_id": "eecc12d80a2a4cc49c9de076b541c29d",
+  "invoice": 427,
+  "agent_label": "Grok",
+  "agent_key": "a5f275e2e94888410f4c40bdc93401534560a6360224dbef3cd6229d2855da31",
+  "destination_sha256": "ae3db3bb35b2607a4fee3df93d0445faec286006e9e424527c04f27c1efd5b28",
+  "fields": [
+   "status"
+  ],
+  "not_after": 1797062192,
+  "purpose": "Maandrapport betaalstatus"
+ },
+ "webauthn_r12": {
+  "keys": {
+   "approver": {
+    "prf_calls": [
+     {
+      "flags": 133,
+      "user_verified": true,
+      "counter": 20,
+      "prf_returned": true
+     }
+    ]
+   }
+  }
+ },
+ "expectations": {
+  "R1 no secret, prf output, KEK or context on disk; positive control 96 of 96": true,
+  "R2 approval accepted, 2 shares, right status; 1 of 96 opens; four refusals with 0 shares and 0 bytes": true,
+  "R3 no candidate equals a secret or context; 0 of 96 open": true,
+  "R4 wrong key or moved entry: 0 unwrapped": true,
+  "R5 only the role with its key starts; U1 0 shares, 0 bytes, 0 of 96": true,
+  "R6 each changed field: 0 unwrapped": true,
+  "R9 nothing written or received holds a secret, prf output, KEK or context": true,
+  "R10 another process, given only paths, opens 96 of 96 with the unwrapped secrets": true,
+  "R11 still released after removal and after 60 s; 0 shares after a freeze; no role after a restart without keys": true,
+  "R12 the approver's registration unwraps no role secret; a role registration does not approve a task": true,
+  "R8 a cancelled prompt for B: role B does not start, U1 0 shares": true
+ },
+ "expectations_met": 11,
+ "expectations_total": 11
+}

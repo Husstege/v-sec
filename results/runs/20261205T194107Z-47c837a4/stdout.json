@@ -1,0 +1,860 @@
+{
+  "run_id": "20261205T194107Z-47c837a4",
+  "started_utc": "2026-12-05T19:41:07.213835+00:00",
+  "completed_utc": "2026-12-05T19:41:07.481242+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16"
+  },
+  "git_commit": "af2387b0ac013db13eaa628dee8ec12bf4a240a5",
+  "git_dirty": false,
+  "source_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "k7.py": "c1a89c105e0978eedfbc6d61006f874fecbf925d4bc1575a5f142e8459194273"
+  },
+  "probes": 450,
+  "changes": {
+    "remove_region_R009": {
+      "scope": [
+        "R003"
+      ]
+    },
+    "add_region_R004": {
+      "scope": [
+        "R003",
+        "R004",
+        "R009"
+      ]
+    },
+    "revoke_requester_mallory": {
+      "requesters": [
+        "analyst-7"
+      ]
+    },
+    "add_requester_newcomer": {
+      "requesters": [
+        "analyst-7",
+        "mallory",
+        "newcomer"
+      ]
+    },
+    "new_version_5_redacts_units_0_1": {
+      "version": 5,
+      "redacted": [
+        0,
+        1
+      ]
+    },
+    "lower_budget_to_3": {
+      "budget": 3
+    },
+    "add_canary_unit_6": {
+      "canaries": [
+        6,
+        7
+      ]
+    }
+  },
+  "sites": {
+    "B2": {
+      "gateway": [
+        "requesters"
+      ],
+      "query_gate": [
+        "scope",
+        "version",
+        "budget",
+        "canaries",
+        "requesters",
+        "redacted"
+      ],
+      "export_gate": [
+        "scope",
+        "version",
+        "canaries",
+        "requesters",
+        "redacted"
+      ],
+      "kms_grants": [
+        "scope"
+      ],
+      "reader_version": [
+        "version",
+        "redacted"
+      ]
+    },
+    "B2_CENTRAL": {
+      "gateway": [
+        "requesters"
+      ],
+      "policy_store": [
+        "scope",
+        "version",
+        "budget",
+        "canaries",
+        "requesters",
+        "redacted"
+      ],
+      "kms_grants": [
+        "scope"
+      ],
+      "reader_version": [
+        "version",
+        "redacted"
+      ]
+    },
+    "VSEC": {
+      "pinned_config": [
+        "scope",
+        "version",
+        "budget",
+        "canaries",
+        "requesters",
+        "redacted"
+      ],
+      "pin_A": [
+        "*"
+      ],
+      "pin_B": [
+        "*"
+      ],
+      "pin_W": [
+        "*"
+      ]
+    }
+  },
+  "note": "Structural model, no cryptography. The outcome follows from where each deployment keeps policy facts and whether a stale site fails open or closed; the site lists are modelling choices based on the E18 component model, not measurements of real deployments. Omission is the only error type; wrong values, typos and wrong order of edits are not modelled.",
+  "summary": {
+    "B2": {
+      "sites_to_edit": 18,
+      "single_omissions": 18,
+      "single_omissions_that_open": 3,
+      "single_omissions_that_break": 9,
+      "pair_omissions": 16,
+      "pair_omissions_that_open": 7
+    },
+    "B2_CENTRAL": {
+      "sites_to_edit": 12,
+      "single_omissions": 12,
+      "single_omissions_that_open": 2,
+      "single_omissions_that_break": 6,
+      "pair_omissions": 5,
+      "pair_omissions_that_open": 3
+    },
+    "VSEC": {
+      "sites_to_edit": 28,
+      "single_omissions": 28,
+      "single_omissions_that_open": 0,
+      "single_omissions_that_break": 28,
+      "pair_omissions": 42,
+      "pair_omissions_that_open": 0
+    }
+  },
+  "rows": [
+    {
+      "arm": "B2",
+      "change": "remove_region_R009",
+      "sites_to_edit": 3,
+      "sites": [
+        "query_gate",
+        "export_gate",
+        "kms_grants"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "query_gate",
+          "opened": 0,
+          "broken": 0
+        },
+        {
+          "skipped": "export_gate",
+          "opened": 0,
+          "broken": 0
+        },
+        {
+          "skipped": "kms_grants",
+          "opened": 0,
+          "broken": 0
+        }
+      ],
+      "single_omissions_that_open": 0,
+      "single_omissions_that_break": 0,
+      "pair_omissions": 3,
+      "pair_omissions_that_open": 2
+    },
+    {
+      "arm": "B2",
+      "change": "add_region_R004",
+      "sites_to_edit": 3,
+      "sites": [
+        "query_gate",
+        "export_gate",
+        "kms_grants"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "query_gate",
+          "opened": 0,
+          "broken": 42
+        },
+        {
+          "skipped": "export_gate",
+          "opened": 0,
+          "broken": 14
+        },
+        {
+          "skipped": "kms_grants",
+          "opened": 0,
+          "broken": 56
+        }
+      ],
+      "single_omissions_that_open": 0,
+      "single_omissions_that_break": 3,
+      "pair_omissions": 3,
+      "pair_omissions_that_open": 0
+    },
+    {
+      "arm": "B2",
+      "change": "revoke_requester_mallory",
+      "sites_to_edit": 3,
+      "sites": [
+        "gateway",
+        "query_gate",
+        "export_gate"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "gateway",
+          "opened": 0,
+          "broken": 0
+        },
+        {
+          "skipped": "query_gate",
+          "opened": 0,
+          "broken": 0
+        },
+        {
+          "skipped": "export_gate",
+          "opened": 0,
+          "broken": 0
+        }
+      ],
+      "single_omissions_that_open": 0,
+      "single_omissions_that_break": 0,
+      "pair_omissions": 3,
+      "pair_omissions_that_open": 2
+    },
+    {
+      "arm": "B2",
+      "change": "add_requester_newcomer",
+      "sites_to_edit": 3,
+      "sites": [
+        "gateway",
+        "query_gate",
+        "export_gate"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "gateway",
+          "opened": 0,
+          "broken": 56
+        },
+        {
+          "skipped": "query_gate",
+          "opened": 0,
+          "broken": 42
+        },
+        {
+          "skipped": "export_gate",
+          "opened": 0,
+          "broken": 14
+        }
+      ],
+      "single_omissions_that_open": 0,
+      "single_omissions_that_break": 3,
+      "pair_omissions": 3,
+      "pair_omissions_that_open": 0
+    },
+    {
+      "arm": "B2",
+      "change": "new_version_5_redacts_units_0_1",
+      "sites_to_edit": 3,
+      "sites": [
+        "query_gate",
+        "export_gate",
+        "reader_version"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "query_gate",
+          "opened": 0,
+          "broken": 60
+        },
+        {
+          "skipped": "export_gate",
+          "opened": 0,
+          "broken": 20
+        },
+        {
+          "skipped": "reader_version",
+          "opened": 0,
+          "broken": 80
+        }
+      ],
+      "single_omissions_that_open": 0,
+      "single_omissions_that_break": 3,
+      "pair_omissions": 3,
+      "pair_omissions_that_open": 2
+    },
+    {
+      "arm": "B2",
+      "change": "lower_budget_to_3",
+      "sites_to_edit": 1,
+      "sites": [
+        "query_gate"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "query_gate",
+          "opened": 28,
+          "broken": 0
+        }
+      ],
+      "single_omissions_that_open": 1,
+      "single_omissions_that_break": 0,
+      "pair_omissions": 0,
+      "pair_omissions_that_open": 0
+    },
+    {
+      "arm": "B2",
+      "change": "add_canary_unit_6",
+      "sites_to_edit": 2,
+      "sites": [
+        "query_gate",
+        "export_gate"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "query_gate",
+          "opened": 12,
+          "broken": 0
+        },
+        {
+          "skipped": "export_gate",
+          "opened": 4,
+          "broken": 0
+        }
+      ],
+      "single_omissions_that_open": 2,
+      "single_omissions_that_break": 0,
+      "pair_omissions": 1,
+      "pair_omissions_that_open": 1
+    },
+    {
+      "arm": "B2_CENTRAL",
+      "change": "remove_region_R009",
+      "sites_to_edit": 2,
+      "sites": [
+        "policy_store",
+        "kms_grants"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "policy_store",
+          "opened": 0,
+          "broken": 0
+        },
+        {
+          "skipped": "kms_grants",
+          "opened": 0,
+          "broken": 0
+        }
+      ],
+      "single_omissions_that_open": 0,
+      "single_omissions_that_break": 0,
+      "pair_omissions": 1,
+      "pair_omissions_that_open": 1
+    },
+    {
+      "arm": "B2_CENTRAL",
+      "change": "add_region_R004",
+      "sites_to_edit": 2,
+      "sites": [
+        "policy_store",
+        "kms_grants"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "policy_store",
+          "opened": 0,
+          "broken": 56
+        },
+        {
+          "skipped": "kms_grants",
+          "opened": 0,
+          "broken": 56
+        }
+      ],
+      "single_omissions_that_open": 0,
+      "single_omissions_that_break": 2,
+      "pair_omissions": 1,
+      "pair_omissions_that_open": 0
+    },
+    {
+      "arm": "B2_CENTRAL",
+      "change": "revoke_requester_mallory",
+      "sites_to_edit": 2,
+      "sites": [
+        "gateway",
+        "policy_store"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "gateway",
+          "opened": 0,
+          "broken": 0
+        },
+        {
+          "skipped": "policy_store",
+          "opened": 0,
+          "broken": 0
+        }
+      ],
+      "single_omissions_that_open": 0,
+      "single_omissions_that_break": 0,
+      "pair_omissions": 1,
+      "pair_omissions_that_open": 1
+    },
+    {
+      "arm": "B2_CENTRAL",
+      "change": "add_requester_newcomer",
+      "sites_to_edit": 2,
+      "sites": [
+        "gateway",
+        "policy_store"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "gateway",
+          "opened": 0,
+          "broken": 56
+        },
+        {
+          "skipped": "policy_store",
+          "opened": 0,
+          "broken": 56
+        }
+      ],
+      "single_omissions_that_open": 0,
+      "single_omissions_that_break": 2,
+      "pair_omissions": 1,
+      "pair_omissions_that_open": 0
+    },
+    {
+      "arm": "B2_CENTRAL",
+      "change": "new_version_5_redacts_units_0_1",
+      "sites_to_edit": 2,
+      "sites": [
+        "policy_store",
+        "reader_version"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "policy_store",
+          "opened": 0,
+          "broken": 80
+        },
+        {
+          "skipped": "reader_version",
+          "opened": 0,
+          "broken": 80
+        }
+      ],
+      "single_omissions_that_open": 0,
+      "single_omissions_that_break": 2,
+      "pair_omissions": 1,
+      "pair_omissions_that_open": 1
+    },
+    {
+      "arm": "B2_CENTRAL",
+      "change": "lower_budget_to_3",
+      "sites_to_edit": 1,
+      "sites": [
+        "policy_store"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "policy_store",
+          "opened": 28,
+          "broken": 0
+        }
+      ],
+      "single_omissions_that_open": 1,
+      "single_omissions_that_break": 0,
+      "pair_omissions": 0,
+      "pair_omissions_that_open": 0
+    },
+    {
+      "arm": "B2_CENTRAL",
+      "change": "add_canary_unit_6",
+      "sites_to_edit": 1,
+      "sites": [
+        "policy_store"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "policy_store",
+          "opened": 16,
+          "broken": 0
+        }
+      ],
+      "single_omissions_that_open": 1,
+      "single_omissions_that_break": 0,
+      "pair_omissions": 0,
+      "pair_omissions_that_open": 0
+    },
+    {
+      "arm": "VSEC",
+      "change": "remove_region_R009",
+      "sites_to_edit": 4,
+      "sites": [
+        "pinned_config",
+        "pin_A",
+        "pin_B",
+        "pin_W"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "pinned_config",
+          "opened": 0,
+          "broken": 56
+        },
+        {
+          "skipped": "pin_A",
+          "opened": 0,
+          "broken": 56
+        },
+        {
+          "skipped": "pin_B",
+          "opened": 0,
+          "broken": 56
+        },
+        {
+          "skipped": "pin_W",
+          "opened": 0,
+          "broken": 56
+        }
+      ],
+      "single_omissions_that_open": 0,
+      "single_omissions_that_break": 4,
+      "pair_omissions": 6,
+      "pair_omissions_that_open": 0
+    },
+    {
+      "arm": "VSEC",
+      "change": "add_region_R004",
+      "sites_to_edit": 4,
+      "sites": [
+        "pinned_config",
+        "pin_A",
+        "pin_B",
+        "pin_W"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "pinned_config",
+          "opened": 0,
+          "broken": 168
+        },
+        {
+          "skipped": "pin_A",
+          "opened": 0,
+          "broken": 168
+        },
+        {
+          "skipped": "pin_B",
+          "opened": 0,
+          "broken": 168
+        },
+        {
+          "skipped": "pin_W",
+          "opened": 0,
+          "broken": 168
+        }
+      ],
+      "single_omissions_that_open": 0,
+      "single_omissions_that_break": 4,
+      "pair_omissions": 6,
+      "pair_omissions_that_open": 0
+    },
+    {
+      "arm": "VSEC",
+      "change": "revoke_requester_mallory",
+      "sites_to_edit": 4,
+      "sites": [
+        "pinned_config",
+        "pin_A",
+        "pin_B",
+        "pin_W"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "pinned_config",
+          "opened": 0,
+          "broken": 56
+        },
+        {
+          "skipped": "pin_A",
+          "opened": 0,
+          "broken": 56
+        },
+        {
+          "skipped": "pin_B",
+          "opened": 0,
+          "broken": 56
+        },
+        {
+          "skipped": "pin_W",
+          "opened": 0,
+          "broken": 56
+        }
+      ],
+      "single_omissions_that_open": 0,
+      "single_omissions_that_break": 4,
+      "pair_omissions": 6,
+      "pair_omissions_that_open": 0
+    },
+    {
+      "arm": "VSEC",
+      "change": "add_requester_newcomer",
+      "sites_to_edit": 4,
+      "sites": [
+        "pinned_config",
+        "pin_A",
+        "pin_B",
+        "pin_W"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "pinned_config",
+          "opened": 0,
+          "broken": 168
+        },
+        {
+          "skipped": "pin_A",
+          "opened": 0,
+          "broken": 168
+        },
+        {
+          "skipped": "pin_B",
+          "opened": 0,
+          "broken": 168
+        },
+        {
+          "skipped": "pin_W",
+          "opened": 0,
+          "broken": 168
+        }
+      ],
+      "single_omissions_that_open": 0,
+      "single_omissions_that_break": 4,
+      "pair_omissions": 6,
+      "pair_omissions_that_open": 0
+    },
+    {
+      "arm": "VSEC",
+      "change": "new_version_5_redacts_units_0_1",
+      "sites_to_edit": 4,
+      "sites": [
+        "pinned_config",
+        "pin_A",
+        "pin_B",
+        "pin_W"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "pinned_config",
+          "opened": 0,
+          "broken": 80
+        },
+        {
+          "skipped": "pin_A",
+          "opened": 0,
+          "broken": 80
+        },
+        {
+          "skipped": "pin_B",
+          "opened": 0,
+          "broken": 80
+        },
+        {
+          "skipped": "pin_W",
+          "opened": 0,
+          "broken": 80
+        }
+      ],
+      "single_omissions_that_open": 0,
+      "single_omissions_that_break": 4,
+      "pair_omissions": 6,
+      "pair_omissions_that_open": 0
+    },
+    {
+      "arm": "VSEC",
+      "change": "lower_budget_to_3",
+      "sites_to_edit": 4,
+      "sites": [
+        "pinned_config",
+        "pin_A",
+        "pin_B",
+        "pin_W"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "pinned_config",
+          "opened": 0,
+          "broken": 84
+        },
+        {
+          "skipped": "pin_A",
+          "opened": 0,
+          "broken": 84
+        },
+        {
+          "skipped": "pin_B",
+          "opened": 0,
+          "broken": 84
+        },
+        {
+          "skipped": "pin_W",
+          "opened": 0,
+          "broken": 84
+        }
+      ],
+      "single_omissions_that_open": 0,
+      "single_omissions_that_break": 4,
+      "pair_omissions": 6,
+      "pair_omissions_that_open": 0
+    },
+    {
+      "arm": "VSEC",
+      "change": "add_canary_unit_6",
+      "sites_to_edit": 4,
+      "sites": [
+        "pinned_config",
+        "pin_A",
+        "pin_B",
+        "pin_W"
+      ],
+      "complete_change": {
+        "opened": 0,
+        "broken": 0
+      },
+      "single_omissions": [
+        {
+          "skipped": "pinned_config",
+          "opened": 0,
+          "broken": 96
+        },
+        {
+          "skipped": "pin_A",
+          "opened": 0,
+          "broken": 96
+        },
+        {
+          "skipped": "pin_B",
+          "opened": 0,
+          "broken": 96
+        },
+        {
+          "skipped": "pin_W",
+          "opened": 0,
+          "broken": 96
+        }
+      ],
+      "single_omissions_that_open": 0,
+      "single_omissions_that_break": 4,
+      "pair_omissions": 6,
+      "pair_omissions_that_open": 0
+    }
+  ]
+}

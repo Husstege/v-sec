@@ -1,0 +1,15 @@
+{
+  "checked_here": "python-fido2 2.2.1 via experiments.approval_binding.run.ApprovalVerifier; Ed25519 audit and response signatures; SHA256SUMS; manifest",
+  "received_package_sha256": "2e5aeaf69fbe0ac147976d40fd6c761ad1d782a234ccc0b1a48f149770e1f138",
+  "assertion_verifies_over_the_shown_record": true,
+  "assertion_accepted_for_changed": {
+    "field": false,
+    "recipient": false,
+    "invoice": false
+  },
+  "audit_lines_signed": 7,
+  "responses_signed": 5,
+  "received_pack_equals_provisioned_pack": true,
+  "protocol_commit": "9622181 (15:47:47 +0100)",
+  "code_commit": "a1d4d60 (15:49:05 +0100)"
+}

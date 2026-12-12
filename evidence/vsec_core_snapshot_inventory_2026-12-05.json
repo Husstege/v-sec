@@ -1,0 +1,254 @@
+{
+  "kind": "vsec-inventory",
+  "created_utc": "2026-12-05T09:16:37.364908+00:00",
+  "host_platform": "linux",
+  "roots": [
+    "vsec-core-snapshot"
+  ],
+  "excluded": [],
+  "git_repositories": [],
+  "file_count": 29,
+  "total_bytes": 562881,
+  "by_category": {
+    "index": 4,
+    "other": 1,
+    "projection": 9,
+    "source": 15
+  },
+  "files": [
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VsecIndexPackReader.cs",
+      "size": 39850,
+      "mtime_utc": "2026-12-05T08:23:55.502141+00:00",
+      "sha256": "61f5d895b8d623ff5c00274b7e4eaa42ffd34b0c894c928f008199eb0057f3b5",
+      "category": "source"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "README.md",
+      "size": 1706,
+      "mtime_utc": "2026-12-05T07:43:17.689173+00:00",
+      "sha256": "a7dffc551719b2feece59e4278a540c47889ed4bdbf608ec2eff3ce6e43320f3",
+      "category": "other"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/DataLenseIntentRouter.cs",
+      "size": 198098,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "583085abfe9a0167e5f267021b09031f1a0f5b3bb9973cad6543c11df7028f80",
+      "category": "projection"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/DataLenseLanguage.cs",
+      "size": 91,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "2d5cb2fbd5210a03ac97b8895895f4560e21c8dcc4b510761c17b8b74cc1f486",
+      "category": "projection"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/VsecIndexPackReader.cs",
+      "size": 39564,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "e55c6248e2ea06ba443ed47aa226b65c8c1e9dd02641d35ab7165322eef7f910",
+      "category": "source"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/MicroLlemKnowledgeBase.cs",
+      "size": 20937,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "b065675f207ce4f8b5f361dbd949ec27e4f65f4ed4e705aaea6221133577fc0e",
+      "category": "source"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/InvoiceDetailChunkLocatorIndex.cs",
+      "size": 4756,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "84df9485a3e620187dfecb5e84cc51a6a8916cfa39b45a5dbfb16974d2989eae",
+      "category": "source"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/DataLenseVsecApp.cs",
+      "size": 1561,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "bea64167746857294117f603b26bc06737be4b2bafe904b10c3d36bb3dae1239",
+      "category": "projection"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/VsecIndexPackWriter.cs",
+      "size": 7600,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "f4d53db4931c88d1b30b8453c9e2cb419d74641523e9291ee79c61b7281768f8",
+      "category": "source"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/CustomerShardIndex.cs",
+      "size": 1274,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "a927366d8e593972f4dad69a19444b0d75bbf70997664801256521b13b9db8a8",
+      "category": "source"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/CustomerAccessBudgetStore.cs",
+      "size": 5902,
+      "mtime_utc": "2026-12-05T09:16:19.914320+00:00",
+      "sha256": "95eaaa78ce3ccb75f7a067b94815faa47b08e50bf384bf9127fb257744bcfb8f",
+      "category": "source"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/CustomerMutableStore.cs",
+      "size": 23786,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "893be3b46bbe3e6c5883ac1c850efef809513d1f0a15f431ab31cbc34b21dd09",
+      "category": "source"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/DataLenseQueryResult.cs",
+      "size": 325,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "ab59221c9cc528fd2e42c3d2d8fe798d1d485cdbc66052a384e17b73a690a94e",
+      "category": "projection"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/CustomerCardProjectionIndex.cs",
+      "size": 4317,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "43c2ca96f25192805a237913dd8d603bb35adaed5b601c1cb879909290e8969a",
+      "category": "projection"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/DataLenseVsecAppControl.xaml.cs",
+      "size": 90109,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "94f8981e14bfdc6f6660705a90e1229da858afabd706fc781f9591d002704a41",
+      "category": "projection"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/VsecMutableTextStore.cs",
+      "size": 8625,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "70d02995e43dbf78157139b56cc6cd134a2a93598924e80c7fd2acda55c97a17",
+      "category": "source"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/MicroLlemAuditLog.cs",
+      "size": 3779,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "cc68697de24ef21d9eaef24b75c198e0d42abf619855a84ad2b2442a66ae0768",
+      "category": "source"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/InvoiceShardIndex.cs",
+      "size": 3668,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "d6838e74e1ccdf1146a0c7bc848349f24b27e29591c5c01896a5461862a2f285",
+      "category": "source"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/Vsec.Apps.DataLense.csproj",
+      "size": 776,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "c715b38f25e4077ac34a721e07de7c12ac295b66f089f0dc43692d043d59d494",
+      "category": "projection"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/DataLenseHeadlessQuery.cs",
+      "size": 5732,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "71823de96b18efbe87f6f5d9781ee4daab61d1e28e1c81e270a742118cfdf16c",
+      "category": "projection"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/DataLenseCityLexicon.cs",
+      "size": 1370,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "54a43974f1ffb60c4f31ff30aba15cf4f2af14ba4c4e5a324164bd2688762816",
+      "category": "projection"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/CustomerDirectoryIndex.cs",
+      "size": 10886,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "cbf25567fa25b15e09b958e49306136fb6ab018a7a6d1a07905f5c7c83858341",
+      "category": "source"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/InvoiceIndexed8Reader.cs",
+      "size": 22677,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "397ccb6584d59d2b0f8ce2e103c7a0d2d73d5d9fdc06d8b89f264ed4e668290e",
+      "category": "source"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/VsecInvoiceDetailMaterializer.cs",
+      "size": 8691,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "985d902e96ca50500776c5a9df78e37e36c541dcc8aa4bb01cceb1672bd887ac",
+      "category": "source"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "VSEC-DATALENCE/MicroLlemIndexBuilder.cs",
+      "size": 12103,
+      "mtime_utc": "2026-12-05T09:16:19.918961+00:00",
+      "sha256": "357f2f67fb33b64110f7266203f04ec673431bf9131031f2e41fdf8c8da97da2",
+      "category": "source"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "dead-index/O2DeadIndexPrototypeProbe/Program.cs",
+      "size": 29722,
+      "mtime_utc": "2026-12-05T09:16:19.921841+00:00",
+      "sha256": "25a2e779b6340a58a3b098641f32b22573267b360dde108f6d2c585736c9891a",
+      "category": "index"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "dead-index/O2DeadIndexPrototypeProbe/O2DeadIndexPrototypeProbe.csproj",
+      "size": 245,
+      "mtime_utc": "2026-12-05T09:16:19.921698+00:00",
+      "sha256": "5644b38b1ed10671587648755cde964e9f6579f2c0d228f9d3a8e6a6f020dfe4",
+      "category": "index"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "dead-index/O2DeadIndexFileProbe/Program.cs",
+      "size": 14486,
+      "mtime_utc": "2026-12-05T09:16:19.921698+00:00",
+      "sha256": "d49948c4c194bd6412c7fd0de5ddbe3f0bad9d5aff4fa8469c9f53edad1ebb39",
+      "category": "index"
+    },
+    {
+      "root": "vsec-core-snapshot",
+      "rel": "dead-index/O2DeadIndexFileProbe/O2DeadIndexFileProbe.csproj",
+      "size": 245,
+      "mtime_utc": "2026-12-05T09:16:19.921649+00:00",
+      "sha256": "5644b38b1ed10671587648755cde964e9f6579f2c0d228f9d3a8e6a6f020dfe4",
+      "category": "index"
+    }
+  ],
+  "skipped": [],
+  "note": "Hashes of the files as committed in Git (upload state). Origin hashes on the development machine were not recorded by the snapshot tool."
+}

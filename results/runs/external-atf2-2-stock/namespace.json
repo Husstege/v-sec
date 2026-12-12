@@ -1,0 +1,18 @@
+{
+  "id": "b627e0b4-2bfe-4379-b8cc-cfcceee3f016",
+  "name": "invoice427.test",
+  "fqn": "https://invoice427.test",
+  "active": {
+    "value": true
+  },
+  "metadata": {
+    "created_at": {
+      "seconds": 1796823937,
+      "nanos": 669241000
+    },
+    "updated_at": {
+      "seconds": 1796823937,
+      "nanos": 669241000
+    }
+  }
+}

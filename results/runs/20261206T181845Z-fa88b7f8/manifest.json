@@ -1,0 +1,17 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261206T181845Z-fa88b7f8",
+  "registered": "EVIDENCE.md E16 follow-up (the contract decides, FLOW)",
+  "command": "python -B -m experiments.aggregate.run --evaluator flow --out <folder>",
+  "raw_file": "stdout.json",
+  "raw_sha256": "80407c57306f5d3e46442f197a69bfc9aba58df912ffb73a72f1a48470b64d54",
+  "git_commit": "7bd0d0b569ae668f4021fca8be03fc14a8366fc4",
+  "git_dirty": false,
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "cryptography": "50.0.1"
+  },
+  "started_utc": "2026-12-06T18:18:45.080503+00:00",
+  "note": "Run from a clean tree with the output written outside the checkout and copied in afterwards."
+}

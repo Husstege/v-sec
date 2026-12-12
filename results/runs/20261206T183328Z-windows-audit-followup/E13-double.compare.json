@@ -1,0 +1,68 @@
+{
+  "registered": "20261206T084837Z-d9ad37b6",
+  "rerun": "20261206T183616Z-78274fb0",
+  "rerun_environment": "Microsoft Windows 10.0.26300",
+  "rerun_runtime": "8.0.34",
+  "rerun_git_commit": "03200aeed0ea08c6e5b2f09347fcc58e29965e37",
+  "rerun_git_dirty": false,
+  "top_level": {
+    "single_read": {
+      "registered": false,
+      "rerun": false,
+      "equal": true
+    },
+    "source_sha256": {
+      "equal": true
+    },
+    "adapted_program_sha256": {
+      "equal": true
+    }
+  },
+  "values_compared": 712,
+  "scales": {
+    "4096": {
+      "equal": true,
+      "differences": []
+    },
+    "131072": {
+      "equal": true,
+      "differences": []
+    },
+    "262144": {
+      "equal": true,
+      "differences": []
+    },
+    "1048576": {
+      "equal": true,
+      "differences": []
+    }
+  },
+  "status": {
+    "4096": {
+      "registered": "measured",
+      "rerun": "measured"
+    },
+    "131072": {
+      "registered": "measured",
+      "rerun": "measured"
+    },
+    "262144": {
+      "registered": "measured",
+      "rerun": "measured"
+    },
+    "1048576": {
+      "registered": "measured",
+      "rerun": "measured"
+    }
+  },
+  "registered_scales_not_measured_in_rerun": [],
+  "scales_measured_only_in_rerun": [],
+  "not_compared": {
+    "*/routing_identifiers": "depends on the random placement of the fixture",
+    "B2Region/key_audit/regional_dek/pages_opened": "follows the stochastic layout (pages per region)",
+    "miss": "a keyed-Bloom false positive on a random miss path reads one page; differs per fixture",
+    "cases, forced_cases": "per-query records with fixture-dependent offsets",
+    "file_bytes, build_ms, layout, build_attempts": "layout construction is stochastic; build time is wall-clock"
+  },
+  "equal": true
+}

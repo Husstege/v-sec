@@ -1,0 +1,17 @@
+{
+  "schema": "vsec-run-manifest/v1",
+  "run_id": "20261209T155615Z-d1bf9fbf",
+  "registered": "E41",
+  "command": "python -B -m experiments.datalense_copy.mutable_store --out <folder>   (.NET SDK 8.0.134)",
+  "raw_file": "stdout.json",
+  "raw_sha256": "89224b59b33f480a037b168d6b7b36602aa1db91ad16dbdc2287cf0222f3ae79",
+  "git_commit": "d51fd64002cd87e6ec0d1d05a78e90034ff8a0e3",
+  "git_dirty": false,
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "dotnet_sdk": "8.0.134"
+  },
+  "started_utc": "2026-12-09T15:56:15.930347+00:00",
+  "note": "Run from a clean tree with the output written outside the checkout. The changed store is in vsec-core-fixes/datalense-mutable-store/; vsec-core-snapshot/ is unchanged."
+}

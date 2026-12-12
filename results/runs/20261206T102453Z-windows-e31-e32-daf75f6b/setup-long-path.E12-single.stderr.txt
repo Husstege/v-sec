@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "C:\Users\Emil\Documents\Codex\2026-12-05\referenced-chatgpt-conversation-this-is-an\work\rerun-e31-e32-checkout\experiments\pq_acceptance\native_scale.py", line 167, in main
+    subprocess.run(["dotnet", "build", "--nologo", "-v", "quiet", "-c", "Release",
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['dotnet', 'build', '--nologo', '-v', 'quiet', '-c', 'Release', '-p:RestoreConfigFile=C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\rerun-e31-e32-artifacts\\20261206T102429Z-windows-e31-e32-fb41d71e\\results\\runs\\20261206T102429Z-windows-e31-e32-fb41d71e\\native-pq-o62ndky8\\build\\NuGet.Config']' returned non-zero exit status 1.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Emil\Documents\Codex\2026-12-05\referenced-chatgpt-conversation-this-is-an\work\rerun-e31-e32-checkout\experiments\pq_acceptance\native_scale.py", line 195, in <module>
+    main()
+  File "C:\Users\Emil\Documents\Codex\2026-12-05\referenced-chatgpt-conversation-this-is-an\work\rerun-e31-e32-checkout\experiments\pq_acceptance\native_scale.py", line 146, in main
+    with tempfile.TemporaryDirectory(prefix="native-pq-", dir=args.out.parent) as temp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\tempfile.py", line 1029, in __exit__
+    self.cleanup()
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\tempfile.py", line 1033, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\tempfile.py", line 1013, in _rmtree
+    _shutil.rmtree(name, onexc=onexc, dir_fd=dir_fd, _onexc_kwargs=True)
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\shutil.py", line 788, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\shutil.py", line 629, in _rmtree_unsafe
+    onexc(os.rmdir, fullname, err)
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\shutil.py", line 627, in _rmtree_unsafe
+    os.rmdir(fullname)
+OSError: [WinError 145] De map is niet leeg: 'C:\\Users\\Emil\\Documents\\Codex\\2026-12-05\\referenced-chatgpt-conversation-this-is-an\\work\\rerun-e31-e32-artifacts\\20261206T102429Z-windows-e31-e32-fb41d71e\\results\\runs\\20261206T102429Z-windows-e31-e32-fb41d71e\\native-pq-o62ndky8\\build\\obj\\Release\\net8.0'

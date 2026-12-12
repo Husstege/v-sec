@@ -1,0 +1,25 @@
+{
+  "id": "7fccf015-3ba9-48c4-8e2d-6600df70875e",
+  "namespace": {
+    "id": "b627e0b4-2bfe-4379-b8cc-cfcceee3f016",
+    "name": "invoice427.test",
+    "fqn": "https://invoice427.test"
+  },
+  "name": "field",
+  "rule": 2,
+  "fqn": "https://invoice427.test/attr/field",
+  "active": {
+    "value": true
+  },
+  "allow_traversal": {},
+  "metadata": {
+    "created_at": {
+      "seconds": 1796823938,
+      "nanos": 35902000
+    },
+    "updated_at": {
+      "seconds": 1796823938,
+      "nanos": 35902000
+    }
+  }
+}

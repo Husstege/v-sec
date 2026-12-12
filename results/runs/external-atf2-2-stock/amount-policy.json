@@ -1,0 +1,21 @@
+{
+  "id": "05dffb81-2964-4906-8828-1e7fe8635aff",
+  "attribute": {
+    "id": "7fccf015-3ba9-48c4-8e2d-6600df70875e"
+  },
+  "value": "amount",
+  "fqn": "https://invoice427.test/attr/field/value/amount",
+  "active": {
+    "value": true
+  },
+  "metadata": {
+    "created_at": {
+      "seconds": 1796823939,
+      "nanos": 251141000
+    },
+    "updated_at": {
+      "seconds": 1796823939,
+      "nanos": 251141000
+    }
+  }
+}
