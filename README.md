@@ -2,6 +2,8 @@
 
 **Research Prototype 1.0 by Emil Husstege** · https://v-sec.nl · see [RELEASE_NOTES.md](RELEASE_NOTES.md) for what is measured, how to reproduce it and what is still open.
 
+**[Try E53 on Windows](E53/README.md)** with synthetic data. Start with the simulation. Two external FIDO2 keys are optional for the physical trial.
+
 Code under the [Apache License 2.0](LICENSE) (with [NOTICE](NOTICE)); documentation and results under [CC BY 4.0](LICENSE-DOCS.md). Credit: "V-SEC by Emil Husstege". This is the public copy of the private research tag `v1.0-research`; see [PUBLIC_COPY.md](PUBLIC_COPY.md).
 
 Research by Emil Husstege on operational data without full-file decryption.
