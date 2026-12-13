@@ -2,6 +2,10 @@
 
 **Research Prototype 1.1 by Emil Husstege** · https://v-sec.nl · see [RELEASE_NOTES.md](RELEASE_NOTES.md) for what is measured, how to reproduce it and what is still open.
 
+## Research preprint
+
+Emil Husstege (2026). [A single-record trial of selective field release with V-SEC](downloads/V-SEC-selected-fields-preprint.pdf). [DOI 10.5281/zenodo.25161379](https://doi.org/10.5281/zenodo.25161379) · [SHA-256](downloads/V-SEC-selected-fields-preprint.pdf.sha256) · CC BY 4.0
+
 ## Direct downloads for v1.1
 
 - [Full V-SEC v1.1 source and evidence (ZIP)](https://github.com/Husstege/v-sec/archive/refs/tags/v1.1.zip)
