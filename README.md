@@ -2,6 +2,18 @@
 
 **Research Prototype 1.0 by Emil Husstege** · https://v-sec.nl · see [RELEASE_NOTES.md](RELEASE_NOTES.md) for what is measured, how to reproduce it and what is still open.
 
+## TelNova research trials
+
+Use the [TelNova v0.4 release](https://github.com/Husstege/telnova/releases/tag/v0.4). Only the **customer table** is needed for these trials. It contains 6.2 million synthetic records. Each record has four individually encrypted fields and a fifth block containing the other 54 columns. The optional invoice history is outside these trials.
+
+- **[E56 hardware results](E56/README.md)** · Review the [report](E56/E56-RESULTS.md), two measurement archives and offline checker. The hardware run used the [E55 kit 1.1](E55/README.md). Two employees requested data for one synthetic customer with both daily counters starting at 199. The archives intentionally include disposable test recipient keys for verification.
+- **[E59 English kit](E59/README.md)** · This commit preregisters the [protocol](E59/E59_PROTOCOL.md) and [source](E59/) for a subsequent hardware trial with a separate Linux gateway. The development rehearsal predates this registration. No E59 hardware result is claimed here.
+- **[E59 ZIP](downloads/V-SEC-E59-English.zip)** · [SHA-256](downloads/V-SEC-E59-English.zip.sha256). Extract into a fresh folder for simulation. For hardware, use a clean Git checkout containing the exact preregistered E59 folder and record its full commit ID and public push time. Follow the [key registration instructions](E59/README.md#register-your-own-two-keys-during-the-run).
+
+These experiments use synthetic data. They do not establish protection of a compromised running host. See the limitations in each report or protocol.
+
+## Earlier experiments
+
 **[Try E53 on Windows](E53/README.md)** with synthetic data. Use the English kit 1.2 for new trials. Start with the simulation. The hardware trial requires two external FIDO2 keys. See the [original measurements with kit 1.1](E53/README.md#original-measurement-files) and the [additional hardware and simulation results with kit 1.2](E53/README.md#english-kit-12).
 
 Code under the [Apache License 2.0](LICENSE) (with [NOTICE](NOTICE)); documentation and results under [CC BY 4.0](LICENSE-DOCS.md). Credit: "V-SEC by Emil Husstege". This is the public copy of the private research tag `v1.0-research`; see [PUBLIC_COPY.md](PUBLIC_COPY.md).
