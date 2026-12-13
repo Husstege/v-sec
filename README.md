@@ -1,6 +1,15 @@
 # V-SEC (Verified Security)
 
-**Research Prototype 1.0 by Emil Husstege** · https://v-sec.nl · see [RELEASE_NOTES.md](RELEASE_NOTES.md) for what is measured, how to reproduce it and what is still open.
+**Research Prototype 1.1 by Emil Husstege** · https://v-sec.nl · see [RELEASE_NOTES.md](RELEASE_NOTES.md) for what is measured, how to reproduce it and what is still open.
+
+## Direct downloads for v1.1
+
+- [Full V-SEC v1.1 source and evidence (ZIP)](https://github.com/Husstege/v-sec/archive/refs/tags/v1.1.zip)
+- [English E59 kit (ZIP)](https://raw.githubusercontent.com/Husstege/v-sec/v1.1/downloads/V-SEC-E59-English.zip) · [SHA-256](https://raw.githubusercontent.com/Husstege/v-sec/v1.1/downloads/V-SEC-E59-English.zip.sha256)
+- [E59 hardware evidence (ZIP)](https://raw.githubusercontent.com/Husstege/v-sec/v1.1/results/runs/20261213T110404Z-1a2a21ba/20261213T110404Z-1a2a21ba.zip) · [SHA-256](https://raw.githubusercontent.com/Husstege/v-sec/v1.1/results/runs/20261213T110404Z-1a2a21ba/20261213T110404Z-1a2a21ba.zip.sha256)
+- [TelNova v0.4 customer table (Parquet, separate download)](https://github.com/Husstege/telnova/releases/download/v0.4/telnova-v0.4-customers.parquet)
+
+Zenodo may report too many files for its ZIP preview. Use Download on the record or choose a direct download above.
 
 ## TelNova research trials
 
@@ -18,7 +27,7 @@ These experiments use synthetic data. They do not establish protection of a comp
 
 **[Try E53 on Windows](E53/README.md)** with synthetic data. Use the English kit 1.2 for new trials. Start with the simulation. The hardware trial requires two external FIDO2 keys. See the [original measurements with kit 1.1](E53/README.md#original-measurement-files) and the [additional hardware and simulation results with kit 1.2](E53/README.md#english-kit-12).
 
-Code under the [Apache License 2.0](LICENSE) (with [NOTICE](NOTICE)); documentation and results under [CC BY 4.0](LICENSE-DOCS.md). Credit: "V-SEC by Emil Husstege". This is the public copy of the private research tag `v1.0-research`; see [PUBLIC_COPY.md](PUBLIC_COPY.md).
+Code under the [Apache License 2.0](LICENSE) (with [NOTICE](NOTICE)); documentation and results under [CC BY 4.0](LICENSE-DOCS.md). Credit: "V-SEC by Emil Husstege". The original v1.0 baseline is the public copy of the private research tag `v1.0-research`; see [PUBLIC_COPY.md](PUBLIC_COPY.md).
 
 Research by Emil Husstege on operational data without full-file decryption.
 

@@ -1,3 +1,34 @@
+# V-SEC Research Prototype 1.1
+
+**V-SEC by Emil Husstege · 13 December 2026 · [E59 measured result and verification guide](https://github.com/Husstege/v-sec/tree/v1.1/results/runs/20261213T110404Z-1a2a21ba)**
+
+V-SEC studies how to limit which encrypted fields an application can release for an approved task. In E59 a Windows source encrypted and read back 6.2 million synthetic TelNova customers in 31 million blocks. One operator used two physical FIDO2 keys and a separate Linux gateway to test 14 requests for one customer. Sales received the name and phone number. Finance received the outstanding balance and IBAN. The other 12 requests triggered no block reads and delivered no fields.
+
+## Direct downloads
+
+Zenodo may report too many files for its ZIP preview. Use Download on the record or choose a direct download below. The customer table is separate. You do not need the invoice history.
+
+- [Full V-SEC v1.1 source and evidence (ZIP)](https://github.com/Husstege/v-sec/archive/refs/tags/v1.1.zip)
+- [English E59 kit (ZIP)](https://raw.githubusercontent.com/Husstege/v-sec/v1.1/downloads/V-SEC-E59-English.zip) · [SHA-256](https://raw.githubusercontent.com/Husstege/v-sec/v1.1/downloads/V-SEC-E59-English.zip.sha256)
+- [E59 hardware evidence (ZIP)](https://raw.githubusercontent.com/Husstege/v-sec/v1.1/results/runs/20261213T110404Z-1a2a21ba/20261213T110404Z-1a2a21ba.zip) · [SHA-256](https://raw.githubusercontent.com/Husstege/v-sec/v1.1/results/runs/20261213T110404Z-1a2a21ba/20261213T110404Z-1a2a21ba.zip.sha256)
+- [TelNova v0.4 customer table (Parquet, separate download)](https://github.com/Husstege/telnova/releases/download/v0.4/telnova-v0.4-customers.parquet)
+
+The evidence ZIP intentionally contains two disposable test recipient keys. With the synthetic table and verification scripts, you can reconstruct all four delivered values without physical keys. The customer table SHA-256 is `2f756f940ff9ea17e0374d6d1698b0c2878fa565867a206a358365458fa036a7`.
+
+## Reproduce the trial
+
+Run `20261213T110404Z-1a2a21ba` met the 15 preregistered criteria. The [English instructions](https://github.com/Husstege/v-sec/blob/v1.1/E59/README.md) cover simulation, key registration and verification. For a hardware repeat, use [the preregistered commit](https://github.com/Husstege/v-sec/tree/04badc1f4455b3963ca10a201162c4e4352448e6/E59). Its E59 folder is byte-identical to the one in v1.1.
+
+Version 1.1 also includes [E53 results and the English kit](https://github.com/Husstege/v-sec/tree/v1.1/E53/en), the [E55 protocol and kit](https://github.com/Husstege/v-sec/tree/v1.1/E55) and [E56 results](https://github.com/Husstege/v-sec/tree/v1.1/E56). The [v1.0 archive](https://doi.org/10.5281/zenodo.25122570) remains available.
+
+## Limits
+
+Both daily counters started at 199 and reached 200. One Windows account hosted the source, roles, recipients and shared ledger. Copy checks covered a directory. The trial did not test a compromised running host, a full working day or a live AI agent. Device provenance was not attested. Independent hardware replication remains open.
+
+Software is licensed under Apache-2.0. Original documentation and results are licensed under CC BY 4.0. See LICENSING.md for third-party terms.
+
+---
+
 # V-SEC Research Prototype 1.0
 
 **V-SEC (Verified Security), by Emil Husstege.** Openbare kopie van onderzoeksversie 1.0 (private tag `v1.0-research`, 12 december 2026). Wat in deze kopie ontbreekt en waarom, staat in [PUBLIC_COPY.md](PUBLIC_COPY.md).
