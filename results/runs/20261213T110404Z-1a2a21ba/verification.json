@@ -1,0 +1,73 @@
+{
+  "row": "E59",
+  "run": "20261213T110404Z-1a2a21ba",
+  "mode": "hardware",
+  "hardware_zip_sha256": "6faffd5b71b1e9d1f3c3b2668d434453518fbc91dd366c7fab751b6c27df9725",
+  "preregistration": {
+    "repo": "Husstege/v-sec",
+    "commit": "04badc1f4455b3963ca10a201162c4e4352448e6",
+    "push_utc": "2026-12-13T10:59:25Z",
+    "run_start_utc": "2026-12-13T11:04:04Z",
+    "seconds_before_run": 279,
+    "checked_via": "GitHub repository activity API",
+    "e59_files_equal_reviewed_kit": 86,
+    "kit_zip_sha256": "7f6e7670d050d299bf160e8cfe829d56bed500664c1ada4a4b0d92970158a555",
+    "run_records_commit": true,
+    "run_sources_equal_public_commit": 85
+  },
+  "storage": {
+    "customers": 6200000,
+    "blocks": 31000000,
+    "bytes": 6348800000,
+    "write_seconds": 62.3,
+    "read_seconds": 32.2
+  },
+  "rests_on_local_instrumentation": [
+    "readback of 31,000,000 blocks",
+    "the copied files and the pattern scans",
+    "process event times",
+    "the block positions in the original segments (segments not supplied)",
+    "physical devices (no attestation)"
+  ],
+  "status": "[M] Measured",
+  "review_method": "Claude rechecked the evidence using separate verification code. This is a summary of the checks, not a second hardware trial.",
+  "checks": {
+    "deviations": 0,
+    "A1": "2 releases, 12 refusals, 199/199 -> 199/200 -> 200/200",
+    "A2_refusals_without_role_read_delivery": 12,
+    "A3_read_bytes": [
+      216,
+      104
+    ],
+    "A4_employee_assertions": 6,
+    "A5_role_unlocks": 4,
+    "A5_role_assertions_with_hmac_secret_extension": 4,
+    "A5_role_commitments": 4,
+    "A6_receipts": 14,
+    "A7_worker_exit_before_delivery": 4,
+    "A7_timing_ties": 0,
+    "A8_C1": {
+      "hits": 0,
+      "files_before": 1047,
+      "files_after": 1048,
+      "patterns": 68
+    },
+    "A9_C2_C3": "15 of 15 refused, 0 delivered, before and after",
+    "A10_C4": "15 controls pass, paths_only true, before and after",
+    "A11_C5": "5 of 5 fields, both roles, before and after",
+    "A12_relay": {
+      "frames": 114,
+      "hits": 0,
+      "positive_controls": 16
+    },
+    "A13_values_reconstructed_equal_own_v04": 4,
+    "A13_single_contribution_refused": 8,
+    "A13_delivery_digests": 2,
+    "A13_commitments": 4,
+    "A14_paths_accounts_ssh": 0,
+    "A14_private_test_keys": 2,
+    "A15_sources": 85,
+    "A15_segments_equal_local_rehash": true,
+    "rows_equal_rehearsal": 14
+  }
+}

@@ -3688,6 +3688,46 @@
    "path": "approvals",
    "value": 1,
    "file": "controle.json"
+  },
+  {
+   "row": "E59",
+   "text": "279 seconds before hardware run",
+   "run": "20261213T110404Z-1a2a21ba",
+   "path": "preregistration/seconds_before_run",
+   "value": 279,
+   "file": "verification.json"
+  },
+  {
+   "row": "E59",
+   "text": "reconstructed all 4 released values",
+   "run": "20261213T110404Z-1a2a21ba",
+   "path": "checks/A13_values_reconstructed_equal_own_v04",
+   "value": 4,
+   "file": "verification.json"
+  },
+  {
+   "row": "E59",
+   "text": "(8 of 8 refused)",
+   "run": "20261213T110404Z-1a2a21ba",
+   "path": "checks/A13_single_contribution_refused",
+   "value": 8,
+   "file": "verification.json"
+  },
+  {
+   "row": "E59",
+   "text": "12 refusals without a role worker",
+   "run": "20261213T110404Z-1a2a21ba",
+   "path": "checks/A2_refusals_without_role_read_delivery",
+   "value": 12,
+   "file": "verification.json"
+  },
+  {
+   "row": "E59",
+   "text": "14 signed receipts",
+   "run": "20261213T110404Z-1a2a21ba",
+   "path": "checks/A6_receipts",
+   "value": 14,
+   "file": "verification.json"
   }
  ]
 }

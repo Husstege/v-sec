@@ -1,0 +1,112 @@
+{
+  "id": "20261213T110404Z-1a2a21ba",
+  "measurement_sha256": "6faffd5b71b1e9d1f3c3b2668d434453518fbc91dd366c7fab751b6c27df9725",
+  "matched_fields": [
+    "naam",
+    "telefoon",
+    "openstaand_bedrag",
+    "iban"
+  ],
+  "one_share_refusals": 8,
+  "source_receipts": 14,
+  "employee_signatures": 6,
+  "role_assertions_with_hmac_secret_and_commitments": 4,
+  "reported_exit_to_delivery_ns": [
+    18953000000,
+    16000000,
+    17172000000,
+    15000000
+  ],
+  "logical_decisions": [
+    [
+      "B",
+      "mixed",
+      "fields",
+      0
+    ],
+    [
+      "B",
+      "other-user",
+      "signature",
+      0
+    ],
+    [
+      "B",
+      "other-recipient",
+      "signature",
+      0
+    ],
+    [
+      "B",
+      "other-customer",
+      "signature",
+      0
+    ],
+    [
+      "B",
+      "valid",
+      "ok",
+      216
+    ],
+    [
+      "B",
+      "replay",
+      "replay",
+      0
+    ],
+    [
+      "B",
+      "over-limit",
+      "limit",
+      0
+    ],
+    [
+      "A",
+      "mixed",
+      "fields",
+      0
+    ],
+    [
+      "A",
+      "other-user",
+      "signature",
+      0
+    ],
+    [
+      "A",
+      "other-recipient",
+      "signature",
+      0
+    ],
+    [
+      "A",
+      "other-customer",
+      "signature",
+      0
+    ],
+    [
+      "A",
+      "valid",
+      "ok",
+      104
+    ],
+    [
+      "A",
+      "replay",
+      "replay",
+      0
+    ],
+    [
+      "A",
+      "over-limit",
+      "limit",
+      0
+    ]
+  ],
+  "segment_sha256": [
+    "b7d40b8385ee4df20872d4733d2cccecd3db232175f5379cef59a0449330a421",
+    "195a710083427353dd4362d03fd7dc0b53def2daadce7ce51057796b4b984c1c",
+    "41f1253fa5ea7643985eeb8e789289ff590b2a24c007dc2ce88b7799cf53bbdc",
+    "940bf2aa2db1541b66ac65d82890450bade8d30544b15d2f1f9a502ba87d561b"
+  ]
+}

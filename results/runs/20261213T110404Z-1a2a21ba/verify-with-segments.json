@@ -1,0 +1,64 @@
+{
+  "id": "20261213T110404Z-1a2a21ba",
+  "mode": "hardware",
+  "employee_counters": {
+    "A": [
+      4,
+      14,
+      19,
+      30
+    ],
+    "B": [
+      3,
+      6,
+      13,
+      21
+    ]
+  },
+  "role_counters": {
+    "A": [
+      8,
+      27,
+      42
+    ],
+    "B": [
+      9,
+      34,
+      39
+    ]
+  },
+  "source_receipts": 14,
+  "projections": [
+    [
+      "naam",
+      "telefoon"
+    ],
+    [
+      "openstaand_bedrag",
+      "iban"
+    ]
+  ],
+  "budget": {
+    "A": 200,
+    "B": 200
+  },
+  "platform": "Linux",
+  "bytes_by_request": [
+    0,
+    0,
+    0,
+    0,
+    216,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    104,
+    0,
+    0
+  ],
+  "values_matched": 4,
+  "segment_files_supplied": true
+}

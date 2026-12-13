@@ -4,10 +4,12 @@
 
 ## TelNova research trials
 
+We are sharing the software, test data and evidence so anyone can try the approach and check the results. Our goal is to make strong data protection affordable for organisations that cannot fund expensive security systems, and to help developers build AI tools that request only the information a task needs. E59 did not measure deployment costs or test a live AI agent.
+
 Use the [TelNova v0.4 release](https://github.com/Husstege/telnova/releases/tag/v0.4). Only the **customer table** is needed for these trials. It contains 6.2 million synthetic records. Each record has four individually encrypted fields and a fifth block containing the other 54 columns. The optional invoice history is outside these trials.
 
+- **[E59 · Measured hardware results](results/runs/20261213T110404Z-1a2a21ba/README.md)** · A Windows source and a separate Linux gateway handled 14 requests for one customer. Sales received name and phone. Finance received balance and IBAN. The other 12 requests yielded no data. [Verify the evidence](results/runs/20261213T110404Z-1a2a21ba/README.md#verify-the-result) or [repeat the trial](E59/README.md) using the [preregistered version](https://github.com/Husstege/v-sec/tree/04badc1f4455b3963ca10a201162c4e4352448e6/E59).
 - **[E56 hardware results](E56/README.md)** · Review the [report](E56/E56-RESULTS.md), two measurement archives and offline checker. The hardware run used the [E55 kit 1.1](E55/README.md). Two employees requested data for one synthetic customer with both daily counters starting at 199. The archives intentionally include disposable test recipient keys for verification.
-- **[E59 English kit](E59/README.md)** · This commit preregisters the [protocol](E59/E59_PROTOCOL.md) and [source](E59/) for a subsequent hardware trial with a separate Linux gateway. The development rehearsal predates this registration. No E59 hardware result is claimed here.
 - **[E59 ZIP](downloads/V-SEC-E59-English.zip)** · [SHA-256](downloads/V-SEC-E59-English.zip.sha256). Extract into a fresh folder for simulation. For hardware, use a clean Git checkout containing the exact preregistered E59 folder and record its full commit ID and public push time. Follow the [key registration instructions](E59/README.md#register-your-own-two-keys-during-the-run).
 
 These experiments use synthetic data. They do not establish protection of a compromised running host. See the limitations in each report or protocol.
