@@ -15,7 +15,7 @@ What should a billing assistant be able to read when someone asks whether an inv
 
 **[Developer guide](DEVELOPERS.md) · [Contribute or report a reproduction](CONTRIBUTING.md) · [Interactive browser demo](https://v-sec.nl/#demo)**
 
-[Download the Windows kit](https://github.com/Husstege/v-sec/releases/download/v1.2.0-preview.1/V-SEC-E60-1.2.0-preview.1-Windows-x64.zip) · [SHA-256](https://github.com/Husstege/v-sec/releases/download/v1.2.0-preview.1/V-SEC-E60-1.2.0-preview.1-Windows-x64.zip.sha256) · [Results and limitations](E60/REPORT.md)
+[Download the Windows kit](https://github.com/Husstege/v-sec/releases/download/v1.2.0-preview.1/V-SEC-E60-1.2.0-preview.1-Windows-x64.zip) · [SHA-256](https://github.com/Husstege/v-sec/releases/download/v1.2.0-preview.1/V-SEC-E60-1.2.0-preview.1-Windows-x64.zip.sha256) · [Results and limitations](E60/REPORT.md) · [E60 software archive · DOI 10.5281/zenodo.25236508](https://doi.org/10.5281/zenodo.25236508)
 
 ## Research preprint
 
