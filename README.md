@@ -2,6 +2,18 @@
 
 **Research Prototype 1.1 by Emil Husstege** · https://v-sec.nl · see [RELEASE_NOTES.md](RELEASE_NOTES.md) for what is measured, how to reproduce it and what is still open.
 
+## Build with V-SEC
+
+What should a billing assistant be able to read when someone asks whether an invoice was paid? Try releasing **only the status of one invoice to one recipient**. You can inspect the evidence, run a simulation or adapt the idea to your own synthetic workflow. The research code is free to use under Apache-2.0. There is no stable application API or supported SDK yet.
+
+| Start here | What you need | What you can check |
+| --- | --- | --- |
+| [Read 14 recorded requests](DEVELOPERS.md#inspect) | Python 3.12, no packages or hardware keys | Which fields Sales and Finance received and what the source recorded on refusal |
+| [Run the invoice simulation](DEVELOPERS.md#simulate) | Windows 11 x64, Python 3.12 x64, .NET 8 SDK | One of 96 packs opens. Eight requests are refused |
+| [Design your own experiment](DEVELOPERS.md#adapt) | A synthetic example and a permission rule | One allowed case and the requests your application must refuse |
+
+**[Developer guide](DEVELOPERS.md) · [Contribute or report a reproduction](CONTRIBUTING.md) · [Interactive browser demo](https://v-sec.nl/#demo)**
+
 ## Research preprint
 
 Emil Husstege (2026). [A single-record trial of selective field release with V-SEC](downloads/V-SEC-selected-fields-preprint.pdf). [DOI 10.5281/zenodo.25161379](https://doi.org/10.5281/zenodo.25161379) · [SHA-256](downloads/V-SEC-selected-fields-preprint.pdf.sha256) · CC BY 4.0
