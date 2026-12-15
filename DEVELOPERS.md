@@ -4,7 +4,24 @@ V-SEC by Emil Husstege · [Website](https://v-sec.nl/) · [Contributing](CONTRIB
 
 Start with a small question. Can a support assistant answer "Has invoice 427 been paid?" while the amount and bank details stay sealed? This guide separates reading a recorded result, running a new trial and designing an application. No V-SEC account is required.
 
-These are research examples with synthetic data. There is no stable service endpoint, supported SDK or production deployment guide. Never use real customer records in the kits.
+These are research examples with synthetic data. The E60 API and SDKs are experimental. Never use real customer records in the kits.
+
+## Try the E60 developer preview
+
+[Download the Windows kit](https://github.com/Husstege/v-sec/releases/download/v1.2.0-preview.1/V-SEC-E60-1.2.0-preview.1-Windows-x64.zip) · [SHA-256](https://github.com/Husstege/v-sec/releases/download/v1.2.0-preview.1/V-SEC-E60-1.2.0-preview.1-Windows-x64.zip.sha256) · [Guide](E60/docs/en.md) · [Nederlands](E60/docs/nl.md) · [Measurements](E60/REPORT.md)
+
+Use Windows x64, CPython 3.12 x64 and pip. Verify the archive, extract the complete E60 folder and open PowerShell there. For .NET and TypeScript examples also install .NET SDK 8 and Node.js 24+.
+
+```powershell
+.\start.cmd quick
+.\start.cmd verify
+.\start.cmd examples
+.\start.cmd test
+```
+
+The quick demo automatically approves the synthetic sales and finance tasks. Expect 216 and 104 encrypted field bytes, followed by `already_used` on repeat and `denied` on a mixed request. For explicit operator approval follow the [invoice exercise](E60/docs/en.md#manual-simulation). The [assistant](E60/examples/assistant.py) can receive PAID. Adding IBAN denies the entire request.
+
+The general service holds both role secrets in one process. Its separate E59 control uses simulated authenticators. No live model or physical security keys participate. Keep .runtime private. [Report a reproduction](CONTRIBUTING.md) with the version, environment, expected result and observed outcome.
 
 <a id="inspect"></a>
 ## 1. Inspect a published result on any desktop

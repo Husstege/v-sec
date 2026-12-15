@@ -1,3 +1,13 @@
+# V-SEC E60 Developer Preview 1.2.0-preview.1
+
+[Download the Windows kit](https://github.com/Husstege/v-sec/releases/download/v1.2.0-preview.1/V-SEC-E60-1.2.0-preview.1-Windows-x64.zip) · [SHA-256](https://github.com/Husstege/v-sec/releases/download/v1.2.0-preview.1/V-SEC-E60-1.2.0-preview.1-Windows-x64.zip.sha256) · [English guide](E60/docs/en.md) · [Dutch guide](E60/docs/nl.md) · [Report](E60/REPORT.md) · [Packaging changes](E60/CHANGES.md)
+
+E60 provides a local HTTP API and experimental Python, .NET and TypeScript clients for selective release of encrypted fields. An invoice example requests payment status alone and then adds a disallowed IBAN. The local software suite passed 28 checks. A separate simulation reproduced the sequence of 14 E59 decisions with two releases and twelve refusals. The HTTP median exceeded the direct median by 14.74 ms, missing the target below 10 ms. Both logical roles in the general service share one process and one account. Synthetic records only. No live AI model, hardware validation of this API or independent replication.
+
+The E59 hardware evidence below belongs to the earlier v1.1 research prototype. The preview does not supersede that evidence.
+
+---
+
 # V-SEC Research Prototype 1.1
 
 **V-SEC by Emil Husstege · 13 December 2026 · [E59 measured result and verification guide](https://github.com/Husstege/v-sec/tree/v1.1/results/runs/20261213T110404Z-1a2a21ba)**

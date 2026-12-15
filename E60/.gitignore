@@ -1,0 +1,24 @@
+.runtime/
+**/__pycache__/
+sdk/dotnet/bin/
+sdk/dotnet/obj/
+sdk/typescript/node_modules/
+sdk/python/build/
+sdk/python/*.egg-info/
+tests/dotnet/bin/
+tests/dotnet/obj/
+examples/administration/bin/
+examples/administration/obj/
+results/*.json
+# Reviewed evidence for this preview only. New runs remain ignored.
+!/results/bench-1797326047341123900.json
+!/results/bench-1797326068371039700.json
+!/results/bench-1797326522383615300.json
+!/results/bench-1797326537116714700.json
+!/results/checks-1797326277967430800.json
+!/results/checks-1797326315107231300.json
+!/results/control-1797326152588965100.failed.json
+!/results/control-1797326199793174100.failed.json
+!/results/control-1797326222338622200.json
+!/results/observation-1797326593734167900.json
+!/results/scale-1797325723619194700.json

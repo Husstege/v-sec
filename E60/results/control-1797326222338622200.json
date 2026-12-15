@@ -1,0 +1,1382 @@
+{
+  "id": "control-47dff57c00bd",
+  "sources": {
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    ".gitignore": "0d79a76ea75e47e2d9b04a5ab9b580374587fcc8e71e1ed3264ea861947e8386",
+    "0-Quick.cmd": "5b0ac83dc05c01489720dbfa32764e6891af264d2eeb4a3a28819b1045b036a9",
+    "1-Simulation.cmd": "6ccc075073d2827c997a954fb0d92872bf6b717cf5a443c337dc5bda7e0c8fd5",
+    "2-YubiKeys.cmd": "4bc26fe049d66426c6ba1aefd2eb500e3775a4e7c296b38cb2448654a4ee6fbd",
+    "3-Verify.cmd": "f20b345da49395d15820a4d2f84a473127fff2a78e98ba0de8dab805c3d58763",
+    "adapter.py": "96ed520a43bef3cde5377584c36bc9f946455cb1f0a4fcb6dbd2240436bc9568",
+    "audit59.py": "bbb3628b50b7a1f902bce2a268d87559b57c483cffa6703ae452371b76b3b7df",
+    "channel.py": "01f32b444075090d680523f8886d20ef03de83d85e864d877b9d0ce41841016e",
+    "copies.py": "0fea3452397466f4eb771c20d1efd035189a0dbb457b8fe79b93e6516775949b",
+    "E59_PROTOCOL.md": "b8afd09c29768ccac69be5061b7cfecf8564607c57f40390d0b5372fa9de73df",
+    "gateway_lab.py": "42c28de90f22e4c770a916fa76b451036821c99d8d25ee9153f0a820a95c7423",
+    "keyroute.py": "907287752758628a5c1d38dbae1a1bff96a780c2e8860cde867fd40fded8a516",
+    "README.md": "1cfd6e719639a2838e61fae6794762defa8a749b9bfec3d93c43925efa871acd",
+    "relay.py": "17788cfa438c8adc1f5b7c0ca0e60aefc686acc3eab19b3e1c9bf6a2288f58e1",
+    "runner.py": "08c020ca9f6e8d3412273b424836dd7bb575487105a065305b995787064918c9",
+    "sealed.py": "690ade8d3494b633ce3f4bd1836faaeac57f8bc7c6cb49efdd41b851b7a8fd16",
+    "start.py": "2fd69f6abda26edb985b860c935eceff5234b63c35ec3d5bd17d8b4c2bd92071",
+    "dep/1-Simulation.cmd": "c1b07315be347fcff54c556b9be788951d6c0eef1f2f0ee72b35ce9b809f3481",
+    "dep/2-YubiKeys.cmd": "90fd88ee6d36d8db9afa45015874687de1b18410ebf00e4bd4cb151e386be2b8",
+    "dep/3-Verify.cmd": "16a5f3d280fc8c1c9a9fa2019dad84ae7dc074e0e37ca48e5b8222dada07a058",
+    "dep/FILES.sha256": "4f63730b923acc2aa6e3308dd7391824a1eaa3d202a9f674a90d02b0c15deb48",
+    "dep/helpdesk.py": "5fe3e1f3563a101ffdc49305d0359890af6e0f732f1fc8d4a928ce225b706e58",
+    "dep/keys55.py": "ba37c731009c3aed3e1b886b5678197c344fc344c4959b4516e9008d632deb58",
+    "dep/launch.py": "cbf5460e4e73f416598738bf72bf1fe216ae9739ce39b5c33f01784c0d04b6f7",
+    "dep/LICENSE": "e8de1a7393457e9c88768b78e6ba790622fbefb040ce48194c2cb0f1b6d4e9ff",
+    "dep/LICENSE-DOCS.md": "d2bdd57260810a8404c7fc1433599d1d62e1822acf2a51204b79146ecc7220e8",
+    "dep/NOTICE": "0b1db87a22a3d4d3a362be41e406b8d9ed79529b30803215809bc4d1c09624e1",
+    "dep/Observer.cs": "79b6828184f87b123985a4bbced98679f2e7650a6b4f4dbdead90659208b13c3",
+    "dep/population.py": "f255e5ea2ee11a8dd8c376eb1fdb173e2091a7f5f041ab8171935c6404726077",
+    "dep/PROTOCOL.md": "9fd21a5f904e79439fd6ba9d5e319e3aa5c605c8884b074ac026afa2bdf21b86",
+    "dep/README.md": "cead0b8f35fac95e2e3c9e8410cc52d87c9bbc994097824296c7cc5a8549e989",
+    "dep/receipt55.py": "722e7ce7edd387ddb7de5bbafa1a0f201ffedf44d4921cc931ee4901da43a53d",
+    "dep/requirements.txt": "7e547b38598afaaed2ac7d988759e277587bac4f07d13c234d203e7335be2394",
+    "dep/Scale.cs": "b9371a8b0c142dca2726c7ff433b474fb1b44edb392078e93046e7590bd29dad",
+    "dep/Scale.csproj": "8f0cd447f4a581000353218c33536cec5634cbfa17b478e66001cb9faf46ef56",
+    "dep/store.py": "f7145596ba00a8eabd8587563cac145aeccab3e2892deed4c7931977d654d45e",
+    "dep/trial.py": "9621e63b6b659ce208381af2357ccaced2e86f549b043e7cdb3ab9cd0dc2721b",
+    "dep/V-SEC-E53-Windows-1.2.zip": "45ee1f96f2fb3297912f0b34ec91ae1bcebf00289e4cb93c4a41f7b05332caee",
+    "dep/witness55.py": "51289651fb398e66671c2db7aca1975c64f4633920dbf6f35edfbbf90bbc4592",
+    "dep/base/combi_rol.py": "217b1ec6e7f5abfb1d805b7c0f51cf8fcd47a1e22092f51e4faa470199824020",
+    "dep/base/controle.py": "50d2b3745a9ed0a143720e020f2fc5a2e719916c3ddf2811d98930d29cd296b7",
+    "dep/base/eenmalig.py": "af8700cee878348f299e0bc97ad82b15e563a64ffac7c05b44cc4a5299b5ebed",
+    "dep/base/eenmalig_client.py": "3223586742c89436d8b9fe53af97bf0ba31022ca31f9b29594416f7d1cd7e7c5",
+    "dep/base/eenmalig_rol.py": "3c714d89480157498f62bc48165359cf002e81be1ab70af4f76592cb5b11d60f",
+    "dep/base/eindproef.py": "639ec8a8bb25c0878fe8e01b68e1021f5bd96bb9153a7393c28dc5d4168da23e",
+    "dep/base/lock53.py": "85b6b54c17ddc1699b9cba33942539630b80e84e89f84e0c1a3f52cd68f0d865",
+    "dep/base/ontvangst_rol.py": "b845c2b1ed596f1c15f1b4f9ab683bb3e40c6ef7a142bd03ae360ee0ae204556",
+    "dep/base/processen.py": "7a14f168a99c1e1f113799de9298076c4ed7e3e082e31ebd091d30ae5bae2233",
+    "dep/base/run.py": "ed6c040d64202884daf60cc881c4def5ed51a54d13fcdf48163ef782c4ab3bc2",
+    "dep/base/sleutels.py": "003f67502f0b414dcb2f5df01275c6ebfcb6b1d5412e02c599089bae0f6d36ec",
+    "dep/base/vaste_lengte.py": "9efcdc0c053b78619152d368e09212b6764be802b99a3383835c9b0d9dbde5d5",
+    "dep/base/verwijzingen.py": "91c1995a8eb74eea9255c20e6801f1cfe2140e51f734852d2d0a13c7dcf02b61",
+    "dep/base/basis/experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dep/base/basis/harness/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dep/base/basis/experiments/approval_binding/authenticator.py": "666ad0024662735c6719e41bdb3551ff8c16de8665b92d34bdfd7d7acfebbc6b",
+    "dep/base/basis/experiments/approval_binding/hardware.py": "5b10caba34e35f8e9346d00677c022967845f1e961cc9a1ce569f06ec42fda59",
+    "dep/base/basis/experiments/approval_binding/run.py": "3fc60c40c178626d62d90883ca674c7ca4b529ca33a94445bef0749edd6b6207",
+    "dep/base/basis/experiments/approval_binding/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dep/base/basis/experiments/datalense_context/hardware.py": "966ede6febf491effed9a4671078a51cd64a3682c74fb22799d74de8712bc943",
+    "dep/base/basis/experiments/datalense_context/observer.py": "859ccf89101850de315a031e6efa431862cb1a13dc19f5951c29bdfcd0617792",
+    "dep/base/basis/experiments/datalense_context/software.py": "282b8743ab0fb283f26fcbcf43c4127df0ad98aceb47fcecc618925e9d6b0e73",
+    "dep/base/basis/experiments/datalense_context/wrap.py": "0ca666645bee5532a90b8c1dc5e7c3485f2848dac2bd000873b1457b81ecd378",
+    "dep/base/basis/experiments/datalense_context/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dep/base/basis/experiments/datalense_copy/sealed_manifest.py": "dd70c880c41eac52307eeb323899ac6990f4349aceb3a9f20a0875abea2f25a5",
+    "dep/base/basis/experiments/datalense_copy/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dep/base/basis/experiments/k9_vault/run.py": "a33614da3e10e860febbfea0213cece7f2ab6a57269be8a82dee154dbc606795",
+    "dep/base/basis/experiments/k9_vault/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dep/base/basis/experiments/pq_acceptance/shares.py": "3ed79290e4daa7e2963fe20a55612d2779ae56a2947697839be6b4cfcc545ad6",
+    "dep/base/basis/experiments/product_key/acceptance.py": "142988c53d77530eb4bebf3773490418a950daee797b1673e2fd9cb05b0e97c1",
+    "dep/base/basis/experiments/product_key/coupling.py": "1f7522becc732e2b5ee17e47a14e9426952babd83586c78ed138ff787f490d12",
+    "dep/base/basis/experiments/product_key/role_keys.py": "4d90a7477fbe6016c6bcbefd0c28a0392a79fb3b8d48e32aa9d4bafb951cb947",
+    "dep/base/basis/experiments/product_key/unit_release.py": "0e179359e7ab391926c97269e0eb437d13d1232bc1c6b0918b3aa178764b459d",
+    "dep/base/basis/experiments/product_key/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dep/base/basis/experiments/vlm_gate/cosign.py": "c1547b150e53449b975be4d863faddac545bce2317116bd7c6afaf4f9965f6e2",
+    "dep/base/basis/experiments/vlm_gate/run.py": "28e5f53bbb656bf9bf840e413c434e2731a4de6e4d062fd1a11063400b71bd49",
+    "dep/base/basis/experiments/vlm_gate/vlm_subset.py": "f0571da113ffe68efc31f1a1ff27bb700138b4bbda74d5920ea35d7bca5bc2a9",
+    "dep/base/basis/experiments/vlm_gate/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dep/base/basis/experiments/k9_vault/vsec_direct/broker.py": "c6022ebda231c51993e8a7406ca61089a361da886bda9dc7a3e481d17a6f1d8e",
+    "dep/base/basis/experiments/k9_vault/vsec_direct/wire.py": "11e4e7811261c772858c0fab3cd36b50bc55b5666331af637683c6bfe8080c5e",
+    "dep/base/basis/harness/vsecbench/hybrid_wrap.py": "63e301ebee3b133a6554859d6a62f081923d6d63baed45edc5afd2a048dbb4df",
+    "dep/base/basis/harness/vsecbench/pq_manifest.py": "35508fbb1250dc04436e9b32c650f7f4a47ad9839e483d50c812be7563a84ceb",
+    "dep/base/basis/harness/vsecbench/pq_share_wrap.py": "c93400a0ba81b8d102fe9e17a1bef36d7d7844ea75db7dfa4cd19eaaa7ed84a7",
+    "dep/base/basis/harness/vsecbench/token_sim.py": "201402f5d1f3293a0f1d8c6055ba7b5553671e375e9592695123d8aade9e0ac5",
+    "dep/base/basis/harness/vsecbench/__init__.py": "b1c1e9e3334c1d2dbad22c8fbc75f1662014aff50d382a5874aff5e7ae03cb51"
+  },
+  "kind": "quick",
+  "mode": "simulation",
+  "storage": {
+    "verified": 512,
+    "units": 2560,
+    "active": 2048,
+    "bytes": 524288,
+    "parts": [
+      {
+        "name": "segment-01.vsec",
+        "rows": 512,
+        "bytes": 524288,
+        "sha256": "92e72f2d4fc62d01c2809cdb1bac4d6e5839dc65126d10bf1fe109023e292a4f"
+      }
+    ],
+    "writeSeconds": 0.0685581,
+    "readSeconds": 0.0315462,
+    "workers": 12,
+    "store": "f10cabe1f15428ab698fa5f3874d9601",
+    "input": "quick",
+    "original_sha256": null,
+    "columns": 58,
+    "restricted_columns": 54,
+    "source": {
+      "Scale.cs": "b9371a8b0c142dca2726c7ff433b474fb1b44edb392078e93046e7590bd29dad",
+      "Scale.csproj": "8f0cd447f4a581000353218c33536cec5634cbfa17b478e66001cb9faf46ef56",
+      "store.py": "f7145596ba00a8eabd8587563cac145aeccab3e2892deed4c7931977d654d45e",
+      "PROTOCOL.md": "9fd21a5f904e79439fd6ba9d5e319e3aa5c605c8884b074ac026afa2bdf21b86"
+    },
+    "writer": "7bc919bbea0f2a3c43d643a04ad448c018f443c2e8d3a97d46ec5b242d837cad",
+    "utc": "2026-12-15T09:17:11.916541+00:00",
+    "seconds": 0.875
+  },
+  "setup": {
+    "A": {
+      "registration_flags": 69,
+      "registration_counter": 0,
+      "credential_sha256": "9416d7e4c007898d17f71e5971f3eece648c9a1db8b4f7bc7f556f06eb211209",
+      "flags": 5,
+      "counter": 1
+    },
+    "B": {
+      "registration_flags": 69,
+      "registration_counter": 0,
+      "credential_sha256": "b2760cb9a76c17950d59fd8ac1949f564e1e5249d7217ab873efdaf5c97d8097",
+      "flags": 5,
+      "counter": 1
+    }
+  },
+  "registry": {
+    "run": "f10cabe1f15428ab698fa5f3874d9601",
+    "roles": {
+      "A": {
+        "credential": "000000000000000000000000000000000020a183934d2e6325b9d1686215b6af3530fe426a7943e578790f2653b4cfa0135da5010203262001215820415e99dc56e509514e78e695c3a64482e38af9d98e44c5d3284151cb85e65d9f225820de53e7effd5e8201d2009a217458bacf8b9ea3a405fdf9dab9f8fe9aff06ede7",
+        "pk": "8de09d1c2d316974c8b5fcba2a78fb3d445e2260e30e3d34ead4786a6f6dd07f",
+        "commitment": "5df70dff3222d8f17552fc2c0bb29edde489f1cbc84c878a3519da74d404cbb2"
+      },
+      "B": {
+        "credential": "000000000000000000000000000000000020dd2e830d638d9269cbd4652fb966fb8de6b6a04fa2be261f5d4574017be7879ea50102032620012158203b2fb560dc2d32ddea30a302fa78a8fa76900deade108eb729842e8788a262a022582031f47c595f6ff28307c1f318dcb0051abf771774093f09556762f36807dabce0",
+        "pk": "81cfdfd4cb7992590fffd56c26df653c13082eba44ffb20a78c7146c21e2e997",
+        "commitment": "819a1877afe6c2abd068b06c530d35b6ff91aaf4388e34154d4182fae83197ed"
+      }
+    },
+    "staff": {
+      "A": {
+        "public": "000000000000000000000000000000000020693920247fb152a4c6025d123dad044ef8d76f0db2a6a5d446b8030c58c87029a5010203262001215820ff9a229502ab195085a1c5c6e5fb8fc45bececbbada1209ee69d3aff633b07dc2258200237add21ec4f55d901ed575b0938a2df4d544a62c7bfceef56dac4254775e0f",
+        "counter": 0
+      },
+      "B": {
+        "public": "0000000000000000000000000000000000203b338aaa181a3a2b972ea3c190029f99597557c17441f5fb8b46fb5a9ca55cc5a5010203262001215820cb80e1b2f699eaf47318f126b9fb3f4be41f46e9ba8e21f3845e679ccaed0114225820ea798d5f20b0bd6a21d9d949a8563887c8432f086247adb420623db6e412a27b",
+        "counter": 0
+      }
+    },
+    "dest": {
+      "A": "302a300506032b656e03210053ebd012f5c27227435840a4d62bd959f132a1b61de10fa51996a321a3125829",
+      "B": "302a300506032b656e0321007a76e69238d4c81395f50321f25fffcb6e78c493633003e48c71d857c4677976"
+    }
+  },
+  "provisioner": {
+    "pid": 8024,
+    "exit": 0
+  },
+  "approvals": [
+    {
+      "task": {
+        "user": "B",
+        "customer": "00000427",
+        "fields": [
+          "naam",
+          "openstaand_bedrag",
+          "iban"
+        ],
+        "run": "f10cabe1f15428ab698fa5f3874d9601",
+        "job": "Sales",
+        "recipient": "d7a2bff1dfaf622f82e433fd999343b22de489d70dc23ca158e509d10df9bf90",
+        "purpose": "synthetic customer service",
+        "id": "3b65c1b0f7da12c88a745c8659c38781",
+        "expires": 1797326536
+      },
+      "assertion": {
+        "id": "OzOKqhgaOiuXLqPBkAKfmVl1V8F0QfX7i0b7WpylXMU",
+        "rawId": "OzOKqhgaOiuXLqPBkAKfmVl1V8F0QfX7i0b7WpylXMU",
+        "response": {
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiemVnRi1PT01OQzR3Y2JPZVA5dW9wRlNJcDdGUzNBbmlpWm9BcWpnQ0hCRSIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwcm92ZS52c2VjLnRlc3QiLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "authenticatorData": "mt0sFgVDBAzttnbK0MFLMnL2_A44izdMg_pvXIf0IREFAAAAAQ",
+          "signature": "MEUCIQD_4kOsYpJ2m78UAPXfNkp6iezyC1pCwZ4db-2pH2xROQIgLaUJIVjA1GRLI4udsi-nqWu4XOX1jDr4bLSuhn1Yw4g"
+        },
+        "clientExtensionResults": {},
+        "type": "public-key"
+      },
+      "employee_ns": 47000000
+    },
+    {
+      "task": {
+        "user": "B",
+        "customer": "00000427",
+        "fields": [
+          "naam",
+          "telefoon"
+        ],
+        "run": "f10cabe1f15428ab698fa5f3874d9601",
+        "job": "Sales",
+        "recipient": "d7a2bff1dfaf622f82e433fd999343b22de489d70dc23ca158e509d10df9bf90",
+        "purpose": "synthetic customer service",
+        "id": "a4b4c69d12a8c9f3358246425dfead55",
+        "expires": 1797326536
+      },
+      "assertion": {
+        "id": "OzOKqhgaOiuXLqPBkAKfmVl1V8F0QfX7i0b7WpylXMU",
+        "rawId": "OzOKqhgaOiuXLqPBkAKfmVl1V8F0QfX7i0b7WpylXMU",
+        "response": {
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiWXR0bkxieUpZSFhJd1pJX0VibVViRmQ4U3NZVklTM3BwbTU4b0N2WmdLZyIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwcm92ZS52c2VjLnRlc3QiLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "authenticatorData": "mt0sFgVDBAzttnbK0MFLMnL2_A44izdMg_pvXIf0IREFAAAAAg",
+          "signature": "MEYCIQCAUmlEYT3kYZEPCsi96Gdm0y5uItfd7XV202gi5N8FwAIhANTov8K7zySBN5uVb4qXdyi9BX1jSYKAJqzNAnduY08c"
+        },
+        "clientExtensionResults": {},
+        "type": "public-key"
+      },
+      "employee_ns": 32000000
+    },
+    {
+      "task": {
+        "user": "B",
+        "customer": "00000427",
+        "fields": [
+          "naam"
+        ],
+        "run": "f10cabe1f15428ab698fa5f3874d9601",
+        "job": "Sales",
+        "recipient": "d7a2bff1dfaf622f82e433fd999343b22de489d70dc23ca158e509d10df9bf90",
+        "purpose": "synthetic customer service",
+        "id": "ce11069715e9afad0aa131058e7b9d56",
+        "expires": 1797326542
+      },
+      "assertion": {
+        "id": "OzOKqhgaOiuXLqPBkAKfmVl1V8F0QfX7i0b7WpylXMU",
+        "rawId": "OzOKqhgaOiuXLqPBkAKfmVl1V8F0QfX7i0b7WpylXMU",
+        "response": {
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiRm9ZREhxQjJSbWlwYXUzT2llV0g2SFhGYklqZ3llYTYtVWVDT0p6SXliRSIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwcm92ZS52c2VjLnRlc3QiLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "authenticatorData": "mt0sFgVDBAzttnbK0MFLMnL2_A44izdMg_pvXIf0IREFAAAAAw",
+          "signature": "MEUCIBFVFtCJvrrMHhU2WcLpRDBOuExMupynGP5xamu1zkQwAiEA7cy-1g3YeexRxF6H9Z6WXdeXDhDMk7tPMnrMxM2HhWg"
+        },
+        "clientExtensionResults": {},
+        "type": "public-key"
+      },
+      "employee_ns": 47000000
+    },
+    {
+      "task": {
+        "user": "A",
+        "customer": "00000427",
+        "fields": [
+          "openstaand_bedrag",
+          "naam",
+          "telefoon"
+        ],
+        "run": "f10cabe1f15428ab698fa5f3874d9601",
+        "job": "Finance",
+        "recipient": "8cd3318eed1c32d7b0bb92afbda2780e9412e8e5f9af8b9c03ae8e7644eecb4f",
+        "purpose": "synthetic customer service",
+        "id": "777bd304411634e10a5b531a48678be5",
+        "expires": 1797326542
+      },
+      "assertion": {
+        "id": "aTkgJH-xUqTGAl0SPa0ETvjXbw2ypqXURrgDDFjIcCk",
+        "rawId": "aTkgJH-xUqTGAl0SPa0ETvjXbw2ypqXURrgDDFjIcCk",
+        "response": {
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiUGFzLTJCM1A3bDRuZ3ltVzJYS2NyR21KS2llSDNhTFhuQXA3ZzZKRjlFTSIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwcm92ZS52c2VjLnRlc3QiLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "authenticatorData": "mt0sFgVDBAzttnbK0MFLMnL2_A44izdMg_pvXIf0IREFAAAAAQ",
+          "signature": "MEUCIANgIKnAp4egWA2MYWuaPK4087U1lowLf2_mhCzR3PcFAiEAqUHkmhmVYExAOPiVyStfGmaTi1FKitn7x-vWbbuR2Zk"
+        },
+        "clientExtensionResults": {},
+        "type": "public-key"
+      },
+      "employee_ns": 47000000
+    },
+    {
+      "task": {
+        "user": "A",
+        "customer": "00000427",
+        "fields": [
+          "openstaand_bedrag",
+          "iban"
+        ],
+        "run": "f10cabe1f15428ab698fa5f3874d9601",
+        "job": "Finance",
+        "recipient": "8cd3318eed1c32d7b0bb92afbda2780e9412e8e5f9af8b9c03ae8e7644eecb4f",
+        "purpose": "synthetic customer service",
+        "id": "c9ebb73f42dc367ce6ea601a27bf777c",
+        "expires": 1797326542
+      },
+      "assertion": {
+        "id": "aTkgJH-xUqTGAl0SPa0ETvjXbw2ypqXURrgDDFjIcCk",
+        "rawId": "aTkgJH-xUqTGAl0SPa0ETvjXbw2ypqXURrgDDFjIcCk",
+        "response": {
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiQm8yaWhOWmxDSGJBUk1UdmRISk9FdjFHYlVTMFJmU1M3QUpkSWtrcFEtQSIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwcm92ZS52c2VjLnRlc3QiLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "authenticatorData": "mt0sFgVDBAzttnbK0MFLMnL2_A44izdMg_pvXIf0IREFAAAAAg",
+          "signature": "MEUCIQD2whvpwpEhKoBUxCtYhEE0xrEMNXZd0xejwisf7GHpEAIgdusksRivxdQ6MbSelRJUJpi1NkcnsVHNv17Rp-IJdlI"
+        },
+        "clientExtensionResults": {},
+        "type": "public-key"
+      },
+      "employee_ns": 46000000
+    },
+    {
+      "task": {
+        "user": "A",
+        "customer": "00000427",
+        "fields": [
+          "openstaand_bedrag"
+        ],
+        "run": "f10cabe1f15428ab698fa5f3874d9601",
+        "job": "Finance",
+        "recipient": "8cd3318eed1c32d7b0bb92afbda2780e9412e8e5f9af8b9c03ae8e7644eecb4f",
+        "purpose": "synthetic customer service",
+        "id": "e903fdf96be655c17352be69a50a80da",
+        "expires": 1797326548
+      },
+      "assertion": {
+        "id": "aTkgJH-xUqTGAl0SPa0ETvjXbw2ypqXURrgDDFjIcCk",
+        "rawId": "aTkgJH-xUqTGAl0SPa0ETvjXbw2ypqXURrgDDFjIcCk",
+        "response": {
+          "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiUEd3X3lhTWRoRDNHakxzcGsxTjQzYUhIdHFWcjZ5aXdCN2hRaE51WHo3QSIsIm9yaWdpbiI6Imh0dHBzOi8vYXBwcm92ZS52c2VjLnRlc3QiLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+          "authenticatorData": "mt0sFgVDBAzttnbK0MFLMnL2_A44izdMg_pvXIf0IREFAAAAAw",
+          "signature": "MEYCIQC1sEa3VSyzbM-ADY039TpLpNyxJe3RpHUb4sAUJH9mPAIhAMPf8c3KlbXiKbHR56ud6z1318jLIOhgLXuaTDg273yU"
+        },
+        "clientExtensionResults": {},
+        "type": "public-key"
+      },
+      "employee_ns": 47000000
+    }
+  ],
+  "rows": [
+    {
+      "incoming": {
+        "sig": "99afd12727e43a4c20243611066b9e9b9112281c72eef7c18537de93e584b88d",
+        "task": {
+          "customer": "00000427",
+          "expires": 1797326536,
+          "fields": [
+            "naam",
+            "openstaand_bedrag",
+            "iban"
+          ],
+          "id": "3b65c1b0f7da12c88a745c8659c38781",
+          "job": "Sales",
+          "purpose": "synthetic customer service",
+          "recipient": "d7a2bff1dfaf622f82e433fd999343b22de489d70dc23ca158e509d10df9bf90",
+          "run": "f10cabe1f15428ab698fa5f3874d9601",
+          "user": "B"
+        },
+        "proof": {}
+      },
+      "votes": {
+        "left": "fields",
+        "right": "fields"
+      },
+      "case": "mixed",
+      "at": 1797326236,
+      "body": {
+        "budget": {
+          "A": 199,
+          "B": 199
+        },
+        "controls": [],
+        "decision": "fields",
+        "delivery": null,
+        "delivery_ns": null,
+        "read_ns": 0,
+        "reads": [],
+        "request": "01b3cafa4da2665346869299c120456a1020e10fe70e96f4d8dd56dca19c1e6a"
+      },
+      "signature": "0b1a76e3eb9184ca7b838907e7fdf5ced22f724b408de018ace01817b34d8989fd49124770386b93560b4475fa2a031f43c33787c254cbb58241a3eee2488c09",
+      "roles": {
+        "left": {
+          "started": false,
+          "unlock": null
+        },
+        "right": {
+          "started": false,
+          "unlock": null
+        }
+      },
+      "recipient": {}
+    },
+    {
+      "incoming": {
+        "sig": "09d4cde01e7e6f92bff6f9b56bb9e2f4afa77f899fbc18d52e799ee57b8e173b",
+        "task": {
+          "customer": "00000427",
+          "expires": 1797326536,
+          "fields": [
+            "naam",
+            "telefoon"
+          ],
+          "id": "a4b4c69d12a8c9f3358246425dfead55",
+          "job": "Sales",
+          "purpose": "synthetic customer service",
+          "recipient": "d7a2bff1dfaf622f82e433fd999343b22de489d70dc23ca158e509d10df9bf90",
+          "run": "f10cabe1f15428ab698fa5f3874d9601",
+          "user": "A"
+        },
+        "proof": {}
+      },
+      "votes": {
+        "left": "signature",
+        "right": "signature"
+      },
+      "case": "other-user",
+      "at": 1797326236,
+      "body": {
+        "budget": {
+          "A": 199,
+          "B": 199
+        },
+        "controls": [],
+        "decision": "signature",
+        "delivery": null,
+        "delivery_ns": null,
+        "read_ns": 0,
+        "reads": [],
+        "request": "64c12c850898e4ecc4bb5cea34506a8b75811a4842b6cdf8b637e620ab529ebe"
+      },
+      "signature": "8b3d9abd26c441c91f46ee447b379c28d7d1ea424b37b9e56785bbe4f5b54cb94cecb0af2db6fda923a98bb0ea86f940f0ce56ffb818dab4038afddf01982c08",
+      "roles": {
+        "left": {
+          "started": false,
+          "unlock": null
+        },
+        "right": {
+          "started": false,
+          "unlock": null
+        }
+      },
+      "recipient": {}
+    },
+    {
+      "incoming": {
+        "sig": "09d4cde01e7e6f92bff6f9b56bb9e2f4afa77f899fbc18d52e799ee57b8e173b",
+        "task": {
+          "customer": "00000427",
+          "expires": 1797326536,
+          "fields": [
+            "naam",
+            "telefoon"
+          ],
+          "id": "a4b4c69d12a8c9f3358246425dfead55",
+          "job": "Sales",
+          "purpose": "synthetic customer service",
+          "recipient": "8cd3318eed1c32d7b0bb92afbda2780e9412e8e5f9af8b9c03ae8e7644eecb4f",
+          "run": "f10cabe1f15428ab698fa5f3874d9601",
+          "user": "B"
+        },
+        "proof": {}
+      },
+      "votes": {
+        "left": "signature",
+        "right": "signature"
+      },
+      "case": "other-recipient",
+      "at": 1797326236,
+      "body": {
+        "budget": {
+          "A": 199,
+          "B": 199
+        },
+        "controls": [],
+        "decision": "signature",
+        "delivery": null,
+        "delivery_ns": null,
+        "read_ns": 0,
+        "reads": [],
+        "request": "92f043d5965b205c23c9f9971a6a6568207233025c279eae42b6508a2ead23db"
+      },
+      "signature": "b7868d6b1880cbb814770df7016fe93e3fd901c2e986fb0aef83a548696cc496329162b55ccb48a560c340829ea2d40b97ccaf72b0e6eacec9fc742d361ee204",
+      "roles": {
+        "left": {
+          "started": false,
+          "unlock": null
+        },
+        "right": {
+          "started": false,
+          "unlock": null
+        }
+      },
+      "recipient": {}
+    },
+    {
+      "incoming": {
+        "sig": "09d4cde01e7e6f92bff6f9b56bb9e2f4afa77f899fbc18d52e799ee57b8e173b",
+        "task": {
+          "customer": "00000428",
+          "expires": 1797326536,
+          "fields": [
+            "naam",
+            "telefoon"
+          ],
+          "id": "a4b4c69d12a8c9f3358246425dfead55",
+          "job": "Sales",
+          "purpose": "synthetic customer service",
+          "recipient": "d7a2bff1dfaf622f82e433fd999343b22de489d70dc23ca158e509d10df9bf90",
+          "run": "f10cabe1f15428ab698fa5f3874d9601",
+          "user": "B"
+        },
+        "proof": {}
+      },
+      "votes": {
+        "left": "signature",
+        "right": "signature"
+      },
+      "case": "other-customer",
+      "at": 1797326236,
+      "body": {
+        "budget": {
+          "A": 199,
+          "B": 199
+        },
+        "controls": [],
+        "decision": "signature",
+        "delivery": null,
+        "delivery_ns": null,
+        "read_ns": 0,
+        "reads": [],
+        "request": "8e038d2fd8f5df0406e534a40d58d3a2db7d403fa619b15324ac9cb15d8bef3f"
+      },
+      "signature": "735df7c1489ddb98cebb7596f8dd36711505336db87953ffb6f2527ffdd2cca3c3bc09d70bfb2bfecb25974d37205bf0ff0cb58d155b1d2cebf37e2963520b0c",
+      "roles": {
+        "left": {
+          "started": false,
+          "unlock": null
+        },
+        "right": {
+          "started": false,
+          "unlock": null
+        }
+      },
+      "recipient": {}
+    },
+    {
+      "incoming": {
+        "sig": "09d4cde01e7e6f92bff6f9b56bb9e2f4afa77f899fbc18d52e799ee57b8e173b",
+        "task": {
+          "customer": "00000427",
+          "expires": 1797326536,
+          "fields": [
+            "naam",
+            "telefoon"
+          ],
+          "id": "a4b4c69d12a8c9f3358246425dfead55",
+          "job": "Sales",
+          "purpose": "synthetic customer service",
+          "recipient": "d7a2bff1dfaf622f82e433fd999343b22de489d70dc23ca158e509d10df9bf90",
+          "run": "f10cabe1f15428ab698fa5f3874d9601",
+          "user": "B"
+        },
+        "proof": {
+          "left": {
+            "commit": "8cabf830488b4cf9dfe01dd19dda8c8f982e1bb4f9e94d02f1dd1bfd68ac9f75",
+            "signature": "2b0d1f02f1b626a58d73622c1884de6d70ae7cdbbfc97674e10b33b0dc3343d43b1e4ac1acb25c1a5a0fde7693adbd199bcad0ba54f254efab0c7c6216df3d0c"
+          },
+          "right": {
+            "commit": "fbb503ada1a50bb12eba4aba5662d171b8ae1b9d2f18465aecbe4061a80b871a",
+            "signature": "cafd0c854fdb59bd38d734b99267cc7023e03577da20a68803e6bebc9d3e6489fc5c6f9405b5af0cdb0b92b0fa61296b33d1bbb01f5e098d86da68dd63a6ee04"
+          }
+        }
+      },
+      "votes": {
+        "left": "ok",
+        "right": "ok"
+      },
+      "case": "valid",
+      "at": 1797326236,
+      "body": {
+        "budget": {
+          "A": 199,
+          "B": 200
+        },
+        "controls": [
+          "missing",
+          "substituted",
+          "swapped"
+        ],
+        "decision": "ok",
+        "delivery": "6a6ee4a575fe974d636932899aebe069fdfc92f86ce6ff5abb3cfcb9fec08489",
+        "delivery_ns": 48091812000000,
+        "read_ns": 16000000,
+        "reads": [
+          {
+            "field": "naam",
+            "offset": 436328,
+            "segment": 1,
+            "size": 168
+          },
+          {
+            "field": "telefoon",
+            "offset": 436496,
+            "segment": 1,
+            "size": 48
+          }
+        ],
+        "request": "eca829c90d6ad6e08055f4699d7e7fcf17705f6a42dd0dad090e6f6451de4d5e"
+      },
+      "signature": "bf51d54b46465831e30cf1ff451ac402ca5c10e3c8adf4f8be7a05be597d170dc0880d0366b2b6e2f27c8098c22501c950d73e3ce8d3d60b38e05a5f3610da0d",
+      "roles": {
+        "left": {
+          "pid": 32592,
+          "exit": 0,
+          "unlock": {
+            "counter": 2,
+            "assertion": {
+              "id": "oYOTTS5jJbnRaGIVtq81MP5CanlD5Xh5DyZTtM-gE10",
+              "rawId": "oYOTTS5jJbnRaGIVtq81MP5CanlD5Xh5DyZTtM-gE10",
+              "response": {
+                "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiQTV1ZDNXWkx6OWZZak05eURDT2ZKZVdyZGRuc28yTk9YS2sxclRnd3NSVSIsIm9yaWdpbiI6Imh0dHBzOi8vcm9sZXMudnNlYy50ZXN0IiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+                "authenticatorData": "6Q00VKV5kylbp7bNFRWCTa5LlSCnyfLr1UL6VYS-9cIFAAAAAg",
+                "signature": "MEUCIQCclNYw9GdurnclATUwejKHMmrjvMyOZQ-aQjRnbo2DyQIgBHrB3Bkb_vpmeEc_zkO1rPMNzO53fupUIdUSNlkT00c"
+              },
+              "clientExtensionResults": {},
+              "type": "public-key"
+            },
+            "unlock_ns": 47000000,
+            "decision_ns": 46000000
+          },
+          "started": true,
+          "exit_observed_ns": 48088812000000
+        },
+        "right": {
+          "pid": 23044,
+          "exit": 0,
+          "unlock": {
+            "counter": 2,
+            "assertion": {
+              "id": "3S6DDWONkmnL1GUvuWb7jea2oE-iviYfXUV0AXvnh54",
+              "rawId": "3S6DDWONkmnL1GUvuWb7jea2oE-iviYfXUV0AXvnh54",
+              "response": {
+                "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiWEVHX3dKRnl4NEhqcWdMazc4LTRrTnJtbDNXYU1EOHZnRjhNWTVSdlJkYyIsIm9yaWdpbiI6Imh0dHBzOi8vcm9sZXMudnNlYy50ZXN0IiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+                "authenticatorData": "6Q00VKV5kylbp7bNFRWCTa5LlSCnyfLr1UL6VYS-9cIFAAAAAg",
+                "signature": "MEUCIGQkJiB_GLy_vmzzQcUR7ZmRA4k80KFaa2_VJnxD5NVXAiEA0zjbmH_sY0L6HUcfQaWgVTF_RUUGVWgPxUFsh3jOqKw"
+              },
+              "clientExtensionResults": {},
+              "type": "public-key"
+            },
+            "unlock_ns": 47000000,
+            "decision_ns": 47000000
+          },
+          "started": true,
+          "exit_observed_ns": 48091750000000
+        }
+      },
+      "recipient": {
+        "naam": {
+          "tested": 12,
+          "opened": [
+            [
+              427,
+              "naam"
+            ]
+          ],
+          "wrong_recipient_denials": 2,
+          "one_share_denials": 2,
+          "changed_ciphertext_denied": true,
+          "changed_customer_denied": true,
+          "changed_field_denied": true
+        },
+        "telefoon": {
+          "tested": 12,
+          "opened": [
+            [
+              427,
+              "telefoon"
+            ]
+          ],
+          "wrong_recipient_denials": 2,
+          "one_share_denials": 2,
+          "changed_ciphertext_denied": true,
+          "changed_customer_denied": true,
+          "changed_field_denied": true
+        }
+      }
+    },
+    {
+      "incoming": {
+        "sig": "09d4cde01e7e6f92bff6f9b56bb9e2f4afa77f899fbc18d52e799ee57b8e173b",
+        "task": {
+          "customer": "00000427",
+          "expires": 1797326536,
+          "fields": [
+            "naam",
+            "telefoon"
+          ],
+          "id": "a4b4c69d12a8c9f3358246425dfead55",
+          "job": "Sales",
+          "purpose": "synthetic customer service",
+          "recipient": "d7a2bff1dfaf622f82e433fd999343b22de489d70dc23ca158e509d10df9bf90",
+          "run": "f10cabe1f15428ab698fa5f3874d9601",
+          "user": "B"
+        },
+        "proof": {}
+      },
+      "votes": {
+        "left": "replay",
+        "right": "replay"
+      },
+      "case": "replay",
+      "at": 1797326242,
+      "body": {
+        "budget": {
+          "A": 199,
+          "B": 200
+        },
+        "controls": [],
+        "decision": "replay",
+        "delivery": null,
+        "delivery_ns": null,
+        "read_ns": 0,
+        "reads": [],
+        "request": "80389df4942b5ee45c78716c1ceecf63c1b207353b52099e2030bcac0c17d6a3"
+      },
+      "signature": "6569bb1c5197931e5468f4d34cb895ace8301c1d3b6aeddd989379152aac8d12552b50772fff0739e9d48aa3bc4ef6caef6a8e1bc60490f82a58feb5323c8f01",
+      "roles": {
+        "left": {
+          "started": false,
+          "unlock": null
+        },
+        "right": {
+          "started": false,
+          "unlock": null
+        }
+      },
+      "recipient": {}
+    },
+    {
+      "incoming": {
+        "sig": "10abaa724988eef3d2b7c3cac334641fb25ff38c9ebe8063dbdd5acaccc8dbd0",
+        "task": {
+          "customer": "00000427",
+          "expires": 1797326542,
+          "fields": [
+            "naam"
+          ],
+          "id": "ce11069715e9afad0aa131058e7b9d56",
+          "job": "Sales",
+          "purpose": "synthetic customer service",
+          "recipient": "d7a2bff1dfaf622f82e433fd999343b22de489d70dc23ca158e509d10df9bf90",
+          "run": "f10cabe1f15428ab698fa5f3874d9601",
+          "user": "B"
+        },
+        "proof": {}
+      },
+      "votes": {
+        "left": "limit",
+        "right": "limit"
+      },
+      "case": "over-limit",
+      "at": 1797326242,
+      "body": {
+        "budget": {
+          "A": 199,
+          "B": 200
+        },
+        "controls": [],
+        "decision": "limit",
+        "delivery": null,
+        "delivery_ns": null,
+        "read_ns": 0,
+        "reads": [],
+        "request": "ac305643d0cf204f6e9e17dda77987ea5568225619e4d2a7a40c2e43ac5990e9"
+      },
+      "signature": "16800b7b86e625202e76214a867fdd9132762506383864ce30948e2a960ed82875f7b0cee4711a16a60eb2da4a8e55ed07aa92f93a9b13a4f6d08b4f8479bd03",
+      "roles": {
+        "left": {
+          "started": false,
+          "unlock": null
+        },
+        "right": {
+          "started": false,
+          "unlock": null
+        }
+      },
+      "recipient": {}
+    },
+    {
+      "incoming": {
+        "sig": "bba788b1309d37b5a3006312570ac5e7931bf9468ff8a31551694ad7ad217689",
+        "task": {
+          "customer": "00000427",
+          "expires": 1797326542,
+          "fields": [
+            "openstaand_bedrag",
+            "naam",
+            "telefoon"
+          ],
+          "id": "777bd304411634e10a5b531a48678be5",
+          "job": "Finance",
+          "purpose": "synthetic customer service",
+          "recipient": "8cd3318eed1c32d7b0bb92afbda2780e9412e8e5f9af8b9c03ae8e7644eecb4f",
+          "run": "f10cabe1f15428ab698fa5f3874d9601",
+          "user": "A"
+        },
+        "proof": {}
+      },
+      "votes": {
+        "left": "fields",
+        "right": "fields"
+      },
+      "case": "mixed",
+      "at": 1797326242,
+      "body": {
+        "budget": {
+          "A": 199,
+          "B": 200
+        },
+        "controls": [],
+        "decision": "fields",
+        "delivery": null,
+        "delivery_ns": null,
+        "read_ns": 0,
+        "reads": [],
+        "request": "4078e4f786e1608839d7c8df8f4710f610c903652039f5f72d8256dfc11d3e8d"
+      },
+      "signature": "008728f7510ecd334bb40d8291daa479601094f223826610b7853286c79bdb7cee486dd02e8d5fcaff800d91ec35782d4427dd035deb33a07fe7d8939d5eb00f",
+      "roles": {
+        "left": {
+          "started": false,
+          "unlock": null
+        },
+        "right": {
+          "started": false,
+          "unlock": null
+        }
+      },
+      "recipient": {}
+    },
+    {
+      "incoming": {
+        "sig": "ce39fb20f52c4d79cca0700d4e44d1ce5ce2c267649195cf6f6f7e3e3126aeb5",
+        "task": {
+          "customer": "00000427",
+          "expires": 1797326542,
+          "fields": [
+            "openstaand_bedrag",
+            "iban"
+          ],
+          "id": "c9ebb73f42dc367ce6ea601a27bf777c",
+          "job": "Finance",
+          "purpose": "synthetic customer service",
+          "recipient": "8cd3318eed1c32d7b0bb92afbda2780e9412e8e5f9af8b9c03ae8e7644eecb4f",
+          "run": "f10cabe1f15428ab698fa5f3874d9601",
+          "user": "B"
+        },
+        "proof": {}
+      },
+      "votes": {
+        "left": "signature",
+        "right": "signature"
+      },
+      "case": "other-user",
+      "at": 1797326242,
+      "body": {
+        "budget": {
+          "A": 199,
+          "B": 200
+        },
+        "controls": [],
+        "decision": "signature",
+        "delivery": null,
+        "delivery_ns": null,
+        "read_ns": 0,
+        "reads": [],
+        "request": "1d95672e0d750b579d9e7462fb72c4a37ff80faf22c78f90c7f83c710caac30a"
+      },
+      "signature": "c2ba5c3c75f4dbb5044d984e8561f4f9443707fcf17f4ff6006078c7aadaa6654208d2eb820e1483a7d55bce32020496ae687f618a45539dacfcf9a2109c2a01",
+      "roles": {
+        "left": {
+          "started": false,
+          "unlock": null
+        },
+        "right": {
+          "started": false,
+          "unlock": null
+        }
+      },
+      "recipient": {}
+    },
+    {
+      "incoming": {
+        "sig": "ce39fb20f52c4d79cca0700d4e44d1ce5ce2c267649195cf6f6f7e3e3126aeb5",
+        "task": {
+          "customer": "00000427",
+          "expires": 1797326542,
+          "fields": [
+            "openstaand_bedrag",
+            "iban"
+          ],
+          "id": "c9ebb73f42dc367ce6ea601a27bf777c",
+          "job": "Finance",
+          "purpose": "synthetic customer service",
+          "recipient": "d7a2bff1dfaf622f82e433fd999343b22de489d70dc23ca158e509d10df9bf90",
+          "run": "f10cabe1f15428ab698fa5f3874d9601",
+          "user": "A"
+        },
+        "proof": {}
+      },
+      "votes": {
+        "left": "signature",
+        "right": "signature"
+      },
+      "case": "other-recipient",
+      "at": 1797326243,
+      "body": {
+        "budget": {
+          "A": 199,
+          "B": 200
+        },
+        "controls": [],
+        "decision": "signature",
+        "delivery": null,
+        "delivery_ns": null,
+        "read_ns": 0,
+        "reads": [],
+        "request": "e0bfd81a98217b4562b5f4354a45512024f7f4a6e712f343794a6a2966cae7f3"
+      },
+      "signature": "716a066c2b1771753f709d9be8a458e51061eb03447bf691c9dab31f330fc6d0d2ec34352f49123472d1614da905e44439755143ab14e558db3eaae54b67ec07",
+      "roles": {
+        "left": {
+          "started": false,
+          "unlock": null
+        },
+        "right": {
+          "started": false,
+          "unlock": null
+        }
+      },
+      "recipient": {}
+    },
+    {
+      "incoming": {
+        "sig": "ce39fb20f52c4d79cca0700d4e44d1ce5ce2c267649195cf6f6f7e3e3126aeb5",
+        "task": {
+          "customer": "00000428",
+          "expires": 1797326542,
+          "fields": [
+            "openstaand_bedrag",
+            "iban"
+          ],
+          "id": "c9ebb73f42dc367ce6ea601a27bf777c",
+          "job": "Finance",
+          "purpose": "synthetic customer service",
+          "recipient": "8cd3318eed1c32d7b0bb92afbda2780e9412e8e5f9af8b9c03ae8e7644eecb4f",
+          "run": "f10cabe1f15428ab698fa5f3874d9601",
+          "user": "A"
+        },
+        "proof": {}
+      },
+      "votes": {
+        "left": "signature",
+        "right": "signature"
+      },
+      "case": "other-customer",
+      "at": 1797326243,
+      "body": {
+        "budget": {
+          "A": 199,
+          "B": 200
+        },
+        "controls": [],
+        "decision": "signature",
+        "delivery": null,
+        "delivery_ns": null,
+        "read_ns": 0,
+        "reads": [],
+        "request": "52be35ca868f7003cc358efc75a2818a932120c3d5966d1623a08154cb13acef"
+      },
+      "signature": "0cce8b2ce7559558abe32e0ead9eeb2c9c9c040018d19a58761434b68fb05e3dd8f8fe43aca8ba050cc0bd02bfcfab05e5e8ffd637ada27a46fbffd555f52800",
+      "roles": {
+        "left": {
+          "started": false,
+          "unlock": null
+        },
+        "right": {
+          "started": false,
+          "unlock": null
+        }
+      },
+      "recipient": {}
+    },
+    {
+      "incoming": {
+        "sig": "ce39fb20f52c4d79cca0700d4e44d1ce5ce2c267649195cf6f6f7e3e3126aeb5",
+        "task": {
+          "customer": "00000427",
+          "expires": 1797326542,
+          "fields": [
+            "openstaand_bedrag",
+            "iban"
+          ],
+          "id": "c9ebb73f42dc367ce6ea601a27bf777c",
+          "job": "Finance",
+          "purpose": "synthetic customer service",
+          "recipient": "8cd3318eed1c32d7b0bb92afbda2780e9412e8e5f9af8b9c03ae8e7644eecb4f",
+          "run": "f10cabe1f15428ab698fa5f3874d9601",
+          "user": "A"
+        },
+        "proof": {
+          "left": {
+            "commit": "91d6fbdf83c421ccbb1ee6c43427ba291a72aa32f436f4304dfb5ae3adff7ff5",
+            "signature": "357ac9888094f55a633c93437fb4af43b13205ab40d86cb31ef3c32ffd65887c24edc5ff82b510562e090f1015209ecc7ea81322818d256441d234cf26ff3b02"
+          },
+          "right": {
+            "commit": "04bd458e2471d9e98cc1793081bcc9a59feb1f6cefd2732bc868f784c0fed74e",
+            "signature": "f2e4d6538f2fa137863548320d486126c990012913b542d29a7e4a29de1b8438a2cada6db0597e836c0ed8bdbdc1ce1608caa0b4bfab5eaf4cfec80c21f08008"
+          }
+        }
+      },
+      "votes": {
+        "left": "ok",
+        "right": "ok"
+      },
+      "case": "valid",
+      "at": 1797326243,
+      "body": {
+        "budget": {
+          "A": 200,
+          "B": 200
+        },
+        "controls": [
+          "missing",
+          "substituted",
+          "swapped"
+        ],
+        "decision": "ok",
+        "delivery": "096ea3d58e9a36f14f54bef991e69284c04bdbafb22e64580f3152590db17449",
+        "delivery_ns": 48097984000000,
+        "read_ns": 16000000,
+        "reads": [
+          {
+            "field": "openstaand_bedrag",
+            "offset": 436224,
+            "segment": 1,
+            "size": 48
+          },
+          {
+            "field": "iban",
+            "offset": 436272,
+            "segment": 1,
+            "size": 56
+          }
+        ],
+        "request": "17be039190d19c4e7593430e2723c39a15f2feceeb820906dc091bf854eab84a"
+      },
+      "signature": "79bd99fc216a6f7ff947853ccea1d29acd0dacb2218f4942ad8cf94dd178f3357a9e8abd42c6d4e39338c9390614dbcd8a77280cc976e0b4067fdd935970b70a",
+      "roles": {
+        "left": {
+          "pid": 42000,
+          "exit": 0,
+          "unlock": {
+            "counter": 3,
+            "assertion": {
+              "id": "oYOTTS5jJbnRaGIVtq81MP5CanlD5Xh5DyZTtM-gE10",
+              "rawId": "oYOTTS5jJbnRaGIVtq81MP5CanlD5Xh5DyZTtM-gE10",
+              "response": {
+                "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaFBZNE1kbmJxUi1rOFJiRzhYREdFMzdDV0IzYjdmYmZWTmxTWE11RkxnMCIsIm9yaWdpbiI6Imh0dHBzOi8vcm9sZXMudnNlYy50ZXN0IiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+                "authenticatorData": "6Q00VKV5kylbp7bNFRWCTa5LlSCnyfLr1UL6VYS-9cIFAAAAAw",
+                "signature": "MEYCIQDm1m73htNHb4qASRNwq7__IpYJHKVsm6SLqrJJFexziQIhAPQo69zWEazmECriUyHS2heE0N3Yb2aatN3SyuHvr0fb"
+              },
+              "clientExtensionResults": {},
+              "type": "public-key"
+            },
+            "unlock_ns": 31000000,
+            "decision_ns": 47000000
+          },
+          "started": true,
+          "exit_observed_ns": 48095093000000
+        },
+        "right": {
+          "pid": 39428,
+          "exit": 0,
+          "unlock": {
+            "counter": 3,
+            "assertion": {
+              "id": "3S6DDWONkmnL1GUvuWb7jea2oE-iviYfXUV0AXvnh54",
+              "rawId": "3S6DDWONkmnL1GUvuWb7jea2oE-iviYfXUV0AXvnh54",
+              "response": {
+                "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoibjZGSHJTM0hKeTBBMy14dmtmcUQyQmJVMFlDNl9kVHBXSm9LTC0xYWdscyIsIm9yaWdpbiI6Imh0dHBzOi8vcm9sZXMudnNlYy50ZXN0IiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+                "authenticatorData": "6Q00VKV5kylbp7bNFRWCTa5LlSCnyfLr1UL6VYS-9cIFAAAAAw",
+                "signature": "MEQCIFr4fJeujpfXdFVC2StSZrLf3gjQJ8ojjPmadY2WvaFqAiARFTGdBCCVpccwjP8zmhM6B4gx0LN-MYaFAEtM6Q2BIg"
+              },
+              "clientExtensionResults": {},
+              "type": "public-key"
+            },
+            "unlock_ns": 31000000,
+            "decision_ns": 47000000
+          },
+          "started": true,
+          "exit_observed_ns": 48097906000000
+        }
+      },
+      "recipient": {
+        "openstaand_bedrag": {
+          "tested": 12,
+          "opened": [
+            [
+              427,
+              "openstaand_bedrag"
+            ]
+          ],
+          "wrong_recipient_denials": 2,
+          "one_share_denials": 2,
+          "changed_ciphertext_denied": true,
+          "changed_customer_denied": true,
+          "changed_field_denied": true
+        },
+        "iban": {
+          "tested": 12,
+          "opened": [
+            [
+              427,
+              "iban"
+            ]
+          ],
+          "wrong_recipient_denials": 2,
+          "one_share_denials": 2,
+          "changed_ciphertext_denied": true,
+          "changed_customer_denied": true,
+          "changed_field_denied": true
+        }
+      }
+    },
+    {
+      "incoming": {
+        "sig": "ce39fb20f52c4d79cca0700d4e44d1ce5ce2c267649195cf6f6f7e3e3126aeb5",
+        "task": {
+          "customer": "00000427",
+          "expires": 1797326542,
+          "fields": [
+            "openstaand_bedrag",
+            "iban"
+          ],
+          "id": "c9ebb73f42dc367ce6ea601a27bf777c",
+          "job": "Finance",
+          "purpose": "synthetic customer service",
+          "recipient": "8cd3318eed1c32d7b0bb92afbda2780e9412e8e5f9af8b9c03ae8e7644eecb4f",
+          "run": "f10cabe1f15428ab698fa5f3874d9601",
+          "user": "A"
+        },
+        "proof": {}
+      },
+      "votes": {
+        "left": "replay",
+        "right": "replay"
+      },
+      "case": "replay",
+      "at": 1797326248,
+      "body": {
+        "budget": {
+          "A": 200,
+          "B": 200
+        },
+        "controls": [],
+        "decision": "replay",
+        "delivery": null,
+        "delivery_ns": null,
+        "read_ns": 0,
+        "reads": [],
+        "request": "ae9d22e56acef420c1c0d682b015648f03ac6b0a27282df70ba243d6d317f371"
+      },
+      "signature": "4e09d96971b7292c072b6712cd04f0560d9341f10a500464fc3fb10fd2c8f4dfa78397e962c54844df18302d14bbab6806c273fd6c11c62041f6703e4969e806",
+      "roles": {
+        "left": {
+          "started": false,
+          "unlock": null
+        },
+        "right": {
+          "started": false,
+          "unlock": null
+        }
+      },
+      "recipient": {}
+    },
+    {
+      "incoming": {
+        "sig": "9b6e61d70dcfebe001d0c16abab303c9b8aa1e1816895bb281d52e6a63956a4a",
+        "task": {
+          "customer": "00000427",
+          "expires": 1797326548,
+          "fields": [
+            "openstaand_bedrag"
+          ],
+          "id": "e903fdf96be655c17352be69a50a80da",
+          "job": "Finance",
+          "purpose": "synthetic customer service",
+          "recipient": "8cd3318eed1c32d7b0bb92afbda2780e9412e8e5f9af8b9c03ae8e7644eecb4f",
+          "run": "f10cabe1f15428ab698fa5f3874d9601",
+          "user": "A"
+        },
+        "proof": {}
+      },
+      "votes": {
+        "left": "limit",
+        "right": "limit"
+      },
+      "case": "over-limit",
+      "at": 1797326248,
+      "body": {
+        "budget": {
+          "A": 200,
+          "B": 200
+        },
+        "controls": [],
+        "decision": "limit",
+        "delivery": null,
+        "delivery_ns": null,
+        "read_ns": 0,
+        "reads": [],
+        "request": "911a485d17b911e5be7d75c5c944a750dd2aa78dbf28776bf9ddbf82b920a147"
+      },
+      "signature": "a4ee4e6082d5900a6fccf121d1205ec51271e14d8d071419e6a2e2db9440f95b9165baf5ce89dce3d0ccacf73735dabd84c3d0f5f3e5456811ccbd816da24f0c",
+      "roles": {
+        "left": {
+          "started": false,
+          "unlock": null
+        },
+        "right": {
+          "started": false,
+          "unlock": null
+        }
+      },
+      "recipient": {}
+    }
+  ],
+  "route": "local",
+  "phase": "complete",
+  "source_key": "bf418208455162e807d2394e9cd279cee4ac0878596401ad68c2bfc25fac3840",
+  "source_exit": 0,
+  "relay": {
+    "platform": "Windows",
+    "python": "3.12.14",
+    "sha256": "17788cfa438c8adc1f5b7c0ca0e60aefc686acc3eab19b3e1c9bf6a2288f58e1",
+    "frames": 114,
+    "bytes": 54072,
+    "stream_sha256": "8fc4b146192ee1a9b6f347314ad88743cce1bbbcfa1c75878c4d75ffcedb24b4",
+    "positive_controls": 16,
+    "exact_field_pattern_hits": 0,
+    "exit": 0
+  },
+  "post": [
+    "92e72f2d4fc62d01c2809cdb1bac4d6e5839dc65126d10bf1fe109023e292a4f"
+  ],
+  "status": "PASS",
+  "summary": {
+    "id": "control-47dff57c00bd",
+    "mode": "simulation",
+    "employee_counters": {
+      "A": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "B": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "role_counters": {
+      "A": [
+        1,
+        2,
+        3
+      ],
+      "B": [
+        1,
+        2,
+        3
+      ]
+    },
+    "source_receipts": 14,
+    "projections": [
+      [
+        "naam",
+        "telefoon"
+      ],
+      [
+        "openstaand_bedrag",
+        "iban"
+      ]
+    ],
+    "budget": {
+      "A": 200,
+      "B": 200
+    },
+    "platform": "Windows",
+    "bytes_by_request": [
+      0,
+      0,
+      0,
+      0,
+      216,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      104,
+      0,
+      0
+    ]
+  },
+  "matched": 4,
+  "api_receipts": [
+    {
+      "body": "{\"bytes\":0,\"delivery\":null,\"expires\":1797326536,\"fields\":[\"naam\",\"openstaand_bedrag\",\"iban\"],\"id\":\"c41e87a906e5b753a6f21ba50ea6644e\",\"mode\":\"software-control\",\"owner\":\"sales\",\"reads\":[],\"recipient\":\"d7a2bff1dfaf622f82e433fd999343b22de489d70dc23ca158e509d10df9bf90\",\"record\":\"00000427\",\"status\":\"denied\",\"store\":\"f10cabe1f15428ab698fa5f3874d9601\",\"task\":\"customer_contact\"}",
+      "signature": "847984583188375919a7652aeeb9a32c40d9868c59010761ee0308641c8040dfea0c7b7fc90f4e57705931cbab335064db5943626ed95ab82a2873b9ac6d9607"
+    },
+    {
+      "body": "{\"bytes\":0,\"delivery\":null,\"expires\":1797326536,\"fields\":[\"naam\",\"telefoon\"],\"id\":\"64014923008faa656b5c5ebd8e6998d0\",\"mode\":\"software-control\",\"owner\":\"sales\",\"reads\":[],\"recipient\":\"d7a2bff1dfaf622f82e433fd999343b22de489d70dc23ca158e509d10df9bf90\",\"record\":\"00000427\",\"status\":\"denied\",\"store\":\"f10cabe1f15428ab698fa5f3874d9601\",\"task\":\"customer_contact\"}",
+      "signature": "abc4d57c6c941fff7a5288e00b945ae268b8390a05bf24641a2c8480327d7cbcfe14b2f4799b21606c1a22592fb56e8fa84b898c7e75167fa9380d4f3ecc1e0a"
+    },
+    {
+      "body": "{\"bytes\":0,\"delivery\":null,\"expires\":1797326536,\"fields\":[\"naam\",\"telefoon\"],\"id\":\"4426ecbec519daeb6b0c0ce4fb5e66be\",\"mode\":\"software-control\",\"owner\":\"sales\",\"reads\":[],\"recipient\":\"d7a2bff1dfaf622f82e433fd999343b22de489d70dc23ca158e509d10df9bf90\",\"record\":\"00000427\",\"status\":\"denied\",\"store\":\"f10cabe1f15428ab698fa5f3874d9601\",\"task\":\"customer_contact\"}",
+      "signature": "a96cf082f2ae153789ab401c34168576c17bed9e2610bd510691f5feab521e75bd7703390481fd751714b632a8cb3e986948e91c39a9e9aecd0cee4f3233d30e"
+    },
+    {
+      "body": "{\"bytes\":0,\"delivery\":null,\"expires\":1797326536,\"fields\":[\"naam\",\"telefoon\"],\"id\":\"50310f6ec52ab2f8dde2a1044c670ffe\",\"mode\":\"software-control\",\"owner\":\"sales\",\"reads\":[],\"recipient\":\"d7a2bff1dfaf622f82e433fd999343b22de489d70dc23ca158e509d10df9bf90\",\"record\":\"00000427\",\"status\":\"denied\",\"store\":\"f10cabe1f15428ab698fa5f3874d9601\",\"task\":\"customer_contact\"}",
+      "signature": "10a66eff372301c5822ae85ca9b7d94cca229ce1b0449dd3caeba34273a4088f412c739dadb2eb89d08343d26f89bdc3a753ea5b4d4689121c2da641c0c7820b"
+    },
+    {
+      "body": "{\"bytes\":216,\"delivery\":\"020b5858343b70b2cc80609b3a6b001fc894f2c05c7a59b8206d06ff434eef0d\",\"expires\":1797326542,\"fields\":[\"naam\",\"telefoon\"],\"id\":\"0d82e5cb9705ca24229e0783c0ecbf54\",\"mode\":\"software-control\",\"owner\":\"sales\",\"reads\":[{\"field\":\"naam\",\"offset\":436328,\"segment\":1,\"size\":168},{\"field\":\"telefoon\",\"offset\":436496,\"segment\":1,\"size\":48}],\"recipient\":\"d7a2bff1dfaf622f82e433fd999343b22de489d70dc23ca158e509d10df9bf90\",\"record\":\"00000427\",\"status\":\"delivered\",\"store\":\"f10cabe1f15428ab698fa5f3874d9601\",\"task\":\"customer_contact\"}",
+      "signature": "fa87c080a77a3a861227489bbee3b96f7ddcff7e154e6aa3830900a9a4b389d94a57154ab2a45494e6710a4916d544560d99c19998e6f16057971f041054b704"
+    },
+    {
+      "body": "{\"bytes\":0,\"delivery\":null,\"expires\":1797326542,\"fields\":[\"naam\",\"telefoon\"],\"id\":\"c7d9c1de7e9dcde73f2f5e13f43ba41f\",\"mode\":\"software-control\",\"owner\":\"sales\",\"reads\":[],\"recipient\":\"d7a2bff1dfaf622f82e433fd999343b22de489d70dc23ca158e509d10df9bf90\",\"record\":\"00000427\",\"status\":\"denied\",\"store\":\"f10cabe1f15428ab698fa5f3874d9601\",\"task\":\"customer_contact\"}",
+      "signature": "f634687ebeedd2cf8804e3186767b5478ab18d239381c0b2f611c7da2a42afcff58f6ed81290445c7765a5ec351042acdedeee1cff79d52fab4f1a8502415b07"
+    },
+    {
+      "body": "{\"bytes\":0,\"delivery\":null,\"expires\":1797326542,\"fields\":[\"naam\"],\"id\":\"6beb6022617727690c7b6a7465fee3c9\",\"mode\":\"software-control\",\"owner\":\"sales\",\"reads\":[],\"recipient\":\"d7a2bff1dfaf622f82e433fd999343b22de489d70dc23ca158e509d10df9bf90\",\"record\":\"00000427\",\"status\":\"denied\",\"store\":\"f10cabe1f15428ab698fa5f3874d9601\",\"task\":\"customer_contact\"}",
+      "signature": "0c06c402499c336c46e413ac7e4157b3efea5c36d6814b8357c400792b5194ab28b68c8e6709b92d7aa54db8ed2329e4ddab7ca9068ad13c4104438c696f450a"
+    },
+    {
+      "body": "{\"bytes\":0,\"delivery\":null,\"expires\":1797326542,\"fields\":[\"openstaand_bedrag\",\"naam\",\"telefoon\"],\"id\":\"52447110b7c1d1a0086c79bba2b1566a\",\"mode\":\"software-control\",\"owner\":\"finance\",\"reads\":[],\"recipient\":\"8cd3318eed1c32d7b0bb92afbda2780e9412e8e5f9af8b9c03ae8e7644eecb4f\",\"record\":\"00000427\",\"status\":\"denied\",\"store\":\"f10cabe1f15428ab698fa5f3874d9601\",\"task\":\"customer_finance\"}",
+      "signature": "cf5fbb4c166c0e8bf1d107617e7aea0314a9211f22919d21495db4e3a77a28261537e42ec822b282d41b8a383b2649ecf637193e3d3bad106ffdcfcccc8d840a"
+    },
+    {
+      "body": "{\"bytes\":0,\"delivery\":null,\"expires\":1797326542,\"fields\":[\"openstaand_bedrag\",\"iban\"],\"id\":\"3f680004b28255861d6ca732d047b267\",\"mode\":\"software-control\",\"owner\":\"finance\",\"reads\":[],\"recipient\":\"8cd3318eed1c32d7b0bb92afbda2780e9412e8e5f9af8b9c03ae8e7644eecb4f\",\"record\":\"00000427\",\"status\":\"denied\",\"store\":\"f10cabe1f15428ab698fa5f3874d9601\",\"task\":\"customer_finance\"}",
+      "signature": "302844ca3a63db4e77f7cf26e76eaaa22a1490864f4cc16a94130406328cc24399f07eb47b1335bbd1686b12a862af78d8540a2ce908d1d5f127e007abeb340a"
+    },
+    {
+      "body": "{\"bytes\":0,\"delivery\":null,\"expires\":1797326543,\"fields\":[\"openstaand_bedrag\",\"iban\"],\"id\":\"23e7177a7795724cc8a279919d669bf7\",\"mode\":\"software-control\",\"owner\":\"finance\",\"reads\":[],\"recipient\":\"8cd3318eed1c32d7b0bb92afbda2780e9412e8e5f9af8b9c03ae8e7644eecb4f\",\"record\":\"00000427\",\"status\":\"denied\",\"store\":\"f10cabe1f15428ab698fa5f3874d9601\",\"task\":\"customer_finance\"}",
+      "signature": "8cd53f8dabce002eb2766698e8a430d15bbe0b4a0d9a8731bd3d8967be356bacf40961261e0cdec474fe77d442d8203ea21f2e6a799bbe982c936fa15e921206"
+    },
+    {
+      "body": "{\"bytes\":0,\"delivery\":null,\"expires\":1797326543,\"fields\":[\"openstaand_bedrag\",\"iban\"],\"id\":\"3a107428517e873643cb3c2324f71e78\",\"mode\":\"software-control\",\"owner\":\"finance\",\"reads\":[],\"recipient\":\"8cd3318eed1c32d7b0bb92afbda2780e9412e8e5f9af8b9c03ae8e7644eecb4f\",\"record\":\"00000427\",\"status\":\"denied\",\"store\":\"f10cabe1f15428ab698fa5f3874d9601\",\"task\":\"customer_finance\"}",
+      "signature": "bd7b035dd81d314035a1c737a73090af467b8d9ecbdc6bbe42052f4d46cdd35668020686222e00f4bde531ed2d66e72f6c6d0e0f287f36eb466764d8084b890e"
+    },
+    {
+      "body": "{\"bytes\":104,\"delivery\":\"bd9edb36ac166b8dfbacaed403a19c830dfa7b2b7441480924848180157ede44\",\"expires\":1797326548,\"fields\":[\"openstaand_bedrag\",\"iban\"],\"id\":\"ed19826cd7ee0646372d6616c240c97e\",\"mode\":\"software-control\",\"owner\":\"finance\",\"reads\":[{\"field\":\"openstaand_bedrag\",\"offset\":436224,\"segment\":1,\"size\":48},{\"field\":\"iban\",\"offset\":436272,\"segment\":1,\"size\":56}],\"recipient\":\"8cd3318eed1c32d7b0bb92afbda2780e9412e8e5f9af8b9c03ae8e7644eecb4f\",\"record\":\"00000427\",\"status\":\"delivered\",\"store\":\"f10cabe1f15428ab698fa5f3874d9601\",\"task\":\"customer_finance\"}",
+      "signature": "c515ccc8b77b1f250c1a975ec0bd7762ac6f0c0b78ed90399e2f4a8f6a3b39ce53aecc79330b14394d95a04975145f67044eea237e79e90eb7a59d89d4d16d05"
+    },
+    {
+      "body": "{\"bytes\":0,\"delivery\":null,\"expires\":1797326548,\"fields\":[\"openstaand_bedrag\",\"iban\"],\"id\":\"9418f703eeea822ef298a0a7fc24cf0e\",\"mode\":\"software-control\",\"owner\":\"finance\",\"reads\":[],\"recipient\":\"8cd3318eed1c32d7b0bb92afbda2780e9412e8e5f9af8b9c03ae8e7644eecb4f\",\"record\":\"00000427\",\"status\":\"denied\",\"store\":\"f10cabe1f15428ab698fa5f3874d9601\",\"task\":\"customer_finance\"}",
+      "signature": "82d6601fee6b5117e36f1d0b7d896f6c48f97463e1241c36b0aedd09c834e58182245b118a3913771adb2e99b95d0180cba961622d79b72fceac723845b39f0b"
+    },
+    {
+      "body": "{\"bytes\":0,\"delivery\":null,\"expires\":1797326548,\"fields\":[\"openstaand_bedrag\"],\"id\":\"4efd6576931f5b6d75d186aac6e30b2d\",\"mode\":\"software-control\",\"owner\":\"finance\",\"reads\":[],\"recipient\":\"8cd3318eed1c32d7b0bb92afbda2780e9412e8e5f9af8b9c03ae8e7644eecb4f\",\"record\":\"00000427\",\"status\":\"denied\",\"store\":\"f10cabe1f15428ab698fa5f3874d9601\",\"task\":\"customer_finance\"}",
+      "signature": "271e26ef683a2c7b643889859e4ca499e5d96d573a8b2a9d003d7e83cc82a48b8f69016a4252f18072e918eec5996f4918194f65e24c338e762632961ed6b001"
+    }
+  ],
+  "api_key": "b025d5d91f443f407ea6f637e964b27dd28df5625f2602d19c374ffb7b7703f5",
+  "scope": "E60 scripted comparison only; E59 copy tests excluded"
+}

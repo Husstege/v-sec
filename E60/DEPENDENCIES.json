@@ -1,0 +1,218 @@
+[
+  {
+    "name": "annotated-doc",
+    "version": "0.0.7",
+    "file": "annotated_doc-0.0.7-py3-none-any.whl",
+    "sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+    "license": "MIT",
+    "notices": [
+      "annotated_doc-0.0.7.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "file": "annotated_types-0.8.0-py3-none-any.whl",
+    "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+    "license": "MIT",
+    "notices": [
+      "annotated_types-0.8.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "anyio",
+    "version": "4.16.0",
+    "file": "anyio-4.16.0-py3-none-any.whl",
+    "sha256": "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026",
+    "license": "MIT",
+    "notices": [
+      "anyio-4.16.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "BouncyCastle.Cryptography",
+    "version": "2.6.2",
+    "file": "BouncyCastle.Cryptography.2.6.2.nupkg",
+    "sha256": "623936fb1fd171579c706390390711282898cf2c759a5167852e5ab82208f8cb",
+    "license": "MIT",
+    "notices": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "cffi",
+    "version": "2.1.1",
+    "file": "cffi-2.1.1-cp312-cp312-win_amd64.whl",
+    "sha256": "f53e442b08449d42821fa4a4fba000095af9f62742a500f978a9f557ec44339a",
+    "license": "MIT-0",
+    "notices": [
+      "cffi-2.1.1.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "click",
+    "version": "8.5.1",
+    "file": "click-8.5.1-py3-none-any.whl",
+    "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "click-8.5.1.dist-info/licenses/LICENSE.txt"
+    ]
+  },
+  {
+    "name": "cryptography",
+    "version": "50.0.2",
+    "file": "cryptography-50.0.2-cp311-abi3-win_amd64.whl",
+    "sha256": "7afa5a6602a9f29af1f3a2965f831bae7c9d5d597b7cbb716d41ab3b7d89879c",
+    "license": "Apache-2.0 OR BSD-3-Clause",
+    "notices": [
+      "cryptography-50.0.2.dist-info/licenses/LICENSE",
+      "cryptography-50.0.2.dist-info/licenses/LICENSE.APACHE",
+      "cryptography-50.0.2.dist-info/licenses/LICENSE.BSD"
+    ]
+  },
+  {
+    "name": "duckdb",
+    "version": "2.0.1",
+    "file": "duckdb-2.0.1-cp312-abi3-win_amd64.whl",
+    "sha256": "67a7dab509897ec1f1d46283783edb8fdc005f02fde6e263fb77a8a3bf7f1b85",
+    "license": "MIT (classifier)",
+    "notices": [
+      "duckdb/experimental/spark/LICENSE",
+      "duckdb-2.0.1.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "fastapi",
+    "version": "0.168.1",
+    "file": "fastapi-0.168.1-py3-none-any.whl",
+    "sha256": "8d1c9698383b146ec270dbe27d117371d899e0976f703e2b4c404eadc0308e3e",
+    "license": "MIT",
+    "notices": [
+      "fastapi-0.168.1.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "fido2",
+    "version": "2.2.1",
+    "file": "fido2-2.2.1-py3-none-any.whl",
+    "sha256": "ed397da981b9ab133da6ead7309e41f924b566b749956129efe286fae097749f",
+    "license": "BSD-2-Clause, Apache-2.0 and MPL-2.0 by file",
+    "notices": [
+      "fido2-2.2.1.dist-info/licenses/COPYING",
+      "fido2-2.2.1.dist-info/licenses/COPYING.APLv2",
+      "fido2-2.2.1.dist-info/licenses/COPYING.MPLv2"
+    ]
+  },
+  {
+    "name": "h11",
+    "version": "0.16.0",
+    "file": "h11-0.16.0-py3-none-any.whl",
+    "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+    "license": "MIT",
+    "notices": [
+      "h11-0.16.0.dist-info/licenses/LICENSE.txt"
+    ]
+  },
+  {
+    "name": "idna",
+    "version": "3.22",
+    "file": "idna-3.22-py3-none-any.whl",
+    "sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "idna-3.22.dist-info/licenses/LICENSE.md"
+    ]
+  },
+  {
+    "name": "opentelemetry-api",
+    "version": "1.46.1",
+    "file": "opentelemetry_api-1.46.1-py3-none-any.whl",
+    "sha256": "d1250d198381c8e55dc42239e073a9c413cd4149281419971ab766f9e8e2e4b5",
+    "license": "Apache-2.0",
+    "notices": [
+      "opentelemetry_api-1.46.1.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "pycparser",
+    "version": "3.12",
+    "file": "pycparser-3.12-py3-none-any.whl",
+    "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "pycparser-3.12.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "pydantic",
+    "version": "2.14.4",
+    "file": "pydantic-2.14.4-py3-none-any.whl",
+    "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+    "license": "MIT",
+    "notices": [
+      "pydantic-2.14.4.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "pydantic_core",
+    "version": "2.50.5",
+    "file": "pydantic_core-2.50.5-cp312-cp312-win_amd64.whl",
+    "sha256": "baa107902f8e38011a5f79836d905eb6bfaac1d4b0bd09fc86509b711d0b09c8",
+    "license": "MIT",
+    "notices": [
+      "pydantic_core-2.50.5.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "starlette",
+    "version": "1.10.0",
+    "file": "starlette-1.10.0-py3-none-any.whl",
+    "sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "starlette-1.10.0.dist-info/licenses/LICENSE.md"
+    ]
+  },
+  {
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "file": "typing_extensions-4.16.0-py3-none-any.whl",
+    "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+    "license": "PSF-2.0",
+    "notices": [
+      "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "typing-inspection",
+    "version": "0.4.5",
+    "file": "typing_inspection-0.4.5-py3-none-any.whl",
+    "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+    "license": "MIT",
+    "notices": [
+      "typing_inspection-0.4.5.dist-info/licenses/LICENSE"
+    ]
+  },
+  {
+    "name": "tzdata",
+    "version": "2026.6",
+    "file": "tzdata-2026.6-py2.py3-none-any.whl",
+    "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+    "license": "Apache-2.0",
+    "notices": [
+      "tzdata-2026.6.dist-info/licenses/LICENSE",
+      "tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE"
+    ]
+  },
+  {
+    "name": "uvicorn",
+    "version": "0.57.0",
+    "file": "uvicorn-0.57.0-py3-none-any.whl",
+    "sha256": "b43db6f4fd31710c256e4f026f06c04a3a299e41941894a5ceba3b96c137e374",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "uvicorn-0.57.0.dist-info/licenses/LICENSE.md"
+    ]
+  }
+]

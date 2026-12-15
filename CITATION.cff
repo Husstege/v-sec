@@ -1,22 +1,19 @@
 cff-version: 1.2.0
-message: "If you use V-SEC, please cite it as below."
-title: "V-SEC (Verified Security): Research Prototype 1.1"
+message: "Please cite this preview when reporting E60 software results. Cite the E59 paper separately for the earlier experiment."
+title: "V-SEC E60 Developer Preview 1.2.0-preview.1"
 type: software
-version: "1.1"
-date-released: "2026-12-13"
+version: "1.2.0-preview.1"
 authors:
   - family-names: "Husstege"
-    given-names: Emil
+    given-names: "Emil"
 license: Apache-2.0
-url: "https://v-sec.nl"
+url: "https://v-sec.nl/"
 repository-code: "https://github.com/Husstege/v-sec"
-abstract: "V-SEC studies how to limit which encrypted fields an application can release for an approved task. In E59 a Windows source encrypted and read back 6.2 million synthetic TelNova customers in 31 million blocks. One operator used two physical FIDO2 keys and a separate Linux gateway to test 14 requests for one customer. Sales received the name and phone number. Finance received the outstanding balance and IBAN. The other 12 requests triggered no block reads and delivered no fields. Both daily counters started at 199 and reached 200. One Windows account hosted the source, roles, recipients and shared ledger. Copy checks covered a directory. The trial did not test a compromised running host, a full working day or a live AI agent. Device provenance was not attested. Independent hardware replication remains open. Software is licensed under Apache-2.0. Original documentation and results are licensed under CC BY 4.0. See LICENSING.md for third-party terms."
+abstract: "E60 provides a local HTTP API and experimental Python, .NET and TypeScript clients for selective release of encrypted fields. An invoice example requests payment status alone and then adds a disallowed IBAN. The local software suite passed 28 checks. A separate simulation reproduced the sequence of 14 E59 decisions with two releases and twelve refusals. The HTTP median exceeded the direct median by 14.74 ms, missing the target below 10 ms. Both logical roles in the general service share one process and one account. Synthetic records only. No live AI model, hardware validation of this API or independent replication."
 keywords:
-  - encryption
-  - key release
-  - FIDO2
-  - WebAuthn
-  - YubiKey
-  - AI agents
+  - field-level encryption
+  - data minimisation
   - access control
-  - post-quantum
+  - selective disclosure
+  - software development kit
+  - synthetic data

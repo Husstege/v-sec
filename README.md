@@ -1,18 +1,21 @@
 # V-SEC (Verified Security)
 
-**Research Prototype 1.1 by Emil Husstege** · https://v-sec.nl · see [RELEASE_NOTES.md](RELEASE_NOTES.md) for what is measured, how to reproduce it and what is still open.
+**V-SEC by Emil Husstege · E60 Developer Preview and E59 Research Prototype 1.1** · https://v-sec.nl · see [RELEASE_NOTES.md](RELEASE_NOTES.md) for what is measured, how to reproduce it and what is still open.
 
 ## Build with V-SEC
 
-What should a billing assistant be able to read when someone asks whether an invoice was paid? Try releasing **only the status of one invoice to one recipient**. You can inspect the evidence, run a simulation or adapt the idea to your own synthetic workflow. The research code is free to use under Apache-2.0. There is no stable application API or supported SDK yet.
+What should a billing assistant be able to read when someone asks whether an invoice was paid? Try releasing **only the status of one invoice to one recipient**. You can inspect the evidence, run a simulation or adapt the idea to your own synthetic workflow. The research code is free to use under Apache-2.0. E60 offers an experimental local API and three SDKs for synthetic trials. Both logical roles share one process. No production support or hardware validation of the general API is claimed.
 
 | Start here | What you need | What you can check |
 | --- | --- | --- |
+| [Try the E60 preview](E60/README.md) | Windows x64, Python 3.12 and pip | Run the lab and try the Python, .NET and TypeScript examples with their runtimes |
 | [Read 14 recorded requests](DEVELOPERS.md#inspect) | Python 3.12, no packages or hardware keys | Which fields Sales and Finance received and what the source recorded on refusal |
 | [Run the invoice simulation](DEVELOPERS.md#simulate) | Windows 11 x64, Python 3.12 x64, .NET 8 SDK | One of 96 packs opens. Eight requests are refused |
 | [Design your own experiment](DEVELOPERS.md#adapt) | A synthetic example and a permission rule | One allowed case and the requests your application must refuse |
 
 **[Developer guide](DEVELOPERS.md) · [Contribute or report a reproduction](CONTRIBUTING.md) · [Interactive browser demo](https://v-sec.nl/#demo)**
+
+[Download the Windows kit](https://github.com/Husstege/v-sec/releases/download/v1.2.0-preview.1/V-SEC-E60-1.2.0-preview.1-Windows-x64.zip) · [SHA-256](https://github.com/Husstege/v-sec/releases/download/v1.2.0-preview.1/V-SEC-E60-1.2.0-preview.1-Windows-x64.zip.sha256) · [Results and limitations](E60/REPORT.md)
 
 ## Research preprint
 

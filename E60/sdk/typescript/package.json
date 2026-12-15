@@ -1,0 +1,6 @@
+{
+  "name":"vsec-e60","version":"1.2.0-preview.1","type":"module","engines":{"node":">=22"},
+  "main":"./dist/index.js","types":"./dist/index.d.ts","files":["dist","index.ts"],
+  "scripts":{"build":"tsc --target es2022 --module nodenext --strict --declaration --outDir dist index.ts"},
+  "devDependencies":{"typescript":"5.9.3","@types/node":"24.19.5"}
+}

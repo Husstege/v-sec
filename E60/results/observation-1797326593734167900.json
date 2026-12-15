@@ -1,0 +1,26 @@
+{
+  "mode": "simulation",
+  "scope": "same Python process, canonical JSON bodies, headers excluded, aggregate peak including setup",
+  "output_chars": 0,
+  "peak_working_set_bytes": 153124864,
+  "samples": [
+    {
+      "owner": "sales",
+      "request_json_bytes": 76,
+      "decision_json_bytes": 63,
+      "delivery_json_bytes": 4915,
+      "payload_bytes": 38,
+      "encrypted_field_bytes": 216,
+      "log_value_matches": 0
+    },
+    {
+      "owner": "finance",
+      "request_json_bytes": 85,
+      "decision_json_bytes": 63,
+      "delivery_json_bytes": 4872,
+      "payload_bytes": 24,
+      "encrypted_field_bytes": 104,
+      "log_value_matches": 0
+    }
+  ]
+}

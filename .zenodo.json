@@ -1,6 +1,6 @@
 {
-  "title": "V-SEC (Verified Security): Research Prototype 1.1",
-  "version": "v1.1",
+  "title": "V-SEC E60 Developer Preview 1.2.0-preview.1",
+  "version": "v1.2.0-preview.1",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -9,15 +9,13 @@
       "name": "Husstege, Emil"
     }
   ],
-  "description": "<p>V-SEC studies how to limit which encrypted fields an application can release for an approved task. In E59 a Windows source encrypted and read back 6.2 million synthetic TelNova customers in 31 million blocks. One operator used two physical FIDO2 keys and a separate Linux gateway to test 14 requests for one customer. Sales received the name and phone number. Finance received the outstanding balance and IBAN. The other 12 requests triggered no block reads and delivered no fields.</p><p>Zenodo may report too many files for its ZIP preview. Use Download on the record or choose a direct download below. The customer table is separate. You do not need the invoice history.</p><ul><li><a href=\"https://github.com/Husstege/v-sec/archive/refs/tags/v1.1.zip\">Full V-SEC v1.1 source and evidence (ZIP)</a></li><li><a href=\"https://raw.githubusercontent.com/Husstege/v-sec/v1.1/downloads/V-SEC-E59-English.zip\">English E59 kit (ZIP)</a></li><li><a href=\"https://raw.githubusercontent.com/Husstege/v-sec/v1.1/results/runs/20261213T110404Z-1a2a21ba/20261213T110404Z-1a2a21ba.zip\">E59 hardware evidence (ZIP)</a></li><li><a href=\"https://github.com/Husstege/telnova/releases/download/v0.4/telnova-v0.4-customers.parquet\">TelNova v0.4 customer table (Parquet, separate download)</a></li></ul><p>The evidence ZIP intentionally contains two disposable test recipient keys. With the synthetic table and verification scripts, you can reconstruct all four delivered values without physical keys. <a href=\"https://github.com/Husstege/v-sec/tree/v1.1/results/runs/20261213T110404Z-1a2a21ba\">Verification instructions and checksums</a>.</p><p>Both daily counters started at 199 and reached 200. One Windows account hosted the source, roles, recipients and shared ledger. Copy checks covered a directory. The trial did not test a compromised running host, a full working day or a live AI agent. Device provenance was not attested. Independent hardware replication remains open.</p><p>Software is licensed under Apache-2.0. Original documentation and results are licensed under CC BY 4.0. See LICENSING.md for third-party terms.</p>",
+  "description": "<p>E60 provides a local HTTP API and experimental Python, .NET and TypeScript clients for selective release of encrypted fields. An invoice example requests payment status alone and then adds a disallowed IBAN. The local software suite passed 28 checks. A separate simulation reproduced the sequence of 14 E59 decisions with two releases and twelve refusals. The HTTP median exceeded the direct median by 14.74 ms, missing the target below 10 ms. Both logical roles in the general service share one process and one account. Synthetic records only. No live AI model, hardware validation of this API or independent replication.</p><p>The kit includes source, offline dependencies, examples, protocol, raw observations, failed attempts, an offline verifier and English and Dutch reports. The earlier E59 physical trial is separate. Its paper is available at <a href=\"https://doi.org/10.5281/zenodo.25161379\">doi:10.5281/zenodo.25161379</a>.</p><p>V-SEC code is under Apache-2.0. Original documentation and results are under CC BY 4.0. Third-party terms are listed in E60/THIRD-PARTY.md.</p>",
   "keywords": [
-    "encryption",
-    "key release",
-    "FIDO2",
-    "WebAuthn",
-    "YubiKey",
-    "AI agents",
+    "field-level encryption",
+    "data minimisation",
     "access control",
-    "post-quantum"
+    "selective disclosure",
+    "software development kit",
+    "synthetic data"
   ]
 }

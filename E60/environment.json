@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-15",
+  "edition": "E60 Developer Preview 1.2",
+  "platform": "Windows x64",
+  "tested": {
+    "python": "3.12.14",
+    "dotnet_sdk": "8.0.428",
+    "node": "26.13.0",
+    "typescript": "5.9.3"
+  },
+  "e59_commit": "04badc1f4455b3963ca10a201162c4e4352448e6",
+  "hardware_used": false,
+  "live_model": false,
+  "independent_replication": false,
+  "primary_results": [
+    "checks-1797326315107231300.json",
+    "control-1797326222338622200.json",
+    "bench-1797326068371039700.json",
+    "scale-1797325723619194700.json",
+    "observation-1797326593734167900.json"
+  ]
+}
